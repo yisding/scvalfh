@@ -10,7 +10,7 @@ import SectionHeader from '../../../../ui/SectionHeader';
 import ClubTeamRows from '../ClubTeamRows';
 import { FESTIVAL_EVENTS } from '../../../../../domain/tournaments/live-events';
 import { HAS_FESTIVAL } from '../../../../../catalog/sports/features';
-import QualifiedTeams from '../QualifiedTeams';
+import QualifiedTeams, { NAMES, ROW } from '../QualifiedTeams';
 import { buildEventFollowCss } from '../event-follow-css';
 import { buildNitqSeasonView, type NitqSiteCardModel, type NitqWeekendModel } from '../nitq-season-view';
 
@@ -99,7 +99,7 @@ export function NitqSeasonPage() {
           {view.ages.map((age) => (
             <div key={age.age} className="mt-2">
               <SectionHeader as="h3" strip id={`qualified-${age.age.toLowerCase()}`} kicker={age.age} meta={`${age.filled > 0 ? `${plural(age.filled, 'team')} · ` : ''}NIT ${age.nit}`} />
-              {age.sites.length === 0 ? (
+              {age.filled === 0 && age.sites.length === 0 ? (
                 <p className="sx-empty mt-2">None yet.</p>
               ) : (
                 age.sites.map((site) => (
@@ -116,6 +116,20 @@ export function NitqSeasonPage() {
                   </div>
                 ))
               )}
+              {age.lists.map((list) => (
+                <div key={list.heading} className="mt-3">
+                  <h4 className="m-0 flex flex-wrap items-baseline gap-x-2 text-body font-semibold text-ink">
+                    {list.heading} <span className="text-cell font-normal text-ink-2">Official</span>
+                  </h4>
+                  <ul className={NAMES}>
+                    {list.teams.map((name) => (
+                      <li key={name} className={ROW}>
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           ))}
         </div>
@@ -165,8 +179,7 @@ export function NitqSeasonPage() {
 
 /** A site's words in the list of every site: 'Final · Official list', else its own status line. */
 function siteStatus(site: NitqSiteCardModel): string {
-  if (site.state === 'final') return `Final${site.official ? ' · Official list' : ''}`;
-  return site.status;
+  return [site.status === 'Final results' ? 'Final' : site.status, site.official ? 'Official list' : null].filter(Boolean).join(' · ');
 }
 
 function Weekend({ id, weekend }: { id: string; weekend: NitqWeekendModel }) {

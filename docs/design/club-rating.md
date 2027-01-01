@@ -459,8 +459,8 @@ showcases alone; confirmed once 2024-25 was captured (§53.8) and 2025-26 had a 
 
 Every indoor team is tied by hand as §52.1's are, in `data/field-hockey/club-rating/club-identity.json` (gone) (since
 2026-12-20 `data/field-hockey/national-clubs.json`, §56; renamed from
-`clubs.json`: `scripts/refresh/refresh-player-registry.sh` commits every `data/*/clubs.json` git finds, and git's `*` crosses
-folders). Added: the indoor-only clubs USA Field Hockey ranks (Hereford, Stealth, Majestx, Richmond Panthers United)
+`clubs.json`: `scripts/refresh/refresh-player-registry.sh` (gone) committed every `data/*/clubs.json` git found, and git's
+`*` crosses folders). Added: the indoor-only clubs USA Field Hockey ranks (Hereford, Stealth, Majestx, Richmond Panthers United)
 and others it does not (CNY, Capital District Stampede, Recon, Norlanco Stix, Stateline, TGT, Long Island); prefixes for
 "Next Level (PA)", "MJK" (Mid-Jersey Knights), "PGH Venom", "SOMD" and others; and `teams` entries for names a prefix
 cannot settle (Freedom HKY's "FREEDOM 1", ELITE's "ELITE U16 Black", Hartford Havoc's "Havoc Blue"), each with why.

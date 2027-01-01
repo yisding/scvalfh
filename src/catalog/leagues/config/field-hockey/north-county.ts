@@ -42,7 +42,6 @@ export const NORTH_COUNTY: LeagueConfig = {
       maxprepsTeamCount: 4, maxprepsMissing: ['mt-carmel', 'rancho-bernardo'], maxprepsExtraRows: {},
       reportedTrust: 'informational',
       knownCause: 'MaxPreps’ Avocado table leaves out Mt. Carmel and Rancho Bernardo, and MaxPreps marks only some games between Avocado teams as league games, so its records differ from ours.',
-      home: { miniRows: 6, lineAfter: null, lineLabel: null },
       ladderLine: { after: 1, label: 'Champion line' },
     },
     {
@@ -55,7 +54,6 @@ export const NORTH_COUNTY: LeagueConfig = {
       official: sdsOfficial(),
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'informational',
       knownCause: 'The alignment sheet also lists Rancho Buena Vista under Valley; its league games are against Palomar teams.',
-      home: { miniRows: 7, lineAfter: null, lineLabel: null },
       ladderLine: { after: 1, label: 'Champion line' },
     },
     {
@@ -70,7 +68,6 @@ export const NORTH_COUNTY: LeagueConfig = {
       maxprepsTeamCount: 0,
       maxprepsMissing: ['escondido', 'mission-hills', 'sage-creek', 'san-pasqual', 'vista', 'westview'],
       maxprepsExtraRows: {}, reportedTrust: 'informational', knownCause: null,
-      home: { miniRows: 6, lineAfter: null, lineLabel: null },
       ladderLine: { after: 1, label: 'Champion line' },
     },
   ],

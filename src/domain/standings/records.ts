@@ -113,7 +113,7 @@ export function toComputed(tally: Tally, place: number, points: Points): Compute
     l,
     t,
     winPct: winPct(tally),
-    // The league's points (3-1-0 in all nine leagues: SCVAL Article VI §2; this site's own for the 'site' leagues).
+    // The league's points: 3-1-0 in field hockey and soccer, one a win where the table is ordered on the league record.
     pts: points.win * w + points.tie * t + points.loss * l,
     gf: tally.gf,
     ga: tally.ga,

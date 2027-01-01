@@ -100,7 +100,7 @@ function TeamRail({ view, parts }: { view: TeamPageView; parts: TeamPageParts })
       </section>
 
       <section className="sx-section" aria-labelledby="form-heading">
-        <h2 id="form-heading">Last 5 games</h2>
+        <h2 id="form-heading">Last 5 league games</h2>
         <TeamSplits view={view} />
       </section>
 
@@ -165,8 +165,9 @@ function TeamSchedule({ view, schedule }: { view: TeamPageView; schedule: TeamPa
  *
  *  - the header (`TeamIdentity`): logo, the name as the h1, the league and division, the record as figures, the pin
  *    state and the short Updated stamp; then the tab row, and the league's health note only while its data is behind;
- *  - main column: Next game, Schedule; the rail: the division's standings with this team's row bold, the last 5 games,
- *    the postseason picture, the opponents not beaten yet, the Elo rating, the school, its other sports, Elsewhere;
+ *  - main column: Next game, Schedule; the rail: the division's standings with this team's row bold, the last 5
+ *    league games, the postseason picture, the opponents not beaten yet, the Elo rating, the school, its other sports,
+ *    Elsewhere;
  *  - then one column again, full width: JV games, freshman games, player stats, roster, JV roster, freshman roster. The
  *    grid ends where the rail does, so the right third is never blank for thousands of pixels, and on a phone the rail
  *    comes before the long lists.

@@ -4,16 +4,19 @@
  * today's results. How well it predicts is tests/ingest/volleyball-rating/volleyball-rating-forecast.test.ts.
  */
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
+import { main } from '../../scripts/by-hand/build-volleyball-rating';
 import { buildVolleyballRating, DEFAULT_BUILD } from '../../src/ingest/volleyball-rating/build';
 import { CLUB_SLUGS, SAME_CLUB } from '../../src/ingest/volleyball-rating/home-clubs';
 import { rateableMatches, readResultFiles } from '../../src/ingest/volleyball-rating/matches';
 import { VolleyballRatingSchema, type VolleyballRating } from '../../src/ingest/volleyball-rating/rating-schema';
 import { REPO } from '../support/helpers';
+
+vi.mock('node:fs', async (original) => ({ ...(await original<typeof import('node:fs')>()), writeFileSync: vi.fn() }));
 
 const files = readResultFiles(REPO);
 const results = rateableMatches(files);
@@ -72,6 +75,12 @@ describe('the rating files', () => {
       ages: Object.fromEntries(Object.entries(ages).map(([age, a]) => [age, { ...a, clubs: a.clubs.map((c) => ({ ...c, range: null, pTop: null })) }])),
     });
     expect(withoutDraws(buildVolleyballRating(results, { season: '2025-26', ...DEFAULT_BUILD, draws: 1 }))).toEqual(withoutDraws(ratingFile('2025-26')));
+  }, 60_000);
+
+  it('are not written from a quick look’s few draws', () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    expect(main(['--season', '2022-23', '--draws', '1'])).toBe(0);
+    expect(writeFileSync).not.toHaveBeenCalled();
   }, 60_000);
 
   it('rank only clubs with a team seen enough, by that team, and put each inside its own range', () => {

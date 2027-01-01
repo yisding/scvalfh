@@ -72,7 +72,7 @@ One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and
   division, every team of the published brackets once each block of `CCS.tournament` is read.
 - **Hosting words.** `CCS.highSeedHostsThrough: 'quarterfinals'` (the 2026 CCS calendar: quarterfinals "at Home
   Sites", semifinals "at Neutral Sites", finals "at Neutral Site"); each round's detail quotes the calendar
-  ("At the higher seed’s field (CCS calendar: “at Home Sites”)."), and `confirmKeyDates` checks the calendar's
+  ("At the higher seed’s home site (CCS calendar: “at Home Sites”)."), and `confirmKeyDates` checks the calendar's
   site words every run. No sentence promises a bracket "that evening": the games appear "after the next
   update" (§5.6 of DATA-SOURCES has the cadence). "— not yet posted" follows the official-bracket link only while
   the MaxPreps page says so.
@@ -81,7 +81,7 @@ One strip per region: on `/playoffs` `#this-week-norcal` after the CCS intro and
   Nov 2; results update twice a day." from the day after (`ccsOfficialSentence`: the Nov 2 runs start before the
   1 PM meeting, so "were assigned" would be false that day). The `/playoffs` league intros read "Ordered by
   league points; nothing here is official until Mon Nov 2." before the meeting and "Ordered by league points. CCS
-  seeded the field on Mon Nov 2; results update twice a day." from it ("every status below is a written word" is
+  seeded the field on Mon Nov 2." from it ("every status below is a written word" is
   dropped). The CCS phase lead links "Who is in" (`/playoffs#<league>`) before the quarterfinals and "Bracket"
   from them.
 
@@ -321,11 +321,7 @@ NorCal: board → This week → CCS playoffs (intro) → Bracket → SCVAL, BVAL
   host, and that the pairing follows today's tables while it can still change) and on the pinned home card
   (`pairingNext`, composed on the server so the client card only prints strings), each linking
   `/playoffs#<league>-pairings`.
-- **The empty state's heading is one sentence on both surfaces**: "No more games on <name>’s published schedule.";
-  the team page follows it with the seeding meeting's day ("CCS seeds the field on Mon Nov 2; we list each CCS game
-  as MaxPreps posts it.", "seeded" from that day), which the pinned card has no room for. The crossover window is
-  told as "is" before its first day, "runs" while it is under way and "was" after; a team's own played crossover or
-  play-in in the past tense.
+- **With nothing ahead, the block is one line**: "No upcoming games" (§33). How the season ends is the Playoffs block's.
 - **A pairing comes before a later game**: when the team also has a game or fixture listed after its unlisted
   play-in, both surfaces show the play-in.
 - **The team page's postseason link** goes to `#<league>-pairings` while the team's pairing is still to play, else

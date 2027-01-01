@@ -11,10 +11,10 @@ one closes the issue. `ci` or `deploy` in the title means a merge broke `main` o
 
 What it does, when, and what a failure leaves: [the sport refreshes](refreshes.md#the-sport-refreshes).
 
-**Run workflow** starts one by hand, and reads the rosters too. `force` reads outside the season window. Field hockey's
-takes three more: `leagues` reads only those and carries the others forward, `skip_sblive` leaves si.com out, and
-`accept_regression` lets a league have fewer finals than before, for a drop you have checked is real. The same are flags of
-`pnpm fetch-data` ([below](#self-hosting-the-cron)).
+**Run workflow** starts one by hand, and reads the rosters too. `force` reads outside the season window. `accept_regression`
+lets a league have fewer finals than before, for a drop you have checked is real. `leagues` reads only those and carries the
+others forward (the VAL's has one league, and no such input), and field hockey's `skip_sblive` leaves si.com out. The same
+are flags of `pnpm fetch-data` ([below](#self-hosting-the-cron)).
 
 **Red** means nothing was committed, and the next scheduled run reads it all again. The log's last step says why: the
 results could not be read, they break a test with everything else put back, or three pushes lost a race. A test that fails
@@ -29,7 +29,15 @@ runs in a row, and the site shows what was last read of them. The issue has each
 error for many teams is the source being down, or its pages having changed, which the reader in `src/ingest/sources/` then
 has to follow; one team's is most often a page that moved. An issue that names no team is of a read that ended before it
 wrote anything: the step's log says why. The first run that reads them closes it, if it reads every league: one started by
-hand with `leagues` leaves the issue as it is.
+hand with `leagues` leaves the issue as it is, and the two below.
+
+**Green with an issue, "League frozen: \<sport\> \<league\>"**: the site has shown the league's last good games at two runs in a
+row, and the issue has the reasons. A source that is down or changed is as above. When finals that were counted are gone,
+look at the league on MaxPreps: if they are rightly gone, start the workflow with `accept_regression`; if not, they come back,
+or the games played since make up the number, and the league is read again.
+
+**Green with an issue, "Official schedule revised: \<sport\> \<league\>"**: the league changed its document after our copy of
+it, and the run could not read the new one. Until the copy is made again, its official dates may be out of date.
 
 ## A tournament's refresh
 
@@ -49,6 +57,12 @@ TourneyMachine says nothing changed. The qualifiers' run reads every site near i
 
 **Red** at "Fail when not everything could be read" means the fetch gave up on something: the event, or one of the qualifiers'
 sites. What it did read is on the site, and the next run tries again. Red at the tests means nothing was pushed.
+
+**An issue, "Indoor qualifier not on TourneyMachine: \<site\>"**: the site's days have begun, and the search gives no
+tournament in its towns on its first day, so none of its games are shown. The issue lists USA Field Hockey's others there. If
+one of them is the site, correct its `towns` or first day in `src/domain/tournaments/nitq-season.ts`. If it was called off,
+take it out there; closed by hand, the issue comes back at the next run. Otherwise it has yet to be posted, and the first run
+that reads it closes the issue. From two days before, the runs have a warning.
 
 **A warning that TourneyMachine moved a slot** comes with the workflow's new schedule. Paste it into the workflow and into
 `workers/refresh-timer/schedule.ts`, and deploy [the timer](#the-refresh-timer) again.
@@ -82,9 +96,9 @@ Cloudflare can take 15 minutes to start a new schedule. The free plan allows fiv
 
 **To see that it works**: the Worker's logs in the dashboard have a line for each refresh due, "started" or "already
 started", and one for each watch it started. A run it started is a `workflow_dispatch` in the workflow's history. The two
-looks after a day's last run find it again, and say "already started". Outside a game day the only lines are the NITQ's
-daily ones, at 11:24, 11:34 and 11:44 UTC in December and January, and the NCVA league's, at 7:34 to 7:54 and 13:34 to
-13:54 UTC from December to May.
+looks after a day's last run find it again, and say "already started". Outside a game day the only lines are those of the
+hourly check of the workflows, all day; the NITQ's daily ones, at 11:24, 11:34 and 11:44 UTC in December and January; and the
+NCVA league's, at 7:34 to 7:54 and 13:34 to 13:54 UTC from December to May.
 
 **To see that the scores are watched**: on a game day a `watch-tournaments` run is in progress, and its log has a line for
 each refresh it started; such a run has the version it saw in its title. "could not read its version" every minute means
@@ -192,18 +206,19 @@ summary, until a person turns the registry and the date over (below). Then `scri
 from its log, which holds the source's names. On a file that changed it runs **the gate** (`scripts/refresh/ncva-gate.sh`): the
 whole suite (`pnpm test`), then the volleyball Worker, the build `deploy.yml` uploads, and the four checks ci's
 volleyball job runs on it, with ci's env (`SCVAL_SPORT=volleyball`: `pnpm build:cloudflare`, `assert:vinext --cloudflare`,
-`assert:budgets --vinext`, `assert:copy --vinext`, `assert:text-runs --vinext`). It
-puts back whatever it does not commit. The gate is the suite and the volleyball Worker with those four checks, and nothing
+`assert:budgets --vinext`, `assert:copy --vinext`, `assert:text-runs --vinext`). The
+budgets only warn: a size never holds the results back. It puts back whatever it does not commit. The gate is the suite and the volleyball Worker with those four checks, and nothing
 else: it does not run the typecheck, the lint, the smoke test or the axe pass, so it does not stand in
 for everything ci would have caught (below). The workflow commits the event file (`data: refresh NCVA <day> · a fact of
 the file changed · power-league 2026-27: <scored> of <matches> matches scored`; `<day>` is the Pacific date five hours
 before the run's start as the window job read it, so the night read, 00:20 PDT from Mar 14, is dated the league day it
-follows, however long the gate took) and pushes it with the festival's retried push (`scripts/refresh/ncva-push.sh`: pull with
-rebase, three tries, never a force; the gate again, once, after a rebase that moved the base, with `pnpm install
+follows, however long the gate took) and pushes it (`scripts/refresh/ncva-push.sh`: pull with rebase, three
+tries, never a force; the gate again, once, after a rebase that moved the base, with `pnpm install
 --frozen-lockfile` first when the rebase changed `package.json` or `pnpm-lock.yaml`; a base that moves again after that
 gate holds the push), writes the run's summary and keeps one issue,
 "NCVA league refresh" (`scripts/refresh/ncva-refresh-issue.sh`). Its own concurrency group is `update-data-ncva`; its permissions
-`contents: write` and `issues: write`; no secret. One bound, `SUITE_TIMEOUT` (25 minutes, ci's test job has 20), holds
+`contents: write`, `actions: write` (it starts the deploy) and `issues: write`; no secret. One bound, `SUITE_TIMEOUT` (25
+minutes, ci's test job has 20), holds
 the suite in every gate, and `BUILD_TIMEOUT` (25 minutes) the Worker and its checks. The refresh step's timeout (130 minutes) fits the
 fetch and two gates (the whole read, then the withdrawal alone, below); the push step's (70) fits one install and one
 gate; a test ties them together.
@@ -225,7 +240,7 @@ the branch may be red until a person fixes it. A failed, empty or cut answer, a 
 deploy fails and the site keeps the old pages until that is fixed.
 
 **What is not gated.** The typecheck and the lint (ci's `check` job), the smoke test and the axe pass are ci's, and a commit pushed with the workflow's token starts no ci run. A failed deploy shows as
-a failed `deploy` run in the Actions tab; nothing else reports it.
+a failed `deploy` run, and if it lasts half an hour, as the issue "Failing on main: deploy".
 
 | The run finds | It writes | The run ends | The issue |
 |---|---|---|---|
@@ -277,8 +292,8 @@ What to check on that first file, by hand or in the first run's summary and comm
   `clubs.json` resolves to a team at the tie's club (`tests/domain/clubs/club-teams.test.ts`, "no exemption"): one row the NCVA has
   not listed, or one club name `clubSlugs` does not map, holds every result of the season until a person settles it,
   and the issue names it. If `tests/domain/clubs/club-teams.test.ts` fails, a tie in `data/volleyball/clubs.json` cites a row of the
-  new file that does not hold: either no team of the event file has that row (the first 2026-27 file must hold the 10 rows of
-  event 2585 that 36 citations in `clubs.json` cite; a row the NCVA has not listed yet is a wait, a row it renumbered is a
+  new file that does not hold: either no team of the event file has that row (the first 2026-27 file must hold every row of
+  event 2585 that `clubs.json` cites; a row the NCVA has not listed yet is a wait, a row it renumbered is a
   citation to correct), or the row's club does not map to the tie's club (add the club's TM2Sign name to `clubSlugs` in
   `data/volleyball/club-rosters.json`, run `pnpm fetch-ncva --rejoin`, no request, and `pnpm test` again, and commit
   both);

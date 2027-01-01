@@ -1,6 +1,6 @@
 /**
  * What a JV game counts for, in words, from its classification (src/domain/levels/jv-standings.ts rules 0-4), and the
- * JV table or season that goes with it. The table pages say the same in their own way (jv-standings-view.ts).
+ * JV table or season that goes with it.
  *
  * SERVER-ONLY: reads src/store/levels/jv.
  */

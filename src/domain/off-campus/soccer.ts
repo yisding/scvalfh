@@ -1,4 +1,4 @@
-/** Girls soccer's entries in the off-campus table (./shape.ts). Read 2026-12-24. */
+/** Girls soccer's entries in the off-campus table (./shape.ts). Read 2026-12-31. */
 
 import type { OffCampusTable } from './shape';
 
@@ -50,14 +50,17 @@ export const SOCCER_OFF_CAMPUS: OffCampusTable = {
       'notre dame de namur university': { place: 'Notre Dame de Namur University' },
     },
     'notre-dame-san-jose': {
+      '@ del monte park / jv only': { place: 'Del Monte Park' },
       '@milpitas hs / field #2 / (nd-home | ghs-away)': 'milpitas',
-      '@watson park / friendly / jv only': { place: 'Watson Park' },
       'del monte park': { place: 'Del Monte Park' },
+      'del monte park / jv only': { place: 'Del Monte Park' },
       'watson park turf': { place: 'Watson Park' },
     },
     nueva: { '@ skyline college': { place: 'Skyline College' } },
+    oakwood: { 'morgan hill complex': { place: 'Morgan Hill Complex' } },
     'pacific-collegiate': { 'harbor high school': 'harbor', 'santa cruz hs': 'santa-cruz' },
-    // The note names the visitor's school, and no schedule says which of the two hosts.
+    // Each of these two notes names the visitor's school, and no schedule says which of the two hosts.
+    pioneer: { 'abraham lincoln high school': null },
     presentation: { 'willow glen high school': null },
     'sacred-heart-cathedral': {
       '@ beach chalet #3': { place: 'Beach Chalet fields' },
@@ -65,6 +68,7 @@ export const SOCCER_OFF_CAMPUS: OffCampusTable = {
       'beach chalet fields': { place: 'Beach Chalet fields' },
       'margaret hayward playground': { place: 'Margaret Hayward Playground' },
     },
+    'sacred-heart-prep': { '@shp - dollinger field / jv friendly': 'sacred-heart-prep' },
     // The note names the visitor's school, and no schedule says which of the two hosts.
     'saint-francis': { 'leland high school': null },
     sobrato: { 'morgan hill complex': { place: 'Morgan Hill Complex' } },
@@ -76,6 +80,7 @@ export const SOCCER_OFF_CAMPUS: OffCampusTable = {
       'tms home game at latino college prep': 'latino-college-prep',
       'tms home game played at latino college prep': 'latino-college-prep',
     },
+    watsonville: { 'watzonville high school': 'watsonville' },
   },
   seasons: {},
   games: {

@@ -43,7 +43,6 @@ export const PCAL: LeagueConfig = {
       },
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'informational',
       knownCause: 'MaxPreps is missing some of PCAL’s official league games and dates others differently, so its PCAL records differ from ours. This table is computed from PCAL’s official schedule.',
-      home: { miniRows: 7, lineAfter: 2, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 2, label: 'Automatic-berth line' },
     },
   ],

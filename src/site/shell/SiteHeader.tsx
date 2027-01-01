@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { getSitePhase } from '../../store/season/phase';
+import { isSeasonOver } from '../../store/season/phase';
 import type { LeagueId, TeamSlug } from '../../model/ids';
 
 import { SearchGlyph } from '../ui/glyphs';
@@ -21,7 +21,7 @@ import TopNav from './TopNav';
  *
  * There is no freshness stamp, theme control or region control here. "Updated 3:42 PM" is beside the
  * scores (the league row) and in the footer. Only when the data is stale
- * (and some league is still playing) does a bordered notice appear under the band. It is not sticky,
+ * (and the season is not over) does a bordered notice appear under the band. It is not sticky,
  * so the sticky stack every offset is measured against (--sx-sticky-top, html's scroll-padding-top)
  * stays the 48/64px band.
  */
@@ -61,8 +61,8 @@ export function SiteHeader({ snapshotAt, now, slugLeague }: SiteHeaderProps) {
           </span>
         </div>
       </header>
-      {/* Renders nothing unless the snapshot is over 36 hours old while a league is still playing. */}
-      <LastUpdated variant="strip" at={snapshotAt} now={now} seasonComplete={getSitePhase() === 'complete'} />
+      {/* Renders nothing unless the snapshot is over 36 hours old before the season is over. */}
+      <LastUpdated variant="strip" at={snapshotAt} now={now} seasonComplete={now !== undefined && isSeasonOver(now)} />
     </>
   );
 }

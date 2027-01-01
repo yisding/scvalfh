@@ -33,9 +33,9 @@ describe('keyDateRows', () => {
   it('says where each round is played, from config, in the calendar’s own words, and promises no evening', () => {
     const rows = view.keyDateRows(data.getPlayoffs().keyDates);
     const detail = (key: string) => rows.find((r) => r.key === key)?.detail ?? '';
-    expect(detail('quarterfinals'), VIEW).toBe('At the higher seed’s field (CCS calendar: “at Home Sites”).');
+    expect(detail('quarterfinals'), VIEW).toBe('At the higher seed’s home site (CCS calendar: “at Home Sites”).');
     expect(detail('semifinals'), VIEW).toBe('At neutral sites set by CCS (CCS calendar: “at Neutral Sites”); each game’s site appears here once MaxPreps lists it.');
-    expect(detail('finals'), VIEW).toBe('At a neutral site set by CCS (CCS calendar: “at Neutral Site”); the site appears here once MaxPreps lists the game.');
+    expect(detail('finals'), VIEW).toBe('At a neutral site set by CCS (CCS calendar: “at Neutral Site”); each game’s site appears here once MaxPreps lists it.');
     expect(detail('seeding'), VIEW).toBe('The committee seeds both CCS divisions; the games appear here as MaxPreps lists them, after the next update.');
     // Once the page draws a bracket, the meeting is over.
     const seededRows = view.keyDateRows(data.getPlayoffs().keyDates, [], undefined, true);
@@ -45,13 +45,30 @@ describe('keyDateRows', () => {
     expect(rows.map((r) => r.detail).join(' '), VIEW).not.toMatch(/that evening|Higher seed hosts\./);
     // The footer sentence follows the same config value.
     expect(view.ccsHostingSentence(), VIEW).toBe(
-      'The quarterfinals are at the higher seed’s field; the semifinals and the final are at neutral sites set by CCS (the CIF-CCS field hockey calendar).',
+      'The quarterfinals are at the higher seed’s home site; the semifinals and the final are at neutral sites set by CCS (the CIF-CCS field hockey calendar).',
     );
     expect(view.ccsHostingSentence('semifinals'), VIEW).toBe(
-      'The quarterfinals and the semifinals are at the higher seed’s field; the final is at neutral sites set by CCS (the CIF-CCS field hockey calendar).',
+      'The quarterfinals and the semifinals are at the higher seed’s home site; the final is at neutral sites set by CCS (the CIF-CCS field hockey calendar).',
     );
     expect(view.keyDateRows(data.getPlayoffs().keyDates, [], 'semifinals').find((r) => r.key === 'semifinals')?.detail, VIEW)
-      .toBe('At the higher seed’s field (CCS calendar: “at Home Sites”).');
+      .toBe('At the higher seed’s home site (CCS calendar: “at Home Sites”).');
+  });
+
+  it('says “both” only of field hockey’s two CCS divisions: soccer has five', async () => {
+    vi.resetModules();
+    vi.stubEnv('SCVAL_SPORT', 'soccer');
+    const soccer = await import('../../../../src/site/features/playoffs/key-dates-view');
+    vi.unstubAllEnvs();
+    expect(soccer.SEEDING_AHEAD_DETAIL, VIEW).toContain('The committee seeds every CCS division;');
+  });
+
+  it('promises a game’s site only while the round is ahead', () => {
+    const { keyDates } = data.getPlayoffs();
+    const promised = (today: string) =>
+      view.keyDateRows(keyDates, [], undefined, true, today).filter((r) => r.detail.includes('once MaxPreps lists')).map((r) => r.key);
+    expect(promised(keyDates.semifinals), VIEW).toEqual(['semifinals', 'finals']);
+    expect(promised('2026-11-12'), VIEW).toEqual(['finals']);
+    expect(promised('2026-11-15'), VIEW).toEqual([]);
   });
 
   it('lists the CCS dates and each league’s own date, labelled with its league, in date order', () => {

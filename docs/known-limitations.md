@@ -91,7 +91,7 @@
   [Postseason bracket files](operations/curated-files.md#postseason-bracket-files)); a later change to that page shows only once the file is edited. Without the file
   the bracket draws the games MaxPreps lists, unseeded, and a division the feed does not name is drawn without a
   division label. The
-  page never promises a same-evening bracket: the data refresh runs twice a day, observed 3-6 hours late, so it
+  page never promises a same-evening bracket: the data refresh runs twice a day in season, observed 3-6 hours late, so it
   says the games appear "after the next update". Where a round is played comes from the CCS calendar's own words
   (quarterfinals at home sites, semifinals and finals at neutral sites), which `confirmKeyDates` checks against the
   config every run. That CCS playoff tickets are GoFan-only is known only from search snippets (cifccs.org is
@@ -184,13 +184,10 @@
   JV league games have a score (on 2026-10-05: El Camino, MCAL and the EAL). There are no JV leaders or
   ratings. JV scores
   are thin where coaches do not enter them (on 2026-10-05 MaxPreps had no score for any past BVAL or
-  PCAL JV league game; si.com fills part of PCAL's), JV rosters are on MaxPreps for 11 schools and JV
-  stats for 4, neither of which the site shows, and nothing says authoritatively which schools field a
+  PCAL JV league game; si.com fills part of PCAL's), and nothing says authoritatively which schools field a
   JV team (York, PCAL's JV-only member, appears only as an opponent). See [JV games](jv-and-freshman.md#jv-games).
-- **The header wordmark is NorCal again, and its 2026-10-04 measurements apply.** The site name,
-  wordmark, home h1 and manifest stay NorCal (owner decision, 2026-10-06; DESIGN §24.1), so the widths
-  measured in Chromium on 2026-10-04 and recorded in `src/site/shell/SiteHeader.tsx` stand ("NorCal HS FH" 115 px with its padding below 1280 px, the full wordmark 193 px from
-  1280 px). The home row with the region switcher was measured at 320, 360 and 390 px (DESIGN §24.3):
+- **The header wordmark is NorCal.** The site name, wordmark, home h1 and manifest stay NorCal (owner decision,
+  2026-10-06; DESIGN §24.1); `tests/site/shell/header-fit.test.ts` holds the header's measured widths. The home row with the region switcher was measured at 320, 360 and 390 px (DESIGN §24.3):
   it costs one 48 px row, and the §15.6 fold targets are missed.
 - **axe-core is pinned to the 4.13 line in CI.** axe-core 4.14.0 (published 2026-10-05) widened its
   `label-content-name-mismatch` rule: it now compares the visible text of `aria-hidden` descendants
@@ -198,8 +195,8 @@
   change and whose accessible names are deliberate sentences: the home pin tiles (`src/site/words/pin-label.ts`),
   the "Who we haven't beaten" rows and the pinned card's last-game link. With 4.13 the pass is clean
   (176 page loads, 0 serious or critical). Reworking those three names for 4.14 is a follow-up.
-- MaxPreps' season-year URL segment is cosmetic (it always serves the current
-  season, never a prior one); and a handful of MaxPreps/school-calendar start-time disagreements
+- The year segment of a MaxPreps league URL is cosmetic (it always serves the current
+  season, never a prior one; a team's roster page does serve a past season); and a handful of MaxPreps/school-calendar start-time disagreements
   and si.com-only games that no official schedule lists are surfaced as warnings rather than
   silently resolved. See `docs/DATA-SOURCES.md` §7 for the full list of open risks.
 
@@ -276,7 +273,7 @@
   only once 60% of its played league games have a score. JV scores are thin where coaches do not enter
   them (no MaxPreps score for any past BVAL or PCAL JV league game on 2026-10-05), si.com only partly
   fills that, and nothing says authoritatively which schools field a JV team. A day page exists only
-  for a date with a varsity game, so a JV-only date is on the team pages alone.
+  for a date with a varsity game, so a JV-only date is on the team pages and the league's JV calendar (`/jv/<league>`).
 - A JV score equal to its varsity game's is judged by how common the score is
   ([JV and freshman games](jv-and-freshman.md)), so a copied 1-0 or 2-0 with no second source is shown. MaxPreps' period
   scores could tell more games apart, but the JV file does not store them: read by hand on 2026-12-24, two girls soccer
@@ -299,9 +296,9 @@
   has covered is `pending`. No current-season public source lists positions for most programs, no
   BVAL, PCAL or MCAL roster source (school site, paper, MaxPreps JV or earlier-season page)
   publishes a height or a 2026-27 number MaxPreps lacks (some players' NCSA recruiting profiles do
-  list a height, but a profile is only linked from the row and never fills a field), and 14 teams (Del
-  Mar, Silver Creek, Sobrato, Monterey, Santa Catalina, Corning and eight Southern California teams)
-  have no MaxPreps players at all (Marin Academy had none until 2026-10-07).
+  list a height, but a profile is only linked from the row and never fills a field), and 11 teams (Del
+  Mar, Silver Creek, Monterey, Santa Catalina and seven Southern California teams)
+  have no MaxPreps players at all (on 2026-12-22).
   How much a coach enters varies by program in every league.
 - College commitments (§1.1j3), in any sport, were researched on 2026-10-03 and 2026-10-04 (the six
   EAL teams' schools on 2026-10-04, for field hockey and then every sport, with none found, though
@@ -310,16 +307,16 @@
   web searches for 840 of the 842 rows, no SportsRecruits athlete search), and nothing refreshes them:
   recall is partial (39 of the 1,775 varsity rows, at 23 of the 102 schools, on 2026-11-22; social
   media, where most are announced, counts only from an official account), a signing or decommitment after that date is not
-  shown (one signing, Phoebe Miller's, was found by 2026-11-22), and a roster refetch that drops or respells a committed row fails the build until it is
-  re-checked by hand.
+  shown (one signing, Phoebe Miller's, was found by 2026-11-22), and the commitment of a row that a roster refetch drops or respells is not shown until it is
+  re-checked by hand (roster drift, [College commitments](people/commitments.md)).
 - Club ties (§1.1j2) were researched on 2026-10-03 (the six EAL teams' schools on 2026-10-04, adding
   eight ties for five players at Davis and Pleasant Valley, and three club records), re-read from the
   linked recruiting profiles on 2026-10-05 (14 more ties), and swept for the 53 Southern California
   teams' schools on 2026-10-06 (twelve club records and 76 ties), with one more tie from the 2026-10-07
   sweep of the rows MaxPreps added, and nothing refreshes them: recall is
   partial (on 2026-10-07, 149 of the 1,673 varsity rows, at 48 of the 102 schools; the Los Angeles,
-  Orange County and Ventura clubs publish no rosters), a `current` tie ages, and a roster refetch that
-  drops or respells a tied row fails the build until the tie is re-checked by hand.
+  Orange County and Ventura clubs publish no rosters), a `current` tie ages, and the tie of a row that
+  a roster refetch drops or respells is not shown until it is re-checked by hand (roster drift, [Clubs](people/clubs.md)).
 - Prior-season (2025-26) final standings exist in the repo for SCVAL and BVAL only (see §2 "2025-26
   history, by league"); PCAL, MCAL, the EAL and the four SoCal leagues are marked `unavailable` in
   `data/field-hockey/history-2025-26.json` (the CCS and San Diego Section 2025 playoff brackets are in

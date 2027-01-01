@@ -1,6 +1,6 @@
 /**
  * What the pages print of a game its host plays off campus (src/domain/off-campus/): the header, the row, the Next
- * card's line, the Details rail and the JSON-LD name the place the address is of, and never the host's campus. Over
+ * card's Directions, the Details rail and the JSON-LD name the place the address is of, and never the host's campus. Over
  * built games, each entered in the table for this file only.
  */
 
@@ -23,7 +23,6 @@ import type { Level } from '../../../../src/site/features/levels/level';
 import type { LevelGameModel } from '../../../../src/site/features/levels/level-game-view';
 import { LevelGameDetails } from '../../../../src/site/features/levels/LevelGameSections';
 import { buildNextCard } from '../../../../src/site/features/teams/next-card';
-import type { TeamLeagueCopy } from '../../../../src/site/features/teams/league-copy';
 import { describeGame } from '../../../../src/site/shared/games/describe-game';
 import { venueWords } from '../../../../src/site/shared/games/row-parts';
 import { mapsSearchHref } from '../../../../src/site/words/maps-search-href';
@@ -78,17 +77,17 @@ describe('the header’s facts and the row', () => {
 });
 
 describe('the Next card', () => {
-  it('has the place and its Directions for the host as for the visitor, and the host’s campus for neither', () => {
+  it('has the Directions of the place for the host as for the visitor, and the host’s campus for neither', () => {
     for (const slug of ['fremont', 'cupertino']) {
-      const next = (g: Game) => {
-        const card = buildNextCard(getTeamBySlug(slug)!, g, [], '2026-09-01', { id: 'scval' } as TeamLeagueCopy);
+      const directions = (g: Game) => {
+        const card = buildNextCard(getTeamBySlug(slug)!, g, [], '2026-09-01');
         if (card.kind !== 'game') throw new Error(`the card is ${card.kind}`);
-        return [card.place, card.chips.find((c) => c.label === 'Directions')?.href];
+        return card.chips.find((c) => c.label === 'Directions')?.href;
       };
-      expect(next(atSchool)).toEqual(['Los Altos', mapsSearchHref(LOS_ALTOS)]);
-      expect(next(atPlace)).toEqual(['Kezar Pavilion', undefined]);
-      expect(next(nowhere)).toEqual([null, undefined]);
-      expect(next(onCampus)[1]).toBe(mapsSearchHref(FREMONT));
+      expect(directions(atSchool)).toBe(mapsSearchHref(LOS_ALTOS));
+      expect(directions(atPlace)).toBeUndefined();
+      expect(directions(nowhere)).toBeUndefined();
+      expect(directions(onCampus)).toBe(mapsSearchHref(FREMONT));
     }
   });
 });

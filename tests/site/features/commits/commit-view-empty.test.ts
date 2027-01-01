@@ -49,7 +49,6 @@ describe('/commits with nothing found', () => {
   it('gives no roster a commitment line or its footnote', () => {
     for (const t of TEAMS) {
       const view = buildRosterView(t.slug)!;
-      expect(view.hasCommitments, t.slug).toBe(false);
       expect(view.rows.every((r) => r.commitment === null), t.slug).toBe(true);
     }
   });

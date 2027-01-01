@@ -38,8 +38,8 @@ export interface ShootoutPhrases {
   noun: string;
   /**
    * 'on 1 v 1s' | 'in a shootout': the phrase that follows a verb and a score, for a line that says
-   * who won or lost without the word 'won' ('Earlier: lost 1–1 on 1 v 1s at home',
-   * src/site/features/teams/next-card.ts). For a 'verified' section `wonOn` is 'won ' + this.
+   * who won without the word 'won' ('beating Davis on 1 v 1s after a 0–0 tie',
+   * src/site/features/playoffs/unbracketed-view.ts). For a 'verified' section `wonOn` is 'won ' + this.
    */
   onPhrase: string;
   wonOn: string;

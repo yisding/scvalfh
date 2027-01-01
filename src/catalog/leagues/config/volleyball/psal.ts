@@ -66,7 +66,6 @@ export const PSAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2026-09-22', last: '2026-10-22' },
       official: { mode: 'none', scheduleUrl: PSAL_VOLLEYBALL_SCHEDULE, note: note('Bay', 'from September 22 to October 22, 2026') },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 2, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 2, label: 'Automatic-berth line' },
     },
     {
@@ -78,7 +77,6 @@ export const PSAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       official: { mode: 'none', scheduleUrl: PSAL_VOLLEYBALL_SCHEDULE, note: note('Coastal', 'from September 15 to October 22, 2026') },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only',
       knownCause: ONE_MORE('Pescadero'),
-      home: { miniRows: 3, lineAfter: 2, lineLabel: 'PSAL tournament line' },
       ladderLine: { after: 2, label: 'PSAL tournament line' },
     },
     {
@@ -89,7 +87,6 @@ export const PSAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2026-09-22', last: '2026-10-22' },
       official: { mode: 'none', scheduleUrl: PSAL_VOLLEYBALL_SCHEDULE, note: note('North', 'from September 22 to October 22, 2026') },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'PSAL tournament line' },
       ladderLine: { after: 1, label: 'PSAL tournament line' },
     },
     {
@@ -101,7 +98,6 @@ export const PSAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       official: { mode: 'none', scheduleUrl: PSAL_VOLLEYBALL_SCHEDULE, note: note('South', 'from September 22 to October 22, 2026') },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only',
       knownCause: ONE_MORE('North Valley Baptist'),
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'PSAL tournament line' },
       ladderLine: { after: 1, label: 'PSAL tournament line' },
     },
   ],

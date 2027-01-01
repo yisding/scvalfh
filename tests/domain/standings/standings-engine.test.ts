@@ -373,7 +373,7 @@ describe('the notes count points in words', () => {
       finals([['del-mar', 'live-oak', 0, 0], ['prospect', 'sobrato', 2, 0], ['prospect', 'westmont', 0, 0]]),
       'santa-teresa',
     );
-    expect(row(rows, 'del-mar').tiebreak.note).toMatch(/^Tied on 1 point with Live Oak, Westmont and unresolved/);
+    expect(row(rows, 'del-mar').tiebreak.note).toMatch(/^Tied on 1 point with Live Oak and Westmont, and unresolved/);
     const alone = table(finals([['del-mar', 'live-oak', 2, 0], ['del-mar', 'prospect', 1, 1]]), 'santa-teresa');
     expect(row(alone, 'prospect').tiebreak.note).toMatch(/^1 point \(3 per win, 1 per tie\) — placed on points alone/);
     expect(row(alone, 'del-mar').tiebreak.note).toMatch(/^4 points \(3 per win/);

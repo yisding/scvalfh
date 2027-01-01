@@ -60,7 +60,6 @@ export const PAL_BASKETBALL_LEAGUE: LeagueConfig = {
       // MaxPreps lists Woodside in its Ocean table (read 2026-11-21).
       maxprepsTeamCount: 7, maxprepsMissing: ['woodside'], maxprepsExtraRows: {}, reportedTrust: 'records-only',
       knownCause: 'MaxPreps lists Woodside in its Ocean table, so its Bay table has seven teams and leaves Woodside’s games out of the others’ league records. Woodside is in the PAL’s own Bay schedule.',
-      home: { miniRows: 4, lineAfter: 3, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
     {
@@ -74,7 +73,6 @@ export const PAL_BASKETBALL_LEAGUE: LeagueConfig = {
       maxprepsExtraRows: { 'a35649f4-23d3-4986-bf27-8b517521d021': 'Woodside, a Bay team in the PAL’s alignment (MaxPreps’ “Peninsula - Ocean”, read 2026-11-21)' },
       reportedTrust: 'records-only',
       knownCause: 'MaxPreps’ Ocean table also lists Woodside, which plays in the Bay, so its league records here can differ from ours.',
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
   ],

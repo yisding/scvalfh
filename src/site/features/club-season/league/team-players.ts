@@ -9,7 +9,6 @@
  * tests/site/features/club-season/{club-league-states,club-team-roster,club-page-league}.test.ts.
  */
 import type { NcvaEventEntry } from '../../../../domain/club-season/ncva-event-files';
-import type { NcvaTeam } from '../../../../domain/club-season/ncva-event-schema';
 import { joinClubTeams } from '../../../../domain/clubs/club-teams';
 import type { ClubAffiliation } from '../../../../domain/clubs/clubs-schema';
 import { ncvaEvents } from '../../../../store/club-season/ncva';
@@ -72,16 +71,9 @@ function clubTeamJoin(entries: readonly NcvaEventEntry[]) {
 }
 
 /**
- * The players the team page lists: those `playersOf` gives for the team, each by every listed tie of hers that cites
- * one of the team's rows on a league roster. By last name, then name, then school.
- */
-export function teamPlayers(entry: NcvaEventEntry, team: NcvaTeam): TeamPlayerView[] {
-  return seasonPlayers([{ entry, team }]);
-}
-
-/**
  * The players of a team across the events of its season (`teamInSeason`): the union of `playersOf` over them, each
- * player once a school, by every listed tie citing a row of the team in any of the events.
+ * player once a school, by every listed tie citing a row of the team in any of the events. By last name, then name, then
+ * school.
  */
 export function seasonPlayers(events: readonly TeamInEvent[]): TeamPlayerView[] {
   return trackedPlayers(events).map((x) => x.row);

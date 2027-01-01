@@ -134,9 +134,7 @@ const classes: ReadonlyMap<ContestId, JvClassification> = classifyJvGames(
 );
 // A game against MaxPreps' "Non JV Opponent" names that side in words (src/domain/games/cross-level.ts), before its slug is made.
 const games: Game[] = withCrossLevelNames(withJvClassification(copies.listed, classes));
-/** The divisions whose schedule schedules the JV round: a bundle carries a JV slot on every fixture or on none. */
-const JV_SCHEDULED_DIVISIONS: ReadonlySet<DivisionId> = new Set(JV_SLOTS.map((s) => s.division));
-const tables: JvDivisionTable[] = computeJvStandings(games, classes, localDateKey(file.fetchedAt), JV_SCHEDULED_DIVISIONS);
+const tables: JvDivisionTable[] = computeJvStandings(games, classes, localDateKey(file.fetchedAt));
 const JV = levelGames({ games, teams: file.teams, withheld: level.withheld, gamePath: '/jv/game' });
 const TWINS = jvVarsityTwins(games, getSnapshot().games);
 
@@ -156,11 +154,6 @@ export function getJvOfficialMerge(): JvOfficialMergeResult {
   return official;
 }
 
-/** Whether a division's official schedule schedules its JV round (its fixtures carry JV slots). */
-export function isJvScheduledDivision(division: DivisionId): boolean {
-  return JV_SCHEDULED_DIVISIONS.has(division);
-}
-
 /** MaxPreps JV rows left out, re-pointed or given another host by src/domain/levels/jv-corrections.ts, before the merge. */
 export function getJvCorrections(): JvCorrectionResult {
   return corrections;
@@ -174,11 +167,6 @@ export function getJvNotJvSides(): JvNotJvResult {
 /** The rows not listed by rule, not by a correction (src/domain/levels/level-rows.ts): no opponent or date yet, and second copies. */
 export function getJvUnlisted(): { unset: readonly UnlistedGame[]; copies: ReadonlyArray<UnlistedGame & { copyOf: ContestId }> } {
   return { unset, copies: copies.dropped };
-}
-
-/** MaxPreps' start (HH:MM) of each game whose start no school game has, which the pages show as not known. */
-export function getJvWithheldStarts(): ReadonlyMap<ContestId, string> {
-  return starts.withheld;
 }
 
 /** What the school athletics sites (src/domain/levels/jv-school-sites.ts) filled, added and disagreed with, after the si.com merge. */

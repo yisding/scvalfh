@@ -7,8 +7,9 @@
  *   divisions, crossovers fed from pool places with a bracket layout) hold, and a bad file is refused.
  * - data/field-hockey/nitq-qualified.json, USA Field Hockey's lists: it validates, and each list names a site read.
  *
- * The refresh job (.github/workflows/update-data-nitq.yml) runs this file before it commits a new read, so nothing
- * here may depend on how far a site has got.
+ * The refresh job (.github/workflows/update-data-nitq.yml) runs this file before it pushes a new read, and one failure here
+ * holds up every site. So nothing here may depend on how far a site has got, and what a site must be is the schema's to say:
+ * the fetch asks it of each site alone.
  */
 
 import { readFileSync } from 'node:fs';
@@ -80,40 +81,24 @@ describe('data/field-hockey/nitq.json', () => {
   });
 
   it('suffixes a later site’s team slug that an earlier site took, and leaves the earlier one', () => {
-    const [a, b] = NITQ_SEASON.sites;
-    const site = first(raw);
+    // Two sites of the same days, so that the one file is a whole one under both.
+    const [a, b] = NITQ_SEASON.sites.filter((s) => s.startDate === '2026-12-19');
+    const site = raw.sites[a!.slug]!;
     const twin = structuredClone(site);
-    twin.tournament = { ...twin.tournament, id: `${twin.tournament.id}x`, startDate: b!.startDate };
-    const loaded = loadNitqSeason({ sites: { [a!.slug]: { ...site, tournament: { ...site.tournament, startDate: a!.startDate } }, [b!.slug]: twin } });
+    twin.tournament.id += 'x';
+    const loaded = loadNitqSeason({ sites: { [a!.slug]: site, [b!.slug]: twin } });
     expect(loaded.sites[a!.slug]!.teams.map((t) => t.slug)).toEqual(site.teams.map((t) => t.slug));
     expect(loaded.sites[b!.slug]!.teams.map((t) => t.slug)).toEqual(site.teams.map((t) => `${t.slug}-${b!.slug}`));
   });
 
-  it('plays each site on the registry’s dates, on Eastern Standard Time, at one venue in the registry’s town', () => {
+  it('plays each site on Eastern Standard Time, at one venue in the registry’s town', () => {
     for (const [slug, f] of entries) {
       const site = nitqSite(slug)!;
       const t = f.tournament;
-      expect([t.startDate, t.endDate, t.timeZone, t.utcOffset], slug).toEqual([site.startDate, site.endDate, 'America/New_York', '-05:00']);
+      expect([t.timeZone, t.utcOffset], slug).toEqual(['America/New_York', '-05:00']);
       expect([t.venue.city, t.venue.state], slug).toEqual([site.city, site.state]);
       expect(t.venues, slug).toBeUndefined();
       expect(festivalInfo(nitqSiteKey(slug)).tournamentId).toBe(t.id);
-    }
-  });
-
-  it('hosts the registry’s age groups, indoors', () => {
-    for (const [slug, f] of entries) {
-      expect(f.divisions.map((d) => d.short.slice(0, 3)).sort(), slug).toEqual([...nitqSite(slug)!.ages].sort());
-      for (const d of f.divisions) expect(d.format, `${slug} ${d.name}`).toBe('Indoor');
-    }
-  });
-
-  it('feeds every crossover from pool places of its own division, and draws each in the bracket', () => {
-    for (const [slug, f] of entries) {
-      const pools = new Map(f.divisions.flatMap((d) => d.pools.map((p) => [p.id, d.key])));
-      for (const g of f.games.filter((x) => x.kind === 'placement')) {
-        expect(g.layout, `${slug} ${g.number}`).not.toBeNull();
-        for (const s of g.sides) expect(pools.get(s.source!.poolId), `${slug} ${g.number}`).toBe(g.divisionKey);
-      }
     }
   });
 
@@ -130,11 +115,13 @@ describe('data/field-hockey/nitq.json', () => {
 describe('a bad NITQ season file is refused', () => {
   const slug = entries[0]![0];
 
-  it('refuses a site the host table does not have, or one on another first day', () => {
+  it('refuses a site the host table does not have, or one on other days or of other age groups', () => {
     expect(bad((f) => void (f.sites.nowhere = first(f)))).toThrow(/nowhere is not a site/);
     // A day early: the file is otherwise whole, so only the registry's check refuses it.
     const early = new Date(Date.parse(`${raw.sites[slug]!.tournament.startDate}T12:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
-    expect(bad((f) => void (f.sites[slug]!.tournament.startDate = early))).toThrow(/as the host table says/);
+    expect(bad((f) => void (f.sites[slug]!.tournament.startDate = early))).toThrow(/starts .* as the host table says/);
+    expect(bad((f) => void (f.sites[slug]!.tournament.endDate = '2027-01-31'))).toThrow(/ends 2027-01-31, not .* as the host table says/);
+    expect(bad((f) => void (f.sites[slug]!.divisions[0]!.short = 'U14'))).toThrow(/hosts U14 and U19, not U16 and U19 as the host table says/);
   });
 
   it('refuses one tournament under two sites', () => {
@@ -147,9 +134,11 @@ describe('a bad NITQ season file is refused', () => {
     const i = f.games.findIndex((g) => g.kind === 'placement');
     expect(bad((c) => void (c.sites[s]!.games[i]!.layout = null))).toThrow('a placement game has a bracket layout');
     expect(bad((c) => void (c.sites[s]!.games[i]!.sides[0]!.source!.place = 99))).toThrow(/has no place 99/);
+    expect(bad((c) => void Object.assign(c.sites[s]!.games[i]!.sides[0]!, { source: null, labelOnly: true }))).toThrow(/is not between two pool places/);
   });
 
-  it('refuses a format the schema does not know, and anything beside the sites', () => {
+  it('refuses a division that is not indoors, a format the schema does not know, and anything beside the sites', () => {
+    expect(bad((f) => void (first(f).divisions[0]!.format = '7v7'))).toThrow(/not played indoors/);
     expect(bad((f) => void ((first(f).divisions[0] as { format: string }).format = 'Beach'))).toThrow();
     expect(bad((f) => void ((f as unknown as Record<string, unknown>).extra = 1))).toThrow();
   });

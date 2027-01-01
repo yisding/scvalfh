@@ -3,7 +3,7 @@
  * hourly check, copied from its workflow.
  * tests/operations/refresh-timer.test.ts holds every list here to the workflow's own, so a new season's lines go in both.
  *
- * The lines carry no year, as GitHub's do not. The workflow's `window` job is what stops a run in a later year.
+ * The lines carry no year, as GitHub's do not. In a later year a run finds its event over and reads nothing.
  */
 
 /** One workflow, and the lines of its own that the timer keeps. */
@@ -46,7 +46,7 @@ export const TIMED_REFRESHES: readonly TimedRefresh[] = [
     watch: 'data/field-hockey/nitq.json',
   },
   {
-    // The daily run, which finds a site posted overnight: without it the day's other runs do not know the site.
+    // The daily run, which finds a site posted overnight: without it the watch does not know the site.
     workflow: 'update-data-nitq.yml',
     crons: ['17 11 * 12,1 *'],
     inputs: { daily: 'true' },

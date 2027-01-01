@@ -66,7 +66,6 @@ export const PCAL_BASKETBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2027-01-04', last: '2027-02-11' },
       official: { mode: 'none', scheduleUrl: GABILAN_SCHEDULE, note: note('Gabilan', 'from January 4 to February 11, 2027') },
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 5, lineAfter: 4, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 4, label: 'Automatic-berth line' },
     },
     {
@@ -77,7 +76,6 @@ export const PCAL_BASKETBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2027-01-05', last: '2027-02-12' },
       official: { mode: 'none', scheduleUrl: MISSION_SCHEDULE, note: note('Mission', 'from January 5 to February 12, 2027') },
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 2, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 2, label: 'Automatic-berth line' },
     },
     {
@@ -88,7 +86,6 @@ export const PCAL_BASKETBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2027-01-05', last: '2027-02-12' },
       official: { mode: 'none', scheduleUrl: CYPRESS_SCHEDULE, note: note('Cypress', 'from January 5 to February 12, 2027') },
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
     {
@@ -99,7 +96,6 @@ export const PCAL_BASKETBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2027-01-04', last: '2027-02-11' },
       official: { mode: 'none', scheduleUrl: SANTA_LUCIA_SCHEDULE, note: note('Santa Lucia', 'from January 4 to February 11, 2027') },
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
   ],

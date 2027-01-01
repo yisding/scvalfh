@@ -25,6 +25,8 @@ How it differs from the high school builds:
   `meetings: 1`), 3-1-0 points and the league's playoff seeding tiebreakers (VAL Soccer Rules 18 and T1-T3), and a
   six-team league tournament with byes for 1st and 2nd and a fixed bracket (`semifinals: 'fixed'`: 1st hosts the
   winner of 4th v 5th, 2nd the winner of 3rd v 6th), its final at a field still to be set (`finalSite: null`).
+  The rules can leave two teams level on a seed. The page's own playoff games then say who holds it, and they stand
+  over the table wherever the two differ (`src/domain/postseason/league-tournament.ts` `publishedSeeds`).
 - **No section and no CCS**: the league's section is `none` (`src/catalog/leagues/config/val-soccer/sections.ts`),
   `CCS` is null and the snapshot's `playoffs` is null; /playoffs shows the league's own tournament.
 - **The levels are grades** (`src/site/words/level-words.ts`): 7th/8th grade is the main level and 6th/7th grade

@@ -16,11 +16,11 @@ import { TOURNAMENTS_PATH, TOURNAMENT_EDITIONS, editionAnchor } from '../../../s
 import type { FestivalKey } from '../../../src/domain/tournaments/event-keys';
 import { NITQ_SEASON } from '../../../src/domain/tournaments/nitq-season';
 import { RANKING_RESULTS_DIR } from '../../../src/domain/tournaments/past-results-schema';
-import { CLUB_RESULTS_PATH, clubPageRedirects, clubResultsRedirects, nitqLegacyRedirects, onlyDivisionRedirects, tournamentRedirects, type ClubPageMove, type TournamentRedirect } from '../../../src/domain/tournaments/redirects';
+import { CLUB_RESULTS_PATH, clubPageRedirects, clubResultsRedirects, nitqLegacyRedirects, onlyDivisionRedirects, renamedTeamRedirects, tournamentRedirects, type ClubPageMove, type TournamentRedirect } from '../../../src/domain/tournaments/redirects';
 import { divisionHref, editionHref } from '../../../src/site/features/tournaments/archive/archive-links';
 import { archiveEditions } from '../../../src/store/tournaments/archive';
 import { hasFestival } from '../../../src/store/tournaments/live-event-files';
-import { festivalClubs } from '../../../src/store/tournaments/live-event-files';
+import { festivalClubs, festivalTeamSlugs } from '../../../src/store/tournaments/live-event-files';
 import { getNationalOnlyPages } from '../../../src/store/tournaments/national-club-directory';
 import { PAST_RESULTS_DIR, getPastEditions, readArchiveEditionKeys } from '../../../src/store/tournaments/past-results';
 import { clubPageMoves, siteClubPageMoves } from '../../../src/store/tournaments/club-page-moves';
@@ -102,6 +102,15 @@ describe('every old address reaches its new one in one hop', () => {
     expectOneHop('/nitq/teams/y', `${to}/teams/y`, 308);
     expectOneHop('/nitq/u16', `${to}/u16`, 308);
     expectOneHop('/nitq/u19', `${to}/u19`, 308);
+  });
+
+  it('a team’s page under a name TourneyMachine has changed: permanent, to the page of that team in the committed file', () => {
+    for (const { source, destination } of renamedTeamRedirects()) {
+      expectOneHop(source, destination, 308);
+      const [, site, team] = /\/nitq-([a-z-]+)\/2027\/teams\/(.+)$/.exec(destination)!;
+      expect(festivalTeamSlugs(`nitq/${site}`), destination).toContain(team);
+    }
+    expectOneHop('/nitq/downingtown/teams/u19-ppa-heat', '/tournaments/nitq-downingtown/2027/teams/u19-ppa-1', 308);
   });
 
   it('nitqLegacyRedirects alone: Brighton’s new addresses', () => {

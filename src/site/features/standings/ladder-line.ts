@@ -1,6 +1,6 @@
 /**
- * Where a table's labelled ladder line goes. The full table, the compact one, the home mini table and the
- * league-tournament seeds all place it through here.
+ * Where a table's labelled ladder line goes. The full table, the compact one and the league-tournament
+ * seeds all place it through here.
  */
 import type { Standing } from '../../../model/standings';
 
@@ -12,9 +12,7 @@ import type { Standing } from '../../../model/standings';
  * teams level on 1st both sit above Santa Teresa's "Play-in host" line. No line before any
  * result (nothing above it), none when every row is above it (nothing below), and none for a
  * division that draws no line (`after` null: the EAL). Rows come in table order, ranked rows
- * first, so the rows above the line are always the first ones. The full table
- * (`buildDivisionView`), the compact one, the home mini table (over its shown rows) and the
- * league-tournament seeds all place their line through here.
+ * first, so the rows above the line are always the first ones.
  */
 export function ladderLineAfter(
   rows: readonly { ranked: boolean; place: number }[],

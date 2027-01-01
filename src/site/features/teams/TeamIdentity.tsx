@@ -11,8 +11,9 @@ import type { TeamPageView } from './team-view';
  * below 768), the school name as the page's `h1` at the title size (a long name wraps beside the
  * logo, it is never cut), ONE plain line under it (the league and division: `SCVAL De Anza`, or
  * `MCAL` for a single-division league), then the record as figures: the league record, the overall
- * record and the place, each over a small label. A team with no reported results has no figures at
- * all, never 0-0-0 and never a dash. A level place is written `T-7th`, as every table writes it.
+ * record and the place, each over a small label. Before a team's first league result only its overall
+ * record is there, and a team with no result at all has no figures: never 0-0-0 and never a dash. A level place
+ * is written `T-7th`, as every table writes it.
  *
  * At the right from 768px (under the figures on a phone): the pin state (`PinControl`: "Your team" +
  * "Remove", or the button "Make this my team") and the short Updated stamp after it.
@@ -52,18 +53,19 @@ export function leagueLine(view: Pick<TeamPageView, 'league' | 'divisionHeading'
 export function TeamIdentity({ view, knownSlugs }: TeamIdentityProps) {
   const { team, standing, hasResults } = view;
   const pinSelf = pinSelfCss(team.slug);
+  const overall = standing && standing.overall.gp > 0 ? [{ label: 'Overall', value: recordString(standing.overall) }] : [];
   const figures =
     hasResults && standing
       ? [
           { label: 'League', value: recordString(standing.computed) },
-          ...(standing.overall.gp > 0 ? [{ label: 'Overall', value: recordString(standing.overall) }] : []),
+          ...overall,
           {
             // The scope is the label: `2nd` over `De Anza`, `T-7th` over `El Camino`.
             label: view.scopeLabel,
             value: placeMark(standing.computed.place, standing.tiebreak.shared, 'pill'),
           },
         ]
-      : undefined;
+      : overall;
 
   return (
     <div data-team-slug={team.slug}>
@@ -72,7 +74,7 @@ export function TeamIdentity({ view, knownSlugs }: TeamIdentityProps) {
         lead={<TeamMonogram team={team} size={64} />}
         title={team.name}
         meta={leagueLine(view)}
-        figures={figures}
+        figures={figures.length > 0 ? figures : undefined}
         end={
           <>
             <PinControl slug={team.slug} leagueId={team.league} label={view.pinLabel} knownSlugs={knownSlugs} />

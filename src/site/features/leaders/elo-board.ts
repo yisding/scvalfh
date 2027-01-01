@@ -94,12 +94,14 @@ export function crossRegionFinals(
   return {
     thisSeason,
     lastSeason,
-    // One region (soccer: SCVAL alone) has no cross-region comparison to qualify.
+    // One region has no cross-region comparison to qualify, and one league (the VAL) nothing to put on one scale.
     sentence:
-      REGIONS.length < 2
-        ? `The ratings are on one scale across ${LEAGUES_PROPER.length === 1 ? `${LEAGUES_PROPER[0].shortName}’s divisions` : `all ${LEAGUE_COUNT} leagues`}${AND_INDEPENDENTS}.`
-        : `The ratings are on one scale across all ${LEAGUE_COUNT} leagues${AND_INDEPENDENTS}; comparisons between NorCal and SoCal rest on ` +
-          `${plural(thisSeason, 'game')} between the regions this season and ${lastSeason} last season, so treat them as rough.`,
+      LEAGUES_PROPER.length === 1
+        ? null
+        : REGIONS.length < 2
+          ? `The ratings are on one scale across all ${LEAGUE_COUNT} leagues${AND_INDEPENDENTS}.`
+          : `The ratings are on one scale across all ${LEAGUE_COUNT} leagues${AND_INDEPENDENTS}; comparisons between NorCal and SoCal rest on ` +
+            `${plural(thisSeason, 'game')} between the regions this season and ${lastSeason} last season, so treat them as rough.`,
   };
 }
 
@@ -132,7 +134,7 @@ export function buildEloBoard(
   const homeEdge = table.homeEdge > 0 ? `, allowing a home edge of ${plural(table.homeEdge, SCORE_UNIT === 'goal' ? 'point' : 'Elo point')}` : '';
   // The fit spans every registry team, not just this board's: say how many it spans.
   const fitTeams = opts.fitTeams ?? teams.length;
-  const across = opts.crossRegion ? ` ${opts.crossRegion.sentence}` : '';
+  const across = opts.crossRegion?.sentence ? ` ${opts.crossRegion.sentence}` : '';
   const board = schoolBoard(
     {
       id: 'elo-rating',

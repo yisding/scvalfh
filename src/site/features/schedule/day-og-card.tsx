@@ -5,7 +5,7 @@ import { dayCardTitle, dayLines, headlineGame, orderedForPreview } from './day-s
 import { statusCase } from '../../shared/games/StatusLabel';
 import { gameWord } from '../../words/form-words';
 import { OG, OG_SIZE } from '../../metadata/og-theme';
-import { SITE_NAME } from '../../metadata/site';
+import { SCORE_SOURCES, SITE_NAME } from '../../metadata/site';
 import { getGameDates, getGames } from '../../../store/season/games';
 import { EN_DASH, plural } from '../../../core/words';
 import { shortDate } from '../../../core/dates';
@@ -151,7 +151,7 @@ export default async function Image({ params }: { params: Promise<{ date: string
           }}
         >
           {games.length} {gameWord(games.length)} &middot; {plural(finals, 'final score')} &middot; unofficial
-          &middot; data from MaxPreps and si.com
+          &middot; data from {SCORE_SOURCES}
         </div>
       </div>
     ),

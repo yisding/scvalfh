@@ -122,21 +122,6 @@ export function inOpenPairing(team: Team, today: string): boolean {
   });
 }
 
-/**
- * The team's own crossover or play-in once it is final ('the SCVAL crossover', Thu Oct 29), for the empty Next
- * card: the league's 'the SCVAL crossover is Thu Oct 29 and Fri Oct 30' would describe a game this team has played.
- */
-export function playedPairing(team: Team): { word: string; dateKey: string } | null {
-  const league = getLeague(team.league);
-  if (league.postseason.kind !== 'ccs-ladder') return null;
-  for (const p of getLeaguePairings(league.id)) {
-    if (p.game?.status !== 'final') continue;
-    if (p.game.home.slug !== team.slug && p.game.away.slug !== team.slug) continue;
-    return { word: `the ${league.shortName} ${p.isPlayIn ? 'play-in' : 'crossover'}`, dateKey: p.game.dateKey };
-  }
-  return null;
-}
-
 /** The next official fixture we have no contest for, at or after `today`. */
 export function nextOfficialFixture(
   fixtures: readonly OfficialFixture[],

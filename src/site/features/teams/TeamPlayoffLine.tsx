@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { requireCcs } from '../../../catalog/leagues/config/sections';
 import { splitStatusLabel } from '../../words/status-label';
 import ExternalLink from '../../ui/ExternalLink';
+import { missingResults } from './team-headlines';
 import type { TeamPageView } from './team-view';
 
 /**
@@ -31,8 +32,8 @@ import type { TeamPageView } from './team-view';
  * there is one, is the page's Next game row (with its own "Bracket" link) and a line of the
  * schedule; it is not repeated here.
  *
- * A team with no results is never placed by merit: the line is null and the block reads
- * `No results reported yet.` Every status is a WRITTEN WORD (DESIGN §7.11). Nothing here is
+ * A team with no league result is never placed by merit: the line is null and the block says which results are
+ * missing (`missingResults`). Every status is a WRITTEN WORD (DESIGN §7.11). Nothing here is
  * official, and the line that says so (`caveat`) prints only where something is projected: under a
  * CCS ladder and a league tournament still read from the table, never under a San Diego card (the
  * Section places teams), an EAL card (all six are in) or the Sunset's.
@@ -43,7 +44,7 @@ export interface TeamPlayoffLineProps {
 
 export function TeamPlayoffLine({ view }: TeamPlayoffLineProps) {
   const { postseasonLine: line, standing, league } = view;
-  if (!line) return <p className="sx-empty">No results reported yet.</p>;
+  if (!line) return <p className="sx-empty">{missingResults(view)}.</p>;
   // The status is the label's head; a level place's " — <rule> decides it" tail is the tiebreak
   // note's job below.
   const { head } = splitStatusLabel(line.label);

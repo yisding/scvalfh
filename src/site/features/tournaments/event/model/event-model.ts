@@ -3,8 +3,8 @@
  * team, a field (DESIGN §35). The same model serves the four live events (src/domain/tournaments/live-events.ts); what
  * differs between them is read from `event`, never from a name.
  *
- * Everything comes from the file passed in, never from the clock. Words kept from the feed: team, pool and division
- * names, and the placement games' sources.
+ * Everything comes from the file passed in and the day the data was read, never from the clock. Words kept from the
+ * feed: team, pool and division names, and the placement games' sources.
  */
 import type {
   FestivalDivision,
@@ -28,6 +28,8 @@ export interface EventModel {
    */
   base: string;
   file: FestivalFile;
+  /** No game is to come (event-slots.ts isOver): one with no score has none posted. */
+  over: boolean;
   divisionByKey: ReadonlyMap<number, FestivalDivision>;
   divisionBySlug: ReadonlyMap<string, FestivalDivision>;
   poolById: ReadonlyMap<string, FestivalPool>;

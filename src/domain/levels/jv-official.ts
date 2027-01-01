@@ -34,7 +34,7 @@
  */
 
 import { byDateThenId } from '../games/game-order';
-import { dayDiff, toLocalTimestamp } from '../../core/dates';
+import { dayDiff, pacificToUtc } from '../../core/dates';
 import { getTeamBySlug } from '../../catalog/teams/teams';
 import type { ContestId, DivisionId, OfficialSourceId, TeamSlug } from '../../model/ids';
 import type { Game, GameSide, OfficialFixture } from '../../model/game';
@@ -117,14 +117,6 @@ export interface JvOfficialMergeResult {
 }
 
 const pairKey = (a: TeamSlug, b: TeamSlug): string => [a, b].sort().join('~');
-
-function pacificToUtc(dateLocal: string): string {
-  for (const hours of [7, 8]) {
-    const iso = new Date(Date.parse(`${dateLocal}Z`) + hours * 3_600_000).toISOString().replace('.000Z', 'Z');
-    if (toLocalTimestamp(iso) === dateLocal) return iso;
-  }
-  throw new Error(`jv-official: no Pacific instant for ${dateLocal}`);
-}
 
 function side(slug: TeamSlug): GameSide {
   const team = getTeamBySlug(slug);

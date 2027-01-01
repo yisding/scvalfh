@@ -267,14 +267,19 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       // The suite runs first, under no sport (the suite's own default); a red suite builds nothing.
       expect(r.calls.indexOf('pnpm test')).toBeLessThan(r.calls.indexOf('pnpm build:cloudflare'));
       expect(buildSteps(refresh({ fetchDo: `echo "first read" > ${CURRENT}`, status: status(true, ev('written')), suite: 1 }))).toEqual([]);
-      // Each failing step holds the file and is named in the reason, with the build's last lines.
-      for (const step of ['build:cloudflare', 'assert:vinext --cloudflare', 'assert:budgets --vinext', 'assert:copy --vinext', 'assert:text-runs --vinext']) {
+      // Each failing step but the budgets holds the file and is named in the reason, with the build's last lines.
+      for (const step of ['build:cloudflare', 'assert:vinext --cloudflare', 'assert:copy --vinext', 'assert:text-runs --vinext']) {
         const held = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')), buildFailAt: step.split(' ')[0], buildLog: `the ${step} log` });
         expect(held.outputs, step).toMatchObject({ state: 'held', commit: 'false', gate: 'failed', restored: 'true' });
         expect(held.current, step).toBe('committed\n');
         expect(held.reason, step).toContain(`The volleyball Worker or one of its checks failed: pnpm ${step}`);
         expect(held.reason, step).toContain(`the ${step} log`);
       }
+      // A size over its budget is a warning, and the checks after it still run.
+      const heavy = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')), buildFailAt: 'assert:budgets' });
+      expect(heavy.outputs).toMatchObject({ state: 'written', commit: 'true', gate: 'passed' });
+      expect(heavy.stdout).toMatch(/^::warning title=NCVA gate::The volleyball Worker is over a budget/m);
+      expect(buildSteps(heavy).at(-1)).toBe('assert:text-runs --vinext');
       // Nothing is gated when nothing changed.
       expect(buildSteps(refresh({ committedCurrent: 'committed\n', status: status(true, ev('unchanged')) }))).toEqual([]);
     });

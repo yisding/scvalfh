@@ -1,8 +1,8 @@
 /**
  * What a standings page says in the sports whose tables are ordered on the league record (LeagueRules.orderBy 'win-pct':
  * basketball and volleyball): the uneven-games footnote (page-footnotes.ts), the rank rule and the legend
- * (rule-words.ts), from config alone; and the independents' preseason notice (standings-page-view.ts buildNotice), over
- * the basketball fixture snapshot with the group's games set by the test.
+ * (rule-words.ts), from config alone; and the preseason notice (standings-page-view.ts buildNotice), over the basketball
+ * fixture snapshot with the league's first games set by the test.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -40,7 +40,6 @@ describe.each(['basketball', 'volleyball'])('a table ordered on the league recor
       const sentences = [
         ...league.divisions.map((d) => m.footnotes.unevenGpFootnote(league.id, { min: 1, max: 4, scheduled: d.gamesPerTeam })),
         m.words.rankRuleText(league),
-        m.words.orderLegendText(league),
       ];
       for (const s of sentences) expect(s, league.id).not.toMatch(/\bpoints?\b/);
     }
@@ -55,25 +54,26 @@ describe.each(['basketball', 'volleyball'])('a table ordered on the league recor
     expect(m.words.rankRuleText(league)).toBe(
       'The order is this site’s own, by the share of games won; no Independents rule orders the table.',
     );
-    expect(m.words.orderLegendText(league)).toBe(
-      'This order is our computation from published results, not a league ruling: the CCS independents publish no standings, so the order is this site’s own, by the share of games won.',
-    );
   });
 
-  it('says a league’s own rules order it, with a fixed schedule and without', () => {
+  it('says a league’s own rules order it, and how many games its schedule has', () => {
     const order = 'The order is the share of league games won, as AAA rules require.';
-    expect(m.footnotes.unevenGpFootnote('aaa', { min: 0, max: 3, scheduled: null })).toBe(
-      `Teams have played between 0 and 3 games against other AAA teams, and there is no fixed league schedule, so some records rest on more games than others. ${order}`,
-    );
-    expect(m.footnotes.unevenGpFootnote('aaa', { min: 3, max: 11, scheduled: 12 })).toBe(
-      `Teams have played between 3 and 11 of 12 league games, so some records rest on more games than others. ${order}`,
+    // Basketball's 13: twice against the others of the team's group, once against the other group's.
+    const scheduled = m.leagues.getDivision('aaa-d1').gamesPerTeam;
+    expect(scheduled).toBe(sport === 'basketball' ? 13 : 12);
+    expect(m.footnotes.unevenGpFootnote('aaa', { min: 0, max: 3, scheduled })).toBe(
+      `Teams have played between 0 and 3 of ${scheduled} league games, so some records rest on more games than others. ${order}`,
     );
   });
 });
 
-describe('the preseason notice of a group of independents', () => {
-  /** The notice's heading on a snapshot read on `day` whose independents' games are `games`. */
-  async function heading(day: string, games: (game: typeof import('../../../support/game-builder')['game']) => Game[]): Promise<string | undefined> {
+describe('the preseason notice', () => {
+  /** The heading of the league's notice on a snapshot read on `day`, with `games` beside the fixture's. */
+  async function heading(
+    day: string,
+    games: (game: typeof import('../../../support/game-builder')['game']) => Game[],
+    league = 'independents',
+  ): Promise<string | undefined> {
     vi.stubEnv('SCVAL_SPORT', 'basketball');
     vi.resetModules();
     const { game, withGames } = await import('../../../support/game-builder');
@@ -85,10 +85,17 @@ describe('the preseason notice of a group of independents', () => {
     vi.stubEnv('SCVAL_SNAPSHOT', writeTempSnapshot(staged, 'independents-notice'));
     vi.resetModules();
     const { buildNotice } = await import('../../../../src/site/features/standings/standings-page-view');
-    return buildNotice('independents', [])?.heading;
+    return buildNotice(league, [])?.heading;
   }
 
-  it('dates the first game listed that the table can count, not the day its window opens', async () => {
+  it('dates league play from the schedule’s first day, or an earlier one a league game was moved up to', async () => {
+    expect(await heading('2026-12-28', () => [], 'scval')).toBe('SCVAL league play starts Sat Jan 2.');
+    const moved = (date: string) => heading('2026-12-28', (game) => [game({ home: 'mountain-view', away: 'gunn', date })], 'scval');
+    expect(await moved('2026-12-30')).toBe('SCVAL league play starts Wed Dec 30.');
+    expect(await moved('2027-01-25')).toBe('SCVAL league play starts Sat Jan 2.');
+  });
+
+  it('dates the independents’ first listed game that the table can count, not the day its window opens', async () => {
     const games = (game: typeof import('../../../support/game-builder')['game']) => [
       // A tournament game never counts, and a postponed game has no day.
       game({ home: 'granada-islamic', away: 'apostles-lutheran', date: '2026-12-04', hs: 50, as: 40, contestTypes: { home: 2, away: 2 } }),
@@ -101,7 +108,7 @@ describe('the preseason notice of a group of independents', () => {
     expect(await heading('2027-01-09', games)).toBe('The first counted game between two of the CCS independents was Fri Jan 8.');
   });
 
-  it('says from when games count where none is listed', async () => {
+  it('says from when the independents’ games count where none is listed', async () => {
     expect(await heading('2026-11-10', () => [])).toBe('Games between two of the CCS independents count from Mon Nov 23.');
   });
 });

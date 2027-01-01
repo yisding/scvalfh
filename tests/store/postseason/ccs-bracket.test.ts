@@ -22,11 +22,17 @@ import { HistoryBracketsSchema } from '../../../src/domain/history/history-brack
 import { requireCcs } from '../../../src/catalog/leagues/config/sections';
 import { getCcsSeeds } from '../../../src/store/postseason/ccs-bracket';
 import { ccsBracketGames, playoffGamesStale } from '../../../src/domain/postseason/ccs-bracket-games';
-import { ccsSeedOf, seedsFromHistory } from '../../../src/domain/postseason/ccs-seeds';
-import { CcsSeedFileSchema, type CcsSeedFile } from '../../../src/domain/postseason/ccs-bracket-schema';
+import { CcsSeedFileSchema, type CcsSeedFile, type CcsSeeds } from '../../../src/domain/postseason/ccs-bracket-schema';
 import type { Game, GameBracket } from '../../../src/model/game';
+import type { CcsDivisionName } from '../../../src/model/ids';
+import { seedsFromHistory } from '../../fixtures/ccs/bracket-2025';
 import { game } from '../../support/game-builder';
 import { REPO } from '../../support/helpers';
+
+/** The seed of one team in one division, or null when the file names neither. */
+function ccsSeedOf(seeds: CcsSeeds | null, division: CcsDivisionName, slug: string | null): number | null {
+  return seeds?.divisions.find((d) => d.name === division)?.seeds.find((s) => s.slug === slug)?.seed ?? null;
+}
 
 const BRACKET: GameBracket = {
   tournamentId: requireCcs().tournament!.id,

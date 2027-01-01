@@ -17,7 +17,8 @@ vinext is a reimplementation of the Next.js API surface on Vite. All three targe
 `scripts/checks/smoke-server.sh <base-url> <next|node|workers>`, on every page the sitemap lists:
 
 - a page, a metadata route and an image are `public, max-age=0, must-revalidate`, with an ETag, and answer a matching
-  `If-None-Match` with 304 (`next.config.ts` has the rule and the reason);
+  `If-None-Match` with 304 (`next.config.ts` has the rule and the reason). On the live sites Cloudflare dropped the ETag
+  from every page and image checked on 2026-12-31, so a browser there downloads an unchanged page again;
 - `/_next/static/**` is `public, max-age=31536000, immutable`;
 - a 404 is `no-store`, so no shared cache keeps one;
 - no server sends `X-Powered-By`.
@@ -44,8 +45,9 @@ minutes, and GitHub's runners are free for a public repository.
 
 **What starts it**: a push to `main`; a refresh, as soon as it has pushed (GitHub starts nothing by itself for a push made
 with a workflow's own token); and once a day a schedule. The first job, `plan`, asks Cloudflare which commit each site is
-serving, and names the sites that a file they are built from has changed for since. Each of those has a job of its own,
-which builds `main`'s tip and uploads it. The run's summary says why each site was deployed or left.
+serving, and names the sites that a file they are built from has changed for since, or that were built on an earlier day.
+Each of those has a job of its own, which builds `main`'s tip and uploads it. The run's summary says why each site was
+deployed or left.
 
 One site has one deploy at a time, and one more waiting. A push that lands during a deploy finds that site still behind, so
 now and then a site is deployed twice where once would do.
@@ -88,8 +90,9 @@ under Actions, Caches.
 `scripts/deploy/plan.mjs` reads the tag. A deploy that failed, or that a newer one replaced in the queue, is made up by
 the next run. A version uploaded by hand has no tag, so the next run deploys that site again.
 
-**The daily run** also deploys a site built more than 20 hours ago. Some pages go by the day they are built: the home page's
-notice of an event goes up in the first build of its week, and a club league's "today" is the build's.
+**A site built on an earlier day is deployed again**, since some pages go by the day they are built: the home page's notice of
+an event goes up in the first build of its week, and a club league's "today" is the build's. The daily run, soon after
+midnight, sees to it. When GitHub drops that one, the day's first deploy does, whatever started it.
 
 **A deploy does not wait for CI.** What keeps a broken commit off `main` is the pull request's own CI run, and a refresh
 runs `tests/refresh/` before it pushes. A build that fails leaves the last good version serving, and shows as a failed
@@ -261,9 +264,9 @@ earlier year is about 500 files; the paid plan ($5 a month for the account) take
 
 ## The vinext patch
 
-`patches/vinext@1.4.9.patch` and `patches/@vinext__cloudflare@1.5.1.patch` are applied when pnpm installs, so
-`node_modules/vinext` is never the stock package. Each fix has a comment in the patch, and
-[operations/vinext-patch.md](operations/vinext-patch.md) goes through them. Without them:
+`patches/vinext@1.4.9.patch` and `patches/@vinext__cloudflare@1.5.1.patch` are applied when pnpm installs (a third,
+`patches/cf@1.0.0-beta.6.patch`, is the `cf` tool's), so `node_modules/vinext` is never the stock package. Each fix has
+a comment in the patch, and [operations/vinext-patch.md](operations/vinext-patch.md) goes through them. Without them:
 
 | Gap | What broke |
 |---|---|

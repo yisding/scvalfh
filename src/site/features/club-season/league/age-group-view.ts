@@ -79,8 +79,8 @@ function roundSummary(round: LeagueRound): string {
 
 /**
  * The words over an age group's standings and its caption, by the order of its lines (`LeagueAgeGroup.order`): the
- * NCVA's, by league points; or, where the NCVA gives no points, the site's, by each team's last finish (DESIGN §41.12),
- * naming the round that is for all but the teams that stopped earlier.
+ * NCVA's, by league points; or, where the NCVA gives no points, or none yet, the site's, by each team's last finish
+ * (DESIGN §41.12), naming the round that is for all but the teams that stopped earlier.
  */
 export function orderWords(ag: Pick<LeagueAgeGroup, 'order' | 'standings'>, title: string, hasScore: boolean): { orderNote: string; caption: string } {
   const columns = `For each round, the team’s finish${hasScore ? ', then the league points it earned there' : ''}.`;
@@ -96,8 +96,10 @@ export function orderWords(ag: Pick<LeagueAgeGroup, 'order' | 'standings'>, titl
     round === null ? '' : earlier === 0 ? ` (${round.name} for every team)` : ` (${round.name} for all but ${earlier === 1 ? 'one team' : `${earlier} teams`})`;
   return {
     orderNote:
-      `The NCVA gives no league points in this age group, and its own list follows the first round’s pools, so this ` +
-      `order is the site’s: by each team’s finish in the last round it played${which}, the best first. Each finish is ` +
+      (ag.order.pointsFrom
+        ? `The NCVA has given no league points yet (they start with ${ag.order.pointsFrom.name}), so until then `
+        : 'The NCVA gives no league points in this age group, and its own list follows the first round’s pools, so ') +
+      `this order is the site’s: by each team’s finish in the last round it played${which}, the best first. Each finish is ` +
       `as the NCVA gives it. ${columns}`,
     caption: `${title} standings, by each team’s finish in the last round it played`,
   };

@@ -13,8 +13,8 @@ import { fixtureOpponent } from './team-schedule';
 import { placeSub, type TeamPageView } from './team-view';
 
 /**
- * What a shared link says of a team with no league results: it plays for weeks before its league does, and the card
- * prints the last of those games, so "no results" is true only of a team with none of any kind.
+ * What a team's page and its shared link say of a team with no league results: it plays for weeks before its league
+ * does, and both list those games, so "no results" is true only of a team with none of any kind.
  */
 export function missingResults({ standing }: Pick<TeamPageView, 'standing'>): string {
   return standing && standing.overall.gp > 0 ? 'No league results yet' : 'No results reported yet';

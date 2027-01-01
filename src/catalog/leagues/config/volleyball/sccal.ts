@@ -62,7 +62,6 @@ export const SCCAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
         note: 'The SCCAL publishes its girls volleyball schedule as a PDF on sccal.org, and this site does not copy it. A league match here is a match between two SCCAL teams from September 8 to October 22, 2026, the dates of the schedule’s double round robin; the SCCAL tournament that follows is not league play.',
       },
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
   ],

@@ -89,7 +89,6 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
       maxprepsTeamCount: 5, maxprepsMissing: ['pacific-collegiate', 'watsonville'], maxprepsExtraRows: {},
       reportedTrust: 'records-only',
       knownCause: `MaxPreps’ Gabilan table leaves out Pacific Collegiate and Watsonville, ${COMPUTED}`,
-      home: { miniRows: 5, lineAfter: 4, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 4, label: 'Automatic-berth line' },
     },
     {
@@ -101,7 +100,6 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
       official: bundled(MISSION_SCHEDULE, '64f9b3ab5e210eeb612e67537b485b30e55612eda339f9fd435c83fe0b6122b7'),
       // MaxPreps' Mission table holds the division's seven teams (read 2026-12-24).
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
     {
@@ -112,7 +110,6 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2027-01-04', last: '2027-02-11' },
       official: bundled(CYPRESS_SCHEDULE, '10db90fa6adec30f0c54a8f891bedf8d5fc8b071b3fda02b349fdd35edbd9672'),
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
     {
@@ -133,7 +130,6 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
       },
       reportedTrust: 'records-only',
       knownCause: `MaxPreps’ Santa Lucia table lists Ceiba, Oakwood and Trinity Christian, which are on none of the PCAL’s girls soccer schedules, and keeps Monterey Bay Academy, Pacific Grove, St. Francis, Santa Catalina and York in no league. MaxPreps also lacks many of the division’s league games; those are listed from the PCAL’s schedule. MaxPreps’ table follows an older alignment, ${COMPUTED}`,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Play-in host' },
       ladderLine: { after: 1, label: 'Play-in host' },
     },
   ],

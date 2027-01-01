@@ -4,6 +4,7 @@ import { Fragment } from 'react';
 import { buildDayJvView } from '../levels/jv-view';
 import { FreshmanDayGames, JvDayGames } from '../levels/LevelDayGames';
 import { buildDayFreshmanView } from '../levels/freshman-view';
+import { BUILD_INSTANT } from '../../layout/build-instant';
 import UpdatedTime from '../../layout/UpdatedTime';
 import PageHeader from '../../layout/PageHeader';
 import { leagueChips } from '../../prefs/league-chips';
@@ -117,7 +118,7 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
   const dates = getGameDates();
   const isToday = date === today;
   /** Today's view once the season is over, when the snapshot's day is only the day the refreshes stopped. */
-  const over = isToday && isSeasonOver();
+  const over = isToday && isSeasonOver(BUILD_INSTANT);
   const games = [...getGames({ date })].sort((a, b) => a.dateLocal.localeCompare(b.dateLocal));
   const { regions, between } = dayRegions(games);
 
@@ -370,7 +371,7 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
                     {previous ? (
                       <li>
                         <Link href={`/scores/${previous}`} prefetch={false} className="sx-action">
-                          {`${dayWords(previous)}: ${plural(count(previous), 'result')}`}
+                          {`${dayWords(previous)}: ${plural(count(previous), 'game')}`}
                         </Link>
                       </li>
                     ) : null}

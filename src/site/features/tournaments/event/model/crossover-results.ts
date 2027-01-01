@@ -9,7 +9,7 @@ import type { FestivalGame } from '../../../../../domain/tournaments/event-file-
 import { whenET } from '../event-time';
 import type { EventModel } from './event-model';
 import type { SideModel } from './sides';
-import { SHOOTOUT_WORDS, isShootoutTie, sidesOf } from './sides';
+import { resultNote, sidesOf } from './sides';
 
 export interface CrossoverResultModel {
   key: number;
@@ -22,7 +22,7 @@ export interface CrossoverResultModel {
   score: string | null;
   /** 'Sun 2:00 PM ET', for a game still to be played. */
   when: string | null;
-  /** 'Shoot-out, result not posted', for a level one. */
+  /** How it was settled: 'Shoot-out, result not posted' for a level one, 'Forfeit'. */
   note: string | null;
 }
 
@@ -37,7 +37,7 @@ function crossoverResult(m: EventModel, g: FestivalGame): CrossoverResultModel {
     betweenPools: new Set(g.sides.map((s) => s.source?.poolId)).size > 1,
     score: final ? (flip ? `${g.score![1]}${EN_DASH}${g.score![0]}` : `${g.score![0]}${EN_DASH}${g.score![1]}`) : null,
     when: final ? null : whenET(g.startUtc),
-    note: isShootoutTie(m, g) ? SHOOTOUT_WORDS : null,
+    note: resultNote(m, g),
   };
 }
 

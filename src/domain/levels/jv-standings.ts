@@ -307,23 +307,8 @@ export interface JvDivisionTable {
   played: number;
   /** Of those, the finals. */
   reported: number;
-  /** Counted finals whose score is si.com's (src/domain/levels/jv-merge.ts). */
-  sbliveScores: number;
-  /** Counted finals whose score is a school athletics site's (src/domain/levels/jv-school-sites.ts). */
-  schoolSiteScores: number;
-  /** League games still to come (not final, dated today or later). */
-  toCome: number;
-  /** Of every listed league game, those listed from the league's own JV schedule (src/domain/levels/jv-official.ts). */
-  fromSchedule: number;
-  /**
-   * The league games each JV team plays, where the league's schedule schedules the JV round itself (every
-   * fixture of the division carries a JV slot); null where no document says how many.
-   */
-  gamesPerTeam: number | null;
   /** Same-division JV games with no varsity counterpart, which no table counts. */
   uncounted: Game[];
-  /** The latest counted final's date, or null. */
-  throughDate: string | null;
 }
 
 /**
@@ -331,7 +316,7 @@ export interface JvDivisionTable {
  *
  * A table is ordered as the league's varsity table is (LeagueRules.orderBy, LeagueRules.points). No league publishes a
  * JV tiebreak, so teams level on points share a place. A school is in its division's table when it has at least one JV
- * league game (played or not); a school with none is named under the table instead. A JV slot team (York, which has no
+ * league game (played or not); a school with none is `absent` instead. A JV slot team (York, which has no
  * registry page) holds the row itself, and the school whose slot it plays (Santa Catalina) is then neither a row nor
  * named as absent.
  */
@@ -339,8 +324,6 @@ export function computeJvStandings(
   games: readonly Game[],
   classes: ReadonlyMap<ContestId, JvClassification>,
   today: string,
-  /** The divisions whose official schedule schedules the JV round (each of their fixtures has a JV slot). */
-  jvScheduledDivisions: ReadonlySet<DivisionId> = new Set(),
 ): JvDivisionTable[] {
   const out: JvDivisionTable[] = [];
   for (const league of LEAGUES) {
@@ -402,18 +385,12 @@ export function computeJvStandings(
         absent: teams.filter((t) => !members.has(t.slug) && !jvSlotTeamFor(t.slug)).map((t) => t.slug),
         played,
         reported,
-        sbliveScores: finals.filter((g) => g.provenance.scores === 'sblive').length,
-        schoolSiteScores: finals.filter((g) => g.provenance.scores === 'school-site').length,
-        toCome: leagueGames.filter((g) => g.status !== 'final' && g.dateKey >= today).length,
-        fromSchedule: leagueGames.filter((g) => officialJvFixtureId(g.contestId) !== null).length,
-        gamesPerTeam: jvScheduledDivisions.has(div.id) ? div.gamesPerTeam : null,
         uncounted: games
           .filter((g) => {
             const c = classes.get(g.contestId);
             return c?.kind === 'uncounted' && c.division === div.id;
           })
           .sort(byDateThenId),
-        throughDate: finals.at(-1)?.dateKey ?? null,
       });
     }
   }

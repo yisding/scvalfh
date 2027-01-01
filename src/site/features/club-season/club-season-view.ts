@@ -11,13 +11,14 @@
 import { buildClubCalendarView } from '../club-calendar/calendar-view';
 import type { ClubCalendarView } from '../club-calendar/calendar-view';
 import { REGION_WORDS } from '../../shared/clubs/region-words';
-import { getSitePhase } from '../../../store/season/phase';
+import { isSeasonOver } from '../../../store/season/phase';
 import { getClubs } from '../../../store/clubs/clubs';
 import { CLUB_REGIONS, LOCAL_REGIONS, clubDisplayName } from '../../../domain/clubs/clubs-schema';
 import type { ClubRegion } from '../../../domain/clubs/clubs-schema';
 import { SEASON_DISPLAY } from '../../../catalog/sports/current-season';
 import { SPORT_ID } from '../../../catalog/sports/current';
 import { seasonSpan } from '../../../catalog/sports/all-seasons';
+import { BUILD_INSTANT } from '../../layout/build-instant';
 import { NAV_LABELS } from '../../words/nav-labels';
 
 export interface ClubSeasonLink {
@@ -57,8 +58,8 @@ export interface ClubSeasonView {
 
 export function buildClubSeasonView(): ClubSeasonView {
   const calendar = buildClubCalendarView();
-  // "Final scores" once every league's season is over, as the high school season is by December.
-  const scoresLabel = getSitePhase() === 'complete' ? 'Final scores' : NAV_LABELS.scores;
+  // "Final scores" once the season is over, as the high school season is by December.
+  const scoresLabel = isSeasonOver(BUILD_INSTANT) ? 'Final scores' : NAV_LABELS.scores;
 
   const local = getClubs().filter((c) => LOCAL_REGIONS.includes(c.region));
   const clubRegions: ClubSeasonRegion[] = [];

@@ -103,6 +103,14 @@ describe('applyExclusions (DATA-SOURCES §5.4)', () => {
       dropped: [{ contestId: slot.contestId, reason: 'excluded-by-config', note: 'a slot MaxPreps has no opponent for' }],
       unused: [],
     });
-    expect(applyExclusions([slot, other], ex)).toEqual({ games: [slot, other], dropped: [], unused: [slot.contestId] });
+    expect(applyExclusions([slot, other], ex)).toEqual({ games: [slot, other], dropped: [], unused: [slot.contestId], lone: [] });
+  });
+
+  it('drops a duplicate row only beside the contest it repeats, listed or carried, and names one left alone', () => {
+    const [kept, second] = corpus.games.filter((g) => !(g.contestId in CORPUS_EXCLUSIONS.rejected));
+    const ex: Exclusions = { ghostTeamIds: {}, rejected: { [second.contestId]: 'a second row' }, duplicates: { [second.contestId]: kept.contestId } };
+    expect(applyExclusions([kept, second], ex)).toMatchObject({ games: [kept], dropped: [{ contestId: second.contestId, note: 'a second row' }], lone: [] });
+    expect(applyExclusions([second], ex, [kept.contestId])).toMatchObject({ games: [], lone: [] });
+    expect(applyExclusions([second], ex)).toEqual({ games: [second], dropped: [], unused: [], lone: [second.contestId] });
   });
 });

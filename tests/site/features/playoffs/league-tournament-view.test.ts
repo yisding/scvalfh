@@ -275,7 +275,7 @@ describe('buildTournamentView — results re-seed the semifinals; the final is a
   it('a seat nobody holds yet reads TBD (preseason: no results at all)', () => {
     const { v } = view([]);
     expect(lines(v).slice(0, 2), VIEW).toEqual(['5 TBD at 4 TBD', '6 TBD at 3 TBD']);
-    expect(v.seedRows.every((r) => r.label === 'No results reported' && r.ptsText === '—'), VIEW).toBe(true);
+    expect(v.seedRows.every((r) => r.label === 'No league results yet' && r.ptsText === '—'), VIEW).toBe(true);
     expect(v.lineAfter, VIEW).toBe(0);
   });
 });

@@ -53,6 +53,11 @@ export const teamsidelineContestId = (scheduleId: string, awaySlug: string, home
   `${TEAMSIDELINE_PREFIX}${scheduleId}-${awaySlug}-at-${homeSlug}`;
 /** `teamsideline:731407-g5`. */
 export const teamsidelinePlayoffContestId = (scheduleId: string, game: number): string => `${TEAMSIDELINE_PREFIX}${scheduleId}-g${game}`;
+/** 5 for `teamsideline:731407-g5`; null for any other id. */
+export function teamsidelinePlayoffNumber(id: string): number | null {
+  const n = /^teamsideline:\d+-g(\d+)$/.exec(id)?.[1];
+  return n === undefined ? null : Number(n);
+}
 /**
  * The shape of a TeamSideline contest id (src/domain/snapshot/snapshot-schema.ts holds every published id to one of the
  * families).
@@ -60,7 +65,6 @@ export const teamsidelinePlayoffContestId = (scheduleId: string, game: number): 
 export const TEAMSIDELINE_ID_RE = /^teamsideline:\d+-(?:[a-z0-9]+(?:-[a-z0-9]+)*-at-[a-z0-9]+(?:-[a-z0-9]+)*|g\d+)$/;
 
 const PREFIXED_ID = /^(sblive:\d+|cifsds:[a-z0-9-]+-at-[a-z0-9-]+|official:\d{4}-\d{2}-\d{2}-[a-z0-9-]+-at-[a-z0-9-]+)$/;
-const PREFIXED_PARAM = /^(sblive-\d+|cifsds-[a-z0-9-]+-at-[a-z0-9-]+|official-\d{4}-\d{2}-\d{2}-[a-z0-9-]+-at-[a-z0-9-]+)$/;
 
 /**
  * The legacy param of a contest id: 'sblive:123' → 'sblive-123', 'cifsds:a-at-b' → 'cifsds-a-at-b'; a GUID is returned
@@ -68,14 +72,6 @@ const PREFIXED_PARAM = /^(sblive-\d+|cifsds-[a-z0-9-]+-at-[a-z0-9-]+|official-\d
  */
 export function gameIdToParam(contestId: string): string {
   return PREFIXED_ID.test(contestId) || TEAMSIDELINE_ID_RE.test(contestId) ? contestId.replace(':', '-') : contestId;
-}
-
-/**
- * The inverse of gameIdToParam: 'sblive-123' → 'sblive:123', 'cifsds-a-at-b' → 'cifsds:a-at-b'; anything else
- * unchanged.
- */
-export function paramToGameId(param: string): string {
-  return PREFIXED_PARAM.test(param) || TEAMSIDELINE_ID_RE.test(param.replace('-', ':')) ? param.replace('-', ':') : param;
 }
 
 /** `/game/<slug>` — the only way src/site/ and app/ build a game link. */

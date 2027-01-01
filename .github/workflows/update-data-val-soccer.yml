@@ -13,6 +13,10 @@ on:
         description: 'Read even outside the season window'
         type: boolean
         default: false
+      accept_regression:
+        description: 'Leagues that may have fewer finals than before, comma-separated'
+        type: string
+        default: ''
 
 permissions:
   contents: write # pushes the refresh
@@ -25,3 +29,4 @@ jobs:
     with:
       sport: val-soccer
       force: ${{ inputs.force || false }}
+      accept_regression: ${{ inputs.accept_regression }}

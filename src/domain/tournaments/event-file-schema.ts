@@ -111,7 +111,7 @@ export const FestivalRecordSchema = z.object({
 export const FestivalTeamSchema = z.object({
   /** TourneyMachine's hex team id. */
   id: text,
-  /** `${divisionSlug}-${name without age tokens}`, unique across the festival. */
+  /** `${divisionSlug}-${name without age tokens}`, unique across the festival. A team renamed at an event read from pages keeps its first. */
   slug: slugId,
   /** The feed's name, verbatim. */
   name: text,
@@ -165,6 +165,12 @@ export const FestivalGameSchema = z.object({
   sides: z.tuple([FestivalSideSchema, FestivalSideSchema]),
   score: z.tuple([count, count]).nullable(),
   status: z.enum(['scheduled', 'live', 'final']),
+  /**
+   * Where the event's scorer typed that a shoot-out or a forfeit settled it, on an event read from TourneyMachine's HTML
+   * pages (the JSON feed has no such note). `score` is as printed: the goal of a shoot-out is in it, and a forfeit's is the
+   * one the regulations give.
+   */
+  settledBy: z.enum(['shoot-out', 'forfeit']).optional(),
   exhibition: z.boolean(),
   /**
    * A placement game's place in TourneyMachine's bracket drawing: column left to right, row top to bottom (0-based).

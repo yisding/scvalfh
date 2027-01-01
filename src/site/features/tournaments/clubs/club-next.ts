@@ -16,8 +16,8 @@ import type { LiveEdition } from '../../../../domain/tournaments/event-keys';
 import type { FestivalEventId } from '../../../../domain/tournaments/live-events';
 import { NITQ_SEASON, type NitqAge } from '../../../../domain/tournaments/nitq-season';
 import { editionAnchor, editionOfCalendarId } from '../../../../domain/tournaments/editions';
+import { isOver } from '../../../../domain/tournaments/event-slots';
 import { getClubEventsFor } from '../../../../store/clubs/club-events';
-import { getFestival } from '../../../../store/tournaments/live-event-files';
 import { editionHasPages, seriesName } from '../../../../store/tournaments/tournaments';
 import { dateWithYear } from '../../../../core/dates';
 import { plural } from '../../../../core/words';
@@ -96,7 +96,7 @@ type LiveTeam = Extract<NationalTeam['team'], { kind: 'live' }>;
 /** Whether a live event is over for a club's page, `teams` the club's there. */
 export function eventOver(e: LiveEdition, teams: readonly Pick<LiveTeam, 'teamId'>[], day: string): boolean {
   const m = eventModel(e.festivalKey);
-  if (statusLine(m).complete || getFestival(e.festivalKey).tournament.endDate < day) return true;
+  if (isOver(m.file, day)) return true;
   return teams.every((t) => {
     const { last, next, placementAhead, fedAhead } = cardOf(m, t.teamId);
     return last !== null && next === null && !placementAhead && fedAhead === null;

@@ -27,6 +27,7 @@ import {
 import { compareLabels, leagueOf, resultsShown } from '../../../src/domain/club-season/league-index';
 import { fromSide, teamSeason } from '../../../src/domain/club-season/team-season';
 import { orderStandings } from '../../../src/domain/club-season/standings-order';
+import { orderWords } from '../../../src/site/features/club-season/league/age-group-view';
 import {
   placesCover,
   placesStated,
@@ -581,7 +582,7 @@ describe('the order of an age group’s standings', () => {
     ];
     const { standings, order } = orderStandings(lines, rounds);
     expect(standings.map((s) => [s.team, s.place])).toEqual([[3, 1], [7, 2], [1, 3], [5, 4], [4, 5], [2, 6], [6, null]]);
-    expect(order).toEqual({ kind: 'last-finish', round: rounds[2] });
+    expect(order).toEqual({ kind: 'last-finish', round: rounds[2], pointsFrom: null });
     // The lines are kept, each but its place as given.
     expect(standings.find((s) => s.team === 2)).toEqual({ ...lines[1], place: 6 });
   });
@@ -592,7 +593,17 @@ describe('the order of an age group’s standings', () => {
   });
 
   it('names no round when no line has a finish', () => {
-    expect(orderStandings([line(1, 1, [null])], rounds)).toEqual({ standings: [line(1, null, [null])], order: { kind: 'last-finish', round: null } });
-    expect(orderStandings([], rounds)).toEqual({ standings: [], order: { kind: 'last-finish', round: null } });
+    expect(orderStandings([line(1, 1, [null])], rounds)).toEqual({ standings: [line(1, null, [null])], order: { kind: 'last-finish', round: null, pointsFrom: null } });
+    expect(orderStandings([], rounds)).toEqual({ standings: [], order: { kind: 'last-finish', round: null, pointsFrom: null } });
+  });
+
+  it('says the points are still to start, and with which round, while an age group with league rounds has none', () => {
+    const league = [round(10, 1), { ...round(11, 2), name: 'League 1', standingsRound: true }, { ...round(12, 3), standingsRound: true }];
+    const lines = [line(1, 1, [2]), line(2, 2, [1])];
+    const { standings, order } = orderStandings(lines, league);
+    expect(order).toMatchObject({ kind: 'last-finish', pointsFrom: { name: 'League 1' } });
+    const words = orderWords({ order, standings }, '16s', false).orderNote;
+    expect(words).toContain('The NCVA has given no league points yet (they start with League 1), so until then this order is the site’s');
+    expect(words).not.toContain('gives no league points in this age group');
   });
 });

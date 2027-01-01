@@ -71,7 +71,6 @@ export const INDEPENDENTS: LeagueConfig = {
       maxprepsExtraRows: {},
       reportedTrust: 'informational',
       knownCause: null,
-      home: { miniRows: 5, lineAfter: null, lineLabel: null },
       ladderLine: null,
     },
   ],

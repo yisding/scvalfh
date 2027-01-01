@@ -2367,7 +2367,7 @@
         "status": "partial",
         "checkedOn": "2026-11-28",
         "source": "https://www.wcoathletics.com/varsity/basketball-boys/roster",
-        "summary": "The school’s athletics site (wcoathletics.com) has a 2026-27 varsity boys basketball roster with only four names so far: Edwin Gonzalez, Kinnaree Muangchanh, Keyontae Slayton and Mesihas Tillmon. MaxPreps lists nobody."
+        "summary": "The school’s athletics site (wcoathletics.com) has a 2026-27 varsity boys basketball roster with only four names so far: Edwin Gonzalez, Kinnaree Muangchanh, Keyontae Slayton and Mesihas Tillmon."
       },
       "schoolRoster": {
         "status": "found",
@@ -3006,7 +3006,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 12 linked for 9 of the 17 players (1 NCSA, 1 SportsRecruits, 7 Hudl, 3 claimed MaxPreps).",
         "6 rows carry a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "2026-12-12, school roster: the school’s 2026-27 varsity roster (Sidearm, read twice) still lists the same 19 names, and MaxPreps still lists nobody. The class, number and height it gives are now on the listed players (19 grades, 16 numbers, 16 heights); Jordan Coney, Owen Schwalbach and Matteo Topalian have “m” in the number place and no position or height (perhaps managers; the site does not say), so no number is kept for them."
+        "2026-12-12, school roster: the school’s 2026-27 varsity roster (Sidearm, read twice) still lists the same 19 names. The class, number and height it gives are now on the listed players (19 grades, 16 numbers, 16 heights); Jordan Coney, Owen Schwalbach and Matteo Topalian have “m” in the number place and no position or height (perhaps managers; the site does not say), so no number is kept for them."
       ],
       "players": [
         {
@@ -3168,7 +3168,7 @@
         "status": "listed",
         "checkedOn": "2026-12-12",
         "source": "https://padreathletics.com/sports/mens-basketball/roster/2026-27",
-        "summary": "The school’s athletics site lists these 19 players on its 2026-27 varsity basketball roster, with class, and number and height for all but Jordan Coney, Owen Schwalbach and Matteo Topalian, whose number place reads “m” (re-read 2026-12-12). MaxPreps’ 2026-27 Serra roster was emptied between the 2026-11-24 and 2026-11-28 reads (0 athletes, 4 staff) and still lists nobody. Positions are the site’s own; it gives those three no position.",
+        "summary": "The school’s athletics site lists these 19 players on its 2026-27 varsity basketball roster, with class, and number and height for all but Jordan Coney, Owen Schwalbach and Matteo Topalian, whose number place reads “m” (re-read 2026-12-12). Positions are the site’s own; it gives those three no position.",
         "players": [
           {
             "firstName": "Payton",

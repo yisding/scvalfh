@@ -189,7 +189,7 @@ describe('buildDivisionProjection — SCVAL', () => {
       ),
     );
     expect(text, 'src/site/features/playoffs/PlayoffProjection.tsx').toContain(
-      `${listWords(rows.slice(1).map((r) => r.team.name))} are in the EAL table as MaxPreps lists it but have no reported results`,
+      `${listWords(rows.slice(1).map((r) => r.team.name))} are in the EAL table as MaxPreps lists it but have no league results yet`,
     );
     expect(text, 'src/site/features/playoffs/PlayoffProjection.tsx').not.toMatch(/\bofficial\s+(EAL\s+)?alignment/i);
   });
@@ -227,7 +227,7 @@ describe('buildDivisionProjection — SCVAL', () => {
       ),
     );
     expect(text, 'src/site/features/playoffs/PlayoffProjection.tsx').not.toContain('as MaxPreps lists it');
-    expect(text).toContain('are Sunset teams (MaxPreps’ 2024-25 and 2025-26 Sunset tables) but have no reported results');
+    expect(text).toContain('are Sunset teams (MaxPreps’ 2024-25 and 2025-26 Sunset tables) but have no league results yet');
   });
 
   it('reproduces the corpus table: De Anza’s shared 3rd holds three berths among four teams', () => {

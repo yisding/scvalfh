@@ -45,15 +45,14 @@ export const WBAL_BASKETBALL_LEAGUE: LeagueConfig = {
       id: 'wbal', leagueId: 'wbal', label: 'WBAL', searchAliases: ['West Bay Athletic League', 'West Bay'],
       maxprepsLeagueId: '048e1fd3-94f1-4bf2-896a-20b6fa8a9911',
       maxprepsName: 'West Bay', maxprepsSlug: 'west-bay',
-      // Not a double round robin: ten games a team, so no fixed count is held (null).
-      expectedTeams: 8, gamesPerTeam: null,
+      // Ten games a team: every pair meets once, and each team plays three of the others twice.
+      expectedTeams: 8, gamesPerTeam: 10, meetings: null,
       leaguePlay: { first: '2027-01-12', last: '2027-02-16' },
       official: {
         mode: 'none', scheduleUrl: WBAL_SCHEDULE,
         note: 'The WBAL keeps its boys basketball schedule on a web page it edits through the season, so this site does not copy it. A league game here is a game between two WBAL teams from January 12 to February 16, 2027, the dates of the schedule’s league games.',
       },
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 4, lineAfter: 2, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 2, label: 'Automatic-berth line' },
     },
   ],

@@ -6,7 +6,11 @@
  * run offline from the recorded corpus, is tests/ingest/pipeline/val-soccer.test.ts; what its committed files must hold
  * is tests/refresh/live-data.test.ts's.
  */
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+
+import { textOf } from '../../support/html-text';
 
 type Modules = {
   current: typeof import('../../../src/catalog/sports/current');
@@ -52,6 +56,14 @@ describe('the val-soccer switch', () => {
     expect([m.season.SPORT_SEASON_ID, m.season.ALL_SEASON_ID, m.season.JV_SPORT_SEASON_ID, m.season.BOOTSTRAP_URL]).toEqual(['', '', '', '']);
   });
 
+  it('reads overtime as soccer’s one stage, whatever count of periods a game holds', async () => {
+    const { game } = await import('../../support/game-builder');
+    const { describeGame } = await import('../../../src/site/shared/games/describe-game');
+    const inTwoPeriods = game({ home: 'blach', away: 'egan', hs: 2, as: 1, ot: 2, date: '2026-12-15' });
+    expect(inTwoPeriods.decider).toBe('2OT');
+    expect(describeGame(inTwoPeriods).deciderTag).toBe('OT');
+  });
+
   it('names the levels by grade, as the league’s pages do', () => {
     const season = m.current.SPORT_SEASON;
     if (season.primary !== 'teamsideline') throw new Error('not a TeamSideline season');
@@ -59,6 +71,45 @@ describe('the val-soccer switch', () => {
     expect(`${m.levels.MAIN_LEVEL.short} Grade`).toBe(season.pages.main.subtitle);
     expect(`${m.levels.SECOND_LEVEL.short} Grade`).toBe(season.pages.second.subtitle);
     expect(m.levels.SECOND_LEVEL.long).toBe(season.pages.second.subtitle.toLowerCase());
+  });
+});
+
+describe('/about', () => {
+  it('compares no divisions or leagues: the VAL is one table', async () => {
+    const { default: LeagueSiteAbout } = await import('../../../src/site/features/about/LeagueSiteAbout');
+    const text = textOf(renderToStaticMarkup(createElement(LeagueSiteAbout)));
+    expect(text).toContain('Elo');
+    expect(text).not.toMatch(/on one scale across|VAL’s divisions/);
+  });
+
+  it('counts what the browser stores, the region with the rest', async () => {
+    const { default: LeagueSiteAbout } = await import('../../../src/site/features/about/LeagueSiteAbout');
+    expect(textOf(renderToStaticMarkup(createElement(LeagueSiteAbout)))).toContain(
+      'It stores exactly four things, all only in your browser: a theme choice, a pinned team, the league you chose to see on the home page and the region you chose',
+    );
+  });
+});
+
+describe('the link-preview card', () => {
+  it('counts one league', async () => {
+    const { rootCardProps } = await import('../../../src/site/features/standings/og-region-card');
+    expect(rootCardProps().footer).toMatch(/^1 league · 11 teams · /);
+  });
+});
+
+describe('what a search result says', () => {
+  it('a day to come names the league’s own site as the source of its scores', async () => {
+    const { game } = await import('../../support/game-builder');
+    const { daySummary } = await import('../../../src/site/features/schedule/day-summary');
+    const toCome = game({ home: 'blach', away: 'egan', status: 'scheduled', date: '2027-01-05' });
+    expect(daySummary([toCome], 'Tuesday, January 5, 2027').sentence).toBe(
+      '1 7th/8th grade girls soccer game on Tuesday, January 5, 2027. Scores appear here once the league’s own site posts them.',
+    );
+  });
+
+  it('the leaders page promises schools, and no player', async () => {
+    const { leadersMetadata } = await import('../../../src/site/features/leaders/pages/LeadersPage');
+    expect(leadersMetadata().description).toMatch(/: the schools with the best records, .* and the highest Elo ratings\.$/);
   });
 });
 

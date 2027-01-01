@@ -10,6 +10,7 @@ import { SPORT, SPORT_AUDIENCE, SPORT_SEASON } from '../../../catalog/sports/cur
 import { teamsidelinePageUrl } from '../../../catalog/sports/league-site';
 import { TEAMS } from '../../../catalog/teams/teams';
 import RatingsSection from './sections/RatingsSection';
+import { STORED_WORDS } from './stored-things';
 
 /**
  * /about for a build read from a league's own TeamSideline site rather than MaxPreps (src/catalog/sports/shape.ts
@@ -124,10 +125,10 @@ export default function LeagueSiteAbout() {
           <span id="privacy" className="block" />
           <SectionHeader kicker="Privacy &amp; accessibility" />
           <p>
-            {`The players are children, so this site names none: no roster, no player and no statistic of a player is published or collected, whatever a source lists. It stores exactly three things, all only in your browser: a theme choice, a pinned team and the league you chose to see on the home page. None of it is ever sent anywhere: there are no accounts, no analytics, no tracking cookies and no requests to other sites from any page.`}
+            {`The players are children, so this site names none: no roster, no player and no statistic of a player is published or collected, whatever a source lists. It stores ${STORED_WORDS}. None of it is ever sent anywhere: there are no accounts, no analytics, no tracking cookies and no requests to other sites from any page.`}
           </p>
           <p>
-            {`Every result is a letter and a written word, not color alone; every score has a full sentence for screen readers; the site’s text and background colors meet the WCAG AA contrast standard. The league publishes no school colors, so every team badge has the same neutral color and the school’s initials.`}
+            {`Every result is a letter and a written word, not color alone; every score has a full sentence for screen readers; the site’s text and background colors meet the WCAG AA contrast standard. Team badges, in school colors, are the exception.`}
           </p>
         </section>
 

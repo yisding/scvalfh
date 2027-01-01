@@ -14,9 +14,7 @@
  *
  * `getCcsSeeds` is the seed switch: the owner file data/field-hockey/ccs-bracket-2026.json when it is filled
  * (src/domain/postseason/ccs-bracket-schema.ts says what it guards and why it is hand-entered), else null — a bracket with no
- * seeds prints no seed, never a guessed one (DESIGN §7.11). `seedsFromHistory` turns a 2025 bracket from
- * data/field-hockey/history-brackets-2025-26.json into the same file shape, which is how the schema is proved against a
- * real sixteen-seed field before the 2026 file exists.
+ * seeds prints no seed, never a guessed one (DESIGN §7.11).
  */
 
 import { bundledCcsBracket } from '../bundled/ccs-bracket';

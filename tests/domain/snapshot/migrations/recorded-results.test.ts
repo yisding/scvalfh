@@ -136,6 +136,19 @@ describe('the "recorded results" upgrade: a start the ledger states after the fi
   });
 });
 
+describe('the "recorded results" upgrade: a second MaxPreps row the ledger names', () => {
+  const [second, kept] = Object.entries(LEDGER_VIEW.duplicates).find(([, id]) => COMMITTED.games.some((g) => g.contestId === id))!;
+  const row: Game = { ...COMMITTED.games.find((g) => g.contestId === kept)!, contestId: second, slug: '2026-08-01-a-at-b', aliases: [second] };
+  const idsOf = (s: Snapshot) => s.games.map((g) => g.contestId).filter((id) => id === kept || id === second);
+
+  it('leaves a file that has the game itself, and stays in one that does not', () => {
+    const both = { ...COMMITTED, games: [...COMMITTED.games, row].sort(byDateThenId) };
+    expect(idsOf(loadSnapshot(both))).toEqual([kept]);
+    const alone = { ...COMMITTED, games: COMMITTED.games.map((g) => (g.contestId === kept ? row : g)).sort(byDateThenId) };
+    expect(idsOf(loadSnapshot(alone))).toEqual([second]);
+  });
+});
+
 describe('the "recorded results" upgrade: a stored note that the league’s schedule has the other school as host', () => {
   const raw = final2026SnapshotRaw() as Snapshot;
   const old = raw.games.find((g) => g.provenance.hostConflict?.endsWith('that states home and away.') && !LEDGER_VIEW.hosts[g.contestId])!;

@@ -1,19 +1,19 @@
 /**
- * /about#jv (src/site/features/about/sections/JvSection.tsx): the JV file, its merges and corrections, and its tables.
+ * /about#jv (src/site/features/about/sections/JvSection.tsx): the JV games, their merges and corrections, and the tables.
  */
 
 import type { JvCorrectionResult, JvNotJvResult } from '../../../../domain/levels/jv-corrections';
 import type { JvMergeResult } from '../../../../domain/levels/jv-merge';
-import type { JvFile } from '../../../../domain/levels/level-file-schema';
 import type { JvSchoolSiteMergeResult } from '../../../../domain/levels/jv-school-sites';
 import type { JvDivisionTable } from '../../../../domain/levels/jv-standings';
-import { getJvCorrections, getJvFile, getJvMerge, getJvNotJvSides, getJvSchoolSiteMerge, getJvTables } from '../../../../store/levels/jv';
+import { getJvCorrections, getJvGames, getJvGamesForTeam, getJvMerge, getJvNotJvSides, getJvSchoolSiteMerge, getJvTables } from '../../../../store/levels/jv';
 import { getJvRoster } from '../../../../store/levels/jv-rosters';
 import { getTeams } from '../../../../store/season/teams';
 import type { AboutLeagues } from './about-leagues';
 
 export interface AboutJv {
-  file: JvFile;
+  /** The JV games the site lists, the schools with one, all the schools, and the games with a score. */
+  listed: { games: number; teamsWithGames: number; teams: number; finals: number };
   merge: JvMergeResult;
   school: JvSchoolSiteMergeResult;
   corrections: JvCorrectionResult;
@@ -30,8 +30,15 @@ export interface AboutJv {
 export function buildJv({ leagues }: AboutLeagues): AboutJv {
   const tables = leagues.flatMap((l) => getJvTables(l.id));
   const rosters = getTeams().flatMap((t) => getJvRoster(t.slug) ?? []);
+  const games = getJvGames();
+  const teams = getTeams();
   return {
-    file: getJvFile(),
+    listed: {
+      games: games.length,
+      teamsWithGames: teams.filter((t) => getJvGamesForTeam(t.slug).length > 0).length,
+      teams: teams.length,
+      finals: games.filter((g) => g.status === 'final').length,
+    },
     merge: getJvMerge(),
     school: getJvSchoolSiteMerge(),
     corrections: getJvCorrections(),

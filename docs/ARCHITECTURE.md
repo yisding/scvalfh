@@ -99,8 +99,10 @@ add one.
 7. **Render.** A feature's view model turns the answers into what the page says; its components draw it; the route in
    `app/` names the page and lists its params. Every page is prerendered.
 
-"Today" is the snapshot's `fetchedAt` in Pacific time, never the clock, on every page and in every rule. The one thing
-measured against the moment of the build is the footer's notice that the data is old.
+"Today" is the snapshot's `fetchedAt` in Pacific time, never the clock, in every rule and for every game. A few things go by
+the moment of the build instead (`src/site/layout/build-instant.ts`): the notice that the data is old, the short form of
+"Updated" and its place on the page of a game still to play that day, the home page's notice of an event, and a club
+league's "today".
 
 ### The pipeline's steps
 

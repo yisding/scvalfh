@@ -1,7 +1,8 @@
 # Girls soccer
 
 One sport per build ([why](one-build-per-sport.md)). `SCVAL_SPORT` picks it: unset (or `field-hockey`) builds this
-site; `soccer` builds the girls soccer site (SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL) from `data/soccer/`. Every command takes it:
+site; `soccer` builds the girls soccer site (SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL, PSAL, the CCS independents and San
+Francisco's AAA) from `data/soccer/`. Every command takes it:
 
 ```bash
 SCVAL_SPORT=soccer pnpm fetch-data                        # data/soccer/snapshot.json

@@ -1,6 +1,7 @@
 import { getGameDates } from '../../../store/season/games';
 import { isSeasonOver } from '../../../store/season/phase';
 import { getToday } from '../../../store/season/snapshot';
+import { BUILD_INSTANT } from '../../layout/build-instant';
 import { aheadMidnights, aheadTargets, dayAheadData, dayAheadCall } from './day-behind';
 import DayAheadNow from './DayAheadNow';
 
@@ -11,7 +12,7 @@ import DayAheadNow from './DayAheadNow';
  * (src/site/layout/LastUpdated.tsx), and no page has a "Today" to move (ScoreDay.tsx).
  */
 export default function DayAhead() {
-  if (isSeasonOver()) return null;
+  if (isSeasonOver(BUILD_INSTANT)) return null;
   const data = dayAheadData(aheadMidnights(getToday()), aheadTargets(getToday(), getGameDates()));
   return (
     <>

@@ -133,7 +133,8 @@ back on the review list.
 A row can come under another career id: MaxPreps moves it, or a coach enters the player again. She keeps her registry id
 when the row is otherwise as it was, or when the overlay's record about her followed her to the new row under her name
 (`src/ingest/player-registry/build/assign-ids.ts`). Otherwise, with no earlier season to join the two by name, the row is
-a new player and she is kept, marked `gone`.
+a new player and she is kept, marked `gone`, and the pair is a `possible-match` on the review list. A `sameAs` makes the two one
+again: the name, with the `careerId` the lists have now, or with the same name as `isName` when no list that has it gives a career.
 
 A player whose roster row is dropped while a list still has her name (last season's all-league list) keeps the career
 ids she had, those nobody else holds, so the next school that lists her finds her by one

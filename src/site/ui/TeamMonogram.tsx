@@ -44,18 +44,22 @@ export function TeamMonogram({
   size = 24,
   decorative = true,
 }: TeamMonogramProps) {
+  const file = mascotFile(team.slug, size);
+  const file2x = `${mascotFile(team.slug, size * 2)} 2x`;
+  // Heroes are above the fold on every page that has one; row tiles may be far below it.
+  const hero = size >= 56;
   return (
     // A static, pre-sized square from public/: next/image would add a loader and markup for nothing.
     // eslint-disable-next-line @next/next/no-img-element
     <img
       className="sx-monogram"
-      src={mascotFile(team.slug, size)}
-      srcSet={`${mascotFile(team.slug, size * 2)} 2x`}
+      src={file}
+      // React preloads an image that is not lazy by its `srcSet` alone, so a hero's names the 1× file too.
+      srcSet={hero ? `${file}, ${file2x}` : file2x}
       width={size}
       height={size}
       alt={decorative ? '' : team.name}
-      // Heroes are above the fold on every page that has one; row tiles may be far below it.
-      loading={size >= 56 ? undefined : 'lazy'}
+      loading={hero ? undefined : 'lazy'}
     />
   );
 }

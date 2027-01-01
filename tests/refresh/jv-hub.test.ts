@@ -118,9 +118,7 @@ describe.each(REFRESH_SPORTS)('%s: the JV pages of every league', (sport) => {
       views.forEach((view, i) => {
         const table = tables[i];
         expect(view.preseason, league).toBe(table.status === 'none-played' && table.rows.length > 0);
-        expect(view.scheduleNote !== null, league).toBe(table.fromSchedule > 0);
         expect(view.rows.map((r) => r.row.teamId), league).toEqual(table.rows.map((r) => r.teamId));
-        expect(view.heads.gpTitle.includes('each team plays'), league).toBe(table.gamesPerTeam !== null);
         // No order cell is ever empty or a bare NaN: points as an integer, or a percentage like '.750'.
         for (const r of view.rows) expect(r.orderText, league).toMatch(/^(\d+|1?\.\d{3})$/);
       });

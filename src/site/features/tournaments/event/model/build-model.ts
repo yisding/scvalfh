@@ -11,6 +11,8 @@ import type { FestivalEventInfo } from '../../../../../domain/tournaments/live-e
 import { FESTIVAL_EVENTS } from '../../../../../domain/tournaments/live-events';
 import type { FestivalClub } from '../../../../../domain/tournaments/event-clubs';
 import type { FestivalKey } from '../../../../../domain/tournaments/event-keys';
+import { isOver } from '../../../../../domain/tournaments/event-slots';
+import { tournamentDataDay } from '../../../../../store/tournaments/data-day';
 import {
   festivalClubOfTeam,
   festivalClubs,
@@ -30,6 +32,7 @@ export function buildEventModel(
   file: FestivalFile,
   clubs: ResolvedClubsInput,
   event: FestivalEventInfo = FESTIVAL_EVENTS.festival,
+  day: string = file.tournament.startDate,
 ): EventModel {
   const divisionOfPool = new Map<string, FestivalDivision>();
   const poolById = new Map<string, FestivalPool>();
@@ -50,6 +53,7 @@ export function buildEventModel(
     event,
     base: event.base,
     file,
+    over: isOver(file, day),
     divisionByKey: new Map(file.divisions.map((d) => [d.key, d])),
     divisionBySlug: new Map(file.divisions.map((d) => [d.slug, d])),
     poolById,
@@ -79,7 +83,7 @@ const committed = new Map<FestivalKey, EventModel>();
 export function eventModel(key: FestivalKey): EventModel {
   let m = committed.get(key);
   if (!m) {
-    m = buildEventModel(getFestival(key), { clubs: festivalClubs(key), clubOfTeam: festivalClubOfTeam(key) }, festivalInfo(key));
+    m = buildEventModel(getFestival(key), { clubs: festivalClubs(key), clubOfTeam: festivalClubOfTeam(key) }, festivalInfo(key), tournamentDataDay());
     committed.set(key, m);
   }
   return m;

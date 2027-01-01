@@ -70,7 +70,6 @@ export const CCS_INDEPENDENTS_BASKETBALL: LeagueConfig = {
       maxprepsExtraRows: {},
       reportedTrust: 'informational',
       knownCause: null,
-      home: { miniRows: 5, lineAfter: null, lineLabel: null },
       ladderLine: null,
     },
   ],

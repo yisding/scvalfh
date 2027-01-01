@@ -146,7 +146,11 @@ function sideOf(row: string, prefix: string, which: 'Home' | 'Away'): Teamsideli
 function gridRows(html: string, grid: 'ScheduleGrid' | 'PlayoffGrid'): TeamsidelineGame[] {
   const tableId = `${GRID}${grid}_ctl00`;
   const start = html.indexOf(`id="${tableId}"`);
-  if (start < 0) return [];
+  if (start < 0) {
+    // A program with no playoffs has no playoff grid; a page with no schedule grid is not one this parser knows.
+    if (grid === 'PlayoffGrid') return [];
+    throw new TeamsidelineParseError('no schedule grid');
+  }
   const end = html.indexOf('</table>', start);
   const table = html.slice(start, end < 0 ? html.length : end);
   const games: TeamsidelineGame[] = [];

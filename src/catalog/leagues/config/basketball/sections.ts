@@ -42,17 +42,17 @@ export const BASKETBALL_SECTIONS = [
     officialUrl: CCS_BASKETBALL_CALENDAR,
     rulesSource: { name: 'CCS 2026-27 Playoff Calendar', url: CCS_PLAYOFF_CALENDAR, format: 'PDF' },
     shootout: null,
-    // First contest allowed Nov 23, sportsmanship games Nov 19 (the SCVAL schedules); the evaluation meeting
-    // (Thu Mar 11) closes the season. CIF NorCal (Mar 2-10) and the state finals (Mar 12-13) are not covered.
-    seasonWindow: { start: '2026-11-01', end: '2027-03-11' },
+    // First contest allowed Nov 23, sportsmanship games Nov 19 (the SCVAL schedules). CIF NorCal (Mar 2-10) and the
+    // state finals (Mar 12-13) are inside the window: /playoffs draws them. The end is OUR choice, with days to spare
+    // for a late score.
+    seasonWindow: { start: '2026-11-01', end: '2027-03-17' },
     noChampionshipNote: null,
     outsideTournament: null,
   },
   {
     // The San Francisco Section (the AAA/CIF San Francisco City Section): its one league is the AAA. It holds its own
     // championship, the AAA's playoffs (src/catalog/leagues/config/sfs-sources.ts), and sends its teams on to CIF
-    // NorCal, not to the CCS. Its season ends with the boys final, Thu Feb 25 at Kezar Pavilion; CIF NorCal is not
-    // covered.
+    // NorCal, not to the CCS. Its season ends with the boys final, Thu Feb 25 at Kezar Pavilion.
     id: 'sfs', name: 'San Francisco Section', shortName: 'SFS', briefLabel: 'San Francisco Section', region: 'norcal',
     maxprepsSectionId: SFS_MAXPREPS_SECTION_ID,
     holdsChampionship: true,

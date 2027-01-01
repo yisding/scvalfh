@@ -90,6 +90,12 @@ describe('parseTeamsidelinePage: refusals', () => {
     const html = fixture('val-boys-basketball-8th-2026-11-21.html').replace('>30</span>', '>3O</span>');
     expect(() => parseTeamsidelinePage(html)).toThrow(/not a score/);
   });
+
+  it('refuses a page with no schedule grid, and reads one with no playoff grid', () => {
+    const without = (grid: string) => fixture('val-girls-soccer-7th8th-2026-11-21.html').replaceAll(grid, 'OtherGrid');
+    expect(() => parseTeamsidelinePage(without('ScheduleGrid'))).toThrow(/no schedule grid/);
+    expect(parseTeamsidelinePage(without('PlayoffGrid'))).toMatchObject({ games: { length: 55 }, playoffs: [] });
+  });
 });
 
 describe('dates and times', () => {

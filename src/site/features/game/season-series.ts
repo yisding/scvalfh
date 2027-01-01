@@ -8,8 +8,9 @@
 import { leagueOfDivision } from '../../../catalog/leagues/leagues';
 import { isCrossLevelGame } from '../../../domain/games/cross-level';
 import { renderScore, sideOutcome } from '../../../domain/games/score';
+import { sideKey } from '../../../domain/games/side-key';
 import { orderNoun } from '../../../domain/standings/order';
-import type { Game, GameSide } from '../../../model/game';
+import type { Game } from '../../../model/game';
 import type { DivisionId } from '../../../model/ids';
 import type { TiebreakStage } from '../../../model/standings';
 import { getGames } from '../../../store/season/games';
@@ -30,11 +31,6 @@ export interface SeriesModel {
   tiebreakNote: string | null;
   /** The perspective the rows are oriented from: this game's home side where possible. */
   perspective: GameSideModel;
-}
-
-/** A stable key for one side of a contest: our slug, or the opponent's name. */
-function sideKey(side: GameSide): string {
-  return side.slug ?? `name:${side.name.trim().toLowerCase()}`;
 }
 
 /** Every contest between these two schools this season, in date order. */

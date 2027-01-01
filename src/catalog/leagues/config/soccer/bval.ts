@@ -60,7 +60,6 @@ export const BVAL_SOCCER_LEAGUE: LeagueConfig = {
       },
       // MaxPreps' Mt. Hamilton table holds the division's eight teams (read 2026-12-24).
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 4, lineAfter: 3, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
     {
@@ -76,7 +75,6 @@ export const BVAL_SOCCER_LEAGUE: LeagueConfig = {
         revisedOn: '10/30/26',
       },
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 4, lineAfter: 2, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 2, label: 'Automatic-berth line' },
     },
     {
@@ -92,7 +90,6 @@ export const BVAL_SOCCER_LEAGUE: LeagueConfig = {
         revisedOn: '11/5/26',
       },
       maxprepsTeamCount: 10, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
   ],

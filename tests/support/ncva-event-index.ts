@@ -1,6 +1,7 @@
 /**
  * An NCVA event file's rows by id, for the tests that walk one (tests/data/ncva-file.test.ts). The pages read the file
- * through ./league-index.ts, which also gives each row its address and holds back what is not public.
+ * through src/domain/club-season/league-index.ts, which also gives each row its address and holds back what is not
+ * public.
  */
 
 import type {
@@ -14,7 +15,7 @@ import type {
   NcvaSite,
   NcvaTeam,
   NcvaTeamRow,
-} from './ncva-event-schema';
+} from '../../src/domain/club-season/ncva-event-schema';
 
 /** Each table by id, team rows by row id. */
 export interface NcvaEventIndex {

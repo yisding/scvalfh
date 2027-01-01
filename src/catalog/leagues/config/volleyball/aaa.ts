@@ -78,7 +78,6 @@ export const AAA_VOLLEYBALL_LEAGUE: LeagueConfig = {
       },
       reportedTrust: 'records-only',
       knownCause: `MaxPreps keeps one table for both AAA divisions, and its records there count matches this site does not (they appear to include the City playoffs), so a Division 1 team’s league record there can differ from ours. ${COMPUTED}`,
-      home: { miniRows: 5, lineAfter: 4, lineLabel: 'Playoff line' },
       ladderLine: { after: 4, label: 'Playoff line' },
     },
     {
@@ -96,7 +95,6 @@ export const AAA_VOLLEYBALL_LEAGUE: LeagueConfig = {
       maxprepsExtraRows: {},
       reportedTrust: 'records-only',
       knownCause: `MaxPreps keeps one table for both AAA divisions (this site compares it with Division 1), so Division 2 has no MaxPreps table of its own. MaxPreps also carries none of CAL Academy’s or Sterne’s matches, so the records here leave out every match against them: the AAA’s own table (cifsf.org) is the complete one. ${COMPUTED}`,
-      home: { miniRows: 3, lineAfter: 2, lineLabel: 'Playoff line' },
       ladderLine: { after: 2, label: 'Playoff line' },
     },
   ],

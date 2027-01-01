@@ -68,7 +68,6 @@ export const SCVAL_VOLLEYBALL: LeagueConfig = {
         revisedOn: null,
       },
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 4, lineAfter: 3, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
     {
@@ -84,7 +83,6 @@ export const SCVAL_VOLLEYBALL: LeagueConfig = {
         revisedOn: null,
       },
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 4, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
   ],

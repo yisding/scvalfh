@@ -900,13 +900,13 @@
 
   /* Team-perspective log row (GameLogRow): date, W/L chip, score or start time, vs/at opponent, note.
      Date, chip and score are fixed columns, so the result column is one vertical line down the list. */
-  .sx-logrow { display: grid; grid-template-columns: 3.25rem 1.25rem 4.75rem minmax(0, 1fr) auto; white-space: nowrap; column-gap: 0.625rem; align-items: center; min-height: 2.75rem; padding-inline: 0.5rem; border-top: 1px solid var(--sx-border); font-size: 1rem; position: relative; }
+  .sx-logrow { display: grid; grid-template-columns: 3.25rem 1.25rem 4.75rem minmax(8rem, 1fr) auto; white-space: nowrap; column-gap: 0.625rem; align-items: center; min-height: 2.75rem; padding-inline: 0.5rem; border-top: 1px solid var(--sx-border); font-size: 1rem; position: relative; }
   .sx-logrow:first-child { border-top: 0; }
   .sx-logrow > :first-child { color: var(--sx-text-2); }
   .sx-logrow > .sx-num:nth-child(3) { font-size: 1.25rem; font-weight: 600; }
   .sx-logrow > .sx-num[data-time] { font-size: 1.0625rem; }
   .sx-logrow:hover { background: var(--sx-surface-2); }
-  .sx-logrow-note { font-size: 0.875rem; color: var(--sx-text-2); }
+  .sx-logrow-note { min-width: 0; font-size: 0.875rem; line-height: 1.25rem; white-space: normal; color: var(--sx-text-2); }   /* beside the name, which keeps 8rem: in two columns at 1024 a long note wraps, it is never cut */
   .sx-logrow .sx-teamcell > :is(a, span) { min-width: 0; white-space: normal; line-height: 1.25rem; }   /* a long opponent wraps; it is never cut */
   /* A festival club's merged schedule (DESIGN §35): its rows sit under day and slot headings, so the row has no
      weekday or time column: chip, score, the club's team v the opponent, the field. */
@@ -1034,11 +1034,11 @@
 
   /* ── Leaders: a grid of top-5 boards (1 column, 2 from 768, 3 from 1024). Each board is a strip
      (the stat's name) over a compact `.sx-table`: rank, school logo, name over school, then every
-     column the board carries under its head, the ranked one bold. Every row is the same size. A
+     column the board carries under its head, the ranked one bold. Every row is the same size, but for a name that wraps. A
      fixed layout from the `<colgroup>`, so the rows behind "Show all" line up with the top five. ── */
   .sx-boards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 2.5rem; }
   @media (min-width: 48rem) { .sx-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 64rem) { .sx-boards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 80rem) { .sx-boards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }   /* at 1024 a third board leaves a name 63px */
   .sx-board > .sx-disclosure { padding-left: 0.5rem; border-top: 1px solid var(--sx-border); }
   .sx-board > .sx-disclosure > .sx-leadtable { margin-left: -0.5rem; width: calc(100% + 0.5rem); }
   .sx-leadtable { table-layout: fixed; font-size: 0.9375rem; }
@@ -1051,7 +1051,7 @@
   .sx-leadtable td.sx-col-key { font-size: 1.0625rem; }
   .sx-leadtable thead.sx-leadtable-head-sr th { height: 0; padding-block: 0; border: 0; font-size: 0; line-height: 0; overflow: hidden; }   /* the continued table's head: kept for a screen reader, drawn as nothing */
   .sx-leadtable thead.sx-leadtable-head-sr + tbody tr:first-child > * { border-top: 0; }
-  .sx-leader-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: var(--sx-text); }
+  .sx-leader-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: normal; font-weight: 500; color: var(--sx-text); }
   .sx-leader-name ~ small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; line-height: 1.125rem; font-weight: 400; color: var(--sx-text-2); }
   .sx-leadtable tr[data-pinned] .sx-leader-name { font-weight: 700; }
 
@@ -1220,7 +1220,7 @@
   /* ── Phone adjustments ────────────────────────────────────────────────────── */
   @media (max-width: 63.99rem) {   /* below 1024 the log sits in a column of 400px or less: the note goes under the opponent */
     .sx-logrow { grid-template-columns: 3.25rem 1.25rem 4.75rem minmax(0, 1fr); padding-block: 0.375rem; }
-    .sx-logrow-note { grid-column: 4; min-width: 0; white-space: normal; line-height: 1.25rem; }   /* under the name on a phone: a long note wraps, it is never cut */
+    .sx-logrow-note { grid-column: 4; }   /* under the name on a phone */
     .sx-logrow-note:empty { display: none; }
     .sx-logrow[data-slotted] { grid-template-columns: 1.25rem 3.25rem minmax(0, 1fr); }
     .sx-logrow[data-slotted] > .sx-logrow-note { grid-column: 3; }

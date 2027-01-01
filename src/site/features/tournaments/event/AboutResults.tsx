@@ -64,8 +64,9 @@ function NitqAbout({ resultsUrl, infoUrl, rulesUrl }: { resultsUrl: string; info
         teams. Times are Eastern (ET), with Pacific (PT) beside each. Games are two 12.5-minute halves.
       </p>
       <p className="m-0">
-        Each division plays pools, then crossovers between paired pools. TourneyMachine does not post shoot-outs, so a
-        crossover decided by one shows “Shoot-out, result not posted”, with no winner.
+        Each division plays pools, then crossovers between paired pools. A game says “Won on a shoot-out” or “Forfeit” where
+        the event’s scorer noted it. A crossover that TourneyMachine leaves level shows “Shoot-out, result not posted”,
+        with no winner.
       </p>
       <p>
         Pool tables are in TourneyMachine’s order. USA Field Hockey’s{' '}

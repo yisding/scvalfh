@@ -67,7 +67,6 @@ export const PCAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2026-09-15', last: '2026-10-28' },
       official: { mode: 'none', scheduleUrl: GABILAN_SCHEDULE, note: note('Gabilan', 'from September 15 to October 28, 2026') },
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: SHORT,
-      home: { miniRows: 4, lineAfter: 3, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
     {
@@ -78,7 +77,6 @@ export const PCAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2026-09-15', last: '2026-10-28' },
       official: { mode: 'none', scheduleUrl: MISSION_SCHEDULE, note: note('Mission', 'from September 15 to October 28, 2026') },
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: SHORT,
-      home: { miniRows: 3, lineAfter: 2, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 2, label: 'Automatic-berth line' },
     },
     {
@@ -92,7 +90,6 @@ export const PCAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       maxprepsTeamCount: 6, maxprepsMissing: ['everett-alvarez', 'greenfield'], maxprepsExtraRows: {},
       reportedTrust: 'records-only',
       knownCause: `MaxPreps puts Everett Alvarez and Greenfield in no league, so its Cypress table has six teams and leaves their matches out of the others’ league records; most of its other records are short of the schedule too. ${COMPUTED}`,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
     {
@@ -103,7 +100,6 @@ export const PCAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2026-09-03', last: '2026-10-27' },
       official: { mode: 'none', scheduleUrl: SANTA_LUCIA_SCHEDULE, note: note('Santa Lucia', 'from September 3 to October 27, 2026') },
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: SHORT,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
   ],

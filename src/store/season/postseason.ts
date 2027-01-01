@@ -84,7 +84,7 @@ export function getPlayoffProjection(leagueId: LeagueId, asOf: string = snapshot
         place: s.computed.place,
         status: statuses[0],
         statuses,
-        label: !s.hasReportedResults ? 'No results reported' : ready ? playoffOutcomeLabel(d.id, statuses) : PICTURE_NOT_YET_LABEL,
+        label: !s.hasReportedResults ? 'No league results yet' : ready ? playoffOutcomeLabel(d.id, statuses) : PICTURE_NOT_YET_LABEL,
         shared: s.tiebreak.shared,
       };
     });

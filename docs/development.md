@@ -46,7 +46,7 @@ None is a secret and none is needed to develop.
 |---|---|---|
 | `SCVAL_SPORT` | build and scripts | which sport: `field-hockey` (default), `soccer`, `basketball`, `volleyball`, `val-soccer`. Any other value fails |
 | `SITE_URL` | build | the site's own origin, for canonical links, the sitemap and link previews. Unset, `http://localhost:3000`: set it before a production build |
-| `SCVAL_BUILD_AT` | build | the instant the "data is old" notice is measured against. Pin it and two builds of a commit are the same bytes |
+| `SCVAL_BUILD_AT` | build | the instant the "data is old" notice, the home page's notice of an event and a club league's "today" go by. Pin it and two builds of a commit are the same bytes |
 | `SCVAL_SNAPSHOT`, `SCVAL_HISTORY`, `SCVAL_PLAYER_STATS`, `SCVAL_JV`, `SCVAL_FRESHMAN`, `SCVAL_TEAM_ROSTERS`, `SCVAL_ROSTERS_ENRICHMENT`, `SCVAL_PLAYER_INDEX` | module load | a path to read in place of the committed file of that name. Never on a Worker, which has no filesystem |
 | `SCVAL_SKIP_BUILD_TYPECHECK` | `next build` | `1` skips Next's own typecheck. CI sets it because its `check` job runs one over the whole tree |
 | `SCVAL_BASE_URL`, `SCVAL_A11Y_SAMPLE`, `SCVAL_A11Y_ROUTES`, `SCVAL_A11Y_CONCURRENCY` | `scripts/checks/a11y-axe.mjs` | which server, how many pages, which ones, and how many at once |
@@ -107,8 +107,8 @@ A test file is one of three kinds. Decide which before you write it.
   A full run renders field hockey's pages only, so CI also runs it as each sport, beside the sport's build.
 - **Checks of hand-kept files.** The curated files are held to rules their schemas cannot state. They run in CI, on the
   pull request that edits the file. A record that a roster refresh made stale is not a failure: `pnpm roster-drift`
-  reports it, `pnpm off-campus` an entry of the off-campus table that no game answers to, and `pnpm squad-levels` a player
-  on a JV or freshman squad who has played in a varsity league game.
+  reports it, `pnpm off-campus` an entry of the off-campus table that no game answers to and a location note that seems to
+  name another place, and `pnpm squad-levels` a player on a JV or freshman squad who has played in a varsity league game.
 
 If a test would have to change because a team won a game, a coach edited a roster or a player committed, it is pinned to
 live data: build the input in the test, or read a fixture.

@@ -23,7 +23,7 @@ on:
         type: boolean
         default: true
       force:
-        description: 'Read the sites even when TourneyMachine says nothing changed'
+        description: 'Read every site of the season, even where TourneyMachine says nothing changed'
         type: boolean
         default: false
       change:
@@ -34,11 +34,12 @@ on:
 permissions:
   contents: write # pushes the refresh
   actions: write # starts the deploy
+  issues: write # opens an issue for a qualifier TourneyMachine does not list
 
 jobs:
   refresh:
     uses: ./.github/workflows/update-data-tournament.yml
     with:
       event: nitq
-      fetch: fetch-nitq ${{ inputs.force && '--official --force' || (inputs.daily || github.event.schedule == '17 11 * 12,1 *') && '--official' || '--playing' }}
+      fetch: fetch-nitq ${{ inputs.force && '--official --all --force' || (inputs.daily || github.event.schedule == '17 11 * 12,1 *') && '--official' || '--playing' }}
       copy_tests: tests/site/routes/nitq-pages.test.ts tests/site/features/tournaments/nitq-qualify.test.ts

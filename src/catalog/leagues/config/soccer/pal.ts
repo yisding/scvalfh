@@ -57,7 +57,6 @@ export const PAL_SOCCER_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2026-12-08', last: '2027-02-11' },
       official: { mode: 'none', scheduleUrl: PAL_SOCCER_SCHEDULE, note: note('Bay', 'from December 8, 2026 to February 11, 2027') },
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 4, lineAfter: 3, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
     {
@@ -68,7 +67,6 @@ export const PAL_SOCCER_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2026-12-01', last: '2027-02-11' },
       official: { mode: 'none', scheduleUrl: PAL_SOCCER_SCHEDULE, note: note('Ocean', 'from December 1, 2026 to February 11, 2027') },
       maxprepsTeamCount: 9, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
   ],

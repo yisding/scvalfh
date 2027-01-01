@@ -85,13 +85,13 @@ const TOP = '(?:src|app|scripts|tests|data|docs|patches|public|\\.github)';
 
 /**
  * Every path under a folder of `top` a page names, in code or in prose. `<sport>`, `*` and `{a,b}` stand for something:
- * such a path is a pattern. A path marked `(gone)` right after it is history, and left out.
+ * such a path is a pattern. A path marked `(gone)`, or `(gone; now …)`, right after it is history, and left out.
  */
 export function pathsNamed(md: string, top = TOP): { line: number; path: string }[] {
   const re = new RegExp(`(?<![\\w./@-])${top}/(?:<[\\w -]+>|\\{[\\w,.-]+\\}|[\\w./@*[\\]-])*(?<![.])`, 'g');
   const text = md.replace(/\]\([^)\s]*\)/g, (link) => `]${' '.repeat(link.length - 1)}`);
   return [...text.matchAll(re)]
-    .filter((m) => !/^`? \(gone\)/.test(text.slice(m.index + m[0].length)))
+    .filter((m) => !/^`?(?:'s)? \(gone[;)]/.test(text.slice(m.index + m[0].length)))
     .map((m) => ({ line: lineAt(text, m.index), path: unbracketed(m[0]) }));
 }
 
@@ -116,9 +116,13 @@ export function pathExists(named: string): boolean {
   return found.length > 0;
 }
 
+/** Whether a path, or a module named without its extension, is in the repository. */
+const moduleExists = (named: string): boolean => ['', '.ts', '.tsx', '.mjs', '.test.ts'].some((ending) => pathExists(named + ending));
+
+/** The paths a page names that are not there. `app/github-actions` is GitHub's own login. */
 export const missingPaths = (file: string, md: string): string[] =>
   pathsNamed(md)
-    .filter((p) => !pathExists(p.path))
+    .filter((p) => p.path !== 'app/github-actions' && !moduleExists(p.path))
     .map((p) => `${file}:${p.line} ${p.path}`);
 
 /** The package.json scripts a page tells the reader to run: `pnpm x`, `pnpm -s x`, `pnpm run x`, in code only. */
@@ -160,7 +164,7 @@ const CODE_FOLDERS = '(?:src|app|scripts|tests|components)';
  */
 export function missingInComments(file: string, text: string): string[] {
   const exists = (named: string): boolean =>
-    ['', '.ts', '.tsx', '.mjs', '.test.ts'].some((ending) => pathExists(named + ending)) ||
+    moduleExists(named) ||
     (/^[^<*]+\.tsx?$/.test(named) && pathExists(named.replace(/\.tsx?$/, '')));
   return pathsNamed(proseOf(file, text), CODE_FOLDERS)
     .filter((p) => !p.path.startsWith('app/') || /\.tsx?$/.test(p.path))

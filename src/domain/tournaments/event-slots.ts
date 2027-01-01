@@ -1,9 +1,9 @@
 /**
  * An event's time slots: the distinct start times of its games. The pages group a day by them, and the refresh
- * schedule (event-crons.ts) follows each one's end.
+ * schedule (event-crons.ts) follows each one's end. And whether the event is over.
  */
 
-import type { FestivalGame } from './event-file-schema';
+import type { FestivalFile, FestivalGame } from './event-file-schema';
 import { FESTIVAL_EVENTS } from './live-events';
 
 /**
@@ -12,6 +12,14 @@ import { FESTIVAL_EVENTS } from './live-events';
  * src/domain/tournaments/live-events.ts `statedGameMinutes` (printed) and `scheduleGameMinutes` (the refresh schedule).
  */
 export const FESTIVAL_GAME_MINUTES = FESTIVAL_EVENTS.festival.scheduleGameMinutes;
+
+/**
+ * Whether an event has no game to come on `day`: every one is final, or its last day is past. Some games are never
+ * scored (Fitchburg left four crossovers so in 2026), and would keep it going for good.
+ */
+export function isOver({ games, tournament }: Pick<FestivalFile, 'games' | 'tournament'>, day: string): boolean {
+  return tournament.endDate < day || (games.length > 0 && games.every((g) => g.status === 'final'));
+}
 
 /** A time slot: every game that starts at one time, on any field. */
 export interface FestivalSlot {

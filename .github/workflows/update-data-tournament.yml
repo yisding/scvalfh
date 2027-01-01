@@ -30,6 +30,7 @@ jobs:
     permissions:
       contents: write # pushes the refresh
       actions: write # starts the deploy
+      issues: write # opens an issue for a qualifier TourneyMachine does not list
 
     # Not the sports' group: these scores cannot wait behind a season's refresh.
     concurrency:
@@ -56,6 +57,16 @@ jobs:
         env:
           FETCH: ${{ inputs.fetch }}
         run: pnpm $FETCH
+
+      # Only the qualifiers' fetch says: a site of theirs is posted days before it is played, or never where we look.
+      - name: Tell of a site that is not listed
+        if: steps.fetch.outputs.unlisted
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UNLISTED: ${{ steps.fetch.outputs.unlisted }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: pnpm exec tsx scripts/refresh/unlisted-qualifiers.ts
 
       - name: Commit
         id: commit

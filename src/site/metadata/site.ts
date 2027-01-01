@@ -12,6 +12,7 @@ import type { LeagueConfig, SectionConfig } from '../../catalog/leagues/config/s
 import {
   INDEPENDENT_LEAGUES,
   LEAGUES_PROPER,
+  READS_SBLIVE,
   getSection,
   regionOf,
   sectionsInRegion,
@@ -21,8 +22,9 @@ import { SEASON_YEARS_DISPLAY } from '../../catalog/sports/current-season';
 import { TEAMS } from '../../catalog/teams/teams';
 
 import { OG_SIZE } from './og-theme';
-import { bySport, SPORT, SPORT_AUDIENCE, SPORT_ID } from '../../catalog/sports/current';
+import { bySport, PRIMARY_SOURCE, SPORT, SPORT_AUDIENCE, SPORT_ID } from '../../catalog/sports/current';
 import { HAS_CLUB_LEAGUE } from '../../catalog/sports/features';
+import type { PrimarySourceId } from '../../catalog/sports/shape';
 import { programName } from '../../catalog/sports/sites';
 
 /**
@@ -123,6 +125,19 @@ export const SOURCE_LINE = bySport<string>({
     'Scores come from the Valley Athletic League’s own site, valleyal.org. This is an unofficial site, not affiliated with any school, school district or league.',
 });
 
+const SOURCE_NAMES: Readonly<Record<PrimarySourceId, string>> = {
+  maxpreps: 'MaxPreps',
+  teamsideline: 'the league’s own site',
+};
+
+/**
+ * Where this build's games come from, in the descriptions and on the cards: what one game is read from first, and every
+ * source of its scores. No such text says how often a source is read: no build is refreshed all year
+ * (scripts/checks/lib/copy/source-claims.ts holds both).
+ */
+export const MAIN_SOURCE = SOURCE_NAMES[PRIMARY_SOURCE];
+export const SCORE_SOURCES = READS_SBLIVE ? `${MAIN_SOURCE} and si.com` : MAIN_SOURCE;
+
 /**
  * A group of independents in a list of what is covered: `five LA independents`, from the config
  * (the group's team count and its section's briefLabel), so the words follow the registry. The group is
@@ -181,9 +196,11 @@ function leagueNoun(league: LeagueConfig): string | null {
  * One section's part of the scope note, from LEAGUES: `the CIF Central Coast Section (SCVAL, BVAL,
  * PCAL)` when it has several leagues with no shared noun (the form the note always used for the CCS),
  * else `the North Coast Section’s MCAL`, `the Southern Section’s Sunset field hockey league`, `the San
- * Diego Section’s City, North and Metro conferences`. `cif` prefixes the first part only.
+ * Diego Section’s City, North and Metro conferences`. `cif` prefixes the first part only. Leagues in no CIF section go by
+ * their own names: `the Valley Athletic League (VAL)`.
  */
 function sectionCoverage(section: SectionConfig, leagues: readonly LeagueConfig[], cif: boolean): string {
+  if (section.id === 'none') return listWords(leagues.map((l) => `the ${l.name} (${l.shortName})`));
   const lead = `the ${cif ? 'CIF ' : ''}${section.name}`;
   const nouns = new Set(leagues.map(leagueNoun));
   // The North County Conference's short name is 'North', so its noun reads 'county conference' beside City's and
@@ -200,7 +217,7 @@ function sectionCoverage(section: SectionConfig, leagues: readonly LeagueConfig[
  * brand and the focus are NorCal; DESIGN §24.1): "Scores, standings, schedules and playoff pictures for the 49 NorCal
  * girls varsity field hockey teams in SCVAL, BVAL and PCAL (CCS), MCAL (NCS) and EAL (Northern Section), and for the 53
  * Southern California teams in Sunset (Southern Section), City, North and Metro (San Diego Section) and three Southern
- * Section independents. Rebuilt twice daily from MaxPreps; unofficial." The counts are the registry's (TEAMS by its
+ * Section independents. Built from MaxPreps and si.com; unofficial." The counts are the registry's (TEAMS by its
  * league's region), the league lists leaguesBySectionWords('short', region): a team or league added in the config
  * changes the sentence. The lead region carries the full noun phrase under its short name, the brand's word; the second
  * names its region in full.
@@ -213,13 +230,11 @@ export const SITE_DESCRIPTION = (() => {
   });
   // Two regions: 'for A, and for B'. The comma keeps the second 'for' from reading as part of A's list.
   const schools = `Scores, standings, schedules and playoff pictures for ${clauses.join(', and for ')}.`;
-  // A build that also follows a club season says so, and where those results come from (DESIGN §42.4). It promises
-  // no cadence: the league is read only in its season's window, and the school season's twice-daily rebuild does not
-  // hold all year, so "Built from" is true whatever the month.
+  // A build that also follows a club season says so, and where those results come from (DESIGN §42.4).
   if (HAS_CLUB_LEAGUE) {
-    return `${schools} Also the club season, the NCVA’s Girls Power League. Built from MaxPreps and the NCVA’s results on TM2Sign; unofficial.`;
+    return `${schools} Also the club season, the NCVA’s Girls Power League. Built from ${SCORE_SOURCES} and the NCVA’s results on TM2Sign; unofficial.`;
   }
-  return `${schools} Rebuilt twice daily from MaxPreps; unofficial.`;
+  return `${schools} Built from ${SCORE_SOURCES}; unofficial.`;
 })();
 
 /**
@@ -254,7 +269,7 @@ export const SITE_SCOPE_NOTE = (() => {
 
 /**
  * Where readers report a wrong score, date, name or record: the "Data errors" thread on the site's
- * forum. The footer opens with it on every page, the team page's Elsewhere row ends with it, and
+ * forum. The footer's index ends with it on every page, the team page's Elsewhere row ends with it, and
  * /about#corrections explains what to include.
  */
 export const DATA_CORRECTIONS_URL = 'https://ncfh.freeflarum.com/d/3-data-errors';

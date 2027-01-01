@@ -57,7 +57,6 @@ export const WBAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2026-09-09', last: '2026-10-27' },
       official: { mode: 'none', scheduleUrl: FOOTHILL_SCHEDULE, note: note('Foothill', 'from September 9 to October 27, 2026') },
       maxprepsTeamCount: 7, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 4, lineAfter: 3, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
     {
@@ -68,7 +67,6 @@ export const WBAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2026-09-22', last: '2026-10-27' },
       official: { mode: 'none', scheduleUrl: SKYLINE_SCHEDULE, note: note('Skyline', 'from September 22 to October 27, 2026') },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
   ],

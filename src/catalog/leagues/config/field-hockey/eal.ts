@@ -43,7 +43,6 @@ export const EAL: LeagueConfig = {
       },
       reportedTrust: 'records-only',
       knownCause: 'MaxPreps orders the EAL table by winning percentage; the EAL decides its title on points (Northern Section Field Hockey Guidelines §VII.C.2) and publishes no standings, so MaxPreps’ places can differ from ours. MaxPreps also lists Red Bluff, which is not fielding a varsity team in 2026.',
-      home: { miniRows: 6, lineAfter: null, lineLabel: null },
       // Every team is inside the Super Regional's top six, so there is no line to draw.
       ladderLine: null,
     },

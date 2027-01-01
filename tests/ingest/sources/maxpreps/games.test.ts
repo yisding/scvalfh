@@ -144,10 +144,14 @@ describe('normalize: league flag and division (DATA-SOURCES §5.1)', () => {
   });
 
   it('never sets leagueDivision for a non-member opponent', () => {
-    for (const g of games) {
-      if (g.home.slug && g.away.slug) continue;
-      expect(g.leagueDivision).toBeNull();
+    const { contestId } = games.find((g) => g.isLeague && g.leagueDivision !== null)!;
+    const against = structuredClone(rows.filter((r) => r.contest.contestId === contestId));
+    for (const t of against.flatMap((r) => r.contest.teams)) {
+      if (t.homeAwayType === 1) Object.assign(t, { teamId: '11111111-2222-4333-8444-555555555555', name: 'Elsewhere' });
     }
+    const [g] = normalizeGames(against, { fetchedAt: '2026-09-29T15:00:00.000Z' }).games;
+    expect([g.away.slug, g.isLeague]).toEqual([null, true]);
+    expect(g.leagueDivision).toBeNull();
   });
 
   it('never sets leagueDivision across divisions', () => {

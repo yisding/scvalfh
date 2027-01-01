@@ -19,7 +19,7 @@
  * `api/public/scheduler-teams/<team>/roster` its players (first and last name, jersey) and staff. robots.txt
  * disallows the app's /app/event/ pages, not /api/public/. Read through src/ingest/sources/http.ts (the site's
  * descriptive User-Agent, a 15 s timeout, three tries of a 429, a 5xx, a timeout or a dropped connection; any
- * other 4xx, or an answer that is not JSON, fails at once), one request at a time, starts a second apart, a retry's too (src/ingest/sources/tm2sign.ts's `pacedFetch`); the addresses and the reading of a list are src/ingest/sources/tm2sign.ts's. Run with tsx as the volleyball
+ * other 4xx, or an answer that is not JSON, fails at once), one request at a time, starts a second apart, a retry's too; the requests, the addresses and the reading of a list are src/ingest/sources/tm2sign/. Run with tsx as the volleyball
  * build, which `pnpm fetch-club-rosters:volleyball` does: the User-Agent names the build's site, so the entry
  * refuses any other. The file keeps its .mjs name, which is written into the file it writes.
  *
@@ -38,7 +38,7 @@
  *     such rows have no `club_team_id`, and their rosters answer empty);
  *   - a row with no `club_team_id` is not read when its code has a row with one, and only the first such row of a
  *     code is read when none has: the 2026 league's five 18s teams entered in "18 Championship" twice, first with
- *     no `club_team_id` and later with one (2026-12-12; the 2026 18s are not read, the 2027 ones are);
+ *     no `club_team_id` and later with one (2026-12-12);
  *   - a row whose `club_team_id` was read already is not read, the rule the kept copy was first read by (a team
  *     entered twice in its own age group under two codes, as Danville 13 Mikey is, one roster; or under one code
  *     with two names, as Vibe 12's is, which was not looked into: the 12s are not read). The row that was read
@@ -48,7 +48,7 @@
  * 14s: one code, two rosters with no name in common). A row with no code is not read. Kept
  * per team: league, age group, name, club name, the roster's API address and the classes the age group admits;
  * per player: first and last name and, since 2026-12-13, her jersey number (for the team's page, DESIGN §43.5; never
- * compared). Not kept: staff, and any team id other than TM2Sign's. A roster is read by src/ingest/sources/tm2sign.ts's
+ * compared). Not kept: staff, and any team id other than TM2Sign's. A roster is read by src/ingest/sources/tm2sign/normalize.ts's
  * `normalizeRoster`, which copies the players' two names and number and nothing else. A roster gives no class year,
  * position or school.
  *
@@ -370,7 +370,7 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
     season: SEASON,
     notes: [
       'A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball\'s Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league\'s pages again. Rendered since 2026-12-13 (owner decision): a team\'s season page lists its players by the two names and the jersey number kept here, and nothing else of the file is shown.',
-      'A TM2Sign roster gives each player\'s first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball\'s July 1 age definition and California\'s September 1 school cutoff), and a player playing up on an older team is matched up to two classes after them (lib/players/club-rosters.ts, since 2026-12-14); a team whose own classes have all graduated is compared on the two classes after them (below).',
+      'A TM2Sign roster gives each player\'s first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball\'s July 1 age definition and California\'s September 1 school cutoff), and a player playing up on an older team is matched up to two classes after them (src/ingest/club-rosters/club-rosters.ts, since 2026-12-14); a team whose own classes have all graduated is compared on the two classes after them (below).',
       'Kept per player: first and last name and, since 2026-12-13, her jersey number (shown on her team\'s page; never compared). Not kept: staff, and the 2027 league\'s 13s and younger, which hold no player in high school in 2026-27 and have no page (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only). The 2026 league\'s 18s (the classes of 2025 and 2026) have graduated: they are kept for their teams\' pages and compared on the classes of 2027 and 2028, the players who played up on them (owner decision, 2026-12-13).',
       ...withCarryNote(notes, carried.note),
     ],

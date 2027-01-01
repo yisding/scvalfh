@@ -8,7 +8,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { gameHref, gameIdToParam, paramToGameId } from '../../../src/domain/games/game-id';
+import { gameHref, gameIdToParam } from '../../../src/domain/games/game-id';
 import { GAME_SLUG_RE, baseGameSlug, gameSlug, slugifyName } from '../../../src/domain/games/game-slug';
 import {
   addGameUrls,
@@ -333,29 +333,18 @@ describe('proxy.ts matcher', () => {
 describe('src/domain/games/game-id.ts: game ids and their legacy URL params', () => {
   it('leaves a MaxPreps GUID_A unchanged', () => {
     expect(gameIdToParam(GUID_A)).toBe(GUID_A);
-    expect(paramToGameId(GUID_A)).toBe(GUID_A);
   });
 
-  it("maps a si.com-only id's ':' to '-' and back", () => {
+  it("maps a si.com-only id's ':' to '-'", () => {
     expect(gameIdToParam('sblive:123')).toBe('sblive-123');
-    expect(paramToGameId('sblive-123')).toBe('sblive:123');
   });
 
-  it("maps a San Diego bracket sheet id's ':' to '-' and back", () => {
+  it("maps a San Diego bracket sheet id's ':' to '-'", () => {
     expect(gameIdToParam('cifsds:la-jolla-country-day-at-mission-bay')).toBe('cifsds-la-jolla-country-day-at-mission-bay');
-    expect(paramToGameId('cifsds-la-jolla-country-day-at-mission-bay')).toBe('cifsds:la-jolla-country-day-at-mission-bay');
-  });
-
-  it('round-trips every kind', () => {
-    for (const id of [GUID_A, 'sblive:6541425', 'sblive:0', 'cifsds:del-norte-at-torrey-pines']) {
-      expect(paramToGameId(gameIdToParam(id))).toBe(id);
-    }
   });
 
   it('leaves anything else alone', () => {
     expect(gameIdToParam('sblive:abc')).toBe('sblive:abc');
-    expect(paramToGameId('sblive-abc')).toBe('sblive-abc');
     expect(gameIdToParam('cifsds:no-pair')).toBe('cifsds:no-pair');
-    expect(paramToGameId('cifsds-no-pair')).toBe('cifsds-no-pair');
   });
 });

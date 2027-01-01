@@ -28,7 +28,7 @@ import type { LeaderBoard, LeaderCell, LeaderColumnKey, LeaderRow } from './type
  * The row is one link: the name's `::after` stretches over the `relative` row (`.sx-rowlink`) and
  * carries the focus ring. A player's row goes to the player's own row on the team page's roster
  * (`#player-jane-doe`, or the team's player stats where no roster row joins), a school's to its page.
- * The names are the short ones at every width, so a name never wraps.
+ * The names are the short ones at every width; one too long for its column wraps, and is never cut.
  */
 
 /**

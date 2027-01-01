@@ -1,5 +1,6 @@
 /**
- * The instant this build ran, as an ISO UTC string.
+ * The instant this build ran, as an ISO string. What a page says of the day it is read goes by this, or by the reader's own
+ * clock in a script; "today" everywhere else is the snapshot's.
  *
  * A fully static site cannot observe its own staleness at view time, so the stale-snapshot state
  * (DESIGN §7.15) is measured against the BUILD instant instead: if the scheduled fetch fails but the

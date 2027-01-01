@@ -244,7 +244,7 @@ export function recordLine(standing: Standing): string {
 export function projectionRowLabel(row: ProjectionRow, divisionLabel: string): string {
   const { standing, team } = row;
   if (!standing.hasReportedResults) {
-    return `${team.name}: no results reported, not ranked in ${divisionLabel}`;
+    return `${team.name}: no league results yet, not ranked in ${divisionLabel}`;
   }
   const place = placeWords(standing.computed.place, row.shared);
   // The record in words, as on the standings table: "4-1-0" read aloud is a subtraction or a date.

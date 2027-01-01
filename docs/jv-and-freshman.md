@@ -133,7 +133,7 @@ its bundle's fixtures.
 
 A fifth JV layer, `src/domain/levels/jv-added.ts` (`mergeJvAdded`), lists the JV game of a varsity game no feed lists
 (the fixture ledger’s listings, src/domain/corrections/, with a `jv` field) until MaxPreps lists a JV game of the pair within three days of
-it: today the JV game of Santa Teresa at Cupertino, Tue Nov 24 at 5:30, from Cupertino's own schedule, given by the owner on 2026-11-14 (see
+it: today the JV games of Jefferson and South San Francisco on Jan 15 and Feb 5, both at 3:15, from the PAL's schedule (see
 docs/LEAGUE-RULES.md, "A game reported before its day").
 
 ### JV standings
@@ -155,7 +155,7 @@ budget and the JV tables are a different kind of claim, stated once at the top o
   no varsity game, a fixture on the league's official schedule that no varsity contest matched counts
   the same way. A game between two schools of different divisions, or against a school outside the
   registry, is non-league; one between two schools of one division with no counterpart at all is not
-  counted and is named under the table. JV rows carry the matching league or NL chip; an uncounted
+  counted, and its own page says so. JV rows carry the matching league or NL chip; an uncounted
   game carries none. On 2026-10-05: 197 league games (195 by varsity game, 2 by official fixture), 70
   non-league, 5 uncounted. On 2026-12-24: 347 league games (340 by varsity game, 7 named in
   `JV_CORRECTIONS.leagueGames`), 196 non-league, 13 uncounted.
@@ -233,11 +233,15 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   Cupertino of Sep 9 to Sep 11 (Homestead's weekly update). Basketball moves one, North Salinas at Soledad, from Feb 3 to
   Feb 2, by the PCAL's schedule and the game's NFHS listing, and withholds one score (`scoresWithheld`): MaxPreps' 42-21
   for Summit Shasta at South San Francisco of Dec 19 is of the first two quarters.
-  Basketball leaves out 21 rows (and 13 freshman ones), girls soccer 9 and volleyball 7: second copies, a game entered
+  Leland at Gunn of Dec 23 starts at 5:30, by Gunn's own schedule, where MaxPreps has 11:30 PM (`timeFixes`).
+  Basketball leaves out 19 rows (and 15 freshman ones), girls soccer 10 and volleyball 7: second copies, a game entered
   against a school of a like name, rows left over from a schedule since redrawn, and scrimmages, by MaxPreps' note, a
   school's ticket or own schedule, or a day before the season's first. Harbor's girls soccer game with "Fremont" of Dec 19,
-  entered against another school of the name, is Fremont's.
-  Girls soccer's (`SOCCER_JV_CORRECTIONS`, from Piedmont Hills' own 2026-27 schedule, given by the owner on
+  entered against another school of the name, is Fremont's; Cupertino's basketball game with "Los Altos" of Jan 2, entered
+  against Los Altos of Hacienda Heights, is Los Altos'.
+  A second copy, or a row left over from a reschedule, names the row it repeats (`copies`) and is left out only while
+  MaxPreps lists that one. Left alone it is the game, and `fetch-jv` logs a `WARN` that the entry needs a look.
+  Girls soccer's (from Piedmont Hills' own 2026-27 schedule, given by the owner on
   2026-11-21): Piedmont Hills' Nov 17 JV row, a 0-0 "final" against MaxPreps' "Non JV Opponent", is its scrimmage with
   Milpitas ("Milpitas (Scrimmage) 5pm/7pm") and is left out; and its Jan 30 JV game with Leland, which MaxPreps had at
   5:30, starts at 5:00 (`timeFixes`, "Leland 5pm/7pm"), marked confirmed. MaxPreps took that fix itself on 2026-11-30;
@@ -258,7 +262,7 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   two also on the freshman level). A row whose opponent is MaxPreps' "Tournament Opponent" or "Freshman Opponent", or
   that has no date (MaxPreps stores 1900 or 1901), is not listed until MaxPreps sets it: three basketball rows on
   2026-12-24. A start before 7:00 in the morning or after 9:30 at night is an AM/PM slip, so the game keeps its day and
-  its time reads "Time TBA": three basketball games and two soccer games. No source gives the right hour, so none is
+  its time reads "Time TBA": one basketball game and two soccer games. No source gives the right hour, so none is
   guessed. The third rule, a second copy against "Non JV Opponent", is under
   [Games between two levels](#games-between-two-levels).
 - **JV scores that are the varsity score** (`src/domain/levels/jv-copied-scores.ts`, after the corrections and before the
@@ -485,7 +489,7 @@ its own games and its own row builder:
   `--level freshman` reads nothing in those builds (nor in the VAL's).
 
 ```bash
-SCVAL_SPORT=soccer pnpm fetch-jv --level freshman                 # live: 123 MaxPreps freshman feeds → data/soccer/freshman.json
+SCVAL_SPORT=soccer pnpm fetch-jv --level freshman                 # live: 138 MaxPreps freshman feeds → data/soccer/freshman.json
 SCVAL_SPORT=basketball pnpm fetch-jv --level freshman             # data/basketball/freshman.json
 SCVAL_SPORT=soccer pnpm fetch-jv --level freshman --fixtures tests/fixtures/freshman --leagues wcal   # offline
 ```

@@ -200,7 +200,7 @@ export const CollegeProgramSchema = z.object({
   sport: z.enum(COMMIT_SPORTS),
   /** The level this team plays at. */
   division: z.enum(COLLEGE_DIVISIONS),
-  /** This team's conference, as the college's athletics site names it, when it has one. */
+  /** This team's conference by its full official name, spelled one way in the whole file, when it has one. */
   conference: text.nullable(),
   /** This sport's page on the college's own athletics site. */
   url: sourceUrl.nullable(),

@@ -61,8 +61,8 @@ export function statusesOf(leagueId: LeagueId): readonly PlayoffStatus[] {
 }
 
 /**
- * The first official league date of the league (min over its divisions): the date the /standings preseason notice says
- * league play starts.
+ * The first official league date of the league (min over its divisions), which the /standings preseason notice
+ * dates league play from.
  */
 export function leaguePlayStarts(leagueId: LeagueId): string {
   return getLeague(leagueId)

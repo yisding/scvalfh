@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { GROUPS } from '../../../scripts/refresh/season/files';
 import { SPORT_IDS } from '../../../src/catalog/sports/current';
 import { REPO } from '../../support/helpers';
-import { cronLines, readWorkflow, runScripts, stepBody, stepNames, withOf } from '../../support/workflow';
+import { cronLines, ifOf, readWorkflow, runScripts, stepBody, stepNames, withOf } from '../../support/workflow';
 
 const JOB = readWorkflow('update-data-sport.yml');
 const CALLERS = SPORT_IDS.map((sport) => ({ sport, text: readWorkflow(sport === 'field-hockey' ? 'update-data.yml' : `update-data-${sport}.yml`) }));
@@ -43,6 +43,11 @@ describe.each(CALLERS)('the $sport refresh', ({ sport, text }) => {
     expect(inputs).toEqual(expect.arrayContaining(Object.keys(given)));
   });
 
+  it('lets a person say that a league has fewer finals, which it stays frozen over until somebody does', () => {
+    expect(text).toMatch(/^ {6}accept_regression:$/m);
+    expect(given.accept_regression).toBe('${{ inputs.accept_regression }}');
+  });
+
   it('waits its turn in the job, not here: a group of its own would drop a run that waits', () => {
     expect(text).not.toContain('concurrency:');
   });
@@ -72,10 +77,20 @@ describe('the job they share', () => {
   const mayFail = steps.filter((name) => stepBody(JOB, name).includes('continue-on-error: true'));
 
   it('reads, checks, commits, pushes, deploys and reports, in that order', () => {
-    const order = ['Fetch results', 'Fetch player stats', 'Fetch JV games', 'Fetch freshman games', 'Fetch rosters', 'Check what was read', 'Commit', 'Push', 'Start the deploy', 'Report'];
+    // The issues compare what was read with what is committed, so they come before the commit.
+    const order = ['Fetch results', 'Fetch player stats', 'Fetch JV games', 'Fetch freshman games', 'Fetch rosters', 'Check what was read', 'Open issues for results that need a person', 'Commit', 'Push', 'Start the deploy', 'Report'];
     expect(steps.filter((name) => order.includes(name))).toEqual(order);
-    // They compare what was read with what is committed.
-    expect(steps.indexOf('Open issues for schedules and leagues that need a person')).toBeLessThan(steps.indexOf('Commit'));
+  });
+
+  it('tells a person of results that need one, whichever the sport', () => {
+    expect(steps.filter((name) => ifOf(JOB, name).includes('inputs.sport'))).toEqual(['Install pdftotext']);
+  });
+
+  it('outlasts its fetches, each at its limit, and the tests after them: a job out of time commits nothing', () => {
+    const job = Number(/^ {4}timeout-minutes: (\d+)$/m.exec(JOB)![1]);
+    const fetches = steps.filter((name) => name.startsWith('Fetch ')).map((name) => Number(/^ {8}timeout-minutes: (\d+)$/m.exec(stepBody(JOB, name))![1]));
+    // At most eight minutes a try (blame.ts): with everything, as it was before, and without each group.
+    expect(job).toBeGreaterThanOrEqual(fetches.reduce((sum, minutes) => sum + minutes) + 8 * (2 + GROUPS.length));
   });
 
   it('goes on when a source beside the results does not answer, and stops at anything else that matters', () => {

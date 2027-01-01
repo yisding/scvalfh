@@ -83,6 +83,16 @@ describe('the review report', () => {
     expect(PlayerIdentitySchema.safeParse({ ...NO_IDENTITY, sameAs: [rewritten] }).success).toBe(true);
   });
 
+  it('puts a row entered again under its own pattern, and ties the one no list has to the one a list has', () => {
+    const entered = (careerId: string, level: 'varsity' | 'jv') => [row('Ann Lee', { level, careerIds: [careerId] }, { src: level === 'jv' ? 'maxpreps-jv-roster' : 'maxpreps-roster', grade: 9 })];
+    const built = [{ sport: 'volleyball' as const, season: '26-27' }];
+    const before = buildRegistry({ previous: null, identity: NO_IDENTITY, built, sightings: entered('c8', 'varsity'), builtBy: 'test' });
+    const file = buildRegistry({ previous: before, identity: NO_IDENTITY, built, sightings: entered('c9', 'jv'), builtBy: 'test' });
+    const again = buildReviewReport(file, NO_IDENTITY, { today: '2026-11-16' });
+    expect(again.questions.map((q) => [q.pattern, q.verdict])).toEqual([['re-entry', 'likely one player']]);
+    expect(again.drafts.sameAs).toEqual([expect.objectContaining({ name: 'Ann Lee', careerId: 'c9' })]);
+  });
+
   it('lists an official name the sources split evenly on, until a person says which is right', () => {
     const tie = [
       { ...row('Peri Teper', { level: 'jv', careerIds: ['c7'] }, { src: 'maxpreps-jv-roster' }), observations: [{ src: 'maxpreps-jv-roster' as const, name: 'Peri Teper' }, { src: 'enrichment' as const, name: 'Peri Tepper' }] },

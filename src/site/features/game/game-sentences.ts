@@ -8,8 +8,9 @@ import { SPORT, SPORT_AUDIENCE } from '../../../catalog/sports/current';
 import { SEASON_DISPLAY } from '../../../catalog/sports/current-season';
 import { dateWithYear, timeOfDayPT } from '../../../core/dates';
 import { matchupJoiner } from '../../../domain/games/score';
-import { gameContextNoun } from '../../shared/games/game-kind';
+import { gameContextNoun, gameKind } from '../../shared/games/game-kind';
 import { resultSentence } from '../../shared/games/result-sentence';
+import { MAIN_SOURCE } from '../../metadata/site';
 import { articleFor } from '../../words/article';
 import { capitalized } from '../../words/capitalized';
 import type { GameModel } from './game-view';
@@ -60,6 +61,12 @@ export function gameRecap(model: GameModel): string | null {
   return resultSentence(model.game, contextNoun(model));
 }
 
+/** Who published a score, or a game, that is not the build's main source's; null for one that is. */
+function otherSource({ game: { provenance } }: GameModel): string | null {
+  if (provenance.scores === 'cifsds-sheet') return 'the CIF San Diego Section';
+  return provenance.scores === 'sblive' ? 'High School on SI (si.com)' : null;
+}
+
 /**
  * The `<meta name="description">` and the OG description: `… in <League name> girls varsity field hockey, Fall 2026`
  * (SEASON_DISPLAY).
@@ -67,13 +74,15 @@ export function gameRecap(model: GameModel): string | null {
 export function gameDescription(model: GameModel): string {
   const { game, display, away, home, league } = model;
   const context = contextNoun(model);
-  const where = `${league ? leagueSportWords(league.id) : SPORT_AUDIENCE}, ${SEASON_DISPLAY}`;
+  // A non-league game is in no league: two leagues' teams often play one.
+  const where = `${league && gameKind(game) !== 'non-league' ? leagueSportWords(league.id) : SPORT_AUDIENCE}, ${SEASON_DISPLAY}`;
+  const other = otherSource(model);
   const recap = gameRecap(model);
   if (recap) {
     // Dated: the sentence carries no date, so a rematch with the same score would have the same
     // description as the first meeting. It already names the context, so the tail names the league.
     return `${dateWithYear(game.dateLocal)}: ${recap} ${capitalized(where)} — ${
-      model.source ? 'score via High School on SI (si.com); unofficial.' : 'unofficial, rebuilt twice daily from MaxPreps.'
+      other ? `score via ${other}; unofficial.` : `unofficial, built from ${MAIN_SOURCE}.`
     }`;
   }
   const joiner = matchupJoiner(game);
@@ -82,9 +91,9 @@ export function gameDescription(model: GameModel): string {
   )} ${context} in ${where}. ${
     display.kind === 'unreported'
       ? 'No score reported yet.'
-      : model.source
-        ? 'Score via High School on SI (si.com); standings rebuilt twice daily. Unofficial.'
-        : 'Scores and standings rebuilt twice daily from MaxPreps. Unofficial.'
+      : other
+        ? `Listed by ${other}. Unofficial.`
+        : `Scores and standings built from ${MAIN_SOURCE}. Unofficial.`
   }`;
 }
 

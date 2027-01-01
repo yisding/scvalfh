@@ -4,6 +4,7 @@ import { getLatestResultsDate } from '../../../store/season/games';
 import { getLeagueSummaries } from '../../../store/season/leagues';
 import { getTeams } from '../../../store/season/teams';
 import { shortDate } from '../../../core/dates';
+import { plural } from '../../../core/words';
 import { REGIONS } from '../../../catalog/leagues/config/sections';
 import { INDEPENDENT_LEAGUES, LEAGUES_PROPER, isIndependentLeague } from '../../../catalog/leagues/leagues';
 import { SEASON_YEARS_DISPLAY } from '../../../catalog/sports/current-season';
@@ -90,7 +91,7 @@ export function regionCardColumns(
  */
 function leagueCountWords(): string {
   const independents = INDEPENDENT_LEAGUES.reduce((n, g) => n + g.divisions.reduce((m, d) => m + d.expectedTeams, 0), 0);
-  return `${LEAGUES_PROPER.length} leagues${independents > 0 ? `, ${independents} independents` : ''}`;
+  return `${plural(LEAGUES_PROPER.length, 'league')}${independents > 0 ? `, ${independents} independents` : ''}`;
 }
 
 export interface RegionCardProps {

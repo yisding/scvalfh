@@ -78,7 +78,7 @@ function leagueNode(league: LeagueConfig): JsonLdNode | null {
     '@type': 'SportsOrganization',
     name: league.name,
     alternateName: league.shortName,
-    // The league's own site, which the footer links on every page (src/site/shell/Attribution.tsx).
+    // The league's own site, which /about links.
     url: league.officialUrl,
     sport: SPORT_NAME,
   };

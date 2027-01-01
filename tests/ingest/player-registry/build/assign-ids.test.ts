@@ -71,6 +71,21 @@ describe('ids', () => {
     expect([after.players[0].id, ...after.players[0].formerIds]).toContain(liz.id);
   });
 
+  it('a sameAs reaches the record of a row that was deleted and entered again, by the career or the name the lists have now', () => {
+    const before = build([row({ name: 'Ann Lee', careerIds: ['c1'], obs: { jersey: '5' } })]);
+    for (const [now, who] of [
+      [row({ name: 'Ann Lee', careerIds: ['c2'], level: 'jv', obs: { jersey: '2' } }), { careerId: 'c2' }],
+      [jv('Ann Lee', { jersey: '2' }), { isName: 'Ann Lee' }],
+    ] as const) {
+      expect(build([now], { previous: before }).players).toHaveLength(2);
+      const identity = { ...NO_IDENTITY, sameAs: [{ sport: 'field-hockey' as const, team: 'alpha', name: 'Ann Lee', ...who, basis: 'one player' }] };
+      const after = build([now], { previous: before, identity });
+      expect(after.players.map((p) => p.id)).toEqual([before.players[0].id]);
+      expect(after.players[0].stints.map((s) => [s.level, s.gone === true])).toEqual([['varsity', true], ['jv', false]]);
+      expect(build([now], { previous: after, identity })).toEqual(after);
+    }
+  });
+
   it('a name-only player whose list row gives way to a MaxPreps row keeps her id', () => {
     const before = build([jv('Ann Lee')]);
     const after = build([row({ name: 'Ann Lee', careerIds: ['c9'], level: 'jv' })], { previous: before });

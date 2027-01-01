@@ -114,14 +114,13 @@ describe('the basketball fixture ledger', () => {
     expect(g.provenance).toMatchObject({ dateCorrection: { maxprepsDateLocal: listed.dateLocal }, hostCorrection: { maxprepsHome: 'st-francis-watsonville', url: hosts[second].url } });
   });
 
-  it('drops the second Mission row of each pair St. Francis entered twice, for the one the league’s schedule has', () => {
-    const { duplicates, byContest } = m.ledger.LEDGER_VIEW;
-    expect(duplicates).toMatchObject({
-      '5c6d00f5-c6a2-4105-b2a4-993266d2de49': 'eb93690c-9c88-44e8-8a58-f97856530685',
-      '0713580b-64aa-4f29-866f-9b04d5126c18': '3c5ddf8e-93ec-4938-8583-45b32ad837fe',
-    });
-    expect(byContest.get('eb93690c-9c88-44e8-8a58-f97856530685')).toMatchObject({ dateKey: '2027-01-12', home: 'st-francis-watsonville', away: 'monte-vista-christian' });
-    expect(byContest.get('3c5ddf8e-93ec-4938-8583-45b32ad837fe')).toMatchObject({ dateKey: '2027-02-10', home: 'alisal', away: 'st-francis-watsonville' });
+  it('moves St. Francis at Alisal to the PCAL’s day, and only from the day MaxPreps had', () => {
+    const contestId = '0713580b-64aa-4f29-866f-9b04d5126c18';
+    const listed = { ...m.builder.game({ home: 'alisal', away: 'st-francis-watsonville', date: '2027-02-11', status: 'scheduled', contestId }), dateLocal: '2027-02-11T19:00:00' };
+    const entry = m.ledger.LEDGER_VIEW.dates[contestId];
+    expect(m.dates.applyDateCorrection(listed, entry)).toMatchObject({ dateKey: '2027-02-10', dateLocal: '2027-02-10T19:00:00' });
+    const again = { ...listed, dateKey: '2027-02-12', dateLocal: '2027-02-12T19:00:00' };
+    expect(m.dates.applyDateCorrection(again, entry)).toBe(again);
   });
 
   it('lists South San Francisco’s two Ocean games with Jefferson from the PAL’s schedule, each a league game', () => {
@@ -134,8 +133,8 @@ describe('the basketball fixture ledger', () => {
     ]);
     // The row MaxPreps has for the second is Jefferson's, against no school: it is dropped until MaxPreps names one.
     const row = m.builder.game({ home: 'jefferson', away: 'south-san-francisco', date: '2027-02-05', status: 'scheduled', contestId: '48be38b3-81d2-48b4-876c-6dbf95538a47' });
-    expect(m.ledger.rejectionOf({ ...row, away: { ...row.away, teamId: m.crossLevel.NON_VARSITY_OPPONENT_ID, slug: null } })).toMatch(/“Non Varsity Opponent”, Feb 5/);
-    expect(m.ledger.rejectionOf(row)).toBeUndefined();
+    expect(m.ledger.rejectionOf({ ...row, away: { ...row.away, teamId: m.crossLevel.NON_VARSITY_OPPONENT_ID, slug: null } }, new Set())).toMatch(/“Non Varsity Opponent”, Feb 5/);
+    expect(m.ledger.rejectionOf(row, new Set())).toBeUndefined();
   });
 
   it('lists KIPP San Francisco at O’Connell from the AAA’s schedule, a Division 1 game', () => {

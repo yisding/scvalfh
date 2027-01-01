@@ -12,6 +12,14 @@ on:
         description: 'Read even outside the season window'
         type: boolean
         default: false
+      leagues:
+        description: 'Read only these leagues, comma-separated (bval,pcal), and carry the others forward'
+        type: string
+        default: ''
+      accept_regression:
+        description: 'Leagues that may have fewer finals than before, comma-separated'
+        type: string
+        default: ''
 
 permissions:
   contents: write # pushes the refresh
@@ -25,3 +33,5 @@ jobs:
       sport: volleyball
       rosters: true
       force: ${{ inputs.force || false }}
+      leagues: ${{ inputs.leagues }}
+      accept_regression: ${{ inputs.accept_regression }}

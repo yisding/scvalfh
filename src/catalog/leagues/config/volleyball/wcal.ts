@@ -58,7 +58,6 @@ export const WCAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
         note: 'The WCAL publishes a composite girls volleyball schedule on wcalsports.org, a PDF it replaces when the schedule changes, so this site does not copy it. A league match here is a match between two WCAL teams from September 22 to October 28, 2026, the dates of the schedule’s double round robin, that is not a tournament match.',
       },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 4, lineAfter: 1, lineLabel: 'Champion line' },
       ladderLine: { after: 1, label: 'Champion line' },
     },
   ],

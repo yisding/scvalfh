@@ -8,7 +8,7 @@
 #
 #   each sport skips a change only under data/ outside its own data/<sport>/ (the other sports' refreshes):
 #   field hockey skips one only under data/soccer/, data/basketball/, data/volleyball/ or data/val-soccer/, and
-#   so on. The files kept by person at the root of data/ build every sport, and so does data/broken-links.json.
+#   so on. data/commitments.json, kept by person, and data/broken-links.json build every sport.
 #
 # Set in each Vercel project (Settings → Git → Ignored Build Step), naming the project's sport:
 #   bash scripts/vercel-ignore-build.sh field-hockey
@@ -45,10 +45,9 @@ changed=$(git diff --name-only "$base" "$head") || build "git diff $base $head f
 [ -n "$changed" ] || skip "nothing changed since $base"
 
 while IFS= read -r file; do
-  # Its own folder builds, and so do the files filed by person every high school build reads (data/commitments.json,
-  # and data/player-accounts.json, which its player index is built from) and the links every build leaves out
-  # (data/broken-links.json); any other data file is another sport's.
-  case "$file" in "data/$sport/"* | data/commitments.json | data/player-accounts.json | data/broken-links.json) build "$file changed" ;; data/*) ;; *) build "$file changed" ;; esac
+  # Its own folder builds, and so do the commitments every high school build reads (data/commitments.json) and the links
+  # every build leaves out (data/broken-links.json); any other data file is another sport's, or read by no build.
+  case "$file" in "data/$sport/"* | data/commitments.json | data/broken-links.json) build "$file changed" ;; data/*) ;; *) build "$file changed" ;; esac
 done <<< "$changed"
 
 skip "only another sport's data changed since $base"

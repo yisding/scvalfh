@@ -37,7 +37,7 @@ function roundDate(ps: TournamentConfig, round: string): string | null {
 /**
  * The description's first sentence: 'Marin County Athletic League · 6 teams · Quarterfinals Mon Oct 26 · Final Fri Oct
  * 30' while the picture is projected; once the tournament is under way, the next round's matchups ('… · Final Fri Oct
- * 30, 4 PM PT at Tamalpais: 3 Redwood at 1 Tamalpais') and, after the final, the champion
+ * 30, 4 PM PT at Redwood: 1 Tamalpais at 3 Redwood') and, after the final, the champion
  * (src/domain/postseason/league-tournament.ts tournamentHeadline).
  */
 function tournamentLine(summary: LeagueSummary, ps: TournamentConfig, config: LeagueConfig): string {

@@ -297,6 +297,16 @@ export function datesAtLocal(dateKey: string, time: string | null): { dateLocal:
   return { dateLocal, dateUtc, dateKey, isTimeTba: false };
 }
 
+/**
+ * The UTC instant of a Pacific wall-clock timestamp (YYYY-MM-DDTHH:MM:00) somebody wrote down, which has to be a time
+ * that exists: it throws on one that does not, where datesAtLocal claims no time.
+ */
+export function pacificToUtc(dateLocal: string): string {
+  const at = datesAtLocal(dateLocal.slice(0, 10), dateLocal.slice(11, 16));
+  if (at.dateLocal !== dateLocal) throw new Error(`no Pacific instant for ${dateLocal}`);
+  return at.dateUtc;
+}
+
 function ymd(dateKey: string): [number, number, number] {
   const [y, m, d] = dateKey.split('-').map(Number);
   return [y, m - 1, d];

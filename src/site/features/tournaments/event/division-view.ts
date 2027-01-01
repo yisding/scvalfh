@@ -176,7 +176,7 @@ export function placementSummary(m: EventModel, division: FestivalDivision): str
  * Nothing is said of a champion.
  */
 export const CROSSOVERS_SUMMARY =
-  'No knockout bracket: after pool play, paired pools meet by place. A level crossover goes to a shoot-out, and TourneyMachine does not post who won it.';
+  'No knockout bracket: after pool play, paired pools meet by place. A level crossover goes to a shoot-out, whose winner TourneyMachine does not always post.';
 
 /**
  * The finals in words (DivisionViewModel.finalsSummary), as USA Field Hockey runs the festival rather than as

@@ -1,7 +1,8 @@
 # Girls volleyball
 
-`SCVAL_SPORT=volleyball` builds the SCVAL and BVAL girls volleyball site from `data/volleyball/` (added
-2026-11-14, with the 2026 season's league play finished and the CCS finals played). Every command takes it:
+`SCVAL_SPORT=volleyball` builds the girls volleyball site (SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL, PSAL, the CCS
+independents and San Francisco's AAA) from `data/volleyball/` (added 2026-11-14, with the 2026 season's league play
+finished and the CCS finals played). Every command takes it:
 
 ```bash
 SCVAL_SPORT=volleyball pnpm build-scval-volleyball-fixtures     # data/volleyball/official/scval-2026.json, from the two schedule texts

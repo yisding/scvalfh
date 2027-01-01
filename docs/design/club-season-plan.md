@@ -284,7 +284,7 @@ December"). What the review changed:
          rebuilds, never what it bundles;
        - only a refresh that writes just `data/<sport>/` (scores, schedules) builds one Worker. The weekly roster
          refresh writes `data/players.json`, the person-filed files and every sport's rosters
-         (`scripts/refresh/refresh-player-registry.sh`), so it builds all five, as it should; since 2026-12-20 so does a
+         (`scripts/refresh/refresh-player-registry.sh` (gone; now `scripts/refresh/season/registry.ts`)), so it builds all five, as it should; since 2026-12-20 so does a
          stats refresh that changes the registry (it is rebuilt over the stats too): one whose stats name a player
          the registry did not have, or give one a new name or jersey number;
        - the paths live only in Cloudflare (Workers & Pages → the Worker → Settings → Build → Build watch paths, or
@@ -380,7 +380,7 @@ decisions stand. What this review changed or pinned down:
   the source.
 - *2b's report.* The weekly run commits the refreshed `club-rosters.json` (the kept copy is what the comparison
   reads, and a tie cites it), prints both reports in the run's summary, and keeps one issue, edited in place and
-  closed when both reports are empty, as the held-back issues are (`scripts/refresh/held-back-issues.sh`). It writes no
+  closed when both reports are empty, as the held-back issues are (`scripts/refresh/held-back-issues.sh` (gone; now `scripts/refresh/season/report.ts`)). It writes no
   tie.
 - *A tournament before 8b.* The Golden State Challenge (Jan 16–18) is a week after the league's first day, and 8b
   waits on the owner. The frequent lines need 8b; until it is in place a tournament is read twice a day like the
@@ -665,8 +665,8 @@ tests and green on its own:
    citations of a kept roster on 2026-12-12: 505 by current ties, 4 by past ones, all backed), not every membership, and
    tells a season the copy does not keep by the source's `sourceDate` against the copy's `clubSeason`, since a TM2Sign
    address names no event; it gives where she is now from her club's teams, else from the league's teams of her exact
-   name, which the plan did not ask for. The issue is `scripts/refresh/roster-check-issue.sh`, a mirror of
-   `scripts/refresh/held-back-issues.sh` for one title with two reports, not a call of it; and a copy held back ends the run
+   name, which the plan did not ask for. The issue is `scripts/refresh/roster-check-issue.sh` (gone; now
+   `scripts/refresh/club-rosters/report.ts`), a mirror of `scripts/refresh/held-back-issues.sh` (gone) for one title with two reports, not a call of it; and a copy held back ends the run
    green, as the held-back refreshes do (red only for a push that fails, a report that crashed or an issue that could
    not be written). The file is in no build (`tests/scripts/moved-club-ties.test.ts` walks the build's imports), so the weekly
    commit rebuilds the volleyball Worker and changes no page.
@@ -1217,8 +1217,7 @@ tests and green on its own:
      text around each team link (brackets, commas, the dot between groups) is held to a string built from the groups.
    - The accessible name is "…’s club team in 2025-26: Vision 17 Blue" (the brackets are outside the link and plain text),
      in DESIGN §17.4 and here; DESIGN §17.4 no longer describes a footnote about clubs that no component prints (the roster
-     ends with its legend and a "Recruiting" link; `hasClubs` and `hasListedClub` in roster-view.ts are read only by tests
-     and left alone).
+     ends with its legend and a "Recruiting" link).
    - The copy of the title rule the first version held is gone: the page and the school's side call one function
      (`teamTitleAmong`), and a test holds a linked team's words to it across every event of the season.
    - The summary is a `section` after the legend, so the legend stays under its list and nothing but the summary is under
@@ -1294,7 +1293,7 @@ tests and green on its own:
      it, so another event's refusal no longer drops a withdrawal; a non-boolean flag still fails the read.
    - The issue writes only an issue the workflow's own identity opened (`gh` 2.89 prints the bot's login as
      `app/github-actions`; `github-actions` and `github-actions[bot]` are taken too), reads the last kind marker, and
-     breaks `<!--` in the reason before fencing it. `scripts/refresh/roster-check-issue.sh` got the same author filter.
+     breaks `<!--` in the reason before fencing it. `scripts/refresh/roster-check-issue.sh` (gone) got the same author filter.
    - A clear run marks a closed issue `clear` (an edit, no comment), so a kind that recurs after a clear run reopens it;
      a person's close still holds while the same kind repeats with no clear run between.
    - The push runs `pnpm install --frozen-lockfile` before its gate when the rebase changed `package.json` or

@@ -174,15 +174,15 @@ describe('two matches of one pair at one tournament', () => {
   const teamIds = template.contest.teams.map((t) => t.teamId!);
   const feedsRead = (status: FeedRead['status']) => new Map(teamIds.map((teamId, i) => [`feed-${i}`, { teamId, status }]));
   const editor = ledgerEditor(FETCHED_AT, EMPTY_LEDGER).view;
-  /** The contests a run publishes from `rows`, and those it drops as phantoms. */
-  function match(rows: ScheduleRow[], store = ClaimStore.fromFile(null), status: FeedRead['status'] = 'ok') {
+  /** The contests a run publishes from `rows`, those it drops, and the ledger's second rows it keeps. */
+  function match(rows: ScheduleRow[], store = ClaimStore.fromFile(null), status: FeedRead['status'] = 'ok', by = editor) {
     const { claims: fresh, periodScores } = collectMaxprepsClaims(rows, FETCHED_AT);
-    const m = matchMaxpreps({ store, fresh, periodScores, editor, feeds: feedsRead(status), deletedThisRun: new Set(), tbaDropped: [], normDropped: [], lastRun: null });
-    return { kept: m.games.map((g) => g.contestId), dropped: m.dropped.map((d) => [d.contestId, d.reason]) };
+    const m = matchMaxpreps({ store, fresh, periodScores, editor: by, feeds: feedsRead(status), deletedThisRun: new Set(), tbaDropped: [], normDropped: [], lastRun: null });
+    return { kept: m.games.map((g) => g.contestId), dropped: m.dropped.map((d) => [d.contestId, d.reason]), lone: m.loneDuplicates };
   }
 
   it('keeps both, whose final scores are the same, by their starts and set scores', () => {
-    expect(match([row(FIRST, '08:00', MORNING), row(SECOND, '14:00', LATER)])).toEqual({ kept: [FIRST, SECOND], dropped: [] });
+    expect(match([row(FIRST, '08:00', MORNING), row(SECOND, '14:00', LATER)])).toEqual({ kept: [FIRST, SECOND], dropped: [], lone: [] });
   });
 
   it.each([
@@ -207,7 +207,18 @@ describe('two matches of one pair at one tournament', () => {
   it('carries both when neither team’s feed is read', () => {
     const store = ClaimStore.fromFile(null);
     match([row(FIRST, '08:00', MORNING), row(SECOND, '14:00', LATER)], store);
-    expect(match([], store, 'failed')).toEqual({ kept: [FIRST, SECOND], dropped: [] });
+    expect(match([], store, 'failed')).toEqual({ kept: [FIRST, SECOND], dropped: [], lone: [] });
+  });
+
+  it('a second row in the ledger is published once MaxPreps lists the kept one no more, and not while it is only unread', () => {
+    const [home, away] = corpus.games.filter((g) => g.contestId === template.contest.contestId).flatMap((g) => [g.home.slug!, g.away.slug!]);
+    const fixture = { dateKey: template.contest.date.slice(0, 10), home, away, sources: { maxpreps: FIRST, maxprepsDuplicates: { [SECOND]: 'a second row' } } };
+    const by = ledgerEditor(FETCHED_AT, { fixtures: [fixture], rejected: {} }).view;
+    const [first, second] = [row(FIRST, '08:00', MORNING), row(SECOND, '14:00', LATER)];
+    const store = ClaimStore.fromFile(null);
+    expect(match([first, second], store, 'ok', by)).toEqual({ kept: [FIRST], dropped: [[SECOND, 'excluded-by-config']], lone: [] });
+    expect(match([], store, 'failed', by)).toEqual({ kept: [FIRST], dropped: [], lone: [] });
+    expect(match([second], store, 'ok', by)).toEqual({ kept: [SECOND], dropped: [], lone: [SECOND] });
   });
 
   it('is never the rule’s own guess: with no word on the two, it keeps one', () => {

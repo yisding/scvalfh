@@ -1,7 +1,7 @@
 /**
  * The per-kind facts every view re-derived from a league's postseason kind: where its postseason lives on
- * /playoffs, and which config citation states its qualification rule. Pure and config-only (no snapshot), so
- * the standings, home and team views share one answer; each view keeps its own headings and link words.
+ * /playoffs, and where its final is. Pure and config-only (no snapshot), so the standings, home and team views share
+ * one answer; each view keeps its own headings and link words.
  */
 
 import type { LeagueConfig } from '../../catalog/leagues/config/shape';
@@ -19,23 +19,6 @@ export function postseasonHref(league: LeagueConfig): string {
  */
 export function pairingsHref(leagueId: string): string {
   return `/playoffs#${leagueId}-pairings`;
-}
-
-/** The league's qualification rule, cited once in the standings legend (by postseason kind). */
-export function postseasonCitation(league: LeagueConfig): string {
-  const ps = league.postseason;
-  switch (ps.kind) {
-    case 'ccs-ladder':
-      return ps.citation;
-    case 'league-tournament':
-      return ps.citations.format;
-    case 'unbracketed-tournament':
-      return ps.citations.qualification;
-    case 'no-postseason':
-      return ps.citations.noPlayoffs;
-    case 'section-playoffs':
-      return ps.citations.qualification;
-  }
 }
 
 /**

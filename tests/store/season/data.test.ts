@@ -98,18 +98,8 @@ describe('data: sections and leagues', () => {
     expect(data.getSections().map((s) => s.id)).toEqual(SECTIONS.map((s) => s.id));
   });
 
-  it('summarises each region: its sections, their leagues, its team count', () => {
-    const regions = data.getRegionSummaries();
-    expect(regions.map((r) => r.region.id)).toEqual(REGIONS.map((r) => r.id));
-    for (const r of regions) {
-      const leagues = leaguesInRegion(r.region.id);
-      expect(r.teamCount, r.region.id).toBe(teamsIn(leagues.flatMap((l) => l.divisions)));
-      // Section by section in the config's order, each with its own leagues.
-      expect(r.sections.map((s) => [s.section.id, s.leagues.map((l) => l.id)]), r.region.id).toEqual(
-        SECTIONS.filter((s) => s.region === r.region.id).map((s) => [s.id, leagues.filter((l) => l.sectionId === s.id).map((l) => l.id)]),
-      );
-      expect(data.getLeagueSummaries(r.region.id).map((l) => l.id), r.region.id).toEqual(leagues.map((l) => l.id));
-    }
+  it('summarises one region’s leagues', () => {
+    for (const r of REGIONS) expect(data.getLeagueSummaries(r.id).map((l) => l.id), r.id).toEqual(leaguesInRegion(r.id).map((l) => l.id));
   });
 
   it('exposes league health', () => {
@@ -350,12 +340,9 @@ describe('data: season phase per league', () => {
     expect(data.getSitePhase('2026-10-26T19:00:00.000Z')).toBe('regular');
     expect(data.getSitePhase()).toBe('regular');
     expect(data.getSitePhase('2026-08-01T19:00:00.000Z')).toBe('preseason');
-    // NorCal is over by Christmas; the Sunset and Metro never started here, so neither SoCal nor the site
-    // is complete: every started league is, so the next thing to happen is a league's first game.
-    expect(data.getRegionPhase('norcal', '2026-12-25T19:00:00.000Z')).toBe('complete');
-    expect(data.getRegionPhase('socal', '2026-12-25T19:00:00.000Z')).toBe('preseason');
+    // NorCal is over by Christmas; the Sunset and Metro never started here, so the site is not complete: every
+    // started league is, so the next thing to happen is a league's first game.
     expect(data.getSitePhase('2026-12-25T19:00:00.000Z')).toBe('preseason');
-    expect(data.getRegionPhase('norcal', '2026-10-30T19:00:00.000Z')).toBe('regular');
   });
 });
 
@@ -370,14 +357,14 @@ describe('data: postseason', () => {
     const deAnza = projection.byDivision['de-anza'];
     expect(deAnza.length).toBe(7);
     expect(deAnza[0].status).toBe('aq');
-    expect(deAnza.map((r) => r.label)).not.toContain('No results reported');
+    expect(deAnza.map((r) => r.label)).not.toContain('No league results yet');
   });
 
   it('projects BVAL with every team unplaced, and its play-in pairing with empty seats', () => {
     const bval = data.getPlayoffProjection('bval');
     expect(bval.berths).toEqual({ auto: 4, total: 16 });
     expect(Object.keys(bval.byDivision)).toEqual(['mt-hamilton', 'santa-teresa']);
-    for (const r of bval.byDivision['mt-hamilton']) expect(r.label).toBe('No results reported');
+    for (const r of bval.byDivision['mt-hamilton']) expect(r.label).toBe('No league results yet');
     expect(bval.pairings).toHaveLength(1);
     expect(bval.pairings[0].seats).toEqual([[], []]);
     expect(data.getLeaguePairings('pcal')).toEqual([]);
@@ -471,15 +458,7 @@ describe('data: postseason', () => {
   });
 });
 
-describe('data: head-to-head and form', () => {
-  it('summarises a meeting between two teams', () => {
-    const h2h = data.getHeadToHead('los-altos', 'saint-francis');
-    expect(h2h).toBeDefined();
-    expect(h2h!.games.length).toBeGreaterThan(0);
-    expect(h2h!.aRecord.w + h2h!.aRecord.l + h2h!.aRecord.t).toBeLessThanOrEqual(h2h!.games.length);
-    expect(data.getHeadToHead('los-altos', 'los-altos')).toBeUndefined();
-  });
-
+describe('data: form', () => {
   it('returns a team form strip over counted games only', () => {
     const form = data.getTeamForm('homestead');
     expect(form).toBeDefined();
@@ -501,7 +480,6 @@ describe('data: head-to-head and form', () => {
 describe('data: the secondary-source read API', () => {
   it('returns what the snapshot carries, and is safe to call when it carries nothing', () => {
     expect(data.getDropped()).toEqual([]);
-    expect(data.getSupersededGames()).toEqual({});
     // The file's two unmatched SCVAL fixtures are on the schedule as games, so none is left as a bare fixture.
     expect(data.getOfficialFixtures()).toEqual([]);
     expect(data.getOfficialFixtures({ league: 'scval' })).toEqual([]);
@@ -584,8 +562,6 @@ describe('data: an EAL table with results', () => {
     expect(eal.getTeamForm('chico')!.leagueGames.find((g) => g.status === 'final')?.outcome).toBe('W');
     const davis = eal.getTeamForm('davis')!.leagueGames.find((g) => g.status === 'final')!;
     expect([davis.outcome, davis.margin]).toEqual(['L', 0]);
-    const h2h = eal.getHeadToHead('chico', 'davis')!;
-    expect([h2h.aRecord, h2h.bRecord]).toEqual([{ w: 1, l: 0, t: 0 }, { w: 0, l: 1, t: 0 }]);
   });
 
   it('lists the past EAL game with no score as a missing league result', () => {
@@ -746,11 +722,9 @@ describe('data: Southern California tables with results', () => {
     // Metro's first game is Oct 7 (Metro South Bay): on Oct 2 Metro is preseason and the rest are not.
     expect(socal.getSeasonPhase('metro', '2026-10-02T19:00:00.000Z')).toBe('preseason');
     expect(socal.getSitePhase('2026-10-02T19:00:00.000Z')).toBe('regular');
-    expect(socal.getRegionPhase('socal', '2026-10-02T19:00:00.000Z')).toBe('regular');
     // The San Diego Section playoffs (Nov 2-14) are its leagues' tournament phase; the Sunset is done Oct 31.
     expect(socal.getSeasonPhase('city', '2026-11-05T19:00:00.000Z')).toBe('tournament');
     expect(socal.getSeasonPhase('sunset', '2026-11-05T19:00:00.000Z')).toBe('complete');
-    expect(socal.getRegionPhase('socal', '2026-11-05T19:00:00.000Z')).toBe('tournament');
     expect(socal.getSitePhase('2026-12-25T19:00:00.000Z')).toBe('complete');
   });
 });

@@ -203,8 +203,8 @@ export interface DivisionConfig {
   /** Registry count, asserted. */
   expectedTeams: number;
   /**
-   * Official double round robin: (expectedTeams - 1) * 2. Drives "games left". null only where the league
-   * has no published schedule (the Sunset: its seven league games a team are this site's reading of the schools'
+   * The league games the schedule gives every team: (expectedTeams - 1) * 2 in a double round robin. Drives "games
+   * left". null only where the league has no published schedule (the Sunset: its seven league games a team are this site's reading of the schools'
    * own tags, rules.nonLeagueGames), so no reader may print "of N", LEFT or MAX for it; assertLeagues allows
    * null only with classification 'contest-type' or 'membership' (the Sunset's pairs play one league game, the
    * LA independents meet two or three times) and official mode 'none'.
@@ -212,10 +212,11 @@ export interface DivisionConfig {
   gamesPerTeam: number | null;
   /**
    * How many times each pair of the division meets in league play: 2, a double round robin (every high school league
-   * here; the default when left out), or 1 (the VAL's single round robin). `gamesPerTeam` is (expectedTeams - 1) times
-   * it.
+   * here but two; the default when left out), or 1 (the VAL's single round robin). `gamesPerTeam` is (expectedTeams - 1)
+   * times it. null where some pairs meet twice and the others once (boys basketball's AAA Division 1 and WBAL):
+   * `gamesPerTeam` is then the schedule's own count.
    */
-  meetings?: 1 | 2;
+  meetings?: 1 | 2 | null;
   /**
    * First and last league date. From the league's official schedule where there is one; otherwise the
    * first league game on MaxPreps' schedules (the Sunset: Sep 15; each San Diego division: its earliest
@@ -271,8 +272,6 @@ export interface DivisionConfig {
   reportedTrust: 'full' | 'records-only' | 'informational';
   /** Shown above the MaxPreps comparison for this table; null = none. */
   knownCause: string | null;
-  /** Home-page mini table (C1 reads it; never hard-coded by division id in components). */
-  home: { miniRows: number; lineAfter: number | null; lineLabel: string | null };
   /**
    * The labelled rule in the compact /standings table and on /playoffs: drawn after place `after`. null only
    * for an unbracketed-tournament league whose qualifiers >= expectedTeams (EAL: every team is in the top six).

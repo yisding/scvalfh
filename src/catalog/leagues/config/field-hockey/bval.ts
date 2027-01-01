@@ -35,7 +35,6 @@ export const BVAL: LeagueConfig = {
         revisedOn: '9/20/26',
       },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 4, lineAfter: 3, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
     {
@@ -53,7 +52,6 @@ export const BVAL: LeagueConfig = {
       },
       // MaxPreps' Santa Teresa table holds the division's six teams (read 2026-12-24).
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Play-in host' },
       ladderLine: { after: 1, label: 'Play-in host' },
     },
   ],

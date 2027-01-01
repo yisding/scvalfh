@@ -29,7 +29,7 @@ import { splitStatusLabel } from '../../words/status-label';
  *
  *  - **Every status is a written word**, plain text in its own column. `label` comes from the
  *    league's ladder in config: "Automatic qualifier", "Play-in game Oct 30", "Hosts the play-in
- *    Oct 31", "No automatic-berth route", "No results reported". A " — " tail (the coin-flip note)
+ *    Oct 31", "No automatic-berth route", "No league results yet". A " — " tail (the coin-flip note)
  *    is a second line under it.
  *  - **The ladder line is the table's labelled qualification line** (`tr.sx-cutline`, "Automatic-berth
  *    line", "Play-in host"), as on /standings: a line AND words (WCAG 1.3.1). No meter.
@@ -37,8 +37,8 @@ import { splitStatusLabel } from '../../words/status-label';
  *    gets `tiebreak.note` verbatim in the notes under the table.
  *  - **The pinned team is marked** like every other team list: `data-team-slug` on the row, the row
  *    link's sentence opening with the hidden pin note, and the star after the name.
- *  - **A team with nothing reported is never 0-0-0**: place and record are the missing-value dash
- *    and the status reads "No results reported". It is still a link to its team page.
+ *  - **A team with no league result is never 0-0-0**: place and record are the missing-value dash
+ *    and the status reads "No league results yet". It is still a link to its team page.
  *  - The record and the ordering value (points; the record alone where the league orders by it) are
  *    columns of their own once the table is 24rem wide; on a phone the table is place, team, status,
  *    and the row link's sentence still carries the record.
@@ -107,7 +107,7 @@ export function PlayoffProjection({
             : `${divisionLabel} teams (${source.source})`;
     footnotes.push(
       `${listWords(noData)} ${single ? 'is' : 'are'} ${where} ` +
-        `but ${single ? 'has' : 'have'} no reported results, so ${
+        `but ${single ? 'has' : 'have'} no league results yet, so ${
           single ? 'it is' : 'they are'
         } listed last with no record and no place.`,
     );

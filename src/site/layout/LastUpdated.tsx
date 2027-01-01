@@ -11,7 +11,7 @@ import { isStale } from './stale';
  * scores and the footer's, come after it: UpdatedTime.tsx. Formatted server-side in America/Los_Angeles.
  *
  *  - `dateline`: "Updated Wed Nov 11, 1:03 PM PT" (/about, through Dateline.tsx; /freshman, whose games are read apart).
- *  - `strip`: the alarm. Past 36 hours, while some league is still playing, SiteHeader renders a
+ *  - `strip`: the alarm. Past 36 hours, until the season is over, SiteHeader renders a
  *    bordered notice under the band that says what the reader loses ("so newer scores may be
  *    missing") with the way to the explanation and to the corrections thread. Otherwise it renders
  *    nothing. Never hide a failure behind a timestamp nobody reads.
@@ -20,8 +20,8 @@ import { isStale } from './stale';
  * staleness at view time, so the caller passes the BUILD instant: if the scheduled fetch fails but
  * the build still runs, `fetchedAt` is old against a fresh build and the strip appears.
  *
- * `seasonComplete`: once every league's season is over the scheduled update stops on purpose, so an
- * old stamp is not a failure and the strip never shows.
+ * `seasonComplete`: once the season is over (src/store/season/phase.ts isSeasonOver) the scheduled update stops on
+ * purpose, so an old stamp is not a failure and the strip never shows.
  */
 export interface LastUpdatedProps {
   /** ISO UTC instant — `snapshot.fetchedAt`. */
@@ -29,7 +29,7 @@ export interface LastUpdatedProps {
   /** ISO UTC instant to measure staleness against. Omit to never show the stale strip. */
   now?: string;
   variant: 'dateline' | 'strip';
-  /** Every league's season is over: an old stamp is the final update, not a failing one. */
+  /** The season is over: an old stamp is the final update, not a failing one. */
   seasonComplete?: boolean;
 }
 

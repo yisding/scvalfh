@@ -36,6 +36,7 @@ import { tmDivisionPageUrl, tmTournamentPageUrl } from './requests';
  *   - No pool ids: a pool is `<IDDivision>-<letter>`. No game key: a game is keyed by its division and number
  *     (division × 10,000 + 1,000 for a "B" game + its number), stable while TourneyMachine keeps its numbering.
  *   - No live state: a game with a score is final, one without is scheduled.
+ *   - More than the feed in one thing: a scorer's note that a shoot-out or a forfeit settled a game (`settledBy`).
  *   - No venue: the event's (src/domain/tournaments/live-events.ts `venue`), from the organizer's page.
  *   - A placement side reads "Pool A 1st Place" until the event staff fill it, then the team's name, with no word of
  *     the place it came from. Its source is then the committed file's for that game, or, with none, the team's own
@@ -77,7 +78,7 @@ export interface PagesOptions {
   defaultFormat: FestivalDivision['format'] | null;
   /** Division names left out whole (src/domain/tournaments/live-events.ts skipDivisions): their pages are not needed. */
   skipDivisions?: readonly RegExp[];
-  /** The committed file, whose placement sources outlive TourneyMachine's slot labels. */
+  /** The committed file, whose placement sources outlive TourneyMachine's slot labels, and whose team slugs its names. */
   previous: FestivalFile | null;
 }
 
@@ -217,12 +218,14 @@ export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): F
   const divisionRank = new Map(divisions.map((d, i) => [d.key, i]));
   const slugOf = new Map(divisions.map((d) => [d.key, d.slug]));
 
-  const takenSlugs = new Set<string>();
+  // A team renamed since the committed file keeps its address, which links and followers hold.
+  const slugBefore = new Map((opts.previous?.teams ?? []).filter((t) => rows.get(t.id)?.divisionKey === t.divisionKey).map((t) => [t.id, t.slug]));
+  const takenSlugs = new Set(slugBefore.values());
   const teams = [...rows.entries()]
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([id, r]) => ({
       id,
-      slug: uniqueSlug(`${slugOf.get(r.divisionKey)}-${slugify(withoutAgeTokens(r.name)) || slugify(r.name) || 'team'}`, takenSlugs),
+      slug: slugBefore.get(id) ?? uniqueSlug(`${slugOf.get(r.divisionKey)}-${slugify(withoutAgeTokens(r.name)) || slugify(r.name) || 'team'}`, takenSlugs),
       name: displayTeamName(r.name),
       divisionKey: r.divisionKey,
       poolId: r.poolId,
@@ -271,6 +274,7 @@ export function normalizeFestivalPages(input: PagesInput, opts: PagesOptions): F
         fieldId,
         score: g.score,
         status: (g.score ? 'final' : 'scheduled') as FestivalGame['status'],
+        ...(g.score && g.settledBy ? { settledBy: g.settledBy } : {}),
         exhibition: false,
       };
       const before = previousGame.get(`${d.slug}/${g.number}`);

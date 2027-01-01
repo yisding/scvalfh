@@ -5,7 +5,7 @@
  */
 
 export async function importSeason() {
-  const [snapshot, sourceReport, leagues, teams, games, standings, phase, headToHead, teamForm, postseason, ratings, registry] = await Promise.all([
+  const [snapshot, sourceReport, leagues, teams, games, standings, phase, teamForm, postseason, ratings, registry] = await Promise.all([
     import('../../src/store/season/snapshot'),
     import('../../src/store/season/source-report'),
     import('../../src/store/season/leagues'),
@@ -13,14 +13,13 @@ export async function importSeason() {
     import('../../src/store/season/games'),
     import('../../src/store/season/standings'),
     import('../../src/store/season/phase'),
-    import('../../src/store/season/head-to-head'),
     import('../../src/store/season/team-form'),
     import('../../src/store/season/postseason'),
     import('../../src/store/season/ratings'),
     import('../../src/catalog/teams/teams'),
   ]);
   const { getTeamById, getTeamBySlug } = registry;
-  return { ...snapshot, ...sourceReport, ...leagues, ...teams, ...games, ...standings, ...phase, ...headToHead, ...teamForm, ...postseason, ...ratings, getTeamById, getTeamBySlug };
+  return { ...snapshot, ...sourceReport, ...leagues, ...teams, ...games, ...standings, ...phase, ...teamForm, ...postseason, ...ratings, getTeamById, getTeamBySlug };
 }
 
 export type Season = Awaited<ReturnType<typeof importSeason>>;

@@ -17,7 +17,7 @@ import { TEAMS } from '../../../catalog/teams/teams';
 import { dayDiff, localDateKey } from '../../../core/dates';
 import { stableStringify } from '../../../core/stable-json';
 import type { FixtureMoves } from '../../../domain/corrections/ledger';
-import { isOfficialContestId, isSbliveContestId } from '../../../domain/games/game-id';
+import { gameIdToParam, isOfficialContestId, isSbliveContestId } from '../../../domain/games/game-id';
 import { byDateThenId } from '../../../domain/games/game-order';
 import { baseGameSlug } from '../../../domain/games/game-slug';
 import { withGameAliases, withGameSlugs } from '../../../domain/games/game-urls';
@@ -40,17 +40,16 @@ import type { RequestCounts } from '../transport';
 import type { StandingsStepResult } from './standings-step';
 
 /**
- * The size budgets of a snapshot, set for field hockey's 102 teams (DESIGN §24.6 has the measurements): at about 1,700
- * B a game, 1,140 B a team, 2,430 B a standings row and 430 B a source row they come to 2.2-2.4 MB, with near 200
- * sources (1 bootstrap + 2 × 14 MaxPreps tables + 102 schedules + the official, si.com, VNN and CCS rows), and the caps
- * leave room for the rest of a season. A larger build that passes them says so in its log and publishes. Labels print
- * from these constants (budgetLabel), never from a literal.
+ * The size budgets of a snapshot, above what a whole season of the largest build takes: volleyball's 160 teams and 2,049
+ * games ended at 5.2 MB, about 2,500 B a game with its teams, standings and sources (field hockey's 102 teams, 2.5 MB),
+ * and basketball has the most sources, 262. A file that passes them has grown by something other than its games; the run
+ * says so in its log and publishes. Labels print from these constants (budgetLabel), never from a literal.
  */
-export const SNAPSHOT_MAX_BYTES = 3_200_000;
-export const SNAPSHOT_WARN_BYTES = 2_400_000;
+export const SNAPSHOT_MAX_BYTES = 6_500_000;
+export const SNAPSHOT_WARN_BYTES = 5_500_000;
 export const SOURCES_MAX = 280;
 
-/** '3.2 MB' from 3_200_000: the human label of a byte budget (decimal megabytes, one decimal). */
+/** '6.5 MB' from 6_500_000: the human label of a byte budget (decimal megabytes, one decimal). */
 export function budgetLabel(bytes: number): string {
   return `${(bytes / 1_000_000).toFixed(1)} MB`;
 }
@@ -137,7 +136,7 @@ export function supersededGamesOf(
  * (src/domain/results/fixture-games.ts gives those their slugs without storing them), so a game that takes one over
  * inherits its slug and aliases. This run's schedule-only games are pages too: no stored game newly takes the
  * slug one of them is called by (its id without the prefix, which is also where proxy.ts sends its old
- * `official-` URL), and no alias may be one of their slugs.
+ * `official-` URL), and no alias may be one of those two addresses.
  *
  * A game is given its id, the URL before slugs, as an alias only where it may have been published at it and
  * nothing here can say otherwise: with no previous snapshot (a first run, or a file that would not load), and for
@@ -160,7 +159,7 @@ export function gameUrlsOf(
   const today = localDateKey(fetchedAt);
   const leaveFree = withFixtureGames(games, unmatched, today, fetchedAt, moves).listed.map(baseGameSlug);
   const slugged = withGameSlugs(games, { previous: before, superseded, leaveFree });
-  const reserved = withFixtureGames(slugged, unmatched, today, fetchedAt, moves).listed.map((g) => g.slug!);
+  const reserved = withFixtureGames(slugged, unmatched, today, fetchedAt, moves).listed.flatMap((g) => [g.slug!, gameIdToParam(g.contestId)]);
   // Contests the previous snapshot records as gone, each with the URLs its latest such record kept.
   const known = new Set(before.map((g) => g.contestId));
   const returned = new Map<ContestId, string[]>();

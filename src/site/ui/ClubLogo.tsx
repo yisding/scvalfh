@@ -26,17 +26,21 @@ export function ClubLogo({ logo, name, size = 32 }: ClubLogoProps) {
     const [letter] = ghostInitials(name);
     return <span className="sx-monogram" style={{ width: size, height: size, fontSize: size / 2 }} data-letter={letter} aria-hidden="true" />;
   }
+  const file = clubLogoFile(logo, size);
+  const file2x = `${clubLogoFile(logo, size * 2)} 2x`;
+  const listed = size === 32;
   return (
     // A static, pre-sized square from public/: next/image would add a loader and markup for nothing.
     // eslint-disable-next-line @next/next/no-img-element
     <img
       className="sx-monogram"
-      src={clubLogoFile(logo, size)}
-      srcSet={`${clubLogoFile(logo, size * 2)} 2x`}
+      src={file}
+      // A header's names the 1× file too, as a school's hero does (TeamMonogram.tsx).
+      srcSet={listed ? file2x : `${file}, ${file2x}`}
       width={size}
       height={size}
       alt=""
-      loading={size === 32 ? 'lazy' : undefined}
+      loading={listed ? 'lazy' : undefined}
     />
   );
 }

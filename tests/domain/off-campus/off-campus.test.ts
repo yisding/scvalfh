@@ -1,7 +1,8 @@
 /**
  * The off-campus table (src/domain/off-campus/): what `offCampusSite` makes of a game, over built games and a built
  * table; and every sport's entries, each of the shape its reader needs. Whether MaxPreps still has the note an entry
- * reads depends on what it posts next, so no test asks: `pnpm off-campus` prints the entries no game answers to.
+ * reads depends on what it posts next, so no test asks: `pnpm off-campus` prints the entries no game answers to, and the
+ * notes to read.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -10,7 +11,7 @@ import type { SportId } from '../../../src/catalog/sports/current';
 import { SEEDS_BY_SPORT } from '../../../src/catalog/teams/all-sports-seeds';
 import { BASKETBALL_OFF_CAMPUS } from '../../../src/domain/off-campus/basketball';
 import { FIELD_HOCKEY_OFF_CAMPUS } from '../../../src/domain/off-campus/field-hockey';
-import { mistakenNote, noteKey, offCampusProblems, offCampusSite } from '../../../src/domain/off-campus/off-campus';
+import { mistakenNote, noteKey, offCampusProblems, offCampusSite, unreadNotes } from '../../../src/domain/off-campus/off-campus';
 import type { OffCampusSite, OffCampusTable } from '../../../src/domain/off-campus/shape';
 import { SOCCER_OFF_CAMPUS } from '../../../src/domain/off-campus/soccer';
 import { VOLLEYBALL_OFF_CAMPUS } from '../../../src/domain/off-campus/volleyball';
@@ -55,9 +56,14 @@ describe('offCampusSite', () => {
 
   it('a note that names a place is never overruled by the season: the table’s reading of it, or no place at all', () => {
     expect(site(hosted('cupertino', 'Gunn HS'))).toEqual({ at: 'gunn', source: null });
-    for (const note of ['@ Wilcox', 'at Wilcox', 'Wilcox HS', 'Wilcox High School', 'Wilcox small gym']) {
+    for (const note of ['@ Wilcox', 'at Wilcox', 'Wilcox HS', 'Wilcox High School', 'Wilcox small gym', 'Kezar Pavilion']) {
       expect(site(hosted('cupertino', note)), note).toEqual({ at: null, source: null });
     }
+  });
+
+  it('a note read as the host’s own campus leaves the game there, whatever its season says', () => {
+    const table = { ...TABLE, notes: { cupertino: { 'cupretino high school': 'cupertino' } } };
+    expect(offCampusSite(hosted('cupertino', 'Cupretino High School'), table, SEASON)).toBeNull();
   });
 
   it('a game of its own comes before its note and its host’s season', () => {
@@ -103,6 +109,43 @@ describe('offCampusProblems', () => {
   });
 });
 
+describe('unreadNotes', () => {
+  const noted = (slug: string, name: string, text: string | null, dateKey = '2026-12-10', contestId = OTHER) => ({
+    ...hosted(slug, text, contestId),
+    home: { slug, name },
+    dateKey,
+  });
+
+  it('lists a note that names a place and not the host, once, with the days of its games', () => {
+    expect(unreadNotes([
+      noted('riordan', 'Archbishop Riordan', 'University of San Francisco', '2027-01-26'),
+      noted('mitty', 'Archbishop Mitty', 'Newark Memorial High School', '2026-12-11'),
+      noted('mitty', 'Archbishop Mitty', 'Newark  Memorial High School'),
+      noted('santa-cruz', 'Santa Cruz', 'Santa Clara High School'),
+    ], TABLE)).toEqual([
+      'mitty: "newark memorial high school" (2026-12-10, 2026-12-11)',
+      'riordan: "university of san francisco" (2027-01-26)',
+      'santa-cruz: "santa clara high school" (2026-12-10)',
+    ]);
+  });
+
+  it('leaves out a note that names the host or no place, a neutral game, and what the table has', () => {
+    expect(unreadNotes([
+      noted('mitty', 'Archbishop Mitty', 'Archbishop Mitty HS'),
+      noted('james-lick', 'James Lick', 'Lick (James) High School'),
+      noted('mitty', 'Archbishop Mitty', 'Senior Night'),
+      noted('mitty', 'Archbishop Mitty', null),
+      { ...noted('mitty', 'Archbishop Mitty', 'Newark Memorial High School'), site: 'neutral' as const },
+      noted('cupertino', 'Cupertino', 'Gunn HS'),
+      noted('fremont', 'Fremont', 'Gunn HS', '2026-12-10', ONE),
+    ], TABLE)).toEqual([]);
+  });
+
+  it('lists an unread note of a team away from its gym for the season, whose game has no place until it is read', () => {
+    expect(unreadNotes([noted('cupertino', 'Cupertino', 'Wilcox High School')], TABLE)).toEqual(['cupertino: "wilcox high school" (2026-12-10)']);
+  });
+});
+
 const TABLES: ReadonlyArray<[SportId, OffCampusTable]> = [
   ['field-hockey', FIELD_HOCKEY_OFF_CAMPUS],
   ['soccer', SOCCER_OFF_CAMPUS],
@@ -116,7 +159,7 @@ describe.each(TABLES)('the entries of %s', (sport, table) => {
   const placed = Object.entries(table.notes).flatMap(([host, notes]) => Object.entries(notes).map(([note, at]) => ({ host, note, at })));
   const cited = [...Object.values(table.seasons), ...Object.values(table.games), ...Object.values(table.mistakenNotes)];
 
-  it('name schools of the sport’s registry, and never the host’s own as the other place', () => {
+  it('name schools of the sport’s registry', () => {
     const at = (value: OffCampusSite, where: string) => {
       if (typeof value === 'string') expect(registry.has(value), `${where}: ${value}`).toBe(true);
       // The pages print "at <place>".
@@ -124,7 +167,6 @@ describe.each(TABLES)('the entries of %s', (sport, table) => {
     };
     for (const { host, note, at: value } of placed) {
       expect(registry.has(host), host).toBe(true);
-      expect(value, `${host}: ${note}`).not.toBe(host);
       at(value, `${host}: ${note}`);
     }
     for (const [host, entry] of Object.entries(table.seasons)) {

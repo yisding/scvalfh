@@ -46,7 +46,8 @@ export interface CanonicalFixture {
      */
     maxpreps?: ContestId;
     /**
-     * Other MaxPreps contests that are this same game (a second row, a stale earlier date): each is dropped, with why.
+     * Other MaxPreps contests that are this same game (a second row, a stale earlier date): each is dropped, with why,
+     * while MaxPreps lists the contest above.
      */
     maxprepsDuplicates?: Readonly<Record<ContestId, string>>;
     /**

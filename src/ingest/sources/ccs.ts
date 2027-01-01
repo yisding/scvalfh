@@ -80,8 +80,10 @@ export function cleanCcsSummary(summary: string): string {
     .trim();
 }
 
+/** The feed's events. Throws on a body that is no calendar: an error page served with a 200 would read as an empty one. */
 export function parseCcsIcal(text: string): CcsCalendarEvent[] {
   const lines = unfoldIcs(text);
+  if (!lines.some((l) => l.trim().toUpperCase() === 'BEGIN:VCALENDAR')) throw new Error('the CCS calendar address did not answer with a calendar');
   const events: CcsCalendarEvent[] = [];
   let inEvent = false;
   let current: { dateKey: string | null; summary: string; description: string; uid: string } | null = null;

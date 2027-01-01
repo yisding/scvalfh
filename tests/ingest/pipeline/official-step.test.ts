@@ -190,6 +190,36 @@ describe('stepOfficial over the corpus', () => {
     expect(res.fixtures?.filter((f) => f.division === 'mt-hamilton')).toHaveLength(30);
   });
 
+  it('a division last read live keeps those dates while its document cannot be read, and takes the bundled copy back once it is that again', async () => {
+    // The revision has Leigh @ Gilroy a day later than our copy.
+    const revised = readFileSync(path.join(REPO, 'tests', 'fixtures', 'official', 'bval-sched-A.txt'), 'utf8').replace('Thursday, September 17th', 'Friday, September 18th');
+    const changed = { 'official/revision/mt-hamilton': `${'a'.repeat(64)}\n` };
+    const stamps = (gs: readonly Game[]) => gs.filter((g) => g.official?.division === 'mt-hamilton').map((g) => [g.contestId, g.official]).sort();
+    const row = (rec: Recorded) => rec.sources.find((r) => r.kind === 'official-schedule' && r.scope?.division === 'mt-hamilton');
+    const run = async (overrides: Parameters<typeof corpusTransport>[0], fetchedAt: string, previous: Snapshot | null = null) => {
+      const rec = makeCtx({ transport: corpusTransport(overrides), previous });
+      const res = await stepOfficial({ ...rec.ctx, fetchedAt }, games);
+      return { rec, res, published: { fetchedAt, games: res.games, officialFixtures: res.unmatched, sources: rec.sources } as unknown as Snapshot };
+    };
+    const live = await run({ ...changed, 'official/text/mt-hamilton': revised }, '2026-10-01T15:00:00.000Z');
+    expect(live.res.games.some((g) => g.official?.fixtureId === 'mt-hamilton:2026-09-18:leigh@gilroy')).toBe(true);
+
+    const unchecked = await run({ 'official/revision/mt-hamilton': 503 }, '2026-10-02T03:00:00.000Z', live.published);
+    const unread = await run(changed, '2026-10-02T15:00:00.000Z', unchecked.published);
+    for (const r of [unchecked, unread]) {
+      expect(stamps(r.res.games)).toEqual(stamps(live.res.games));
+      expect([...r.res.carriedDivisions]).toEqual(['mt-hamilton']);
+      expect(r.res.readDivisions?.has('mt-hamilton')).toBe(false);
+      expect(row(r.rec)).toMatchObject({ status: 'stale', label: expect.stringContaining('live document'), carriedFrom: '2026-10-01T15:00:00.000Z' });
+      expect(r.res.games.filter((g) => g.official?.division === 'santa-teresa')).toHaveLength(30);
+    }
+
+    const back = await run({}, '2026-10-03T03:00:00.000Z', unread.published);
+    expect(back.res.carriedDivisions.size).toBe(0);
+    expect(row(back.rec)).toMatchObject({ status: 'ok', label: expect.stringContaining('bundled copy') });
+    expect(stamps(back.res.games)).toEqual(stamps((await stepOfficial(makeCtx().ctx, games)).games));
+  });
+
   it('a revised PCAL document names no division (single-division league)', async () => {
     const rec = makeCtx({ transport: corpusTransport({ 'official/revision/pcal': 'b'.repeat(64) }) });
     await stepOfficial(rec.ctx, games);

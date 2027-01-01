@@ -69,8 +69,8 @@ empty state says what was and was not found (§8).
 
 The players are minors, so the pages are narrower than the data:
 
-- **Only rows on the tracked varsity rosters are named**, joined on team slug + MaxPreps athleteId
-  and shown under the roster's own spelling; JV rows are out. A club's own roster names many more
+- **Only rows on the tracked varsity and JV rosters are named**, joined on the person's registry id
+  and shown under the roster's own spelling, a JV player marked JV. A club's own roster names many more
   players: the club page links it and names none of them. (One exception since 2026-12-13, the owner's
   decision, in the volleyball build alone: a club team's season page lists the team's whole NCVA league
   roster by name, §43. The rule holds on every other page of every build.)
@@ -306,9 +306,9 @@ what "Committed", "Signed" and the "as of" date mean, and that recall is partial
   name order.
 - **A college row** (`#college-<slug>`, now `#<region>-college-<slug>`, §21.8): the display name, the official name, the place
   ("Stanford, CA"), then one line per program a player here committed to (the sport, its division
-  and its conference when it has one: "Field hockey · NCAA Division I · ACC"), how many players here
-  committed there and from which schools, and each program's page on the college's own athletics
-  site ("Stanford field hockey", "St. Lawrence soccer", off-site links). Colleges run in
+  and its conference when it has one: "Field hockey · NCAA Division I · Atlantic Coast
+  Conference"), how many players here committed there and from which schools, and each program's page on the
+  college's own athletics site ("Stanford field hockey", "St. Lawrence soccer", off-site links). Colleges run in
   alphabetical order by display name.
 - **Nothing found** is a real state: the lede says no public page we found shows a commitment, one
   empty state stands where the classes would be, and the colleges section is left out.
@@ -370,9 +370,8 @@ internal, so it has the `sx-action` box and no arrow, and its accessible name le
 ("Pat Example’s college commitment: Stanford", "Pat Example’s college soccer commitment: St.
 Lawrence"), the visible label and the parenthesized sport hidden from assistive technology, exactly
 as the club line (§17.4). It comes before the club line because
-it is the newer and more specific fact about the player. A footnote appears on any roster with a
-commitment line: the lines link to the player's entry on the college commitments page, which cites
-a source for each; "Signed" appears only where a source says so; recall is partial.
+it is the newer and more specific fact about the player. "Signed" appears only where a source says so. The
+roster prints no footnote about the lines: how commitments are matched is on `/about#commits-matched`.
 
 ### 21.6 Not built, and deviations
 

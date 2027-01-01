@@ -4,7 +4,7 @@ import type { LeaderBoard } from './types';
 
 /**
  * One region's Players or Teams section on /leaders (DESIGN §16, §33): its h2 and its boards in a
- * grid (`.sx-boards`: one column on a phone, two from 768px, three from 1024px), every board
+ * grid (`.sx-boards`: one column on a phone, two from 768px, three from 1280px), every board
  * visible at once.
  *
  * The section is a block that carries `data-region-scope`; the grid is the element inside it.

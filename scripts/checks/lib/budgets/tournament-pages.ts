@@ -37,7 +37,7 @@ type Event = keyof typeof EVENT_PAGES;
  * The NITQ season (DESIGN §49.8, §74.4): its hub grows with every team qualified and every 1st v 1st result; a site's
  * lines hold the largest page of the kind across every posted site.
  */
-const NITQ = { season: 0.4, hub: 0.4, schedule: 0.4, clubs: 0.3, division: 0.4, team: 0.2 } as const;
+const NITQ = { season: 0.4, hub: 0.4, schedule: 0.4, clubs: 0.3, division: 0.4, team: 0.3 } as const;
 
 /**
  * The archive's (DESIGN §44, §58, §74.2): the events are over, so a page grows only when an edition is added. A division

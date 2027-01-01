@@ -181,14 +181,6 @@ describe('an EAL team page (/teams/davis)', () => {
     }
   });
 
-  it('keeps the end-of-season sentence and the no-bracket sentence in the league copy', async () => {
-    const copy = eal.v.leagueCopy('eal');
-    expect(copy.seasonEndSentence).toBe('The EAL league season ends Wed Oct 28; the Super Regional follows, Oct 30–31.');
-    expect(copy.bracketSentence).toBe(
-      'No pairings are published; we list each Super Regional game as MaxPreps posts it.',
-    );
-  });
-
   it('counts the 1 v 1 win in the table: Chico 4-1-0 and Davis 3-2-0, as MaxPreps has them', () => {
     const chico = eal.v.buildTeamPageView('chico')!;
     const davis = eal.v.buildTeamPageView('davis')!;
@@ -198,24 +190,6 @@ describe('an EAL team page (/teams/davis)', () => {
     // The form strips go through the same outcome rule: Chico's last result is the win.
     expect(chico.formEntries.at(-1)?.outcome, 'src/site/features/teams/team-view.ts chico form').toBe('W');
     expect(davis.formEntries.at(-1)?.outcome, 'src/site/features/teams/team-view.ts davis form').toBe('L');
-  });
-
-  it('words an earlier 1 v 1 meeting as won 1–1 on 1 v 1s, never "in SO"', () => {
-    const chico = eal.d.getTeamBySlug('chico')!;
-    const davis = eal.d.getTeamBySlug('davis')!;
-    const decided = gameOn(eal, 'chico', 'davis', '2026-09-28');
-    const later = eal.d.getGames({ teamId: 'chico' }).find(
-      (g) => g.dateKey > decided.dateKey && [g.home.slug, g.away.slug].includes('davis'),
-    );
-    expect(later, 'the corpus has the return meeting').toBeDefined();
-    const earlier = eal.v.earlierMeeting(chico, davis, later!.dateLocal);
-    expect(earlier?.contestId, 'src/site/features/teams/next-card.ts earlierMeeting').toBe(decided.contestId);
-    expect(earlier?.text, 'src/site/features/teams/next-card.ts earlierMeeting').toBe(
-      `Earlier: won 1–1 on 1 v 1s ${decided.home.slug === 'chico' ? 'at home' : 'away'}, Sep 28`,
-    );
-    const theirs = eal.v.earlierMeeting(davis, chico, later!.dateLocal);
-    expect(theirs?.text, 'src/site/features/teams/next-card.ts earlierMeeting (Davis)').toMatch(/^Earlier: lost 1–1 on 1 v 1s /);
-    expect(`${earlier?.text} ${theirs?.text}`).not.toMatch(/ in SO\b/);
   });
 
   it('headlines the 1 v 1 game with its SO tag, from either side', () => {
@@ -277,18 +251,6 @@ describe('the 9/2 Pleasant Valley at Chico game page (MaxPreps: 1-0 in three ove
     expect(model.scoreNote, 'src/site/features/game/game-view.ts scoreNote').toContain('double overtime and shootouts');
     const text = textOf(await eal.renderGame(game.contestId));
     expect(text, 'app/game/[id]/page.tsx: no three-overtime claim').not.toMatch(/3 overtime|\b3 OT\b/);
-  });
-
-  it('words the earlier-meeting line as a 1 v 1 loss', async () => {
-    const game = gameOn(eal, 'chico', 'pleasant-valley', '2026-09-02');
-    const html = await eal.renderTeam('chico');
-    expect(html, 'app/teams/[slug]/page.tsx: the game is linked').toContain(`href="/game/${game.slug}"`);
-    const earlier = eal.v.earlierMeeting(
-      eal.d.getTeamBySlug('chico')!,
-      eal.d.getTeamBySlug('pleasant-valley')!,
-      '2026-10-06',
-    );
-    expect(earlier?.text, 'src/site/features/teams/next-card.ts earlierMeeting').toBe('Earlier: lost 0–0 on 1 v 1s at home, Sep 2');
   });
 });
 

@@ -1,26 +1,12 @@
 /**
  * The pages behind the values a roster shows that its list of record does not carry: one link a page, so each † can be
- * checked, and the footnote's words for the kinds of page they are.
+ * checked.
  */
 
 import { reporterPost } from '../../../domain/clubs/reporter-posts';
 import type { MergedTeamRoster } from '../../../store/players/rosters';
 import type { MergedPlayer, RowSourceKind } from '../../../domain/players/roster-row';
 import { elsewhereSource, hostLabel, seasonPage } from './roster-pages';
-
-/** How the † footnote names each kind of source a shown value came from. */
-const FOOTNOTE_WORDS: Partial<Record<RowSourceKind, [one: string, many: string]>> = {
-  'maxpreps-roster': ['MaxPreps’ roster', 'MaxPreps’ roster'],
-  'school-site': ['the school’s athletics site', 'the school’s athletics site'],
-  'school-pdf': ['the school’s roster PDF', 'the school’s roster PDF'],
-  news: ['a news story', 'news stories'],
-  'maxpreps-jv': ['MaxPreps’ JV roster', 'MaxPreps’ JV rosters'],
-  'maxpreps-freshman': ['MaxPreps’ freshman roster', 'MaxPreps’ freshman rosters'],
-  'maxpreps-career': ['a MaxPreps career page', 'MaxPreps career pages'],
-  'maxpreps-team': ['MaxPreps’ team page', 'MaxPreps’ team page'],
-  hudl: ['the team’s Hudl page', 'the team’s Hudl page'],
-  placement: ['the page that places a player on the team', 'the pages that place each player on the team'],
-};
 
 export interface RosterSourceLink {
   label: string;
@@ -164,27 +150,4 @@ export function sourceLinks(team: MergedTeamRoster, players: MergedPlayer[]): Ro
     });
   }
   return links;
-}
-
-/**
- * The kinds of page the list's †-marked values came from, in first-use order, as the footnote
- * names them ("the school's athletics site", "a news story", "MaxPreps' 2025-26 roster"): the
- * footnote names only sources this team's list actually uses.
- */
-export function elsewhereSources(players: MergedPlayer[]): string[] {
-  const urls = new Map<string, Set<string>>();
-  for (const p of players) {
-    for (const tag of Object.values(p.provenance)) {
-      const source = elsewhereSource(tag);
-      if (!source) continue;
-      const page =
-        source.source !== null && (source.kind.startsWith('maxpreps-') || source.kind === 'placement') ? seasonPage(source.source) : null;
-      const key = page ? `MaxPreps’ ${page.label}` : source.kind;
-      urls.set(key, (urls.get(key) ?? new Set()).add(source.source ?? ''));
-    }
-  }
-  return [...urls].map(([key, set]) => {
-    const words = FOOTNOTE_WORDS[key as RowSourceKind];
-    return words ? words[set.size === 1 ? 0 : 1] : key;
-  });
 }

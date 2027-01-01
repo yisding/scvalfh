@@ -168,4 +168,4 @@ Notes in `data/` and in the research logs name files by the paths they had befor
 | files at the root of `scripts/` | `scripts/refresh/`, `scripts/checks/`, `scripts/season/`, `scripts/by-hand/` |
 | `scripts/lib` | `scripts/checks/lib/`, `scripts/bundler/`; what a page of a source is read with moved to `src/ingest/` |
 | files at the root of `tests/` | the folder of what they test: `tests/ingest/`, `tests/domain/`, `tests/data/`, `tests/architecture/`, … |
-| `tests/ui` | `tests/site/` |
+| `tests/ui` (gone) | `tests/site/` |

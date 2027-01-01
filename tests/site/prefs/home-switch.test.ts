@@ -148,7 +148,7 @@ async function renderScoreView(): Promise<Rendered> {
     html: renderToStaticMarkup(element),
     privacy: textOf(renderToStaticMarkup(createElement(PrivacySection))),
     notFoundScores: linkHref(renderToStaticMarkup(createElement(NotFound)), 'Scores'),
-    errorScores: linkHref(renderToStaticMarkup(createElement(ErrorPage, { error: new Error('x'), retry: () => {} })), 'Scores'),
+    errorScores: linkHref(renderToStaticMarkup(createElement(ErrorPage, { error: new Error('x'), reset: () => {} })), 'Scores'),
   };
 }
 

@@ -58,9 +58,9 @@ export function scoreSentence(
       }${view.decider === 'FORFEIT' ? ' by forfeit' : ''}.`;
     }
     case 'unreported':
-      return `${g.away.name} at ${g.home.name}: score not reported.`;
+      return `${g.away.name} ${matchupJoiner(g)} ${g.home.name}: score not reported.`;
     case 'postponed':
-      return `${g.away.name} at ${g.home.name}: postponed.`;
+      return `${g.away.name} ${matchupJoiner(g)} ${g.home.name}: postponed.`;
     case 'scheduled':
       return `${g.away.name} ${matchupJoiner(g)} ${g.home.name}: ${
         view.time ? `${view.time} PT` : 'time to be announced'

@@ -49,8 +49,11 @@ export async function readMaxprepsFeeds(run: LevelRun, body: (team: Team) => Pro
         const split = splitTbaRows(parseSchedule(await body(team), team, label));
         const live = split.rows.filter((r) => r.calculatedFields.contestState !== 1);
         for (const r of split.rows) if (r.calculatedFields.contestState === 1) deleted.add(r.contest.contestId);
-        // The varsity rule: an empty answer for a school we hold games for is a blip, not a wipe.
-        if (live.length === 0 && had > 0) throw new Error(`${label} feed returned no games but the previous file has ${had}`);
+        // The varsity rule: an answer with no rows for a school we hold games for is a blip, not a wipe. Rows MaxPreps
+        // marks deleted are an answer.
+        if (split.rows.length === 0 && split.dropped.length === 0 && had > 0) {
+          throw new Error(`${label} feed returned no rows but the previous file has ${had} games`);
+        }
         rows.push(...split.rows);
         states.set(team.slug, readState(live.length, fetchedAt));
       } catch (err) {

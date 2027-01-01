@@ -14,7 +14,7 @@ import type {
   SourceKind,
   SourceStatus,
 } from '../../model/run-report';
-import type { ContestId, LeagueId } from '../../model/ids';
+import type { LeagueId } from '../../model/ids';
 import { snapshot } from './snapshot';
 
 /** The league a team slug, division or league id in a source row's scope belongs to. */
@@ -92,9 +92,4 @@ export function getOfficialStandingsPdfUrl(): string | null | undefined {
 /** Contests that left a date this season (Snapshot.contentRemovals), for the sitemap's `lastmod`. */
 export function getContentRemovals(): readonly ContentRemoval[] {
   return snapshot.contentRemovals ?? [];
-}
-
-/** Retired game ids a MaxPreps contest has since superseded → that contest (D2 rule 10); each is an alias of that contest's game (src/domain/games/game-urls.ts). */
-export function getSupersededGames(): Readonly<Record<ContestId, ContestId>> {
-  return snapshot.supersededGames;
 }

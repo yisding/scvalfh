@@ -87,6 +87,6 @@ export type SeasonPhase =
   | 'regular'
   | 'crossover'     // SCVAL only
   | 'play-in'       // BVAL only (Oct 31)
-  | 'tournament'    // MCAL (Oct 23-30), EAL (Oct 29-31), San Diego Section playoffs (Nov 2-14)
-  | 'playoffs'      // CCS bracket window (CCS leagues only)
+  | 'tournament'    // MCAL (Oct 23-30), EAL (Oct 29-31), San Diego Section playoffs (Nov 2-14), VAL playoffs (Feb 1-4)
+  | 'playoffs'      // the CCS's bracket window, and the AAA's City playoffs
   | 'complete';

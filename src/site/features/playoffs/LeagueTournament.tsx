@@ -66,7 +66,7 @@ function PlaceCell({ row }: { row: SeedRowView }) {
 
 function rowSentence(row: SeedRowView, leagueShort: string): string {
   const { team, standing } = row;
-  if (!standing.hasReportedResults) return `${team.name}: no results reported, not ranked in ${leagueShort}`;
+  if (!standing.hasReportedResults) return `${team.name}: no league results yet, not ranked in ${leagueShort}`;
   const place = placeWords(standing.computed.place, row.shared);
   return `${team.name}, ${place} in ${leagueShort}, ${plural(standing.computed.pts, 'point')}, ${row.gpText.replace('GP', 'league games counted')}`;
 }

@@ -21,7 +21,7 @@ import IndexRoute from '../../../app/tournaments/page';
 import SeriesRoute, { generateStaticParams as seriesParams } from '../../../app/tournaments/[series]/page';
 import { FIXED_PAGES } from '../../../scripts/checks/lib/prerender/fixed-pages';
 import { playsForTitle, sharesFirst, type ArchiveEdition } from '../../../src/domain/tournaments/archive-editions';
-import { nitqSeasonEdition, seriesPath } from '../../../src/domain/tournaments/editions';
+import { editionOfFestivalKey, nitqSeasonEdition, seriesPath } from '../../../src/domain/tournaments/editions';
 import type { PastDivision, PastEdition, PastPoolRow } from '../../../src/domain/tournaments/past-results-schema';
 import { eventRow } from '../../../src/site/features/club-calendar/calendar-view';
 import { divisionHref, editionHref, nextLink } from '../../../src/site/features/tournaments/archive/archive-links';
@@ -36,7 +36,8 @@ import { archiveEditionOfId, archiveEditions } from '../../../src/store/tourname
 import { archivedTeamClubPage } from '../../../src/store/tournaments/club-pages';
 import { getFestival, hasFestival } from '../../../src/store/tournaments/live-event-files';
 import { getPastEditions, getPastMissing } from '../../../src/store/tournaments/past-results';
-import { builtEditions, builtSeries, seriesName } from '../../../src/store/tournaments/tournaments';
+import { builtEditions, builtSeries, lastArchiveEdition, seriesName } from '../../../src/store/tournaments/tournaments';
+import { lastResultsWords } from '../../../src/site/features/tournaments/event/pages/HubPage';
 import { UPCOMING_EVENTS } from '../../../src/domain/tournaments/upcoming-events';
 import { clubLinks, clubOfPath, isClubPath, renderClubPage } from '../../support/club-paths';
 import { textOf } from '../../support/html-text';
@@ -656,6 +657,13 @@ describe('surfacing', () => {
     // A ranking-only edition: Brighton's 2025-26 qualifier, which no next.href names.
     const brighton = render(await festivalRoutes('nitq/brighton').Hub());
     expect(brighton).toContain('href="/tournaments/nitq-brighton/2026"');
+    expect(textOf(brighton)).toContain('Last year’s results, every division’s');
+  });
+
+  it('a site that had no qualifier last season does not call its last one last year’s', () => {
+    const words = (key: 'nitq/meadowbrook' | 'nitq/state-college') => lastResultsWords(editionOfFestivalKey(key), lastArchiveEdition(editionOfFestivalKey(key))!);
+    expect(words('nitq/meadowbrook')).toBe('Last year’s results');
+    expect(words('nitq/state-college')).toBe('The last results here');
   });
 
   it('the More sheet has no row of its own for the archive, and the sitemap and the prerender gate list the pages', async () => {

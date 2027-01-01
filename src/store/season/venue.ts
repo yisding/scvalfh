@@ -7,7 +7,7 @@
  * carry one on 2026-11-03), but the registry knows where every school is (src/catalog/schools/table). In order:
  *
  * 1. `game`: the game's own address, when a source gave one.
- * 2. `final-site`: a league tournament's final at its fixed site (the MCAL final at Tamalpais), the site
+ * 2. `final-site`: a league tournament's final at its fixed site (the MCAL final at Redwood), the site
  *    school's address: the league says where the final is, whoever MaxPreps lists as home.
  * 3. `venue-school`: a named venue that is a registry school ("Archbishop Mitty High School", from a
  *    school's calendar), that school's address. A named venue that is not a registry school has no

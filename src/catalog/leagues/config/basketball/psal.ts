@@ -58,7 +58,6 @@ export const PSAL_BASKETBALL_LEAGUE: LeagueConfig = {
       // Read 2026-11-25: MaxPreps lists Design Tech in its North table.
       maxprepsTeamCount: 5, maxprepsMissing: ['design-tech'], maxprepsExtraRows: {}, reportedTrust: 'records-only',
       knownCause: `MaxPreps lists Design Tech in its North table, so its Bay table has five teams and leaves Design Tech’s games out of the others’ league records. ${COMPUTED}`,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Division title line' },
       ladderLine: { after: 1, label: 'Division title line' },
     },
     {
@@ -69,7 +68,6 @@ export const PSAL_BASKETBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2027-01-05', last: '2027-02-11' },
       official: { mode: 'none', scheduleUrl: PSAL_BASKETBALL_SCHEDULE, note: note('Coast', 'from January 5 to February 11, 2027') },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Division title line' },
       ladderLine: { after: 1, label: 'Division title line' },
     },
     {
@@ -89,7 +87,6 @@ export const PSAL_BASKETBALL_LEAGUE: LeagueConfig = {
       },
       reportedTrust: 'records-only',
       knownCause: `MaxPreps’ North table lists Design Tech, East Palo Alto Academy and Mid-Peninsula, which play in other divisions, and leaves out KIPP Esperanza and Summit Prep, so its league records here can differ from ours. ${COMPUTED}`,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Division title line' },
       ladderLine: { after: 1, label: 'Division title line' },
     },
     {
@@ -107,7 +104,6 @@ export const PSAL_BASKETBALL_LEAGUE: LeagueConfig = {
       },
       reportedTrust: 'records-only',
       knownCause: `MaxPreps’ South table lists KIPP Esperanza, which plays in the North, and leaves out East Palo Alto Academy and Mid-Peninsula, so its league records here can differ from ours. ${COMPUTED}`,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Division title line' },
       ladderLine: { after: 1, label: 'Division title line' },
     },
   ],

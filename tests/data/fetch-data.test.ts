@@ -90,7 +90,7 @@ describe('fetch-data --fixtures <the SCVAL corpus>', () => {
       expect(h.lastFreshAt, h.leagueId).toBeNull();
     }
     // Frozen with no previous data: no league games of theirs (only the SCVAL feeds' games against
-    // them), every row "no results reported".
+    // them), and no row with a league result.
     for (const l of LEAGUES.filter((x) => x.id !== 'scval')) {
       expect(snapshot.counts.byLeague[l.id].leagueGames, l.id).toBe(0);
     }

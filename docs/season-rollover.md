@@ -59,7 +59,8 @@ from the build's object, and `src/catalog/sports/all-seasons.ts` computes what i
    current event by the plain `pnpm fetch-ncva` once its results are public (until then it writes nothing). Nothing
    imports them. Their names follow from the season (`ncvaEventFileNames` in
    `src/domain/club-season/ncva-event-files.ts`), and step 3's test fails on a file of another name.
-7. **The season's dates and league facts**: each section's `seasonWindow` and key dates and each league's config
+7. **The season's dates and league facts**: each section's `seasonWindow` (the refreshes' days: it ends some days after
+   the last game the site draws, the state finals included) and key dates and each league's config
    (`src/catalog/leagues/config/**`; MaxPreps' league ids change every season), and the months of the refresh workflow's
    crons, which `tests/operations/workflows/season-refreshes.test.ts` holds to the config's window. The fixture ledgers (`src/domain/corrections/`) hold one
    season's games and are checked against the window as they load, so empty them with the window.

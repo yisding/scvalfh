@@ -61,7 +61,6 @@ export const BVAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
         revisedOn: '9/7/26',
       },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 4, lineAfter: 3, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
     {
@@ -77,7 +76,6 @@ export const BVAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
         revisedOn: '5/26/26',
       },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
     {
@@ -93,7 +91,6 @@ export const BVAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
         revisedOn: '9/21/26',
       },
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
     {
@@ -109,7 +106,6 @@ export const BVAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
         revisedOn: '5/26/26',
       },
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Play-in line' },
       ladderLine: { after: 1, label: 'Play-in line' },
     },
   ],

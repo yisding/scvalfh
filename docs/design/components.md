@@ -2,6 +2,10 @@
 
 ## 7. Component inventory
 
+> **Amended 2026-12-31.** This is the inventory as it was designed. The count of four client modules no longer holds
+> (`git grep -l "^'use client'" -- app src` lists today's), and `MyTeamCard`, `GoalDiffBar`, `MarginStrip`,
+> `BerthMeter`, `StatTile` and `GameCard`, described below, are gone.
+
 Everything is a **Server Component** unless marked **`'use client'`**. There are **four**
 client modules in the whole app, counted honestly: `ThemeToggle`, `PinControl`, `MyTeamCard`
 (which *imports* `PinControl` — one module, not two) and `ScheduleFilters`.

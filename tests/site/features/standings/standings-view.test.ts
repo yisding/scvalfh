@@ -64,15 +64,18 @@ function ids(html: string): string[] {
   return [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 }
 
-describe('ladder legends, per league (from config)', () => {
-  it('lists each rung of a division’s ladder once, with its badge and its label, and heads the table by its division', () => {
-    for (const id of data.getLeagueIds()) {
-      for (const v of sd.buildStandingsPageView(id).views) {
-        const badges = v.statusGroups.map((g) => g.badge);
-        expect(new Set(badges).size, `src/site/features/standings/division/status-band.ts ${v.division} badges`).toBe(badges.length);
-        for (const g of v.statusGroups) expect(g.label, `src/site/features/standings/division/status-band.ts ${v.division} ${g.badge}`).toBeTruthy();
-      }
-    }
+/** What the notes say of a division's teams when none of them has a result and one more row does. */
+async function notesWithoutResults(division: string): Promise<React.ReactNode[]> {
+  const { collectStandingsNotes } = await import('../../../../src/site/features/standings/standings-table/notes');
+  const rows = data.getStandings(division).map((standing) => ({
+    team: data.getTeamById(standing.teamId)!,
+    standing: { ...standing, hasReportedResults: false },
+  }));
+  return collectStandingsNotes({ rows: [...rows, { ...rows[0], standing: { ...rows[0].standing, hasReportedResults: true } }] });
+}
+
+describe('a division’s table', () => {
+  it('is headed by its division, and links the league’s own postseason', () => {
     const deAnza = sd.buildStandingsPageView('scval').views.find((v) => v.division === 'de-anza')!;
     expect(deAnza.caption, 'src/site/features/standings/division/division-view.ts caption').toMatch(
       /^De Anza Division league standings, league games only, through /,
@@ -112,23 +115,19 @@ describe('single-division leagues have no division label', () => {
     expect(rows.length, 'src/store/season/standings.ts getStandings(eal)').toBe(6);
     expect(rows.every((s) => !s.hasReportedResults), 'the EAL has no data in this corpus').toBe(true);
     const eal = textOf(await renderLeague('eal'));
-    for (const team of data.getTeams('eal')) {
-      expect(eal, 'src/site/features/standings/standings-table/notes.tsx collectStandingsNotes').toContain(
-        `${team.name} is in the EAL table as MaxPreps lists it but has no results in the source table — no record is invented for them.`,
-      );
-    }
+    expect(eal, 'no note per team while the whole table is empty').not.toContain('has no result that counts in this table');
+    expect(eal).toContain('No league result has been published yet, so no team has a record or a place.');
     expect(eal, 'app/standings/[league]/page.tsx eal').not.toMatch(/\bofficial EAL|\bofficial\s+\S+\s+alignment/i);
     expect(textOf(renderOverview()), 'app/standings/page.tsx').not.toMatch(/\bofficial EAL/i);
 
+    const [team] = data.getTeams('eal');
+    expect(await notesWithoutResults('eal'), 'src/site/features/standings/standings-table/notes.tsx collectStandingsNotes').toContain(
+      `${team.name} is in the EAL table as MaxPreps lists it, but has no result that counts in this table, so it has no record here.`,
+    );
     // A league with a schedule document keeps its wording.
-    const { collectStandingsNotes } = await import('../../../../src/site/features/standings/standings-table/notes');
-    const [first] = data.getStandings('pcal');
-    const team = data.getTeamById(first.teamId)!;
-    const notes = collectStandingsNotes({
-      rows: [{ team, standing: { ...first, hasReportedResults: false } }],
-    });
-    expect(notes, 'src/site/features/standings/standings-table/notes.tsx collectStandingsNotes (pcal)').toContain(
-      `${team.name} is in the official PCAL alignment but has no results in the source table — no record is invented for them.`,
+    const [pcal] = data.getTeams('pcal');
+    expect(await notesWithoutResults('pcal'), 'src/site/features/standings/standings-table/notes.tsx collectStandingsNotes (pcal)').toContain(
+      `${pcal.name} is in the official PCAL alignment, but has no result that counts in this table, so it has no record here.`,
     );
   });
 
@@ -218,7 +217,6 @@ describe('GP, LEFT and MAX', () => {
 
   it('marks si.com-backfilled records with † and the footnote (PCAL corpus: three backfills)', async () => {
     const pcal = sd.buildStandingsPageView('pcal').views[0];
-    expect(pcal.backfilledGames, 'src/site/features/standings/standings-page-view.ts backfilledGames').toBe(3);
     expect(pcal.backfillFootnote).toBe(view.backfillFootnoteText(3));
     expect(view.backfillFootnoteText(3)).toMatch(/^† Includes 3 results from High School on SI \(si\.com\) /);
     expect(view.backfillFootnoteText(1)).toMatch(/^† Includes 1 result from High School on SI \(si\.com\) /);
@@ -239,11 +237,6 @@ describe('GP, LEFT and MAX', () => {
     expect(pcal.comparison.agreement).toBeNull();
     expect(pcal.comparison.knownCause).toMatch(/^MaxPreps is missing some of PCAL’s official league games/);
     expect(pcal.comparison.flag).toBe(false);
-  });
-
-  it('writes the rules footnote with the league’s own points citation', () => {
-    expect(view.rulesFootnote('scval'), 'src/site/features/standings/page-footnotes.ts rules').toMatch(/^PTS: SCVAL Field Hockey By-Laws /);
-    expect(view.rulesFootnote('pcal')).toMatch(/^PTS: PCAL Sports Rules — Field Hockey \(Jan 2022\) §1\.7/);
   });
 });
 
@@ -365,7 +358,6 @@ describe('status chips, rank rule and level reason (UI pass, from config)', () =
     expect(scvalHtml, 'src/site/features/standings/standings-table cut line').toMatch(/<tr class="sx-cutline"[^>]*><td colSpan="\d+"><span>Automatic-berth line<\/span>/);
     // One table per division (no phone/desktop twin), each a section headed by its h2.
     expect(scvalHtml.match(/<table/g)).toHaveLength(2);
-    expect(scvalHtml).not.toContain('data-twin');
     expect(scvalHtml).toMatch(/<section id="de-anza" aria-labelledby="de-anza-heading" data-first="" class="sx-section">/);
     expect(scvalHtml).toMatch(/<section id="el-camino" aria-labelledby="el-camino-heading" class="sx-section">/);
     // One tie notation site-wide: `T7` / `T-7th`, never `7=`.
@@ -413,7 +405,7 @@ describe('the preseason notice (standings-page-view.ts buildNotice, DESIGN §8)'
     // This corpus predates the EAL's league games, so its tables have no counted final yet.
     expect(sd.buildStandingsPageView('eal').notice, `${SPV}: eal`).toEqual({
       heading: 'EAL league play starts Mon Aug 24.',
-      body: 'These tables count league games only, so every record reads 0-0-0 until the first league result is published. The 4 non-league games played so far are on the schedule.',
+      body: 'These tables count league games only, so no team has a record until the first league result is published. The 4 non-league games played so far are on the schedule.',
     });
     expect(sd.buildStandingsPageView('metro').notice?.heading, `${SPV}: metro`).toBe('Metro league play starts Mon Sep 28.');
   });
@@ -421,7 +413,7 @@ describe('the preseason notice (standings-page-view.ts buildNotice, DESIGN §8)'
   it('dates league play from config and counts the non-league games played so far', () => {
     expect(sd.buildNotice('scval', []), SPV).toEqual({
       heading: 'SCVAL league play starts Wed Sep 9.',
-      body: 'These tables count league games only, so every record reads 0-0-0 until the first league result is published. The 47 non-league games played so far are on the schedule.',
+      body: 'These tables count league games only, so no team has a record until the first league result is published. The 47 non-league games played so far are on the schedule.',
     });
   });
 });
@@ -450,7 +442,6 @@ describe('Southern California tables (division/division-view.ts, DESIGN §24.5)'
       const page = sd.buildStandingsPageView(id);
       for (const v of page.views) {
         expect(v.rankRule, `${SV} rankRuleText ${id}`).toContain(`no ${league.shortName} rule orders the table`);
-        expect(v.legendNotes.join(' '), `${SV} orderLegendText ${id}`).toContain('publishes no standings and no points rule');
       }
     }
     const uneven = view.unevenGpFootnote('city', { min: 2, max: 6, scheduled: 10 })!;
@@ -459,14 +450,11 @@ describe('Southern California tables (division/division-view.ts, DESIGN §24.5)'
     expect(uneven).not.toMatch(/rules require/);
   });
 
-  it('the Sunset: no fixed schedule (no LEFT, MAX or "of N") and no postseason band', async () => {
+  it('the Sunset: no fixed schedule (no LEFT, MAX or "of N") and no postseason of its own', async () => {
     const sunset = sd.buildStandingsPageView('sunset').views[0];
-    expect(sunset.fixedSchedule, `${SV} fixedSchedule`).toBe(false);
-    expect(sunset.statusGroups, `${SV} no band groups`).toEqual([]);
     expect(sunset.noPostseason?.sourceLabel).toBe('CIF-SS Blue Book 2026-27');
     expect(sunset.noPostseason?.note).toMatch(/^The Sunset’s postseason is the Tournament of Champions, Oct 22–29, which it shares with the LA independents\./);
     expect(sunset.playoffsHref).toBe('/playoffs#sunset');
-    expect(sunset.statusIntro).toBeNull();
     const uneven = view.unevenGpFootnote('sunset', { min: 2, max: 7, scheduled: null });
     expect(uneven, `${SV} unevenGpFootnote sunset`).toBe(
       'Teams have played between 2 and 7 games against other Sunset teams, and there is no fixed league schedule, so points favour teams that have played more. The order is this site’s 3-1-0 points; no Sunset rule orders the table.',
@@ -482,14 +470,10 @@ describe('Southern California tables (division/division-view.ts, DESIGN §24.5)'
     expect(textOf(html)).not.toMatch(/\d+\/null/);
   });
 
-  it('a San Diego league: the band reads the Section line and the champion rung; Valley has no MaxPreps table', async () => {
+  it('a San Diego league links its Section’s card; Valley has no MaxPreps table', async () => {
     const page = sd.buildStandingsPageView('north-county');
     for (const v of page.views) {
-      expect(v.statusIntro, `${SV} statusIntro ${v.division}`).toMatch(/^San Diego Section playoffs, Nov 2–14/);
-      expect(v.statusHeading).toBe('San Diego Section playoffs: the league route, as things stand');
       expect(v.playoffsHref).toBe('/playoffs#north-county');
-      expect(v.fixedSchedule).toBe(true);
-      expect(v.ladderLineLabel).toBe('Champion line');
     }
     const valley = page.views.find((v) => v.division === 'valley')!;
     expect(valley.sourceUrl, `${SV} Valley has no MaxPreps table`).toBeNull();
@@ -498,6 +482,10 @@ describe('Southern California tables (division/division-view.ts, DESIGN §24.5)'
     // Every game between two members is a league game here ('membership'), and the Notes say so.
     expect(valley.scheduledPer).toBe(
       'League games are every game between two division members on MaxPreps’ schedules (North County publishes no schedule)',
+    );
+    // The Sunset's leaves out the earlier meeting of each pair that met twice.
+    expect(sd.buildStandingsPageView('sunset').views[0].scheduledPer).toBe(
+      'League games are every game between two division members on MaxPreps’ schedules, except an earlier meeting the schools list as non-league (Sunset publishes no schedule)',
     );
     const text = textOf(await renderLeague('north-county'));
     expect(text).toContain('MaxPreps publishes no table for this division, so there is nothing to compare these records with.');
@@ -514,23 +502,20 @@ describe('Southern California tables (division/division-view.ts, DESIGN §24.5)'
   });
 
   it('says a team is in a table "as MaxPreps lists it" only when MaxPreps’ table for that division lists it', async () => {
-    // This corpus has no SoCal games, so every Sunset and Metro team is a no-results row.
-    const metro = textOf(await renderLeague('metro'));
-    const sunset = textOf(await renderLeague('sunset'));
+    const southBay = await notesWithoutResults('metro-south-bay');
     for (const name of ['Hilltop', 'Southwest', 'El Capitan', 'Granite Hills']) {
-      expect(metro, `${name}`).not.toContain(`${name} is in the Metro South Bay table as MaxPreps lists it`);
-      expect(metro).toContain(
-        `${name} is a Metro South Bay team (the CIF-SDS 2026-27 League Alignment) but has no results in the source table — no record is invented for them.`,
+      expect(southBay).toContain(
+        `${name} is a Metro South Bay team (the CIF-SDS 2026-27 League Alignment), but has no result that counts in this table, so it has no record here.`,
       );
     }
     // MaxPreps' "Metro- South Bay" table is the Metro Mesa one, so Metro Mesa is named by the alignment too.
-    expect(metro).not.toMatch(/as MaxPreps lists it/);
-    expect(sunset).not.toContain('Newport Harbor is in the Sunset table as MaxPreps lists it');
+    expect([...southBay, ...(await notesWithoutResults('metro-mesa'))].join(' ')).not.toMatch(/as MaxPreps lists it/);
+    const sunset = await notesWithoutResults('sunset');
     expect(sunset).toContain(
-      'Newport Harbor is a Sunset team (MaxPreps’ 2024-25 and 2025-26 Sunset tables) but has no results in the source table — no record is invented for them.',
+      'Newport Harbor is a Sunset team (MaxPreps’ 2024-25 and 2025-26 Sunset tables), but has no result that counts in this table, so it has no record here.',
     );
     // Great Oak is one of the five rows of MaxPreps' 2026-27 Sunset table, so that wording is true for it.
-    expect(sunset).toContain('Great Oak is in the Sunset table as MaxPreps lists it but has no results in the source table');
+    expect(sunset.join(' ')).toContain('Great Oak is in the Sunset table as MaxPreps lists it, but');
   });
 
   it('a San Diego caption says "league standings", never "Division" (the Section’s playoff tiers)', async () => {

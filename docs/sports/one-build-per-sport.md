@@ -181,7 +181,7 @@ that plays several sports is still one seed per sport (2).
    - Edit all 102 seeds and the seed fixtures (`tests/fixtures/seeds/*.json`) in the same PR.
 3. **Per-sport folders.**
    - Move `src/catalog/leagues/config/` (minus the generic section fields), `src/catalog/teams/registry/` and the postseason
-     instances under `src/catalog/sports/field-hockey/`.
+     instances into a folder of the sport under `src/catalog/sports/`.
    - Split `SectionConfig` into a generic section and a per-sport overlay.
    - Rename `holdsFieldHockeyChampionship`. Done as `holdsChampionship`, without a `schemaVersion` bump: a file
      under the old name is renamed on load (`renameChampionshipFlag`,

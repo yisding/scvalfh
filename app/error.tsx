@@ -4,8 +4,8 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 
 /**
- * The route-level error boundary. Next 16 passes `retry`, not `reset`
- * (node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/error.md).
+ * The route-level error boundary. `reset` and not Next 16's `retry`, which vinext, the deployed build, does not pass
+ * (node_modules/vinext/dist/shims/error-boundary.js); Next passes both.
  *
  * The page is static and cron-fed, so the realistic cause is a bad snapshot, but the reader does
  * not need that mechanism: a title that says what happened and the way on ("Try again", "Scores").
@@ -16,10 +16,10 @@ import Link from 'next/link';
  */
 export default function Error({
   error,
-  retry,
+  reset,
 }: {
   error: Error & { digest?: string };
-  retry: () => void;
+  reset: () => void;
 }) {
   useEffect(() => {
     // No analytics and no third-party reporting on this site (see /about#a11y).
@@ -38,7 +38,7 @@ export default function Error({
           </p>
         ) : null}
         <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={() => retry()} className="sx-btn sx-btn-primary">
+          <button type="button" onClick={() => reset()} className="sx-btn sx-btn-primary">
             Try again
           </button>
           {/* A client module with no props cannot read the home switch (src/catalog/sports/home.ts); /schedule is

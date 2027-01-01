@@ -91,15 +91,15 @@ describe('scripts/vercel-ignore-build.sh', () => {
     for (const other of ['soccer', 'basketball', 'volleyball', 'val-soccer']) expect(decide(other, valData, festivalData), other).toBe(SKIP);
   });
 
-  it('builds every project on a change to a file filed by person or to the broken links, which every build reads', () => {
-    for (const file of ['data/commitments.json', 'data/player-accounts.json', 'data/broken-links.json']) {
+  it('builds every project on a change to the commitments or the broken links, which every build reads', () => {
+    for (const file of ['data/commitments.json', 'data/broken-links.json']) {
       const base = git('rev-parse', 'HEAD');
       const head = commit([file]);
       for (const sport of ['field-hockey', 'soccer', 'basketball', 'volleyball', 'val-soccer']) expect(decide(sport, base, head), `${sport} ${file}`).toBe(BUILD);
     }
-    // The registry, which no build reads, is still another sport's data to every project.
+    // The registry and the accounts filed by player, which no build reads, are another sport's data to every project.
     const base = git('rev-parse', 'HEAD');
-    const registry = commit(['data/players.json']);
+    const registry = commit(['data/players.json', 'data/player-accounts.json']);
     for (const sport of ['field-hockey', 'soccer']) expect(decide(sport, base, registry), sport).toBe(SKIP);
   });
 

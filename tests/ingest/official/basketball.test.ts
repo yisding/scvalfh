@@ -128,9 +128,9 @@ describe('SCVAL boys basketball', () => {
     ]);
     const { rules, postseason, divisions } = m.leagues.getLeague('wbal');
     expect([rules.orderBy, rules.classification, rules.leagueOvertime]).toEqual(['win-pct', 'membership', 'until-decided']);
-    // Ten games a team, not a double round robin: no fixed count.
-    expect(divisions.map((d) => [d.expectedTeams, d.gamesPerTeam, d.leaguePlay])).toEqual([
-      [8, null, { first: '2027-01-12', last: '2027-02-16' }],
+    // Ten games a team, not a double round robin.
+    expect(divisions.map((d) => [d.expectedTeams, d.gamesPerTeam, d.meetings, d.leaguePlay])).toEqual([
+      [8, 10, null, { first: '2027-01-12', last: '2027-02-16' }],
     ]);
     expect(postseason.kind === 'ccs-ladder' && postseason.autoBerths).toBe(2);
   });
@@ -283,6 +283,8 @@ describe('SCVAL boys basketball', () => {
     });
     expect(ccsFirstDay(requireCcs().keyDates)).toBe('2027-02-19');
     expect(ccsLastDay(requireCcs().keyDates)).toBe('2027-02-27');
+    // /playoffs draws the state finals too (Mar 12-13), so the refreshes go on past them.
+    expect(m.leagues.getSection('ccs').seasonWindow.end > '2027-03-13').toBe(true);
     expect(ccsRoundDays(requireCcs().keyDates, 'finals', (d) => d)).toBe('2027-02-26 to 2027-02-27');
     expect(requireCcs().highSeedHostsThrough).toBe('semifinals');
     expect(requireCcs().tournament).toBeNull();

@@ -105,22 +105,12 @@ describe('Next for a team seated in a play-in MaxPreps has not listed', () => {
       seats: 'Mt. Hamilton #4 at Santa Teresa #1',
       href: '/playoffs#bval-pairings',
     });
-    expect(v.nextCard.dateLabel).toBe('Sat Oct 31');
     // The Santa Teresa champion.
     expect(v.nextCard.opponentName).toBe(BVAL_HOST);
   });
 
-  it('the empty state names the seeding meeting and the team’s own played crossover', () => {
-    const v = teamView.buildTeamPageView('mitty')!;
-    expect(v.nextCard).toEqual({
-      kind: 'none',
-      heading: 'No more games on Archbishop Mitty’s published schedule.',
-      body:
-        'The SCVAL league season ended Wed Oct 28 and Archbishop Mitty played the SCVAL crossover Thu Oct 29. ' +
-        'CCS seeds the field on Mon Nov 2; we list each CCS game as MaxPreps posts it.',
-    });
-    const text = JSON.stringify(v.nextCard);
-    expect(text).not.toMatch(/as soon as CCS publishes the bracket/);
+  it('a team that has played its crossover has no game ahead', () => {
+    expect(teamView.buildTeamPageView('mitty')!.nextCard).toEqual({ kind: 'none' });
   });
 });
 

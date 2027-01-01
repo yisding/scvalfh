@@ -42,17 +42,16 @@ export const SOCCER_SECTIONS = [
     officialUrl: CCS_SOCCER_INDEX,
     rulesSource: { name: 'CCS Soccer Committee report, March 11, 2026', url: CCS_SOCCER_REPORT, format: 'PDF' },
     shootout: null,
-    // First contest allowed Nov 23 (the SCVAL schedules); the evaluation meeting (Wed Mar 10) closes the season.
-    // CIF NorCal (Mar 2-6) is not covered.
-    seasonWindow: { start: '2026-11-01', end: '2027-03-10' },
+    // First contest allowed Nov 23 (the SCVAL schedules). CIF NorCal (Mar 2-6) and the state finals a week later are
+    // inside the window: /playoffs draws them. The end is OUR choice, with days to spare for a late score.
+    seasonWindow: { start: '2026-11-01', end: '2027-03-17' },
     noChampionshipNote: null,
     outsideTournament: null,
   },
   {
     // The San Francisco Section (the AAA/CIF San Francisco City Section): its one league is the AAA. It holds its own
     // championship, the AAA's playoffs (src/catalog/leagues/config/sfs-sources.ts), and sends its teams on to CIF
-    // NorCal, not to the CCS. Its season ends with the girls final, Sat Feb 27 at the University of San Francisco; CIF
-    // NorCal is not covered.
+    // NorCal, not to the CCS. Its season ends with the girls final, Sat Feb 27 at the University of San Francisco.
     id: 'sfs', name: 'San Francisco Section', shortName: 'SFS', briefLabel: 'San Francisco Section', region: 'norcal',
     maxprepsSectionId: SFS_MAXPREPS_SECTION_ID,
     holdsChampionship: true,

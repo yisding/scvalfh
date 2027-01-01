@@ -67,6 +67,7 @@ import {
   writeIfChanged,
 } from '../../src/ingest/team-files/team-file';
 import { localDateKey, monthDay } from '../../src/core/dates';
+import { FRESHMAN_CORRECTIONS, JV_CORRECTIONS, applyJvCorrections } from '../../src/domain/levels/jv-corrections';
 import { mergeJv } from '../../src/domain/levels/jv-merge';
 import { JvFileSchema, countJv, jvContentKey } from '../../src/domain/levels/level-file-schema';
 import type { JvFile, JvTeam } from '../../src/domain/levels/level-file-schema';
@@ -165,7 +166,7 @@ interface Report {
   today: string;
 }
 
-/** Prints how each school and each league fared; the leagues' summaries decide the exit code. */
+/** Prints how each school and each league fared, and each copy whose other row is gone; the leagues' summaries decide the exit code. */
 function report({ level, file, carried, leagues, dropped, today }: Report): LeagueRunSummary[] {
   const { teams, games, sblive, fetchedAt, counts: c } = file;
   const merged = mergeJv({ games, sblive, today, fetchedAt, scoring: SPORT.scoring });
@@ -180,6 +181,9 @@ function report({ level, file, carried, leagues, dropped, today }: Report): Leag
         (t.maxpreps.error ? ` · MaxPreps: ${t.maxpreps.error}` : '') +
         (t.sblive.error ? ` · si.com: ${t.sblive.error}` : ''),
     );
+  }
+  for (const id of applyJvCorrections(games, level === 'freshman' ? FRESHMAN_CORRECTIONS : JV_CORRECTIONS).loneCopies) {
+    console.log(`WARN jv-corrections: ${id} is listed, though its entry calls it a second row of another game: MaxPreps no longer lists that one`);
   }
   // A team counts as failed when either source failed.
   const statusOf = (t: JvTeam) =>

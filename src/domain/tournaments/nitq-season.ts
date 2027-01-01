@@ -5,9 +5,9 @@
  *
  * The hosts are USA Field Hockey's "2026-27 NITQ Host Locations" table on the season page (`NITQ_SEASON.infoUrl`,
  * read 2026-12-20), verbatim in dates, towns and age groups. A site's TourneyMachine tournament is not listed here:
- * scripts/refresh/fetch-nitq.ts finds it in TourneyMachine's search (customer "USA Field Hockey", the site's town and
- * first day) once USA Field Hockey posts it, and the committed data file (data/field-hockey/nitq.json) keeps it from
- * then on. So a site needs no code change to appear: its pages follow its schedule.
+ * scripts/refresh/fetch-nitq.ts finds it in TourneyMachine's search (customer "USA Field Hockey", one of the site's
+ * towns and its first day) once USA Field Hockey posts it, and the committed data file (data/field-hockey/nitq.json)
+ * keeps it from then on. So a site needs no code change to appear: its pages follow its schedule.
  *
  * Pure and import-free, like src/domain/tournaments/live-events.ts.
  */
@@ -24,6 +24,8 @@ export interface NitqSite {
   city: string;
   /** Two-letter state. */
   state: string;
+  /** The towns TourneyMachine may give it: the table's, and the one the complex is in when the table names the complex. */
+  towns: readonly string[];
   /** 'Collegeville, Pa.': the site's AP style. */
   place: string;
   /** The first and last game days, Eastern (YYYY-MM-DD). */
@@ -90,7 +92,8 @@ export const NITQ_SEASON: NitqSeason = {
     }),
     site('ithaca', 'Ithaca', 'NY', '2026-12-19', '2026-12-20', BOTH),
     site('downingtown', 'Downingtown', 'PA', '2026-12-27', '2026-12-27', BOTH),
-    site('meadowbrook', 'Meadowbrook', 'MD', '2027-01-02', '2027-01-03', BOTH),
+    // TourneyMachine lists what is played at the Meadowbrook Athletic Complex under Ellicott City.
+    { ...site('meadowbrook', 'Meadowbrook', 'MD', '2027-01-02', '2027-01-03', BOTH), towns: ['Meadowbrook, MD', 'Ellicott City, MD'] },
     site('fitchburg', 'Fitchburg', 'MA', '2027-01-02', '2027-01-03', BOTH),
     site('state-college', 'State College', 'PA', '2027-01-02', '2027-01-03', BOTH),
     site('hampton', 'Hampton', 'NH', '2027-01-09', '2027-01-10', BOTH),
@@ -113,7 +116,7 @@ function site(
   ages: readonly NitqAge[],
   venue: NitqSite['venue'] = null,
 ): NitqSite {
-  return { slug, city, state, place: `${city}, ${AP_STATE[state] ?? state}`, startDate, endDate, ages, venue };
+  return { slug, city, state, towns: [`${city}, ${state}`], place: `${city}, ${AP_STATE[state] ?? state}`, startDate, endDate, ages, venue };
 }
 
 /** A site's qualifier as every page names it: 'NIT Qualifier, Brighton'. */

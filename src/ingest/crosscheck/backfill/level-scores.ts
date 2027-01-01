@@ -6,36 +6,16 @@
  */
 
 import type { SectionConfig } from '../../../catalog/leagues/config/shape';
-import { getSection, LEAGUES } from '../../../catalog/leagues/leagues';
+import { LEAGUES } from '../../../catalog/leagues/leagues';
 import { shootoutPhrases } from '../../../catalog/leagues/shootout-phrases';
-import { getTeamBySlug } from '../../../catalog/teams/teams';
 import { postseasonTag } from '../../../domain/games/classify';
 import { isLevelWithWinner, mustHaveWinner } from '../../../domain/postseason/tied-final';
 import { excessOver } from '../../../domain/results/other-scores';
+import { shootoutRuleSectionOf } from '../../../domain/results/section-rule';
 import type { Game } from '../../../model/game';
 import type { Score } from './types';
 
 type Sides = Pick<Game, 'home' | 'away' | 'contestTypes'>;
-
-/**
- * The section `g`'s two sides are both teams of when it ends a level varsity game with a shootout
- * (SectionConfig.shootout), else null. Keyed on the section
- * as src/ingest/sources/maxpreps/games.ts keys decider 'SO', so a San Diego game between two conferences is covered
- * too, and with the same tournament exception: a row MaxPreps marks contestType 2 on either side, in a section whose rule
- * does not reach tournaments (`shootout.coversTournaments` false: the SDFHOA procedures cover the regular
- * season and the playoffs, not invitational tournaments), is governed by no shootout rule, so normalize
- * records its level final as a tie and rules 3 and 4 here may use a level si.com score for it.
- */
-function shootoutSectionOf(g: Sides): SectionConfig | null {
-  const h = g.home.slug ? getTeamBySlug(g.home.slug) : undefined;
-  const a = g.away.slug ? getTeamBySlug(g.away.slug) : undefined;
-  if (!h || !a || h.section !== a.section) return null;
-  const section = getSection(h.section);
-  if (!section.shootout) return null;
-  const isTournamentRow = g.contestTypes.home === 2 || g.contestTypes.away === 2;
-  if (isTournamentRow && !section.shootout.coversTournaments) return null;
-  return section;
-}
 
 /**
  * Who the note names: the section's one covered league when it has just one ('a varsity EAL game',
@@ -49,7 +29,7 @@ function shootoutGroupName(section: SectionConfig): string {
 
 /** A level si.com score in a shootout section says nothing about who won, so no rule writes it. */
 export function isUnusableLevelScore(g: Sides, s: Score): boolean {
-  return s.home === s.away && shootoutSectionOf(g) !== null;
+  return s.home === s.away && shootoutRuleSectionOf(g) !== null;
 }
 
 /**
@@ -59,7 +39,7 @@ export function isUnusableLevelScore(g: Sides, s: Score): boolean {
  * procedures) the note says 'outside a tournament', so it never claims a tournament game cannot end level.
  */
 export function levelScoreNote(g: Sides, s: Score): string | null {
-  const section = s.home === s.away ? shootoutSectionOf(g) : null;
+  const section = s.home === s.away ? shootoutRuleSectionOf(g) : null;
   if (!section?.shootout) return null;
   const { decidedOn, pronoun } = shootoutPhrases(section.shootout.words);
   const scope = section.shootout.coversTournaments ? '' : ' outside a tournament';

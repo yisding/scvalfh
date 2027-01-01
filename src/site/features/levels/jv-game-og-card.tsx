@@ -4,7 +4,7 @@ import { drawImage } from '../../metadata/draw-image';
 import { jvCountsAs } from './jv-counts-as';
 import { buildJvGameView, jvGameStaticParams } from './jv-game-view';
 import { OG, OG_SIZE } from '../../metadata/og-theme';
-import { SITE_NAME } from '../../metadata/site';
+import { MAIN_SOURCE, SITE_NAME } from '../../metadata/site';
 import { isOfficialJvContestId } from '../../../domain/levels/jv-official';
 
 /**
@@ -17,7 +17,7 @@ function ogSourceWords(game: { provenance: { scores: string }; contestId: string
   if (game.provenance.scores === 'sblive') return 'Score via si.com';
   if (game.provenance.scores === 'school-site') return 'Score via the school’s athletics site';
   if (isOfficialJvContestId(game.contestId)) return 'listed from the league schedule';
-  return 'data from MaxPreps';
+  return `data from ${MAIN_SOURCE}`;
 }
 
 export function generateStaticParams(): Array<{ id: string }> {

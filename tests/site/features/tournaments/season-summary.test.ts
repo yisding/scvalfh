@@ -23,7 +23,7 @@ function sitesOn(day: string, unposted: string): NitqSiteData[] {
     .map((site) => ({
       site,
       key: `nitq/${site.slug}`,
-      file: { games: games(site).map((status) => ({ status })) } as unknown as FestivalFile,
+      file: { tournament: site, games: games(site).map((status) => ({ status })) } as unknown as FestivalFile,
     }));
 }
 
@@ -42,5 +42,13 @@ describe('the season’s line with a site whose schedule is never posted', () =>
 
   it('names none after the season’s last day', () => {
     expect(status(sitesOn('2027-01-20', 'york'), '2027-01-20')).toBe('13 of 14 sites played');
+    expect(seasonSummary(EDITION, sitesOn('2027-01-20', 'york'), '2027-01-20').phase).toBe('played');
+  });
+
+  it('counts a site played once its last day is past, a game of it never scored', () => {
+    const sites = sitesOn('2027-01-05', 'meadowbrook');
+    const fitchburg = sites.find((s) => s.site.slug === 'fitchburg')!;
+    fitchburg.file.games[0]!.status = 'scheduled';
+    expect(status(sites, '2027-01-05')).toMatch(/^6 of 14 sites played/);
   });
 });

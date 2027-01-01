@@ -1,7 +1,7 @@
 /**
  * The documents and the comments name real things. A link in README.md or docs/ opens a file and a heading that are
- * there; the four pages a newcomer reads name only paths and commands that exist; a comment names only files that
- * exist; a symbol cited with its file, in a comment or a document, is in that file; a `DESIGN §n` or `DATA-SOURCES §n`
+ * there, and every path README.md and docs/ name exists, docs/research/ apart; the four pages a newcomer reads name only
+ * commands that exist; a comment names only files that exist; a symbol cited with its file, in a comment or a document, is in that file; a `DESIGN §n` or `DATA-SOURCES §n`
  * in a comment is one section; and a heading of the old README that a record in data/ cites has a row in docs/README.md
  * saying where it went.
  *
@@ -32,7 +32,9 @@ import { REPO } from '../support/helpers';
 import { mustExist } from '../support/import-graph';
 
 const DOCS = ['README.md', ...filesUnder('docs', ['.md'])];
-/** What a newcomer reads first. Every path and command in them has to work today. */
+/** Every document but the research notes, which record what was read on a day. */
+const CURRENT = DOCS.filter((f) => !f.startsWith('docs/research/'));
+/** What a newcomer reads first. Every command in them has to work today. */
 const FRONT = mustExist(['README.md', 'docs/ARCHITECTURE.md', 'docs/development.md', 'docs/deployment.md']);
 const SCRIPTS = Object.keys((JSON.parse(readRepo('package.json')) as { scripts: Record<string, string> }).scripts);
 
@@ -70,16 +72,19 @@ describe('links', () => {
   });
 });
 
-describe('the pages a newcomer reads', () => {
-  it.each(FRONT)('%s names only paths and commands that exist', (file) => {
-    const md = readRepo(file);
-    expect(missingPaths(file, md)).toEqual([]);
-    expect(scriptsNamed(md).filter((s) => !SCRIPTS.includes(s))).toEqual([]);
+describe('the paths and commands a page names', () => {
+  it('every path in README.md and docs/ exists, docs/research/ apart', () => {
+    expect(CURRENT.flatMap((f) => missingPaths(f, readRepo(f)))).toEqual([]);
+  });
+
+  it.each(FRONT)('%s names only commands that exist', (file) => {
+    expect(scriptsNamed(readRepo(file)).filter((s) => !SCRIPTS.includes(s))).toEqual([]);
   });
 
   it('fails on a path or a command that does not exist', () => {
     expect(missingPaths('x', '`src/domain/standings/engine.ts`, `data/<sport>/snapshot.json`, `tests/{domain,site}`')).toEqual([]);
     expect(missingPaths('x', '`src/domain/standings/motor.ts` (gone), and `src/domain/`.')).toEqual([]);
+    expect(missingPaths('x', "`data/no-such.json`'s (gone; now `data/players.json`), and app/teams/page")).toEqual([]);
     expect(missingPaths('x', 'a\n`src/domain/standings/motor.ts`')).toEqual(['x:2 src/domain/standings/motor.ts']);
     expect(missingPaths('x', 'see `data/<sport>/no-such.json`')).toHaveLength(1);
     expect(missingPaths('x', '`tests/{domain,nowhere}`')).toHaveLength(1);
@@ -109,7 +114,7 @@ describe('the files and symbols a comment names', () => {
     expect(missingInComments('scripts/x.sh', 'a=1\n# see scripts/no-such.sh\necho "scripts/no-such.sh"\n')).toEqual(['scripts/x.sh:2 scripts/no-such.sh']);
   });
 
-  const PAGES = [...DOCS.filter((f) => !f.startsWith('docs/research/')), ...COMMENTED.flatMap(commented)];
+  const PAGES = [...CURRENT, ...COMMENTED.flatMap(commented)];
 
   it('every symbol cited with its file is in that file', () => {
     expect(PAGES.flatMap((f) => symbolCitations(f, readRepo(f))).length).toBeGreaterThan(850);

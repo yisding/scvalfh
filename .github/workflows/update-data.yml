@@ -37,4 +37,5 @@ jobs:
       sport: field-hockey
       force: ${{ inputs.force || false }}
       leagues: ${{ inputs.leagues }}
-      results_flags: ${{ inputs.skip_sblive && '--no-sblive' || '' }} ${{ inputs.accept_regression && format('--accept-regression {0}', inputs.accept_regression) || '' }}
+      accept_regression: ${{ inputs.accept_regression }}
+      skip_sblive: ${{ inputs.skip_sblive || false }}

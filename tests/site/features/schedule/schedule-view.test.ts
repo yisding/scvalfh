@@ -93,6 +93,20 @@ describe('league scoping (/schedule/<league>)', () => {
     expect(textOf(mcal)).not.toMatch(/\ba (MCAL|SCVAL|BVAL|PCAL|EAL)\b/);
   });
 
+  it('describes the season in counts that add up, the games with no score among them', async () => {
+    const { leagueScheduleMetadata } = await import('../../../../src/site/features/schedule/pages/LeagueSchedulePage');
+    const { todayScoresMetadata } = await import('../../../../src/site/features/schedule/today-scores-metadata');
+    const descriptions = [todayScoresMetadata(), ...data.getLeagueIds().map((id) => leagueScheduleMetadata(id))].map((m) => String(m.description));
+    let unreported = 0;
+    for (const text of descriptions) {
+      const [, total, rest] = text.match(/^(?:All )?(\d+) .*?: (.*?)(?:\. |$)/)!;
+      const parts = [...rest.matchAll(/(\d+) (final score|with no score reported|still to come)/g)];
+      expect(parts.reduce((n, part) => n + Number(part[1]), 0), text).toBe(Number(total));
+      unreported += parts.filter((part) => part[2].startsWith('with')).length;
+    }
+    expect(unreported, 'the corpus has games with no score').toBeGreaterThan(0);
+  });
+
   it('lands the Scores tab on a date group the league’s list lays out (src/store/season/games getScoresLandingDate)', async () => {
     // The all-2026-10-02 corpus predates the four Southern California leagues, which it carries as
     // "not fetched in this run" with no games, so a league with no game date in it has no landing
@@ -190,6 +204,10 @@ describe('/schedule: the Scores page for today (src/site/features/schedule/Score
     // Only the games of that day are listed (a game's row carries its contest id once per scope copy).
     const listed = new Set([...html.matchAll(/data-game="([^"]+)"/g)].map((m) => m[1]));
     expect(listed).toEqual(new Set(data.getGames({ date: today }).map((g) => g.contestId)));
+    // The days before and after, each with its games: one of them may have no score yet, so none is called a result.
+    const links = [...html.matchAll(/<ul[^>]*class="sx-linkrow"[\s\S]*?<\/ul>/g)].map((m) => textOf(m[0]));
+    expect(links.join(' ')).toMatch(/: \d+ games?/);
+    expect(links.join(' ')).not.toMatch(/: \d+ results?/);
   });
 
   it('keeps each region’s block apart and named, so the two copies never read the same with JS off', async () => {

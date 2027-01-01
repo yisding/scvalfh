@@ -10,9 +10,12 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { BOX_SCORE_FIXES } from '../../../src/domain/corrections/box-scores';
+import { LEDGER_VIEW } from '../../../src/domain/corrections/ledger';
 import { TEAMS } from '../../../src/catalog/teams/teams';
 import type { BoxScore, PlayerStatsFile, TeamPlayerStats } from '../../../src/domain/players/player-stats-schema';
 import { countPlayerStats } from '../../../src/domain/players/player-stats-schema';
+import type { Snapshot } from '../../../src/model/snapshot';
+import { final2026SnapshotRaw, writeTempSnapshot } from '../../support/helpers';
 import { boxScore, statLine, teamStats } from '../../support/player-stats-builder';
 
 let dir: string;
@@ -38,6 +41,26 @@ async function storeOver(team: TeamPlayerStats) {
   vi.stubEnv('SCVAL_PLAYER_STATS', at);
   return import('../../../src/store/players/player-stats');
 }
+
+describe('a box score on a second row the ledger names', () => {
+  const [second, kept] = Object.entries(LEDGER_VIEW.duplicates).find(([, id]) => LEDGER_VIEW.byContest.get(id)?.home === 'bonita')!;
+  const slug = 'san-pasqual';
+  const lines: BoxScore['players'] = [{ name: 'Player One', jersey: '1', field: { goals: 1, points: 2 }, goalkeeping: null }];
+  const team = teamStats({
+    slug, teamId: TEAMS.find((t) => t.slug === slug)!.id,
+    tracked: { field: ['goals', 'points'], goalkeeping: [] },
+    totals: { field: { goals: 1, points: 2 }, goalkeeping: {} },
+    players: [statLine('Player One', '1', { goals: 1, points: 2 })],
+    games: [boxScore(second, lines)],
+  });
+
+  it('stays on that row once MaxPreps no longer lists the game it repeats', async () => {
+    const season = final2026SnapshotRaw() as Snapshot;
+    const games = season.games.filter((g) => g.contestId !== second).map((g) => (g.contestId === kept ? { ...g, contestId: second, aliases: [second] } : g));
+    vi.stubEnv('SCVAL_SNAPSHOT', writeTempSnapshot({ ...season, games }, 'stats-alone'));
+    expect((await storeOver(team)).getTeamPlayerStats(slug)!.games!.map((g) => g.contestId)).toEqual([second]);
+  });
+});
 
 describe('a box score entered under the wrong game', () => {
   const fix = BOX_SCORE_FIXES.find((f) => 'copyOf' in f)! as (typeof BOX_SCORE_FIXES)[number] & { copyOf: string };

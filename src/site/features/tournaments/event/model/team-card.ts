@@ -76,11 +76,12 @@ export function teamCard(m: EventModel, teamId: string): TeamCardModel {
     record: gameRecord(m, teamId),
     place,
     last: games.filter((g) => g.status === 'final').at(-1) ?? null,
-    next: games.find((g) => g.status !== 'final') ?? null,
+    next: m.over ? null : (games.find((g) => g.status !== 'final') ?? null),
     note: club.teamNotes[teamId] ?? null,
     placementAhead:
+      !m.over &&
       !games.some((g) => g.kind === 'placement') &&
       (m.placementOfDivision.get(team.divisionKey) ?? []).some((g) => g.sides.some((s) => s.source?.poolId === team.poolId && open(s.source.place))),
-    fedAhead: feeding?.number ?? null,
+    fedAhead: m.over ? null : (feeding?.number ?? null),
   };
 }

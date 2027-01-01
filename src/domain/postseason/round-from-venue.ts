@@ -9,13 +9,16 @@
  * field is a NOTE field, not a venue field ("Senior Night", "SCVAL Crossover Game", "Too be rescheduled"),
  * so anything that does not name a round reads as null and the caller falls back to the date.
  *
- * Order matters: "Semi Final" and "Quarter Final" are tested before the bare final, so a semifinal is never
- * read as the final; a third-place or consolation game is tested before the final too ("Consolation Final").
+ * Order matters: the first round is tested before all others, since the corrections' own notes reach this field too
+ * ("Super Regional first round. Chico won and went on to the semifinal"); "Semi Final" and "Quarter Final" are tested
+ * before the bare final, so a semifinal is never read as the final; a third-place or consolation game is tested before
+ * the final too ("Consolation Final").
  */
 
-export type LocationRound = 'quarterfinal' | 'semifinal' | 'final' | 'third-place';
+export type LocationRound = 'first-round' | 'quarterfinal' | 'semifinal' | 'final' | 'third-place';
 
 const ROUND_PATTERNS: ReadonlyArray<readonly [LocationRound, RegExp]> = [
+  ['first-round', /first round/i],
   ['semifinal', /semi ?-?final/i],
   ['quarterfinal', /quarter ?-?final/i],
   ['third-place', /third|consolation/i],
@@ -37,6 +40,7 @@ export function roundFromLocation(text: string | null | undefined): LocationRoun
  * game page's kicker and the "This week" strip's label say it the same way.
  */
 const LOCATION_ROUND_WORD: Readonly<Record<LocationRound, string>> = {
+  'first-round': 'first-round game',
   quarterfinal: 'quarterfinal',
   semifinal: 'semifinal',
   final: 'final',
@@ -45,6 +49,7 @@ const LOCATION_ROUND_WORD: Readonly<Record<LocationRound, string>> = {
 
 /** The same round as a day heading ('Semifinals', 'Final', 'Third-place game'), as the EAL card labels a day. */
 export const LOCATION_ROUND_HEADING: Readonly<Record<LocationRound, string>> = {
+  'first-round': 'First round',
   quarterfinal: 'Quarterfinals',
   semifinal: 'Semifinals',
   final: 'Final',

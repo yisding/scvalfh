@@ -186,7 +186,7 @@ context shows a different window. **[R-7]**
   render the words `no results` in `--sx-text-3`,** not an empty row of boxes.
 - One `aria-label` sentence for the whole strip: *"Last 5 league games: loss, loss, loss,
   loss, loss."* — never five separate letters.
-- A caption notes the excluded games: `+ 3 non-league`.
+- The heading says what is counted: "Last 5 league games".
 
 ### 5.6 Goal differential — a hueless ink bar  **[R-1]**
 

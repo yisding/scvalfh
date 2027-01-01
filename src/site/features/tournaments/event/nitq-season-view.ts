@@ -1,6 +1,9 @@
 import { tournamentDataDay } from '../../../../store/tournaments/data-day';
-import { nitqSites, type NitqSiteData } from '../../../../store/tournaments/live-event-files';
+import { getNitqOfficial, nitqSites, type NitqSiteData } from '../../../../store/tournaments/live-event-files';
 import { editionTitle } from '../../../../domain/tournaments/editions';
+import type { FestivalFile } from '../../../../domain/tournaments/event-file-schema';
+import { isOver } from '../../../../domain/tournaments/event-slots';
+import type { NitqOfficialList } from '../../../../domain/tournaments/nitq-schema';
 import { NITQ_SEASON, nitqWeekends, type NitqAge, type NitqSite, type NitqWeekend } from '../../../../domain/tournaments/nitq-season';
 import { dateSpan, monthDay } from '../../../../core/dates';
 import { listWords, plural } from '../../../../core/words';
@@ -8,7 +11,7 @@ import { eventModel } from './model/build-model';
 import { type EventModel } from './model/event-model';
 import { opponentWords } from './model/sides';
 import { statusLine } from './event-hub-view';
-import { cardOf, qualifiedByDivision, type QualifiedDivisionModel } from './qualify-view';
+import { cardOf, officialIds, qualifiedByDivision, type QualifiedDivisionModel } from './qualify-view';
 import { liveTeamRow, type ClubTeamRow } from './team-row';
 
 /**
@@ -16,11 +19,14 @@ import { liveTeamRow, type ClubTeamRow } from './team-row';
  * California teams wherever they play, every team that has gone on to the NIT so far by age group and site, and every
  * site of the season with its status. Each site's own pages are a live event's.
  *
- * Pure apart from the committed files: what has started and finished is the files' game statuses, never the clock,
- * as on every event page. A weekend is under way while a posted site of it has a game to come, through its last day: one
- * whose schedule was never posted, or whose last game was never scored, does not keep it so. A site's number of places is
- * said only where a source gives it (qualify-view.ts readsTwelve), so no season total is.
+ * Pure apart from the committed files: what has started and finished is the files' game statuses and the day they were
+ * read, never the clock, as on every event page. A weekend is under way while a posted site of it has a game to come,
+ * through its last day: one whose schedule was never posted, or whose last game was never scored, does not keep it so.
+ * A site's number of places is said only where a source gives it (qualify-view.ts readsTwelve), so no season total is.
  */
+
+/** Where a site stands: `missed` once its last day is past with no schedule posted. */
+export type NitqSiteState = 'final' | 'playing' | 'scheduled' | 'unposted' | 'missed';
 
 export interface NitqSiteCardModel {
   slug: string;
@@ -32,7 +38,8 @@ export interface NitqSiteCardModel {
   /** 'Dec 19–20'. */
   dates: string;
   /**
-   * 'Final results', 'Day 2 of 2 · 86 of 96 games final', 'Starts Sun Dec 27, 8:00 AM ET', 'Schedule not posted yet'.
+   * 'Final results', 'Day 2 of 2 · 86 of 96 games final', 'Starts Sun Dec 27, 8:00 AM ET', 'Schedule not posted yet',
+   * 'No schedule was posted'.
    */
   status: string;
   /** 'U16 12 of 12 · U19 6 of 12 qualified'; null before a crossover is played, or where no source says how many go on. */
@@ -41,7 +48,7 @@ export interface NitqSiteCardModel {
   official: boolean;
   /** 'U16 · U19' or 'U16 only'. */
   ages: string;
-  state: 'final' | 'playing' | 'scheduled' | 'unposted';
+  state: NitqSiteState;
 }
 
 export interface NitqWeekendModel {
@@ -73,6 +80,8 @@ export interface NitqAgeModel {
   filled: number;
   /** The latest played first. */
   sites: NitqQualifiedSiteModel[];
+  /** USA Field Hockey's lists from sites with no results here: 'Meadowbrook Athletic Complex · January 2'. */
+  lists: Array<{ heading: string; teams: readonly string[] }>;
 }
 
 export interface NitqCaliforniaModel {
@@ -107,15 +116,20 @@ export interface NitqSeasonViewModel {
   slugs: string[];
 }
 
-function siteState(m: EventModel | null): NitqSiteCardModel['state'] {
-  if (!m) return 'unposted';
-  const games = m.file.games;
-  if (games.length > 0 && games.every((g) => g.status === 'final')) return 'final';
-  return games.some((g) => g.status !== 'scheduled') ? 'playing' : 'scheduled';
+export function siteState(site: NitqSite, file: FestivalFile | undefined, day: string): NitqSiteState {
+  if (!file) return site.endDate < day ? 'missed' : 'unposted';
+  if (isOver(file, day)) return 'final';
+  return file.games.some((g) => g.status !== 'scheduled') ? 'playing' : 'scheduled';
 }
 
-function siteCard(site: NitqSite, data: NitqSiteData | undefined): NitqSiteCardModel {
+/** Whether a site is still to begin. A schedule that is never posted has no game to say so: its first day does. */
+export function isAhead(site: NitqSite, state: NitqSiteState, day: string): boolean {
+  return (state === 'scheduled' || state === 'unposted') && site.startDate >= day;
+}
+
+function siteCard(site: NitqSite, data: NitqSiteData | undefined, day: string): NitqSiteCardModel {
   const m = data ? eventModel(data.key) : null;
+  const state = siteState(site, data?.file, day);
   const divisions = m ? qualifiedByDivision(m) : [];
   const counted = divisions.flatMap(({ short, teams, places }) => (places === null ? [] : [{ short, places, in: Math.min(teams.length, places) }]));
   return {
@@ -124,11 +138,11 @@ function siteCard(site: NitqSite, data: NitqSiteData | undefined): NitqSiteCardM
     href: m ? m.base : null,
     venue: m ? m.file.tournament.venue.name : null,
     dates: dateSpan(site.startDate, site.endDate),
-    status: m ? statusLine(m).text : 'Schedule not posted yet',
+    status: m ? statusLine(m).text : state === 'missed' ? 'No schedule was posted' : 'Schedule not posted yet',
     qualified: counted.some((d) => d.in > 0) ? `${counted.map((d) => `${d.short} ${d.in} of ${d.places}`).join(' · ')} qualified` : null,
     official: divisions.length > 0 && divisions.every((d) => d.official),
     ages: site.ages.length === 1 ? `${site.ages[0]} only` : site.ages.join(' · '),
-    state: siteState(m),
+    state,
   };
 }
 
@@ -139,13 +153,22 @@ function californiaRow(m: EventModel, id: string): ClubTeamRow {
   return next && row.status === null ? { ...row, status: `${next.when} v ${opponentWords(next.opponent)}` } : row;
 }
 
-export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites(), day: string = tournamentDataDay()): NitqSeasonViewModel {
+/** Whether a list is the site's: its link opens the site's tournament, or every team on it is one of a division there. */
+function isListOf(m: EventModel, list: NitqOfficialList): boolean {
+  const tournamentId = m.file.tournament.id;
+  return list.tournamentId === tournamentId || m.file.divisions.some((d) => officialIds(m, d.key, [{ ...list, tournamentId }]) !== null);
+}
+
+export function buildNitqSeasonView(
+  sites: readonly NitqSiteData[] = nitqSites(),
+  day: string = tournamentDataDay(),
+  lists: readonly NitqOfficialList[] = getNitqOfficial().lists,
+): NitqSeasonViewModel {
   const bySlug = new Map(sites.map((s) => [s.site.slug, s]));
-  const cards = new Map(NITQ_SEASON.sites.map((s) => [s.slug, siteCard(s, bySlug.get(s.slug))]));
+  const cards = new Map(NITQ_SEASON.sites.map((s) => [s.slug, siteCard(s, bySlug.get(s.slug), day)]));
   const weekends = nitqWeekends();
   const stateOf = (w: NitqWeekend) => w.sites.map((s) => cards.get(s.slug)!.state);
-  const begun = (w: NitqWeekend) => stateOf(w).some((st) => st === 'final' || st === 'playing');
-  const lastBegun = weekends.findLastIndex(begun);
+  const lastBegun = weekends.findLastIndex((w) => w.sites.some((s) => !isAhead(s, cards.get(s.slug)!.state, day)));
   const weekendModel = (w: NitqWeekend, id: string, heading: string): NitqWeekendModel & { id: string } => ({
     id,
     heading,
@@ -158,6 +181,7 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
 
   // Every model once: the qualified lists, the California cards and the marks all read the same ones.
   const models = sites.map((s) => ({ data: s, m: eventModel(s.key) }));
+  const ofNoSite = lists.filter((l) => !models.some(({ m }) => isListOf(m, l)));
 
   const ages: NitqAgeModel[] = (['U16', 'U19'] as const).map((age) => {
     const groups: Array<NitqQualifiedSiteModel & { weekend: number }> = [];
@@ -182,11 +206,12 @@ export function buildNitqSeasonView(sites: readonly NitqSiteData[] = nitqSites()
         });
       }
     }
-    const filled = groups.reduce((n, g) => n + g.teams.length, 0);
+    const own = ofNoSite.filter((l) => l.age === age).map((l) => ({ heading: l.heading.replaceAll(' | ', ' · '), teams: l.teams }));
+    const filled = [...groups, ...own].reduce((n, g) => n + g.teams.length, 0);
     // The season's sites are in date order: the last to be played first, each weekend's own order kept.
     const newest = Math.max(...groups.map((g) => g.weekend));
     const ordered = groups.map((g) => ({ ...g, latest: g.weekend === newest })).sort((a, b) => b.weekend - a.weekend);
-    return { age, nit: dateSpan(NITQ_SEASON.nit[age].start, NITQ_SEASON.nit[age].end), filled, sites: ordered };
+    return { age, nit: dateSpan(NITQ_SEASON.nit[age].start, NITQ_SEASON.nit[age].end), filled, sites: ordered, lists: own };
   });
 
   const california: NitqCaliforniaModel[] = models.flatMap(({ data, m }) => {

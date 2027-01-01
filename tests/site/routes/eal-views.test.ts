@@ -112,13 +112,10 @@ describe('/standings/eal', () => {
     expect(text, 'src/site/features/standings/StandingsNotes.tsx').not.toMatch(/Official schedule|Scheduled per EAL/);
   });
 
-  it('words the rank rule and the order legend for a league that publishes no standings', () => {
+  it('words the rank rule for a league that publishes no standings', () => {
     const [v] = sd.buildStandingsPageView(LEAGUE).views;
     expect(v.rankRule, 'src/site/features/standings/rule-words.ts rankRule').toBe(
       'EAL decides its title on points (NS Guidelines §VII.C.2) and publishes no standings; this site orders the whole table by the same points.',
-    );
-    expect(v.legendNotes, 'src/site/features/standings/division/division-view.ts legend').toContain(
-      'This order is our computation from published results, not a league ruling: EAL publishes no standings.',
     );
     expect(textOf(standingsHtml)).not.toContain('the official tiebreak belongs to EAL');
     // The Guidelines DO write an order (§III.E.1 seeding on league record) and assume league places
@@ -139,16 +136,10 @@ describe('/standings/eal', () => {
     );
   });
 
-  it('names the Super Regional in the view, links the /playoffs card, and draws no qualification line', () => {
+  it('links the /playoffs card, and draws no qualification line', () => {
     const [v] = sd.buildStandingsPageView(LEAGUE).views;
-    expect(v.statusHeading, 'src/site/features/standings/division/status-band.ts statusHeading').toBe('Super Regional, as things stand');
     expect(v.playoffsHref).toBe(`/playoffs#${LEAGUE}`);
-    expect(v.playoffsLinkText).toBe('Postseason');
     expect(v.berthRuleAfter, 'no ladder line: every team is in the top six').toBeUndefined();
-    expect(v.ladderLineLabel).toBeNull();
-    const ps = leagues.getLeague(LEAGUE).postseason;
-    if (ps.kind !== 'unbracketed-tournament') throw new Error('EAL postseason kind');
-    expect(v.legendNotes[0], 'src/site/features/standings/division/division-view.ts legend').toBe(`${ps.citations.qualification}.`);
     const text = textOf(standingsHtml);
     // DESIGN §33: the status band is not drawn; the page links the league's /playoffs card once, as "Playoffs".
     expect(text, 'no playoff status band').not.toContain('as things stand');

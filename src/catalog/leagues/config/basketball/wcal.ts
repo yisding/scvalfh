@@ -52,7 +52,6 @@ export const WCAL_BASKETBALL_LEAGUE: LeagueConfig = {
         note: 'The WCAL publishes a composite boys basketball schedule on wcalsports.org and says its schedules are constantly changing, so this site does not copy it. A league game here is a game between two WCAL teams from January 5 to February 16, 2027, the dates of the schedule’s double round robin.',
       },
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
-      home: { miniRows: 4, lineAfter: 1, lineLabel: '#1 seed line' },
       ladderLine: { after: 1, label: '#1 seed line' },
     },
   ],

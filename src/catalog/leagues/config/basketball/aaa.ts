@@ -60,7 +60,7 @@ export const AAA_BASKETBALL_LEAGUE: LeagueConfig = {
       maxprepsLeagueId: '23a918cc-7575-442d-84fe-9505c6fd295b',
       maxprepsName: 'Academic 1', maxprepsSlug: 'academic-1',
       // 13 games a team: twice against the four others of its group (Blue or Gold), once against the five of the other.
-      expectedTeams: 10, gamesPerTeam: null,
+      expectedTeams: 10, gamesPerTeam: 13, meetings: null,
       leaguePlay: { first: '2026-12-07', last: '2027-02-12' },
       official: {
         mode: 'none', scheduleUrl: AAA_SCHEDULE,
@@ -73,7 +73,6 @@ export const AAA_BASKETBALL_LEAGUE: LeagueConfig = {
       },
       reportedTrust: 'records-only',
       knownCause: `MaxPreps’ Academic 1 table lists Ruth Asawa SOTA (as The Academy - San Francisco), which plays in Division 2, so its league records here can differ from ours. ${COMPUTED}`,
-      home: { miniRows: 7, lineAfter: 6, lineLabel: 'Playoff line' },
       ladderLine: { after: 6, label: 'Playoff line' },
     },
     {
@@ -90,7 +89,6 @@ export const AAA_BASKETBALL_LEAGUE: LeagueConfig = {
       maxprepsTeamCount: 6, maxprepsMissing: ['ruth-asawa-sota'], maxprepsExtraRows: {},
       reportedTrust: 'records-only',
       knownCause: `MaxPreps lists Ruth Asawa SOTA (as The Academy - San Francisco) in its Academic 1 table, so its Academic 2 table has six teams and leaves Ruth Asawa SOTA’s games out of the others’ league records. It records neither of June Jordan’s two forfeits. ${COMPUTED}`,
-      home: { miniRows: 3, lineAfter: 2, lineLabel: 'Playoff line' },
       ladderLine: { after: 2, label: 'Playoff line' },
     },
   ],
@@ -157,7 +155,7 @@ export const AAA_BASKETBALL_LEAGUE: LeagueConfig = {
       format: 'AAA boys varsity basketball schedule 2026-27 (an eight-team bracket: quarterfinals Feb 17, semifinals Feb 23, the championship Feb 25 at Kezar Pavilion; a play-in “for Playoff Berth” Feb 16, teams not named)',
       seeding: 'AAA boys varsity basketball schedule 2026-27 (D1 #1 v D2 #2, D1 #4 v D1 #5, D1 #3 v D1 #6, D1 #2 v D2 #1, the winners of the first two and of the last two meeting in the semifinals)',
       eligibility: `${BYLAWS} Part I §27(I) (a playoff game is played at the higher seed’s site or a neutral one)`,
-      noFurtherPath: 'The City playoffs end the AAA’s season; the CIF NorCal Regional playoffs follow from Mar 2, and this site does not cover them',
+      noFurtherPath: 'The City playoffs end the AAA’s season; the CIF NorCal Regional playoffs follow from Mar 2, and this site lists their games as MaxPreps posts them',
     },
     site: null,
     streams: [],

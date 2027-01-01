@@ -43,14 +43,14 @@ export interface TournamentGameView {
   timeLabel: string;
   /**
    * The host side: the higher seed's field, or at a fixed site the slot whose team IS the site team (the 2026 final:
-   * 1 Tamalpais, at Tamalpais). At a fixed site neither team calls home, the better seed.
+   * 3 Redwood, at Redwood). At a fixed site neither team calls home, the better seed.
    */
   home: TournamentSlotView;
   away: TournamentSlotView;
   /**
    * 'at' (the higher seed's field, or a fixed site that is one finalist's own:
    * src/domain/postseason/league-tournament.ts fixedSiteHost) or 'vs' (a fixed site neither finalist calls home). The
-   * final reads '3 Redwood at 1 Tamalpais', the game page's words.
+   * final reads '1 Tamalpais at 3 Redwood', the game page's words.
    */
   connector: 'at' | 'vs';
   /** '5 Convent at 4 Marin Catholic' — what the page prints. */
@@ -66,7 +66,7 @@ export interface TournamentGameView {
    * tournament.'; null with no winner.
    */
   outcome: string | null;
-  /** 'Tamalpais' for a fixed site; null = the home seed's field. */
+  /** 'Redwood' for a fixed site; null = the home seed's field. */
   site: string | null;
   note: string | null;
   game: Game | null;
@@ -77,10 +77,10 @@ export interface TournamentRoundView {
   /** 'Quarterfinals' | 'Semifinals' | 'Final' */
   title: string;
   dateKey: string;
-  /** 'Mon Oct 26 · 4 PM PT' / 'Fri Oct 30 · 4 PM PT · at Tamalpais' */
+  /** 'Mon Oct 26 · 4 PM PT' / 'Fri Oct 30 · 4 PM PT · at Redwood' */
   meta: string;
   /**
-   * The fixed site's where and how much (the final at Tamalpais): the venue, one address line, the Directions
+   * The fixed site's where and how much (the final at Redwood): the venue, one address line, the Directions
    * link and the league's admission sentence with its source; null for a round at the higher seed's field.
    */
   venue: { name: string; addressLine: string; directionsHref: string; admission: string | null; admissionSource: string | null } | null;
@@ -96,7 +96,7 @@ export interface SeedRowView {
   gpText: string;
   /** '12 pts', or an em dash for a team with nothing reported. */
   ptsText: string;
-  /** The ladder label (written words), or 'No results reported'. */
+  /** The ladder label (written words), or 'No league results yet'. */
   label: string;
 }
 
@@ -203,7 +203,7 @@ const NEXT_ROUND: Readonly<Record<TournamentGame['round'], TournamentRoundView['
 
 /**
  * One bracket game in words. `siteSlug` is the fixed site's own team (config `finalSite.slug`): when that team is in
- * the game the line is visitor at host, as at any other round and on the game page ('3 Redwood at 1 Tamalpais');
+ * the game the line is visitor at host, as at any other round and on the game page ('1 Tamalpais at 3 Redwood');
  * a fixed site neither finalist calls home lists the better seed first with 'vs'. `tournamentName` ('MCAL
  * tournament') names what the final's winner wins in the sr-only sentence.
  */
@@ -261,7 +261,7 @@ export function buildTournamentView(input: TournamentInput): TournamentView {
     shared: standing.tiebreak.shared,
     gpText: scheduled === null ? `${counted} GP` : `${counted}/${scheduled} GP`,
     ptsText: standing.hasReportedResults ? orderValueShort(getLeague(p.leagueId).rules, standing.computed) : EM_DASH,
-    label: standing.hasReportedResults ? label : 'No results reported',
+    label: standing.hasReportedResults ? label : 'No league results yet',
   }));
 
   // The standings tables' own rule (ladderLineAfter): no line when every seed sits above it,

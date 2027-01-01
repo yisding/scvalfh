@@ -3,8 +3,9 @@
 ## Last season's standings in the soccer and basketball builds
 
 `SCVAL_SPORT=soccer pnpm build-history` (or `basketball`, or `volleyball`) writes `data/<sport>/history-2025-26.json`:
-SCVAL's entry, BVAL's marked unavailable (above), and in the soccer and volleyball builds the WCAL's and the WBAL's
-(see [WCAL and WBAL last season](#wcal-and-wbal-last-season)). SCVAL's comes from two inputs (`src/ingest/history/scval-documents.ts`):
+SCVAL's entry, BVAL's from the league's own standings sheet (`src/ingest/history/bval-sheet.ts`), and those
+transcribed from a league's own pages: the WCAL's, the WBAL's and the AAA's in all three builds and the PAL's in soccer
+and basketball (the three sections after this one). SCVAL's comes from two inputs (`src/ingest/history/scval-documents.ts`):
 
 - the standings PDF on `https://www.scval.com/standings/` ("SCVAL 2025-26 Girls' Soccer Standings.pdf", "SCVAL
   2025-26 Boys' Basketball standings.pdf"), read by field hockey's parser; `--from
@@ -63,6 +64,14 @@ downloaded for them, and `tests/ingest/history/history-other-sports.test.ts` reb
   The WBAL transcription lists it as `joinedSince`, the one team of the league in none of its 2025-26 tables.
 - **Volleyball records are W-L with t 0**, as SCVAL's are: a match cannot end level, so the schema lets a sport
   with no ties store a two-part record without a ties field (a soccer record must have one).
+
+## AAA last season
+
+`data/{soccer,basketball,volleyball}/official/aaa-2025-26.json` has the AAA's two varsity tables, from
+cifsf.org/standings (read 2026-12-07; volleyball's 2026-12-13), built by `src/ingest/history/league-documents.ts` too.
+The page prints no place, so a row's place is its order, and rows level in league record share one. No JV table is kept
+(soccer has none, and the other two repeat varsity records) and no all-league team is transcribed. Divisions are
+2025-26's; a school that is no team of the build now keeps its name with no slug (`leftBuild`).
 
 ## Last season's CCS and CIF State brackets in the soccer, basketball and volleyball builds
 

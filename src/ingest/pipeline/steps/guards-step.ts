@@ -4,8 +4,8 @@
  * Reads   the classified games, the feeds, and the previous snapshot's games and league health.
  * Decides LEAGUE FREEZE: (d) a league not in `--leagues` is frozen before anything is fetched; (a) a mismatched meta
  *         and (b) half its feeds failing were recorded by steps 03 and 05; (c) here, a division that lost 3 or more
- *         counted finals, unless `--accept-regression` names its league. A loss of 1 or 2 is published, each vanished
- *         contest named in a warning and in the reasons.
+ *         counted finals, whatever new ones it has, unless `--accept-regression` names its league. A loss of 1 or 2 is
+ *         published, each vanished game named in a warning and in the reasons.
  * Writes  a frozen league's games as last published (the view's `frozen` decisions) with its unmatched fixtures, each
  *         division's `classification`, and the league states.
  * Fails   RUN ABORT on a systemic outage: fewer than 80% of the previous snapshot's games, 60% or more of the feeds
@@ -22,6 +22,7 @@ import type { LeagueConfig } from '../../../catalog/leagues/config/shape';
 import { getLeague, LEAGUES } from '../../../catalog/leagues/leagues';
 import { teamsInLeague } from '../../../catalog/teams/teams';
 import { classifyGames } from '../../../domain/games/classify';
+import { monthDay } from '../../../core/dates';
 import { applyResultCorrection } from '../../../domain/results/result-correction';
 import { withAddedGames } from '../../../domain/results/added-games';
 import { divisionGames } from '../../../domain/standings/records';
@@ -38,7 +39,7 @@ import { RunAbort } from '../contract';
 import { hasPreviousData, lastFreshStamp, previousDivisionHealth } from '../previous';
 import type { RunState } from '../state';
 
-/** Freeze trigger (c): a division whose counted finals dropped by this many freezes its league. */
+/** Freeze trigger (c): a division that lost this many counted finals freezes its league. */
 export const FINALS_REGRESSION_FREEZE = 3;
 /** Published games below this share of the previous snapshot's abort the run. */
 export const SYSTEMIC_MIN_GAMES_SHARE = 0.8;
@@ -81,17 +82,31 @@ export function finalsRegressionReason(previous: PipelineContext['previous'], le
     : `${head}; ${short} is shown without ${n === 1 ? 'it' : 'them'} until someone checks.`;
 }
 
-/** The partial reason for a drop below the freeze line (1-2 finals), naming the vanished contests. */
-export function finalsMissingReason(leagueId: LeagueId, n: number, ids: readonly string[]): string {
-  const listed = ids.length > 0 ? ` (${ids.join(', ')})` : '';
-  return `${finalsHead(getLeague(leagueId).shortName, n)}${listed}; the table is computed without ${n === 1 ? 'it' : 'them'}.`;
+/** The partial reason for a loss below the freeze line (1-2 finals), naming the vanished games. */
+export function finalsMissingReason(leagueId: LeagueId, games: readonly Pick<Game, 'dateKey' | 'home' | 'away'>[]): string {
+  const listed = games.map((g) => `${g.away.name} at ${g.home.name}, ${monthDay(g.dateKey)}`).join('; ');
+  return `${finalsHead(getLeague(leagueId).shortName, games.length)} (${listed}); the table is computed without ${games.length === 1 ? 'it' : 'them'}.`;
 }
 
+const pairOf = (g: Game): string => [g.home, g.away].map((s) => s.teamId ?? s.name).sort().join('~');
+
+/**
+ * The division's finals of the last update that are not among its finals in `games`. One whose two teams have a final the
+ * last update did not is still there, under another contest id (a row MaxPreps entered again, or its own row for a
+ * game si.com gave).
+ */
 function vanishedFinals(ctx: PipelineContext, games: readonly Game[], division: DivisionId): Game[] {
-  const now = new Set(divisionGames(games, division).map((g) => g.contestId));
-  return (ctx.previous?.games ?? []).filter(
-    (g) => g.countsFor === division && g.status === 'final' && !now.has(g.contestId),
-  );
+  const before = divisionGames(ctx.previous?.games ?? [], division);
+  const now = divisionGames(games, division);
+  const idsBefore = new Set(before.map((g) => g.contestId));
+  const idsNow = new Set(now.map((g) => g.contestId));
+  const added = now.filter((g) => !idsBefore.has(g.contestId)).map(pairOf);
+  return before.filter((g) => {
+    if (idsNow.has(g.contestId)) return false;
+    const again = added.indexOf(pairOf(g));
+    if (again >= 0) added.splice(again, 1);
+    return again < 0;
+  });
 }
 
 function describe(g: Game): string {
@@ -100,8 +115,8 @@ function describe(g: Game): string {
 
 /** Freeze trigger (c), for each league in the run that is not already frozen. */
 export function checkFinalsRegression(ctx: PipelineContext, state: RunState): void {
-  // The last update's count was taken after step 11c scored the games a configured correction scores and added
-  // the games no feed lists (src/catalog/leagues/config/data-quality.ts), so this run's count is taken the same way: a
+  // The last update's finals were published after step 11c scored the games a configured correction scores and added
+  // the games no feed lists (src/catalog/leagues/config/data-quality.ts), so this run's are taken the same way: a
   // game MaxPreps still lists with no score is not a final that vanished.
   const known = withAddedGames(state.games, ctx.fetchedAt, ctx.editor.listed).map((g) => applyResultCorrection(g, ctx.editor.results));
   for (const leagueId of ctx.leaguesInRun()) {
@@ -109,15 +124,10 @@ export function checkFinalsRegression(ctx: PipelineContext, state: RunState): vo
     const league = getLeague(leagueId);
     const accepted = ctx.args.acceptRegression.includes(leagueId);
     let freezeDrop = 0;
-    let smallDrop = 0;
-    const smallIds: string[] = [];
+    const few: Game[] = [];
     for (const division of league.divisions) {
-      const prev = previousDivisionHealth(ctx.previous, division.id)?.countedFinals;
-      if (prev === undefined || prev === null) continue;
-      const now = divisionGames(known, division.id).length;
-      const drop = prev - now;
-      if (drop <= 0) continue;
       const vanished = vanishedFinals(ctx, known, division.id);
+      if (vanished.length === 0) continue;
       for (const g of vanished) {
         ctx.warn(`finals regression ${division.id}: ${describe(g)} was final in the last update and is not counted now`, {
           league: leagueId,
@@ -125,14 +135,11 @@ export function checkFinalsRegression(ctx: PipelineContext, state: RunState): vo
         });
       }
       if (accepted) {
-        ctx.log(`  finals regression accepted for ${league.shortName} ${division.id} (--accept-regression): ${prev} → ${now}`);
-        continue;
-      }
-      if (drop >= FINALS_REGRESSION_FREEZE) {
-        freezeDrop += drop;
+        ctx.log(`  finals regression accepted for ${league.shortName} ${division.id} (--accept-regression): ${vanished.length} gone`);
+      } else if (vanished.length >= FINALS_REGRESSION_FREEZE) {
+        freezeDrop += vanished.length;
       } else {
-        smallDrop += drop;
-        smallIds.push(...vanished.map((g) => g.contestId));
+        few.push(...vanished);
       }
     }
     if (freezeDrop > 0) {
@@ -143,8 +150,8 @@ export function checkFinalsRegression(ctx: PipelineContext, state: RunState): vo
         finalsRegressionReason(ctx.previous, leagueId, freezeDrop),
         'finals regression',
       );
-    } else if (smallDrop > 0) {
-      ctx.leagues.degrade(leagueId, 'partial', finalsMissingReason(leagueId, smallDrop, smallIds), 'finals missing');
+    } else if (few.length > 0) {
+      ctx.leagues.degrade(leagueId, 'partial', finalsMissingReason(leagueId, few), 'finals missing');
     }
   }
 }

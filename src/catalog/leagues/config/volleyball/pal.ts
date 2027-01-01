@@ -61,7 +61,6 @@ export const PAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2026-09-10', last: '2026-10-27' },
       official: { mode: 'none', scheduleUrl: PAL_SCHEDULES, note: note('Bay') },
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'full', knownCause: null,
-      home: { miniRows: 4, lineAfter: 3, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 3, label: 'Automatic-berth line' },
     },
     {
@@ -75,7 +74,6 @@ export const PAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
       official: { mode: 'none', scheduleUrl: PAL_SCHEDULES, note: note('Ocean') },
       maxprepsTeamCount: 8, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only',
       knownCause: 'MaxPreps lists 53 of the Ocean’s 56 league matches: neither Terra Nova–El Camino meeting and one of Woodside’s two with El Camino are on it, so those three teams’ records are short here and there.',
-      home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
     },
   ],

@@ -10,7 +10,6 @@
  */
 
 import { orderValueShort } from '../../../domain/standings/order';
-import { EMPTY_RECORD } from '../../words/score-words';
 import {
   getGamesPlayedSpread,
   getMissingOfficialResults,
@@ -117,6 +116,21 @@ export function buildStandingsPageView(leagueId: LeagueId): StandingsPageView {
   };
 }
 
+/** The day of the league's first listed game that can count for a table; undefined when none is listed. */
+function firstCountedDay(leagueId: LeagueId): string | undefined {
+  return getGames({ league: leagueId, leagueOnly: true })
+    .filter((g) => g.status !== 'postponed' && !g.isDateTba)
+    .map((g) => g.dateKey)
+    .sort()[0];
+}
+
+/** The day league play starts: the config's, or an earlier one a league game was moved up to. */
+function leagueStartDay(leagueId: LeagueId): string {
+  const configured = leaguePlayStarts(leagueId);
+  const first = firstCountedDay(leagueId);
+  return first !== undefined && first < configured ? first : configured;
+}
+
 /**
  * The heading of an independents' notice. A group has no league play, only games against each other, and its short name
  * is an adjective, so the sentence names the group (`standaloneName`). The config's `leaguePlay.first` is the day those
@@ -124,10 +138,7 @@ export function buildStandingsPageView(leagueId: LeagueId): StandingsPageView {
  */
 function independentsNoticeHeading(leagueId: LeagueId): string {
   const group = standaloneName(leagueId);
-  const first = getGames({ league: leagueId, leagueOnly: true })
-    .filter((g) => g.status !== 'postponed' && !g.isDateTba)
-    .map((g) => g.dateKey)
-    .sort()[0];
+  const first = firstCountedDay(leagueId);
   return first === undefined
     ? `Games between two of ${group} count from ${shortDate(leaguePlayStarts(leagueId))}.`
     : `The first counted game between two of ${group} ${first < getToday() ? 'was' : 'is'} ${shortDate(first)}.`;
@@ -141,13 +152,12 @@ function independentsNoticeHeading(leagueId: LeagueId): string {
  */
 export function buildNotice(leagueId: LeagueId, views: DivisionView[]): StandingsPageView['notice'] {
   if (views.some((v) => v.leagueFinals > 0)) return null;
-  // A league's start date is config's (validated, so always set) and the count is games played so far.
   const nonLeagueFinals = getNonLeagueFinalsPlayed(leagueId);
   return {
     heading: isIndependentLeague(leagueId)
       ? independentsNoticeHeading(leagueId)
-      : `${getLeague(leagueId).shortName} league play starts ${shortDate(leaguePlayStarts(leagueId))}.`,
-    body: `These tables count league games only, so every record reads ${EMPTY_RECORD} until the first league result is published${
+      : `${getLeague(leagueId).shortName} league play starts ${shortDate(leagueStartDay(leagueId))}.`,
+    body: `These tables count league games only, so no team has a record until the first league result is published${
       nonLeagueFinals > 0
         ? `. The ${plural(nonLeagueFinals, 'non-league game')} played so far ${
             nonLeagueFinals === 1 ? 'is' : 'are'
