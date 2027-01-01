@@ -8,7 +8,7 @@ events that Northern California club teams play in, for `/club-calendar` (DESIGN
 section of each club page, and the tournaments ahead on `/tournaments` and on each club's page (DESIGN
 §74.3, §74.6, §75.1). It is research by hand, read on 2026-11-13 from
 the organizers' own pages and the 15 Northern California clubs' event and schedule pages, each quote
-then re-checked against its page (again on 2026-11-29 and 2026-12-12, its `capturedAt`); nothing refreshes it
+then re-checked against its page (again on 2026-11-29, 2026-12-12 and 2026-12-31, its `capturedAt`); nothing refreshes it
 (`docs/DATA-SOURCES.md` §1.9).
 
 An event has an id (its anchor), its name and organizer, the host club and the clubs whose own pages
@@ -40,18 +40,18 @@ added the same way, with two more earlier entries from Lightning's calendar: the
 day (Mar 8) and the 2026 Bay Area Hawks Cup (Apr 18). Coverage on 2026-11-29: **41 events** (none
 under way, 14 coming up, 12 with no dates posted, 15 already over) and **6 places where fixtures are posted** (the Stick Together community calendar and its feed,
 SF Hawks' tournament list, the NCFHA calendar, USA Field Hockey's events calendar and future dates, and
-Cal Cup's standings). What is left out, and why, is in the file's `notes`. To refresh it, re-read the
+Cal Cup's standings). Coverage on 2026-12-31: **45 events** (2 under way, 14 coming up, 14 with no dates posted, 15 already over) and **6 places where fixtures are posted**. What is left out, and why, is in the file's `notes`. To refresh it, re-read the
 pages its `sources` and `resources` cite (the SF Hawks list and the Stick Together calendar find most
 new events), edit the file by hand, move `capturedAt` to the day you read them, and run `pnpm test`.
 
 **Volleyball's file** (2026-12-06) holds the NCVA's girls' events of the 2026-27 club season that the plan lists
 ([Club volleyball on the volleyball build](design/club-season-plan.md#club-volleyball-on-the-volleyball-build-plan-2026-12-06)): **9 events** (the Girls' Power League with its 22
 days, the Premier League, the Golden State Challenge, Presidents Day, the Girls 18s Sierra National Qualifier, March
-Madness, the Girls' Far Western National Qualifier with its nine days in Reno, the Bid Tournament and the Sunset Cup) and **4 places** (the NCVA's calendar of
-events, its Power League and Premier League pages and its venues page). It was read by hand on 2026-12-06 from
+Madness, the Girls' Far Western National Qualifier with its nine days in Reno, the Bid Tournament and the Sunset Cup) and **5 places** (the NCVA's special events and national
+qualifiers pages, its Power League and Premier League pages and its venues page). It was read by hand on 2026-12-06, and again on 2026-12-31, from
 TM2Sign's public list of the NCVA's events (`https://tm2sign.com/api/public/events?filter[company_id]=11&limit=100`,
 pages 1 and 2, and events 2580 to 2582 and 2584, the Far Western's three weekends and the Sierra qualifier, which
-the list leaves out) and from ncva.com's calendar and each event's own page (`docs/DATA-SOURCES.md` §1.18). Its rules, in the file's `notes`: no club is named on an event (`hostClub` null,
+the list leaves out) and from ncva.com's lists and each event's own page, at an address of its name (`ncva.com/sunset-cup`; `docs/DATA-SOURCES.md` §1.18). Its rules, in the file's `notes`: no club is named on an event (`hostClub` null,
 `clubs` empty: the NCVA runs them all), so no club page gains a "Tournaments and leagues" section; the NCVA's dates
 are `confirmed`, and `tentative` where its page and its TM2Sign listing disagree (the Premier League, whose league
 days are then left out); no `tm2sign.com/app/` address is read or linked, and no registration or results page is
