@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Push the NCVA refresh's commit (.github/workflows/update-data-ncva.yml), festival's retried push
-# (update-data-festival.yml) with the gate kept true after a rebase:
+# Push the NCVA refresh's commit (.github/workflows/update-data-ncva.yml), as push.sh does for the other refreshes, with the
+# gate kept true after a rebase:
 #
 #   scripts/refresh/ncva-push.sh <branch>      (HEAD is the run's one commit, on the tip it checked out and gated)
 #

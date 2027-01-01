@@ -16,15 +16,15 @@
  *   has them. The finals' `venue.text` is the history file's site in MaxPreps' '@ ' form; the other rows carry
  *   none (prior-season.json keeps no location).
  * - `ccsSeeds2025()` is the 2025 field's sixteen seeds as src/store/postseason/ccs-bracket.ts getCcsSeeds would return them
- *   from a filled owner file: src/domain/postseason/ccs-seeds.ts seedsFromHistory over the history file.
+ *   from a filled owner file: `seedsFromHistory` over the history file.
  * - `unplayed(game, …)` is the same game before it was played: scheduled, no score, with the location, ticket
  *   and stream links a MaxPreps row carries before the day (the 2025 Los Gatos rows: '@ Los Gatos HS', a GoFan
  *   url on home-site games, an NFHS url on the finals).
  */
 
 import { getCcsSeeds } from '../../../src/store/postseason/ccs-bracket';
-import { seedsFromHistory } from '../../../src/domain/postseason/ccs-seeds';
-import type { CcsSeeds } from '../../../src/domain/postseason/ccs-bracket-schema';
+import type { SectionBracket } from '../../../src/domain/history/history-brackets-schema';
+import type { CcsSeedFile, CcsSeeds } from '../../../src/domain/postseason/ccs-bracket-schema';
 import { getHistoryBrackets } from '../../../src/store/history/history';
 import { requireCcs } from '../../../src/catalog/leagues/config/sections';
 import { LEAGUE_IDS, getLeague } from '../../../src/catalog/leagues/leagues';
@@ -122,6 +122,26 @@ export function ccsGames2025(): Game[] {
         venue: { text: site ? `@ ${site}` : null },
       };
     });
+}
+
+/**
+ * A section bracket of data/field-hockey/history-brackets-2025-26.json (the CCS's: two divisions, a first round of four
+ * seeded games each) as a seed file: the sixteen seeded sides of the first round, one division at a time, each
+ * division's label as its name.
+ */
+export function seedsFromHistory(bracket: SectionBracket, season: string): CcsSeedFile {
+  return {
+    season,
+    retrievedOn: bracket.retrievedOn,
+    source: { label: bracket.sources[0].label, url: bracket.sources[0].url },
+    divisions: bracket.divisions.map((d) => ({
+      name: d.label as CcsDivisionName,
+      seeds: d.rounds[0].games
+        .flatMap((g) => [g.top, g.bottom])
+        .map((s) => ({ seed: s.seed, slug: s.slug }))
+        .sort((a, b) => a.seed - b.seed),
+    })),
+  };
 }
 
 /** The 2025 field's seeds as the owner file would give them (src/store/postseason/ccs-bracket.ts getCcsSeeds over seedsFromHistory). */

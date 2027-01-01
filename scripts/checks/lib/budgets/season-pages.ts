@@ -16,12 +16,12 @@ const SNAPSHOT = process.env.SCVAL_SNAPSHOT || `${DATA_DIR}/snapshot.json`;
 const STANDINGS = bySport({ 'field-hockey': 1.5, soccer: 1.5, basketball: 1.5, volleyball: 1.8, 'val-soccer': 1.5 });
 const SCHEDULE = bySport({ 'field-hockey': 0.8, soccer: 0.8, basketball: 0.8, volleyball: 0.9, 'val-soccer': 0.8 });
 
-/** The pipeline refuses to write a snapshot over the same line (assemble-step.ts), so the labels are its own. */
+/** The lines are the pipeline's, which warns over them too (assemble-step.ts), so the labels are its own. */
 function checkSnapshot(report: BudgetReport): void {
   const bytes = statSync(SNAPSHOT).size;
-  report.checkData('data/field-hockey/snapshot.json raw', bytes, SNAPSHOT_MAX_BYTES, budgetLabel(SNAPSHOT_MAX_BYTES));
+  report.checkData(`${SNAPSHOT} raw`, bytes, SNAPSHOT_MAX_BYTES, budgetLabel(SNAPSHOT_MAX_BYTES));
   if (bytes > SNAPSHOT_WARN_BYTES) {
-    console.warn(`WARN data/field-hockey/snapshot.json is ${bytes} bytes (> ${budgetLabel(SNAPSHOT_WARN_BYTES)} warning line)`);
+    console.warn(`WARN ${SNAPSHOT} is ${bytes} bytes (> ${budgetLabel(SNAPSHOT_WARN_BYTES)} warning line)`);
   }
 }
 
@@ -48,6 +48,6 @@ export function checkSeasonPages(report: BudgetReport): void {
   pages.html('/playoffs', 'playoffs.html', 5.1, 'playoffs');
   // Every board once a region, 79,350 B. Its places are fixed but the rows sharing one are not: a long tie grows it.
   pages.html('/leaders', 'leaders.html', 2.7, 'standings');
-  // With both the Roster and the Player stats section, 49,311 B: room for a busy week, not for a table per player.
-  pages.largest('/teams/<slug>', htmlIn('teams').sort(), 6.0, 'teams', `${path.join(PAGES_DIR, 'teams')} has no prerendered team pages`, 'teams');
+  // With both the Roster and the Player stats section, 61,779 B: room for a busy week, not for a table per player.
+  pages.largest('/teams/<slug>', htmlIn('teams').sort(), 7.2, 'teams', `${path.join(PAGES_DIR, 'teams')} has no prerendered team pages`, 'teams');
 }

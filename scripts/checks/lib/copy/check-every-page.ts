@@ -5,8 +5,8 @@
  *  - no division label on a league with one division ("MCAL Division"), and no claim that rosters or stats are SCVAL's
  *    only;
  *  - nothing the clubs and commitments files keep but never render (private-quotes.ts).
- * On what a reader sees or is read out: the league claims (league-claims.ts), and another sport's words where the sport
- * cannot end level (other-sport-words.ts).
+ * On what a reader sees or is read out: the league claims (league-claims.ts), the sources and the cadence a build may not
+ * claim (source-claims.ts), and another sport's words where the sport cannot end level (other-sport-words.ts).
  */
 import { ALL_DIVISIONS, LEAGUES, isSingleDivision } from '../../../../src/catalog/leagues/leagues';
 import { divisionLabel } from '../../../../src/catalog/leagues/league-names';
@@ -30,6 +30,7 @@ import { noTiesSportClaims } from './other-sport-words';
 import { printedNames, withoutEventNames } from './printed-names';
 import { affiliationLeaks, commitmentLeaks } from './private-quotes';
 import { readPage, type CopyReport } from './report';
+import { SOURCE_CLAIMS } from './source-claims';
 
 /**
  * A page and, in the vinext prerender, its whole RSC payload after it. vinext writes the payload into the page in
@@ -132,6 +133,12 @@ function checkLeagueClaims(report: CopyReport, file: string, page: string): void
   }
 }
 
+function checkSourceClaims(report: CopyReport, file: string, page: string): void {
+  for (const [text, where] of texts(page)) {
+    for (const { what, pattern } of SOURCE_CLAIMS) report.forbid(file, text, pattern, `${what}${where}`);
+  }
+}
+
 /**
  * The links to the other sport sites, by id and tag: the footer's row (src/site/shell/Attribution.tsx) and a team
  * page's block (src/site/features/teams/TeamOtherSports.tsx). They name the other programs on purpose.
@@ -162,6 +169,7 @@ export function checkEveryPage(report: CopyReport, files: readonly string[]): vo
     checkNames(report, file, html);
     checkPrivateQuotes(report, file, html);
     checkLeagueClaims(report, file, page);
+    checkSourceClaims(report, file, page);
     checkOtherSportWords(report, file, page);
   }
 }
