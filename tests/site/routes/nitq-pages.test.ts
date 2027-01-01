@@ -118,16 +118,20 @@ const nameOf = (file: FestivalFile, id: string | null) => {
 /** Whether a division has the format whose 12 qualified teams are read from its results: six pools, six 2nd v 3rd games. */
 const countKnown = (file: FestivalFile, d: FestivalDivision) => d.pools.length === 6 && crossoversOf(file, d, '2 v 3').length === 6;
 
-/** What a row says after the score of a game that was not won in play. */
-const SETTLED = { forfeit: ' Forfeit', 'shoot-out': ' Won on a shoot-out' } as const;
+/** What a row says after the score of a crossover that was not won in play. A forfeit can have any score. */
+function settledWords({ settledBy, score }: FestivalGame): string {
+  if (settledBy === 'forfeit') return ' Forfeit';
+  if (score![0] === score![1]) return ' Shoot-out, result not posted';
+  return settledBy === 'shoot-out' ? ' Won on a shoot-out' : '';
+}
 
 /** A crossover's result as a list of who qualified prints it; null while it is to come or the file names no team for a side. */
 function resultOf(file: FestivalFile, g: FestivalGame): Row | null {
   const [a, b] = g.sides.map((s) => nameOf(file, s.teamId));
   if (g.status !== 'final' || g.score === null || !a || !b) return null;
   const [x, y] = g.score;
-  if (x === y) return { words: `${a} ${x}–${y} ${b} Shoot-out, result not posted`, bold: null };
-  const settled = g.settledBy ? SETTLED[g.settledBy] : '';
+  const settled = settledWords(g);
+  if (x === y) return { words: `${a} ${x}–${y} ${b}${settled}`, bold: null };
   return x > y ? { words: `${a} ${x}–${y} ${b}${settled}`, bold: a } : { words: `${b} ${y}–${x} ${a}${settled}`, bold: b };
 }
 const played = (file: FestivalFile, games: readonly FestivalGame[]): Row[] => games.flatMap((g) => resultOf(file, g) ?? []);
