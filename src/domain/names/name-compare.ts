@@ -45,8 +45,14 @@ export function editDistance(a: string, b: string): number {
   return row[b.length];
 }
 
-/** A slip of the pen: two letters in a long word, one in a middling one, none in a short one. */
+/** Whether `b` is `a` with two neighbouring letters in the other order: "huyhn" and "huynh". */
+function swapApart(a: string, b: string): boolean {
+  const i = [...a].findIndex((c, k) => c !== b[k]);
+  return i >= 0 && b === `${a.slice(0, i)}${a[i + 1]}${a[i]}${a.slice(i + 2)}`;
+}
+
+/** A slip of the pen: two letters in a long word, one (or two neighbours swapped) in a middling one, none in a short one. */
 export function slipApart(a: string, b: string): boolean {
   const shorter = Math.min(a.length, b.length);
-  return editDistance(a, b) <= (shorter >= 6 ? 2 : shorter >= 4 ? 1 : 0);
+  return editDistance(a, b) <= (shorter >= 6 ? 2 : shorter >= 4 ? 1 : 0) || (shorter >= 4 && swapApart(a, b));
 }

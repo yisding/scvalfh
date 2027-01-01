@@ -16,6 +16,8 @@
  * A pair's pattern, from its two players' stints on the team:
  *   two-lists    listed in the same season at the same level by two different lists, each list
  *                giving one spelling: almost always one player and a slip
+ *   re-entry     one is on no list any more and the other is on one: a coach deleted a row and typed
+ *                it again, or one of two players left
  *   new-career   one MaxPreps career ends the season before another begins, the class year the same:
  *                a returning player MaxPreps filed under a new career
  *   returning    the same, where one side is known by a name alone (an all-league list, a school list)
@@ -34,12 +36,13 @@ import { byText } from './build/keys';
 import type { Player, PlayerIdentity, PlayersFile, ReviewItem, Stint } from './registry-schema';
 import type { ObservationSource } from '../../domain/names/observation-sources';
 
-export const PATTERNS = ['two-lists', 'new-career', 'returning', 'unclear', 'concurrent'] as const;
+export const PATTERNS = ['two-lists', 're-entry', 'new-career', 'returning', 'unclear', 'concurrent'] as const;
 export type Pattern = (typeof PATTERNS)[number];
 export type Verdict = 'likely one player' | 'unclear' | 'likely two players';
 
 const VERDICT: Record<Pattern, Verdict> = {
   'two-lists': 'likely one player',
+  're-entry': 'likely one player',
   'new-career': 'likely one player',
   returning: 'likely one player',
   unclear: 'unclear',
@@ -48,6 +51,7 @@ const VERDICT: Record<Pattern, Verdict> = {
 
 const PATTERN_LABEL: Record<Pattern, string> = {
   'two-lists': 'two lists, one season: each list gives one spelling',
+  're-entry': 'one of the two is on no list any more, the other is',
   'new-career': 'a returning player under a new MaxPreps career',
   returning: 'a name on last season\'s list, a MaxPreps career this season',
   unclear: 'neither pattern',
@@ -87,6 +91,8 @@ export interface Side {
   spelling: string;
   classOf: number | null;
   careers: Array<{ careerId: string; url: string | null }>;
+  /** Whether no list of the item's team has her any more. */
+  gone: boolean;
   stints: StintEvidence[];
 }
 
@@ -134,6 +140,8 @@ function evidence(s: Stint): StintEvidence {
   return { season: s.season, level: s.level, jersey: s.jersey, grade: s.grade, sources, urls };
 }
 
+const isGone = (p: Player, sport: string, team: string): boolean => stintsOn(p, sport, team).every((s) => s.gone === true);
+
 /** " #10", or nothing: a jersey as the report prints it (a source may write "#30" or "08"). */
 const number = (jersey: string | null) => (jersey ? ` #${jersey.replace(/^#/, '')}` : '');
 
@@ -147,6 +155,7 @@ function careersOf(p: Player, urls: ReadonlyMap<string, string>): Side['careers'
 }
 
 function classify(sport: string, team: string, a: Player, b: Player): Pattern {
+  if (isGone(a, sport, team) !== isGone(b, sport, team)) return 're-entry';
   const [sa, sb] = [stintsOn(a, sport, team), stintsOn(b, sport, team)];
   const seasonsA = new Set(sa.map((s) => s.season));
   const together = sb.filter((s) => seasonsA.has(s.season));
@@ -192,8 +201,8 @@ function draftFor(file: PlayersFile, q: Question, today: string): { sameAs?: Pla
     return { notSame: { sport, team: item.team, names: [x.spelling, y.spelling], basis: `DRAFT — Two people. ${said(x)}. ${said(y)}. Listed in the same season, ${classLine}. ${tail}` } };
   }
   if (q.verdict !== 'likely one player') return {};
-  // The side known by name alone, else the earlier one, is tied to the other's career.
-  const nameSide = [x, y].find((s) => s.careers.length === 0) ?? [x, y].sort((a, b) => byText(a.stints[0]?.season ?? '', b.stints[0]?.season ?? ''))[0];
+  // The side no list has, else the one known by name alone, else the earlier one, is tied to the other's career.
+  const nameSide = [x, y].find((s) => s.gone) ?? [x, y].find((s) => s.careers.length === 0) ?? [x, y].sort((a, b) => byText(a.stints[0]?.season ?? '', b.stints[0]?.season ?? ''))[0];
   const other = nameSide === x ? y : x;
   const basis = `DRAFT — One player. ${said(x)}. ${said(y)}. Same school, ${classLine}. ${tail}`;
   const career = other.careers[0]?.careerId;
@@ -254,6 +263,7 @@ export function buildReviewReport(
       spelling: item.names[i] ?? p.name,
       classOf: p.classOf,
       careers: careersOf(p, urls),
+      gone: isGone(p, item.sport, item.team),
       stints: (item.kind === 'same-name-other-sport' ? p.stints.filter((s) => s.team === item.team) : item.kind === 'possible-transfer' ? p.stints : stintsOn(p, item.sport, item.team)).map(evidence),
     }));
     const pattern: Pattern = item.kind === 'possible-match' && players.length === 2 ? classify(item.sport, item.team, players[0], players[1]) : 'unclear';

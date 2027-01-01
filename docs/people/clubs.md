@@ -5,8 +5,7 @@ rostered player is tied to, plus three clubs met near the EAL teams' schools on 
 Roseville FHC, in the Sacramento area, and Chico Hotshots, in the North State; neither area was searched for every
 club), plus the twelve clubs around the 53 Southern California teams' schools swept on 2026-10-06, and the ties themselves: which players on the tracked varsity rosters
 a public page ties to which club (`memberships`, filed by person since 2026-11-26: the player index finds the
-person's row this season, and the loader serves the tie as that row's `affiliation`, or its `jvAffiliation` or
-`listedAffiliation`). A club record has its name and the shorter name the site shows, city, region,
+person's row this season, and the loader serves the tie as that row's `affiliation`, or its `jvAffiliation`). A club record has its name and the shorter name the site shows, city, region,
 website, founding year, one factual sentence, the teams and programs it lists (each with the page
 it was read from), its own public roster pages and its sources. It names no individual: no
 coaches, no directors. An affiliation has the club team when a source gives one, a `status`
@@ -26,8 +25,8 @@ The rules:
   she is already tied to); such a match is medium confidence unless a page names the school
   (revised 2026-10-06; before, a nickname counted only on a page naming the school). Lacrosse, soccer and ice
   hockey clubs do not count.
-- **Only players already on the tracked varsity rosters are named** (rows the overlay marks JV
-  are out), each under the roster's own spelling. A club's own roster lists many more players; the
+- **Only players already on the tracked varsity and JV rosters are named**, each under the roster's
+  own spelling, a JV player marked JV. A club's own roster lists many more players; the
   club's page links that roster instead of naming them.
 - **Quotes and bases are kept, never rendered.** A page shows each source as a link labelled by
   its kind and host ("SportsRecruits profile", "club roster", "Gilroy Dispatch").
@@ -47,11 +46,10 @@ The rules:
   page and "Listed club" on the roster; a `past` one reads "Earlier".
 
 Checked at load, so a bad file fails `pnpm test` and the build (`src/domain/clubs/clubs-schema.ts`, then the
-join in `src/store/clubs/clubs.ts`): club slugs are unique, every affiliation names a club, and
-(team, athlete, club) is unique; https only, never social media; at least one source per club and
+join in `src/store/clubs/clubs.ts`): club slugs are unique, every membership names a club, and
+(person, club) is unique; https only, never social media; at least one source per club and
 per affiliation; `asOf` is a date, a month, a year, a season (`2025-26`) or a range (`2015-2018`);
-the file's `season` is `data/field-hockey/rosters.json`'s; every affiliation joins a row of that team under the
-row's own `fullName`, and the row is not JV; every stated class year agrees with the row's grade
+every stated class year agrees with the row's grade
 (MaxPreps', else the overlay's, or the grade above it on a row marked `rosterBehind`; a row with no grade has
 nothing to check).
 

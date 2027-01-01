@@ -8,7 +8,8 @@
  *   pnpm build-volleyball-rating --season 2024-25   another season
  *   pnpm build-volleyball-rating --check            the forward-chain test instead (prints, writes nothing): each day's
  *                                                   matches forecast from the days before; --season for one season
- *   pnpm build-volleyball-rating --draws 100        fewer draws for the rank ranges, for a quick look
+ *   pnpm build-volleyball-rating --draws 100        fewer draws for the rank ranges, for a quick look (prints, writes
+ *                                                   nothing)
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -78,6 +79,10 @@ export function main(argv: readonly string[]): number {
       console.log(`  ${String(c.rank).padStart(3)}. ${c.name.padEnd(42)} ${c.rating.toFixed(2).padStart(6)}  ranks ${c.range[0]}-${c.range[1]}  top-${rating.topSize} ${(c.pTop * 100).toFixed(0)}%  ${best.name} ${best.won}-${best.lost}`);
     }
     if (clubs.length > 25) console.log(`  and ${clubs.length - 25} more`);
+  }
+  if (draws !== DEFAULT_BUILD.draws) {
+    console.log(`\nwrote nothing: the file keeps ranges of ${DEFAULT_BUILD.draws} draws, not ${draws}`);
+    return 0;
   }
   const file = path.join(REPO_ROOT, VOLLEYBALL_RATING_DIR, `${season}.json`);
   mkdirSync(path.dirname(file), { recursive: true });

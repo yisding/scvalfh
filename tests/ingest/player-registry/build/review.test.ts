@@ -49,6 +49,16 @@ describe('the review list', () => {
     expect(file.review.find((r) => r.names.includes('Addy Paradiso'))?.note).toMatch(/both wear #24/);
   });
 
+  it('a name whose row was deleted and entered again is asked about, unless the class years or a person say two people', () => {
+    const before = build([row({ name: 'Ann Lee', careerIds: ['c1'], obs: { grade: 9, jersey: '5' } }), row({ name: 'Mia Chavez', careerIds: ['c3'], obs: { jersey: '8' } })]);
+    const now = (grade: number) => [row({ name: 'Ann Lee', careerIds: ['c2'], obs: { grade, jersey: '2' } }), row({ name: 'Mia Chaves', careerIds: ['c4'], obs: { jersey: '9' } })];
+    const asked = (...args: Parameters<typeof build>) => build(...args).review.map((r) => `${r.kind}: ${r.names.join(' / ')}`);
+    expect(asked(now(9), { previous: before })).toEqual(['possible-match: Ann Lee / Ann Lee', 'possible-match: Mia Chaves / Mia Chavez']);
+    expect(asked(now(12), { previous: before })).toEqual(['possible-match: Mia Chaves / Mia Chavez']);
+    const notSame = [{ sport: 'field-hockey' as const, team: 'alpha', names: ['Ann Lee', 'Ann Lee'] as [string, string], basis: 'namesakes' }];
+    expect(asked(now(9), { previous: before, identity: { ...NO_IDENTITY, notSame } })).toEqual(['possible-match: Mia Chaves / Mia Chavez']);
+  });
+
   it('a pair a person has said is two people is no longer listed, in one sport or across two', () => {
     const rows = [
       stat('Audrey Teuben', 'c1', { season: '25-26' }, { grade: 12 }),

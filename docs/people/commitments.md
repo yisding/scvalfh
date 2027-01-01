@@ -34,9 +34,7 @@ page names the sport.
 
 Checked at load (`src/domain/players/commits-schema.ts`, then the join in `src/store/players/commits.ts`): college slugs are
 unique, every commitment names a college that has a program in its sport, every college and every
-program has a commitment, a college has one program per sport, one commitment per player; https only, never social media except an `official-social` source that is a post by the account it names; a source for every college and commitment; the file's
-`season` is `data/field-hockey/rosters.json`'s; every commitment joins a non-JV row of that team under its own
-`fullName`; every stated class year agrees with the row's grade (or the grade above it on a row marked
+program has a commitment, a college has one program per sport, one commitment per player; https only, never social media except an `official-social` source that is a post by the account it names; a source for every college and commitment; every stated class year agrees with the row's grade (or the grade above it on a row marked
 `rosterBehind`), or, for a row with no grade, the sources agree with each other on a class a high school roster of
 the season can hold.
 

@@ -19,8 +19,9 @@ export interface OffCampusTable {
   /**
    * By host, then by MaxPreps' location note as `noteKey` (./off-campus.ts) writes it: the notes that name another
    * place. A note is free text ("Senior Night", "White Uniforms"), often the host's own campus under another name and
-   * now and then the visitor's, so each is read by hand and never resolved by a rule. A note that is not here changes
-   * nothing.
+   * now and then the visitor's, so each is read by hand and never resolved by a rule. The host itself is the reading of
+   * a note that is its own campus and does not look it. A note that is not here changes nothing: `pnpm off-campus`
+   * lists the ones that seem to name another place.
    */
   notes: Readonly<Record<TeamSlug, Readonly<Record<string, OffCampusSite>>>>;
   /**

@@ -55,10 +55,11 @@ export function distinctCareers(identity: PlayerIdentity): AreDistinct {
 
 /**
  * The key a `notSame` decision is found by. Two different names are a pair inside one sport's team, so the sport is part
- * of it; one name twice is the same name at one school in two sports, so it is not (`sport` null).
+ * of it; one name twice is two people of that name at the school, whatever they play, so it is not.
  */
 function namesKey(sport: SportId | null, team: string, a: string, b: string): string {
-  return `${sport ?? '*'} ${team} ${[nameKey(a), nameKey(b)].sort().join(' ')}`;
+  const [first, second] = [nameKey(a), nameKey(b)].sort();
+  return `${first === second ? '*' : sport} ${team} ${first} ${second}`;
 }
 
 interface Side {
@@ -82,7 +83,7 @@ export class SettledPairs {
         const [first, second] = e.names;
         return e.otherTeam !== undefined
           ? acrossKey({ sport: e.sport, team: e.team, name: first }, { sport: e.otherSport ?? e.sport, team: e.otherTeam, name: second })
-          : namesKey(nameKey(first) === nameKey(second) ? null : e.sport, e.team, first, second);
+          : namesKey(e.sport, e.team, first, second);
       }),
     );
   }

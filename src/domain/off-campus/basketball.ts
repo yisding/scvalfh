@@ -1,4 +1,4 @@
-/** Boys basketball's entries in the off-campus table (./shape.ts). Read 2026-12-24. */
+/** Boys basketball's entries in the off-campus table (./shape.ts). Read 2026-12-31. */
 
 import type { ContestId } from '../../model/ids';
 import { aaaGames } from './aaa';
@@ -16,8 +16,11 @@ const atSalinas = (events: Readonly<Record<ContestId, string>>): OffCampusTable[
     url: `https://www.nfhsnetwork.com/events/salinas-high-school-salinas-ca-2/${event}`,
   }]));
 
+const NEWARK_MEMORIAL = { place: 'Newark Memorial High School' };
+
 export const BASKETBALL_OFF_CAMPUS: OffCampusTable = {
   notes: {
+    alisal: { '@ aisal high school gym': 'alisal' },
     'apostles-lutheran': { '@ herman intermediate 5955 blossom ave. san jose': { place: 'Herman Intermediate School' } },
     aptos: {
       // The day before, the same tournament's bracket has Aptos at Gilroy.
@@ -25,8 +28,9 @@ export const BASKETBALL_OFF_CAMPUS: OffCampusTable = {
       'gilroy high school': 'gilroy',
     },
     aragon: { 'game site: james lick hs': 'james-lick', 'game site: palo alto hs': 'palo-alto' },
+    bellarmine: { 'newark memorial high school': NEWARK_MEMORIAL },
     branham: { 'santa teresa high school': 'santa-teresa' },
-    burlingame: { 'mills high school': 'mills' },
+    burlingame: { 'el camino tournament': null, 'mills high school': 'mills' },
     capuchino: { '@ aragon high school': 'aragon' },
     carlmont: { '@ m-a': 'menlo-atherton' },
     ceiba: { '@ moreland notre dame': { place: 'Moreland Notre Dame School' }, 'watsonville high school, gym #2': 'watsonville' },
@@ -40,6 +44,7 @@ export const BASKETBALL_OFF_CAMPUS: OffCampusTable = {
     'design-tech': { 'club oracle, 250 oracle pkwy, redwood city': { place: 'Club Oracle' } },
     'everett-alvarez': { 'salinas high school': 'salinas' },
     harker: { 'game site: james lick hs': 'james-lick' },
+    hillsdale: { 'sequoia hs': 'sequoia' },
     hollister: { 'north salinas high school': 'north-salinas', 'salinas high': 'salinas', 'salinas high school': 'salinas' },
     independence: { 'james lick invitational. (thomas more is away…': 'james-lick' },
     kehillah: { ofjcc: { place: 'Oshman Family JCC' } },
@@ -65,15 +70,24 @@ export const BASKETBALL_OFF_CAMPUS: OffCampusTable = {
     'los-gatos': { 'gunn hs': 'gunn', 'los altos high school-los altos': 'los-altos' },
     'lycee-francais': { '@ burton gym': 'burton' },
     lynbrook: { 'los altos high school-los altos': 'los-altos' },
-    mills: { '@ palo alto high school': 'palo-alto' },
+    'marina-mariners': { '@ watsonville high school tournamrment': 'watsonville' },
+    'marshall-sf': { 'kezar pavilion': { place: 'Kezar Pavilion' } },
+    menlo: { 'st francis (la canada) hoopfest': null },
+    mills: { '@ palo alto high school': 'palo-alto', 'san mateo high school': 'san-mateo' },
     milpitas: { 'gunn hs': 'gunn' },
-    mitty: { 'oakland technical high school': { place: 'Oakland Technical High School' } },
+    mitty: { 'newark memorial high school': NEWARK_MEMORIAL, 'oakland technical high school': { place: 'Oakland Technical High School' } },
     'mountain-view': { 'at los altos hs': 'los-altos', 'gunn hs': 'gunn', 'los altos high school-los altos': 'los-altos' },
     'mt-pleasant': { 'james lick invitational': 'james-lick' },
-    // The NFHS Network has the game on Pajaro Valley's own channel.
-    'pajaro-valley': { 'north salinas high school': null },
+    'pajaro-valley': {
+      '@ watsonville high school tournament': 'watsonville',
+      // The NFHS Network has the game on Pajaro Valley's own channel.
+      'north salinas high school': null,
+    },
     palma: { 'salinas high school': 'salinas' },
+    priory: { 'torrey pines holiday classic': null },
+    riordan: { 'university of san francisco': { place: 'University of San Francisco' } },
     'sacred-heart-cathedral': { usf: { place: 'University of San Francisco' } },
+    'saint-francis': { 'newark memorial high school': NEWARK_MEMORIAL },
     salinas: { 'hollister high school': 'hollister' },
     saratoga: { 'los altos high school-los altos': 'los-altos' },
     'sf-christian': {
@@ -81,7 +95,9 @@ export const BASKETBALL_OFF_CAMPUS: OffCampusTable = {
       'pacific bay christian': 'pacific-bay-christian',
     },
     sobrato: { 'gilroy high school (bob hagen tournamwnt': 'gilroy' },
-    'south-san-francisco': { 'el camino high school-south san francisco': 'el-camino-ssf' },
+    // The visitors' school.
+    soledad: { 'hale school (perth, australia)': 'soledad' },
+    'south-san-francisco': { 'el camino jv winter classic': null, 'el camino high school-south san francisco': 'el-camino-ssf' },
     // A church's gym; the note does not say which.
     sterne: { 'greek orthodox': null },
     stevenson: { 'pacific grove high school': 'pacific-grove' },
@@ -90,6 +106,9 @@ export const BASKETBALL_OFF_CAMPUS: OffCampusTable = {
     'terra-nova': { 'el camino high school-south san francisco': 'el-camino-ssf' },
     wallenberg: { 'kezar pavilion': { place: 'Kezar Pavilion' } },
     'washington-sf': { 'kezar pavilion': { place: 'Kezar Pavilion' } },
+    watsonville: { 'watzonville high school': 'watsonville' },
+    westmoor: { 'location milpitas high school': 'milpitas' },
+    woodside: { 'sequoia high school': 'sequoia' },
   },
   seasons: { 'mountain-view': mountainViewAtLosAltos },
   games: {

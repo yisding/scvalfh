@@ -143,7 +143,7 @@ list (`jv-rosters-school-sites.json`) are read as the same rows under the same r
 players under two numbers names neither. `getEnrichedTeamRoster(slug)` is the varsity squad with
 per-field provenance (`'list'` for the list of record, else the page), conflicts, coaches, and which list it is
 (`record`, `lists`); `getJvSquad(slug)` the JV one; `sortedPlayers(team)` the display order. The raw captures are read
-only by the build, the scripts and the tests (`src/ingest/player-registry/roster-captures.ts`). Because the pages depend on this
+only by the build, the scripts and the tests (theirs is `src/ingest/player-registry/roster-captures.ts`). Because the pages depend on this
 build, a refresh never lets it block: what the overlay says that the lists no longer support is published as
 `unplaced` and reported by `pnpm roster-drift`, not thrown. Every team
 page, in all nine leagues and the five independents, renders it in a Roster section (`src/site/features/teams/TeamRoster.tsx`,

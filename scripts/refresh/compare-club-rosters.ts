@@ -118,7 +118,7 @@ export function main(argv: readonly string[] = process.argv.slice(2)): number {
   for (const k of kinds) console.log(`  ${k.padEnd(40)} varsity ${String(count('varsity', k)).padStart(3)}   JV ${String(count('jv', k)).padStart(3)}`);
 
   const open = compared.filter((r) => r.outcome === 'match' && r.tie !== 'linked' && r.nameForm === 'same');
-  console.log(`\nMatches clubs.json does not cite yet (${open.length}; a varsity row's tie goes in affiliations, a JV row's in jvAffiliations):`);
+  console.log(`\nMatches clubs.json does not cite yet (${open.length}; a tie goes in memberships, under the player's id):`);
   for (const r of open) console.log(`${line(r, true)} [${r.tie}${r.tier === 'birth-years' ? ', on birth years' : ''}]${setAsideNote(r)}`);
   // Rule 1 asks for the same name; these pass every other rule under another form of it. A nickname is weaker
   // than a name, so each is for a person to check, and its source names the roster's spelling (`rosterName`).

@@ -101,11 +101,15 @@ function bestClaim(p: Player, keys: readonly string[]): (a: Draft, b: Draft) => 
  * A person's `sameAs` reaches a player no source lists any more. It ties a name on one school's lists to a career at
  * another (a player who changed schools); when the first school has dropped her row before the join was made, there is no
  * row there to join, only the previous registry's record of her. That record's heir is the career's player, so her stint
- * there stays with her (marked `gone`, remember-gone.ts) and her id is not left to a ghost.
+ * there stays with her (marked `gone`, remember-gone.ts) and her id is not left to a ghost. It is the same when a coach
+ * deleted her row and entered her again on the same team; and where only a list with no careers has her now, `isName` is
+ * who she is.
  */
 function followSameAs(previous: readonly Player[], sameAs: readonly SameAs[], knownBy: ReadonlyMap<string, Draft>, heirOf: Map<string, Draft>): void {
   for (const e of sameAs) {
-    const to = e.careerId === undefined ? undefined : knownBy.get(`mp:${e.careerId}`);
+    const to = knownBy.get(
+      e.careerId !== undefined ? `mp:${e.careerId}` : identifierKey({ kind: 'name', sport: e.isSport ?? e.sport, team: e.isTeam ?? e.team, name: nameKey(e.isName ?? '') }),
+    );
     if (!to) continue;
     for (const p of previous) {
       if (heirOf.has(p.id)) continue;

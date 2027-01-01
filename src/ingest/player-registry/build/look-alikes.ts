@@ -51,21 +51,23 @@ function* pairsUnder(players: readonly Player[], keysOf: (p: Player) => readonly
 }
 
 /**
- * Two players of one team whose names look like one person's. A pair one list names side by side (two rows of one roster
- * page, two lines of one stat sheet) is two people unless they wear the same number there, so those are left out: sisters
- * are not a question.
+ * Two players of one team whose names look like one person's, or are one name when a list no longer has one of the two (a
+ * coach can delete a player and enter her again, under a new career id). A pair one list names side by side (two rows of
+ * one roster page, two lines of one stat sheet) is two people unless they wear the same number there, so those are left
+ * out: sisters are not a question.
  */
 function possibleMatches(players: readonly Player[], settled: SettledPairs): ReviewItem[] {
   const out: ReviewItem[] = [];
   for (const [key, a, b] of pairsUnder(players, (p) => unique(p.stints.map(teamKey)))) {
     const [sport, team] = key.split(' ') as [SportId, string];
-    // One name outright is link-names.ts's business: it joined them, or listed why not.
+    // One name outright, of two players on the lists, is link-names.ts's business: it joined them, or listed why not.
+    const oneIsGone = isGone(sport, team, a) !== isGone(sport, team, b);
     const keysOfA = new Set(fullNamesOf(a).map(nameKey));
-    if (fullNamesOf(b).some((y) => keysOfA.has(nameKey(y)))) continue;
+    if (!oneIsGone && fullNamesOf(b).some((y) => keysOfA.has(nameKey(y)))) continue;
     const pair = fullNamesOf(a)
       .flatMap((x) => fullNamesOf(b).map((y) => [x, y] as const))
       .find(([x, y]) => namesLookAlike(x, y));
-    if (!pair || yearsApart(a, b) || settled.hasPlayers(sport, team, a, b) || listedSideBySide(sport, team, a, b)) continue;
+    if (!pair || yearsApart(a, b) || settled.hasPlayers(sport, team, a, b) || (!oneIsGone && listedSideBySide(sport, team, a, b))) continue;
     const shared = numbersWorn(sport, team, a).filter((n) => numbersWorn(sport, team, b).includes(n));
     out.push({
       kind: 'possible-match',
@@ -85,6 +87,9 @@ function possibleMatches(players: readonly Player[], settled: SettledPairs): Rev
 }
 
 const stintsOn = (sport: SportId, team: string, p: Player) => p.stints.filter((s) => s.sport === sport && s.team === team);
+
+/** Whether no list of the team has the player any more. */
+const isGone = (sport: SportId, team: string, p: Player) => stintsOn(sport, team, p).every((s) => s.gone === true);
 
 const numbersWorn = (sport: SportId, team: string, p: Player) => unique(stintsOn(sport, team, p).flatMap((s) => (s.jersey ? [s.jersey] : [])));
 

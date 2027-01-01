@@ -430,15 +430,17 @@ const basis = text.refine((b) => !/^\s*DRAFT\b/.test(b), 'a draft basis: check t
  *   sameAs     the name `name` on `team`'s lists in `sport` is the player with MaxPreps career
  *              `careerId` (on any team: a player who changed schools), or the player its lists call
  *              `isName` (on `isTeam`'s lists in `isSport`, when given: else the same team and sport).
- *              For a spelling no rule may join alone (a nickname, a misspelling), and for a player
- *              no rule follows from one school to another.
+ *              For a spelling no rule may join alone (a nickname, a misspelling), for a player no
+ *              rule follows from one school to another, and for one whose row a list dropped and
+ *              has again under another career (`name` is then also what the lists call her now).
  *   rowSplits  the MaxPreps row named `name` on `team`'s `page` roster carries `careerId` but is not
  *              that career's player: it is resolved by its name instead.
  *   distinct   the two MaxPreps careers on `team` are two people, though they share a name: the
  *              resolver never joins them, and a bare name that fits both is left for review.
  *   notSame    the two names at `team` are two people (sisters, namesakes), though they look like
  *              one: the pair is no longer listed for review. Two different names are a pair of
- *              `sport`'s team; one name given twice is that name at the school in two sports. With
+ *              `sport`'s team; one name given twice is that name at the school in two sports, or on
+ *              one team's lists before and now. With
  *              `otherTeam` the second name is at another school (in `otherSport`, else `sport`): the
  *              answer to a `possible-transfer`. It only settles the question: two MaxPreps careers
  *              under ONE name on one team are kept apart by `distinct`.
