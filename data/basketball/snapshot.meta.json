@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "c01b1f3000b75102ed79eef1069da8755c0ff09122ac707f08d350a313b529ec",
+  "contentHash": "03c6755fb31a135679305a9de89b6a4c5c7d0500561d5ac2c3eda0bd74191bd0",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -19,8 +19,8 @@
       },
       "bval": {
         "backfilled": 0,
-        "finals": 216,
-        "games": 383,
+        "finals": 217,
+        "games": 385,
         "leagueGames": 142,
         "teams": 26
       },
@@ -33,16 +33,16 @@
       },
       "pal": {
         "backfilled": 0,
-        "finals": 127,
-        "games": 256,
+        "finals": 130,
+        "games": 257,
         "leagueGames": 112,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 178,
-        "games": 357,
-        "leagueGames": 163,
+        "finals": 181,
+        "games": 359,
+        "leagueGames": 165,
         "teams": 31
       },
       "psal": {
@@ -54,7 +54,7 @@
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 63,
+        "finals": 65,
         "games": 105,
         "leagueGames": 30,
         "teams": 6
@@ -75,27 +75,27 @@
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 72,
+        "finals": 73,
         "games": 135,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 806,
-    "games": 1794,
-    "leagueGames": 853,
+    "finals": 813,
+    "games": 1799,
+    "leagueGames": 855,
     "mismatches": 7,
-    "pending": 15,
+    "pending": 12,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 76,
+    "agreements": 80,
     "backfilled": 0,
     "compared": 105,
     "conflicts": 0,
-    "sbliveOnlyScored": 6
+    "sbliveOnlyScored": 5
   },
-  "fetchedAt": "2026-12-31T15:14:02.905Z",
+  "fetchedAt": "2027-01-01T06:22:48.458Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -378,7 +378,7 @@
     },
     {
       "label": "santa-teresa schedule",
-      "rowCount": 25,
+      "rowCount": 26,
       "status": "ok"
     },
     {
@@ -443,7 +443,7 @@
     },
     {
       "label": "piedmont-hills schedule",
-      "rowCount": 28,
+      "rowCount": 29,
       "status": "ok"
     },
     {
@@ -663,7 +663,7 @@
     },
     {
       "label": "half-moon-bay schedule",
-      "rowCount": 30,
+      "rowCount": 31,
       "status": "ok"
     },
     {
@@ -738,7 +738,7 @@
     },
     {
       "label": "aptos schedule",
-      "rowCount": 27,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -853,7 +853,7 @@
     },
     {
       "label": "monte-vista-christian schedule",
-      "rowCount": 32,
+      "rowCount": 33,
       "status": "ok"
     },
     {
@@ -873,7 +873,7 @@
     },
     {
       "label": "st-francis-watsonville schedule",
-      "rowCount": 34,
+      "rowCount": 35,
       "status": "ok"
     },
     {
@@ -888,7 +888,7 @@
     },
     {
       "label": "gonzales schedule",
-      "rowCount": 24,
+      "rowCount": 25,
       "status": "ok"
     },
     {
@@ -1288,7 +1288,7 @@
     },
     {
       "label": "sblive 2128-bval-west-valley scoreboard 2026-12-30",
-      "rowCount": 2,
+      "rowCount": 3,
       "status": "ok"
     },
     {
@@ -1328,7 +1328,7 @@
     },
     {
       "label": "sblive 2263-pal-bay scoreboard 2026-12-30",
-      "rowCount": 1,
+      "rowCount": 2,
       "status": "ok"
     },
     {
@@ -1368,7 +1368,7 @@
     },
     {
       "label": "sblive 2284-sccal scoreboard 2026-12-30",
-      "rowCount": 1,
+      "rowCount": 2,
       "status": "ok"
     },
     {
@@ -1508,7 +1508,7 @@
     }
   ],
   "today": "2026-12-31",
-  "warnings": 20,
+  "warnings": 19,
   "window": {
     "firstGame": "2026-11-13T18:00:00",
     "lastGame": "2027-02-16T19:30:00",

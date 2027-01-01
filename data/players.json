@@ -40,10 +40,10 @@
     "multiSeason": 1900,
     "multiSport": 240,
     "nameOnly": 1795,
-    "observations": 37683,
+    "observations": 37701,
     "players": 18271,
     "review": 110,
-    "stintConflicts": 252,
+    "stintConflicts": 253,
     "stints": 21518,
     "withCareer": 11127
   },
@@ -45787,6 +45787,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/29107606"
+            },
+            {
+              "jersey": "23",
+              "name": "O. Berryhill",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -99494,6 +99499,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "0",
+              "name": "L. True",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -197709,6 +197719,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "5",
+              "name": "M. Cortez",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -240037,6 +240052,11 @@
               "lastName": "Reyes",
               "name": "Matt Reyes",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "M. Reyes",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -358152,11 +358172,6 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "3",
-              "name": "A. Santana",
-              "src": "maxpreps-stats"
-            },
-            {
               "classOf": 2027,
               "kind": "ncsa",
               "src": "profile",
@@ -378847,6 +378862,11 @@
                 "SG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "20",
+              "name": "D. Murphy",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -383059,6 +383079,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/29197210"
+            },
+            {
+              "jersey": "1",
+              "name": "J. North",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -496501,6 +496526,11 @@
                 "PF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "C. Poliquin",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -523764,6 +523794,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "J. Kombe",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -654959,6 +654994,11 @@
               "url": "https://www.hudl.com/profile/24688684"
             },
             {
+              "jersey": "3",
+              "name": "L. Zamudio",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "ncsa",
               "src": "profile",
@@ -741686,6 +741726,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "11",
+              "name": "D. Prabhakhar",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -770805,6 +770850,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "J. West",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -782624,6 +782674,11 @@
               "lastName": "Dang",
               "name": "Ryan Dang",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "R. Dang",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -795048,6 +795103,11 @@
               "lastName": "Chen",
               "name": "Toby Chen",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "32",
+              "name": "T. Chen",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -800399,6 +800459,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "D. Garvin",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -868509,7 +868574,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "12",
+              "other": "11",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 11,
           "height": "6'0\"",
           "jersey": "12",
@@ -868528,6 +868600,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "A. Younan",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -935247,6 +935324,11 @@
               "lastName": "Kaninda",
               "name": "Leo Kaninda",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "40",
+              "name": "L. Kaninda",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -943289,6 +943371,11 @@
               "lastName": "Cayabyab",
               "name": "Deren Cayabyab",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "D. Cayabyab",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -995736,6 +995823,11 @@
               "lastName": "Krishnan",
               "name": "Pranavram Krishnan",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "20",
+              "name": "P. Krishnan",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -1069385,6 +1069477,11 @@
               "lastName": "Chen",
               "name": "Evan Chen",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "E. Chen",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
