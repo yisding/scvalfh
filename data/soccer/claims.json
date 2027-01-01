@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T05:36:34.389Z",
+  "fetchedAt": "2027-01-01T14:36:53.680Z",
   "fixtures": [
     {
       "claims": {
@@ -26041,19 +26041,6 @@
     },
     {
       "claims": {
-        "cifss": [
-          {
-            "conflict": {
-              "cifss": {
-                "away": 4,
-                "home": 2
-              },
-              "cifssUrl": "https://www.cifsshome.org/widget/schedule-score?section_id=4&year=2026&sport_id=25&date_from=12%2F31%2F2026&date_to=12%2F31%2F2026",
-              "contestId": "38d59cfd-ad64-43a7-b8a6-5740c4249dca"
-            },
-            "ref": "contest:38d59cfd-ad64-43a7-b8a6-5740c4249dca"
-          }
-        ],
         "maxpreps": {
           "game": {
             "away": {
@@ -26092,7 +26079,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2027-01-01T05:32:26",
+              "maxprepsModifiedOn": "2027-01-01T10:02:49",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -44276,8 +44263,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-01-14",
-            "dateLocal": "2027-01-14T16:00:00",
-            "dateUtc": "2027-01-15T00:00:00Z",
+            "dateLocal": "2027-01-14T16:30:00",
+            "dateUtc": "2027-01-15T00:30:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -44297,7 +44284,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-08-23T22:03:07",
+              "maxprepsModifiedOn": "2027-01-01T06:40:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -44307,7 +44294,7 @@
             "urls": {
               "goFan": "https://gofan.co/event/7150910?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/aragon-san-mateo-vs-woodside/1-14-2027/?c=0a492a01-1a11-4ef6-b439-7d5288108140",
-              "nfhsStream": null
+              "nfhsStream": "https://www.nfhsnetwork.com/events/aragon-high-school-san-mateo-ca/gam837b18b7da?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
               "text": null
@@ -45923,6 +45910,39 @@
             }
           },
           "ref": "38183271-3368-486e-b4b0-4de5d58eec28"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Palma",
+            "awaySlug": "palma",
+            "dateKey": "2027-02-09",
+            "division": "cypress",
+            "homeName": "North Salinas",
+            "homeSlug": "north-salinas",
+            "id": "cypress:2027-02-09:palma@north-salinas",
+            "jv": {
+              "dateKey": "2027-02-09",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "38183271-3368-486e-b4b0-4de5d58eec28",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-02-09:palma@north-salinas",
+              "jv": {
+                "dateKey": "2027-02-09",
+                "time": "16:00"
+              },
+              "pass": "rescheduled",
+              "scheduledDate": "2027-02-09",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-02-09:palma@north-salinas"
         }
       },
       "id": "2027-01-16-palma-at-north-salinas",
@@ -58636,7 +58656,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T19:29:01",
+              "maxprepsModifiedOn": "2027-01-01T08:30:32",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -58735,7 +58755,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-22T08:29:23",
+              "maxprepsModifiedOn": "2027-01-01T08:29:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -79023,105 +79043,6 @@
         "maxpreps": {
           "game": {
             "away": {
-              "city": "Salinas",
-              "name": "Palma",
-              "result": null,
-              "score": null,
-              "slug": "palma",
-              "teamId": "84efa0b6-81c1-4c6b-9546-f538cc132645"
-            },
-            "contestId": "c703d237-9f03-473c-a681-71ff6b22b12e",
-            "contestTypes": {
-              "away": 0,
-              "home": 0
-            },
-            "countsFor": null,
-            "dateKey": "2027-02-09",
-            "dateLocal": "2027-02-09T17:45:00",
-            "dateUtc": "2027-02-10T01:45:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "Salinas",
-              "name": "North Salinas",
-              "result": null,
-              "score": null,
-              "slug": "north-salinas",
-              "teamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": true,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": "cypress",
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-12-31T16:29:50",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "scheduled",
-            "urls": {
-              "goFan": "https://gofan.co/event/7010164?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
-              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/north-salinas-vs-palma-salinas/2-9-2027/?c=c703d237-9f03-473c-a681-71ff6b22b12e",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": "North Salinas High School"
-            }
-          },
-          "ref": "c703d237-9f03-473c-a681-71ff6b22b12e"
-        },
-        "official": {
-          "fixture": {
-            "awayName": "Palma",
-            "awaySlug": "palma",
-            "dateKey": "2027-02-09",
-            "division": "cypress",
-            "homeName": "North Salinas",
-            "homeSlug": "north-salinas",
-            "id": "cypress:2027-02-09:palma@north-salinas",
-            "jv": {
-              "dateKey": "2027-02-09",
-              "time": "16:00"
-            },
-            "league": "pcal",
-            "source": "pcal-pdf",
-            "time": "17:45"
-          },
-          "lastMatch": {
-            "contestId": "c703d237-9f03-473c-a681-71ff6b22b12e",
-            "stamp": {
-              "division": "cypress",
-              "fixtureId": "cypress:2027-02-09:palma@north-salinas",
-              "jv": {
-                "dateKey": "2027-02-09",
-                "time": "16:00"
-              },
-              "pass": "same-date",
-              "scheduledDate": "2027-02-09",
-              "source": "pcal-pdf"
-            }
-          },
-          "ref": "cypress:2027-02-09:palma@north-salinas"
-        }
-      },
-      "id": "2027-02-09-palma-at-north-salinas",
-      "published": [
-        {
-          "contestId": "c703d237-9f03-473c-a681-71ff6b22b12e"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
               "city": "San Jose",
               "name": "Piedmont Hills",
               "result": null,
@@ -85685,7 +85606,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T21:17:52",
+              "maxprepsModifiedOn": "2027-01-01T08:30:05",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },

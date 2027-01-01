@@ -1,13 +1,13 @@
 {
   "cifssCrossCheck": {
-    "agreements": 58,
+    "agreements": 59,
     "cifssOnlyScored": 0,
     "compared": 59,
-    "conflicts": 1,
+    "conflicts": 0,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "8f561f17f0453603ca2dccc1ae33c06c77bdf2588309c78b7047962f63c7e359",
+  "contentHash": "7f7f4b2f5540c705063d06083ddb4c5edfbc8a83a6f54e8779cf3181dfe12f58",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -41,7 +41,7 @@
       "pcal": {
         "backfilled": 0,
         "finals": 106,
-        "games": 256,
+        "games": 255,
         "leagueGames": 138,
         "teams": 27
       },
@@ -82,20 +82,20 @@
       }
     },
     "finals": 365,
-    "games": 1129,
+    "games": 1128,
     "leagueGames": 765,
     "mismatches": 10,
     "pending": 11,
     "teams": 138
   },
   "crossCheck": {
-    "agreements": 20,
+    "agreements": 19,
     "backfilled": 3,
-    "compared": 60,
+    "compared": 59,
     "conflicts": 1,
     "sbliveOnlyScored": 1
   },
-  "fetchedAt": "2027-01-01T05:36:34.389Z",
+  "fetchedAt": "2027-01-01T14:36:53.680Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -193,7 +193,7 @@
   "requests": {
     "maxpreps": 175,
     "official": 11,
-    "sblive": 44
+    "sblive": 43
   },
   "sources": [
     {
@@ -1312,11 +1312,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive scoreboard 2026-12-17",
-      "rowCount": 24,
-      "status": "ok"
-    },
-    {
       "label": "sblive scoreboard 2026-12-18",
       "rowCount": 24,
       "status": "ok"
@@ -1402,7 +1397,7 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-31",
+  "today": "2027-01-01",
   "warnings": 58,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
