@@ -4,8 +4,8 @@
  * - each live event with a game of the club's still to play: the soonest one's schedule, a line per team for the rest;
  * - the National Indoor Tournament its teams have qualified for, from the qualifiers' results
  *   (../event/qualify-view.ts), never from a club's own plan to enter;
- * - the dated tournaments and showcases the club calendar says it enters (data/field-hockey/club-events.json), for a
- *   club with a page at /clubs. A league, a play day, a pickup session or a pathway camp is not a tournament.
+ * - the dated tournaments and showcases the club calendar says it enters (data/field-hockey/club-events.json). A league, a
+ *   play day, a pickup session or a pathway camp is not a tournament.
  *
  * Whether an event is over is the files' question: every game final, or the club's own with none to come, or its last day
  * before the newest day anything here was read (src/store/tournaments/data-day.ts). Never the clock's.
@@ -17,7 +17,6 @@ import type { FestivalEventId } from '../../../../domain/tournaments/live-events
 import { NITQ_SEASON, type NitqAge } from '../../../../domain/tournaments/nitq-season';
 import { editionAnchor, editionOfCalendarId } from '../../../../domain/tournaments/editions';
 import { isOver } from '../../../../domain/tournaments/event-slots';
-import { getClubEventsFor } from '../../../../store/clubs/club-events';
 import { editionHasPages, seriesName } from '../../../../store/tournaments/tournaments';
 import { dateWithYear } from '../../../../core/dates';
 import { plural } from '../../../../core/words';
@@ -199,18 +198,18 @@ export function calendarTournaments(events: readonly ClubEvent[], day: string): 
   });
 }
 
-/** The tournaments a /clubs club plans to enter with no dates posted, by name. */
-function undatedTournaments(site: string): ClubNext['undated'] {
-  return getClubEventsFor(site).flatMap((e) => (TOURNAMENT_KINDS.has(e.kind) && e.start === null ? [{ name: e.name, href: `/club-calendar#${e.id}` }] : []));
+/** The tournaments among a club's `plans` with no dates posted, by name. */
+function undatedTournaments(plans: readonly ClubEvent[]): ClubNext['undated'] {
+  return plans.flatMap((e) => (TOURNAMENT_KINDS.has(e.kind) && e.start === null ? [{ name: e.name, href: `/club-calendar#${e.id}` }] : []));
 }
 
-/** `teams`: the club's teams and its joint squads'; `site`: its /clubs slug. */
-export function clubNext(teams: readonly NationalTeam[], site: string | null, day: string, datesRead: string): ClubNext {
+/** `teams`: the club's teams and its joint squads'; `plans`: the calendar's events it hosts or enters. */
+export function clubNext(teams: readonly NationalTeam[], plans: readonly ClubEvent[], day: string, datesRead: string): ClubNext {
   const live = teams.flatMap(({ team }) => (team.kind === 'live' ? [team] : []));
   const byEvent = new Map<string, LiveTeam[]>();
   for (const t of live) byEvent.set(t.edition.path, [...(byEvent.get(t.edition.path) ?? []), t]);
   // The NIT is listed from the results that qualify a team for it, not from a club's plan.
-  const dated = site === null ? [] : calendarTournaments(getClubEventsFor(site).filter((e) => !NIT_ENTRIES.has(e.id)), day);
+  const dated = calendarTournaments(plans.filter((e) => !NIT_ENTRIES.has(e.id)), day);
   const events: NextEvent[] = [...[...byEvent.values()].flatMap((list) => (eventOver(list[0]!.edition, list, day) ? [] : [liveEvent(list[0]!.edition, list)])), ...indoorTournament(live, day), ...dated];
   for (const e of dated) if (/^ncc-/.test(e.key)) e.notes.push('If a team qualifies in the spring.');
   events.sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
@@ -221,7 +220,7 @@ export function clubNext(teams: readonly NationalTeam[], site: string | null, da
       e.fresh = null;
     }
   }
-  const undated = site === null ? [] : undatedTournaments(site);
+  const undated = undatedTournaments(plans);
   return { events, undated, datesRead: dated.length + undated.length > 0 ? dateWithYear(datesRead) : null };
 }
 

@@ -91,8 +91,10 @@ export const ClubEventSchema = z.object({
   organizer: text,
   /** The club in this build's clubs.json that hosts it, when one does. */
   hostClub: slugId.nullable(),
-  /** Clubs in this build's clubs.json whose own pages say they enter it (the host is not repeated here). */
+  /** Clubs in this build's clubs.json whose own pages, or the event's schedule, say they enter it (the host is not repeated here). */
   clubs: z.array(slugId),
+  /** Clubs of data/field-hockey/national-clubs.json with a page at /national-clubs that host or enter it, for that page's Next (DESIGN §74.3). */
+  national: z.array(slugId).min(1).optional(),
   kind: z.enum(CLUB_EVENT_KINDS),
   level: z.enum(CLUB_EVENT_LEVELS),
   /** The age groups or divisions as the page states them ("U12, U14, U16, U19"), when it does. */

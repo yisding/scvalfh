@@ -647,7 +647,7 @@ describe('an event on its clubs’ pages (DESIGN §74.3: Next)', () => {
   function festivalNext(m: EventModel, clubSlug: string): NextLive | null {
     vi.mocked(eventModel).mockReturnValue(m);
     const teams = m.clubBySlug.get(clubSlug)!.teamIds.map((teamId) => ({ club: clubSlug, team: { kind: 'live' as const, edition, teamId } }));
-    const { events } = clubNext(teams, null, FILE.tournament.startDate, FILE.tournament.startDate);
+    const { events } = clubNext(teams, [], FILE.tournament.startDate, FILE.tournament.startDate);
     return (events[0] as NextLive | undefined) ?? null;
   }
   const rowsOf = (next: NextLive) => next.days!.flatMap((d) => d.slots.flatMap((s) => s.rows));

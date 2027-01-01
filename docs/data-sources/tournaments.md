@@ -963,3 +963,60 @@ For `/rankings` (DESIGN §78.6, §78.7, §79), read and drawn 2026-12-25. No scr
 - **Not used**: the pins of USA Field Hockey's club finder. Its robots.txt keeps programs out, and a pin may be someone's home.
 - **To add a club**: find the page that says where it is, the club's own first; take the town's point from the Gazetteer, or for Canada from the Geographical Names; add the row with the page's words. `tests/data/club-places-file.test.ts`
   says what is missing, and that the spot is in the club's state.
+
+### 1.16q YOUTH CLUBS WITH NO TEAM AT A TOURNAMENT HERE — the club directories and the clubs' own websites
+
+Read 2026-12-31 and 2027-01-01 for the owner's asks: add Phoenix Hockey Club, and "look for other clubs we may have missed because they don't
+play at the national tournaments in our age groups yet". Kept in `data/field-hockey/national-clubs.json`, each with `listed` (DESIGN §82). Nothing
+refreshes them. To check one again, read its website: a club that has closed, or whose address now has someone else's page, comes out.
+
+- **Where names came from**: USA Field Hockey's club finder read whole (313 clubs, §1.21 has the address) and MAX Field Hockey's club directory
+  (about 200 clubs on nine pages, §1.16o; 10 seconds between requests), each matched by name, state and website against both club files here, then
+  by eye. Neither is proof of anything: the finder keeps clubs that have closed, and its map pins were not used for a place.
+- **What a club was listed on**: its own website, its `robots.txt` read first. It had to say that it is a field hockey club, or one in all but the word, running this season, for
+  players of middle or high school age from more than one school or town. About 60 were read.
+
+**Added, 20**, each on words quoted in its `evidence`:
+
+| State | Clubs |
+|---|---|
+| Arizona | Phoenix Hockey Club (the owner's) |
+| District of Columbia | DC Dragons (boys 12 to 18, and adults) |
+| Florida | Prodigy |
+| Maine | Maine Flames |
+| Missouri | Kansas City, St. Louis Force (boys) |
+| New Hampshire | Monadnock Moose |
+| New Jersey | Finch State, Rt. 9 |
+| New York | Accelerate, Buffalo Blizzard, DOOR5, She-Wolves, Syracuse |
+| North Carolina | Dash, NC TarDevils |
+| Pennsylvania | Fury Hockey Club |
+| South Carolina | Charleston |
+| Vermont | Vermont |
+| Wisconsin | LIFT |
+
+- **The least sure**: Finch State, set up in 2026, gives no ages and says it is for players working towards "making a school team, competing at club
+  level, pursuing college hockey"; St. Louis Force's league is for ages 3 to 14, so it reaches middle school alone; She-Wolves calls itself no club, and
+  runs a travel league for grades 3 to 6 beside its training for every grade.
+- **Names that are another's**: "Storm/LIFT" at the 2027 Winter Escape is MetroWest Storm's. "U16 monadnock" and "U19 Monadnock" at the 2027 Fitchburg
+  qualifier may be Summit's, which has sent a "Summit Monadnock", and stay no one's.
+
+**Left out**, so a later round need not look again:
+
+- **Here already, under another name**: Southern Tier Storm, ELITE FHC (Small Town Sticks), Metro HC, NoVa Xtreme, Oranje, MajestX, CNY, ADK, NC Fusion, FSC,
+  Elite H, Phoenix Elite, and Syracuse Indoor, which is SYR Field Hockey.
+- **Camps, clinics or training, with no club**: Academy Field Hockey (Mass.), Beyond Sticks (Md.), 1UP Recreation (Seattle), Great Lakes Regional (Mich.), Able
+  Athletics, Leap, Sprouts, Stick Power (Va.), and Xtreme Hawkey (West Chester, Pa.), which rents out its turf.
+- **Its site gives no ages, or nothing of this season**: MKE Field Hockey Club (Milwaukee, founded in 2025; the likeliest to add next), and Prime Field Hockey
+  (Peabody, Mass.), whose prices are of March 2024.
+- **Nothing for youth players now**: Upstate Hockey Club (S.C.: "Our Travel Program is still in the works"), Revel and NYCFHC, which are adults'.
+- **A site not finished**: M. Malik Stars (Md.).
+- **One town's or one school's program**: Cohasset, Cranberry Coast, Dover-Sherborn, Forest Hills, Manheim Township, Mendham Chester, Mt. Lebanon, Nashoba, Needham,
+  South Western (Mini Mustang), Stroud, Warrior, Wellesley, Wethersfield and Wyomissing.
+- **Not read, since `robots.txt` turns Claude-User away**: Triangle (N.C.), the Philadelphia Field Hockey Association, Cosmic Storm (N.J.) and a few of the town programs.
+- **No answer, or a refusal**: St. Louis Field Hockey Club, Clark-Garwood, Minuteman, Philly Premier and Salt Lake.
+- **No website in either directory**, or a Facebook page alone: Allentown Scarlets, Blue Fusion, Brigade, Colonial, Crush, Maine Majestix, Moxie, Nashville, Shore STX,
+  Team Upstream, Westwicktown and WH·PH.
+- **Do not link**: `denverfieldhockeyclub.com`, which the finder gives for Denver FHC, now carries a gambling page, and the address MAX gives for the Maryland
+  Monarchs, which opens its website builder's own home page.
+- **California**: none was missing. The Northern California association's list of youth clubs (https://www.ncfha.org/youth) has eight, all here. No page that can be read
+  was found for Tracy, Sacramento Hockey Academy or the Moorpark Coyotes, and Play Hockey Sacramento's form asks for a Google sign-in.

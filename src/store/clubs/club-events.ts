@@ -67,6 +67,11 @@ export function getClubEventsFor(slug: string): readonly ClubEvent[] {
   return ORDERED.filter((e) => e.hostClub === slug || e.clubs.includes(slug));
 }
 
+/** The same for a club with its page at /national-clubs, by its slug in national-clubs.json. */
+export function getClubEventsForNational(slug: string): readonly ClubEvent[] {
+  return ORDERED.filter((e) => e.national?.includes(slug));
+}
+
 /** The last day the file was checked: its capturedAt or a later event's checkedOn (the sitemap's date). */
 export function getClubEventsLastChecked(): string {
   return [file.capturedAt, ...file.events.map((e) => e.checkedOn), ...file.resources.map((r) => r.checkedOn)]

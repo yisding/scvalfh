@@ -90,9 +90,25 @@ and 2026-12-12, and `lions-championship-2027` and `cal-tiny-tourney`, which rest
   U-19 teams and not among its U-16 teams, so the club is off `nit-u16-2027`, which stays for the event itself.
 - **Still undated**: the UC Davis 7s, the Spring Fling (three clubs name three towns), the Region 11 championship, the
   Bay Area Hawks Cup, Queens of the Turf, Thunderstruck. Cal Cup is still on hold.
-- **Seen, not added**: Roseville FHC's schedule has the Grand Canyon Field Hockey Tournament (Glendale, Ariz.,
-  Jan 15–17, 2027; U12, U15 and adults). Phoenix Hockey Club runs it, and the only out-of-state events in the
-  calendar's scope (`notes[0]`) are national ones; the owner decides on any other, as with the Winter Escape.
+- **Seen, and added the next day**: Roseville FHC's schedule has the Grand Canyon Field Hockey Tournament, below.
+
+**The Grand Canyon tournament, added 2027-01-01 (owner: "let's add it since 3 Moorpark clubs are sending youth teams").** It is an
+out-of-state event no national body runs, so it was outside the calendar's scope (`notes[0]`) until the owner asked for it, as the
+Winter Escape was. The entry is `grand-canyon-2027`, read 2026-12-31 and 2027-01-01 from Phoenix Hockey Club, which runs it on its
+own fields in Glendale, Ariz.:
+
+- **Its tournament page** (https://phoenixhockeyclub.org/tournament-registration/): "2027 GRAND CANYON FIELD HOCKEY TOURNAMENT
+  January 15-17, 2027", and the youth divisions, "12 & Under" and "15 & Under", both mixed 7v7. The age group is U15 this year, as
+  the owner said, and not U14 or U16. A "10 & Under" division is offered there, and the schedule has no game in it. Further down the
+  page says "January 15-17, 2026" once, a slip: the days of the week in the schedule are 2027's.
+- **Its youth and Masters schedule** (a PDF, the entry's fixtures link), with a team's age group beside its name. At U15: LA Kings, LA
+  Tigers, Bulldogs, Baja Mexico and Phoenix HC. At U12: Bulldogs, Baja Mexico, Sonora Mexico, Phoenix HC and Phoenix United. Semifinals
+  and finals are on Sunday.
+- **Clubs**: Kings, LA Tigers and Bulldogs, all of Moorpark, are there on the owner's word and that schedule: no page of theirs that
+  can be read lists the tournament (Bulldogs' site has no word of it, LA Tigers' `robots.txt` turns readers away). It is the one
+  exception to `notes[1]`. Roseville FHC is there by its own schedule, which says "U12 · U15 · Adults"; the organizer's has it in the
+  Masters O40 division alone. San Jose Khalsa (O55) and SoCal Strikers (O40) send adult teams, and are in the notes only.
+- **No page here for its results**: the tournament has no edition in the registry (§57.1) and no division the club rating reads.
 
 - **Stick Together community calendar** (`sticktogetherfh.com/calendar/`): an embedded Google
   Calendar whose public feed (`calendar.google.com/calendar/ical/c_c464…%40group.calendar.google.com/public/basic.ics`)
@@ -786,7 +802,10 @@ before it was kept:
 A club in neither list has no website on record and no logo found elsewhere. Excelsior's was left out: the finder's Excelsior Hockey Club is entered under
 Florida, nothing says it is Jamaica's, and its logo is 68px wide.
 
-**Kept as files** in `scripts/season/club-logo-sources/` (25), for want of an address to read them at again: Google Sites gives an image a new address
+**The 20 clubs of §1.16q, 2027-01-01**: 18 logos from their own websites, which makes 202. NC TarDevils' site shows none, and Vermont's is a line of words
+3.1 times as wide as it is high (`too-wide`).
+
+**Kept as files** in `scripts/season/club-logo-sources/` (27), for want of an address to read them at again: Google Sites gives an image a new address
 on each visit, Instagram's addresses expire, and the rest are in the file's notes. MAX Field Hockey's club directory (§1.16o) has no logos.
 
 **Whose they are.** A logo is its club's, and may be a trademark. It is shown small, beside the club's name, to say which club is meant, and is changed or

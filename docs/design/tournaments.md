@@ -1,4 +1,4 @@
-# Design: club events and tournaments (§34, §35, §37, §38, §44, §49, §54, §57-§59, §74, §75, §80)
+# Design: club events and tournaments (§34, §35, §37, §38, §44, §49, §54, §57-§59, §74, §75, §80, §82)
 
 ## 34. Club calendar amendment (2026-11)
 
@@ -47,7 +47,7 @@ so the event's own links are the way to its schedule. Then, in order:
 4. **Earlier in 2026** (`#earlier`): events over by the day the list was read, latest first, for
    their results pages.
 5. **How this list is made** (`#how-made`): organizers' pages only, never social media; a club is
-   named on an event only when its own page lists it; incomplete and not updated with each change; a link to
+   named on an event only when its own page, or since 2027-01-01 the event's own schedule, lists it; incomplete and not updated with each change; a link to
    report a missing event.
 
 **The split is the day the list was read, not the build's clock.** Field hockey builds run with the
@@ -1123,7 +1123,8 @@ and lands on the same card of the index.
 
 ## 59. Every tournament for a club: /national-clubs (2026-12-20)
 
-*Revised by §75: a club of `/clubs` has its tournaments on its page there, and `/national-clubs` lists the other states'.*
+*Revised by §75: a club of `/clubs` has its tournaments on its page there, and `/national-clubs` lists the other states'.
+Since §82 a youth club with no team at a tournament here can have a page too.*
 
 Owner ask, 2026-12-20: the national clubs better organized and unified, but not under `/clubs`. `/clubs` is where the
 owner goes to see club ties (§17), and a club from another state has none. So each club of the registry (§56) that
@@ -1541,3 +1542,31 @@ why the others have none, is DATA-SOURCES §1.21; how to add one is
 - **Tests**: `tests/data/club-logos-file.test.ts` (every club listed has a page, and every tile is there, at its size, and no
   other), `tests/site/features/tournaments/club-logos.test.ts` (each place above, and those that have none).
 - **Builds**: `scripts/checks/assert-vinext-prerender.ts` holds what a Worker serves to the tiles in `public/`.
+
+## 82. Youth clubs with no team at a tournament here (2027-01-01)
+
+Owner ask, 2026-12-31: add Phoenix Hockey Club "even though it's relatively new and probably doesn't send teams to play at our
+tracked age groups yet", and "look for other clubs we may have missed because they don't play at the national tournaments in our
+age groups yet". The registry (§56) was made from the teams at tournaments, so a club that sends none to them was in no list, and a
+family looking for a club near them could not find it. 20 were added. Where they were found, and which were left out and why, is
+DATA-SOURCES §1.16q.
+
+- **A club is listed when its own website says four things**: that it is a field hockey club or is run as one, that players join it, that it is running this
+  season, and that it takes players of middle or high school age from more than one school or town. An entry in a directory of clubs
+  is where a club is found, never what it is listed on: many of those clubs have closed, and some were never clubs.
+- **The registry says so, with `listed`** (`src/domain/tournaments/national-clubs-schema.ts`, rule 10). Without the word a club has a
+  page only for its teams, so a name added for the rating alone makes no empty page. A listed club must have a state, a website and a
+  description, each with its evidence, since they may be all its page has to say.
+- **Its page is every other club's** (§74.3), with one line where the tournaments go: "None of this club's tournaments are on this
+  page yet." There is no Next, whose "No upcoming event found" would read as a club that has stopped. The line is about the page, not
+  the club: DC Dragons' boys have played at two tournaments here, in divisions that tie no team to a club (§59.2).
+- **It fills in by itself.** Each has the names its teams would play under, so its first team in a rated or U8 to U12 division is on
+  its page with no edit. Phoenix's are there already, at U8 to U12 of the 2026 Cal Cup. The names are long ones ("phoenix hc", never
+  "phoenix"), since other clubs have teams called Phoenix, Fury, Force, Blizzard and Monadnock.
+- **The calendar's events reach a national club's Next too** (§74.3): an event names one in `national`, as the Grand Canyon tournament does
+  Phoenix, which hosts it. Without that its page said "No upcoming event found" two weeks before its own tournament. The calendar's line of
+  clubs stays California's.
+- **In the list it is a row like the rest**, in its state and found by the box. The row says nothing about tournaments for any club,
+  so nothing sets these apart. They are not on `/rankings`, which ranks results.
+- **Gates**: `tests/store/tournaments/national-clubs.test.ts` (what a listed club needs), `tests/data/club-rating-file.test.ts` (no other
+  club in the registry goes unused) and `tests/site/features/tournaments/national-clubs-pages.test.ts` (the page).

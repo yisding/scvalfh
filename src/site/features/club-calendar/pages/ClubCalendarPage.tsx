@@ -172,7 +172,8 @@ export function ClubCalendarPage() {
         <div className="max-w-prose text-body text-ink-2">
           <p className="mt-0">
             Every event here was read from {words.readFrom} on {view.checkedOn}. A club is named on an event only when
-            its own page lists the event. This list is not updated with each change, so trust the event’s own page.
+            its own page or the event’s schedule lists it. This list is not updated with each change, so trust the
+            event’s own page.
           </p>
           <p className="mb-0">
             Know of an event that is missing, or a date that has changed?{' '}

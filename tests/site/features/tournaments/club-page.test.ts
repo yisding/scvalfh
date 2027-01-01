@@ -41,7 +41,7 @@ import { calendarTournaments, type NextLive } from '../../../../src/site/feature
 import { buildNationalClubView, type NationalClubView, type NationalViewDeps } from '../../../../src/site/features/tournaments/clubs/club-page-view';
 import type { ClubTeamRow } from '../../../../src/site/features/tournaments/event/team-row';
 import { placeWords } from '../../../../src/site/words/event-place';
-import { getClubEventsFile, getClubEventsFor } from '../../../../src/store/clubs/club-events';
+import { getClubEventsFile, getClubEventsFor, getClubEventsForNational } from '../../../../src/store/clubs/club-events';
 import { tournamentDataDay } from '../../../../src/store/tournaments/data-day';
 import { getFestival, getNitqOfficial } from '../../../../src/store/tournaments/live-event-files';
 import { nationalArchive } from '../../../../src/store/tournaments/national-club-archive';
@@ -274,12 +274,12 @@ describe('Next', () => {
     }
   });
 
-  it('lists the calendar’s tournaments of a club of this site, with the day they were read, and none of its leagues or practices', () => {
+  it('lists the calendar’s tournaments of a club, with the day they were read, and none of its leagues or practices', () => {
     const nit = new Set(Object.values(NITQ_SEASON.nit).map((n) => n.calendarId));
     for (const v of views.values()) {
       const site = siteClubsOfNational().get(v.slug);
       const dated = v.next.events.filter((e) => e.kind === 'dated' && !nit.has(e.key));
-      const plans = site ? getClubEventsFor(site).filter((e) => TOURNAMENT_KINDS.has(e.kind) && !nit.has(e.id)) : [];
+      const plans = (site ? getClubEventsFor(site) : getClubEventsForNational(v.slug)).filter((e) => TOURNAMENT_KINDS.has(e.kind) && !nit.has(e.id));
       for (const e of dated) expect(plans.some((x) => x.id === e.key), `${v.slug} ${e.key}`).toBe(true);
       // One still ahead and missing has its own schedule here, which is listed from its file.
       for (const e of plans.filter((x) => x.start !== null && lastDay(x)! >= day && !dated.some((d) => d.key === x.id))) {
@@ -288,7 +288,8 @@ describe('Next', () => {
       }
       expect(v.next.undated.map((e) => e.href), v.slug).toEqual(plans.filter((e) => e.start === null).map((e) => `/club-calendar#${e.id}`));
       expect(v.next.datesRead !== null, v.slug).toBe(dated.length + v.next.undated.length > 0);
-      const none = v.next.events.length + v.next.undated.length === 0;
+      // A club with no team at a tournament here has one line in place of Next and the seasons (§82).
+      const none = v.next.events.length + v.next.undated.length === 0 && v.teams > 0;
       expect(textOf(html.get(v.slug)!).includes('No upcoming event found for this club’s teams.'), v.slug).toBe(none);
     }
     for (const kind of ['league', 'play-day', 'pickup', 'pathway'] as const) expect(TOURNAMENT_KINDS.has(kind), kind).toBe(false);

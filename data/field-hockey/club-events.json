@@ -1,12 +1,12 @@
 {
-  "builtBy": "By hand on 2026-11-13: the Northern California field hockey associations’ calendars, USA Field Hockey’s events pages, the tournaments’ own pages and the event and schedule pages of the 15 Northern California clubs in data/clubs.json, each read that day; spot-checked against the pages afterwards. Re-checked by hand on 2026-11-29 (the SF Hawks list, the Stick Together calendar and feed, the NCFHA calendar, USA Field Hockey’s events pages, the Cal Cup, Cal, UC Davis and 4Goals tournament pages and the clubs’ tournament pages), adding the links and the event below that the re-check found; the same day, the 2026 editions of four spring tournaments, read from the schedules of the clubs that had no 2026-27 schedule of their own. Re-checked by hand on 2026-12-12: every source of the events still to come and of those with no dates posted, each quote read again on its page (the four whose pages need a browser, in one), the six resources, and HTC California’s tournament pages; that check added HTC to the three winter tournaments its pages list and moved Cal Cup 2027 to the events with no dates posted. Two additions on 2026-12-21, with no full re-check: the NFHCA Winter Escape Showcase, at the owner’s ask, which NorCal Impact’s tournaments page lists (notes[4]), and the second Northern California Nexus weekend, which USA Field Hockey’s Region 11 schedule now dates (March 20 and 21, UC Davis), as its own entry; the first weekend’s entry was read again that day, and the third weekend (Cal Berkeley) is still not dated. The same day NorCal Impact’s tournaments page, which now lists its 2027 tournaments, was read: the club joins seven entries, the Lions 7v7 Championship is a new entry, and Cal Cup 2027’s entry says the club lists it as cancelled (notes[4]). Re-checked by hand on 2026-12-31: every source of the events still to come and of those with no dates posted, and the six resources, in a browser where a page needs one, except the pages of NorCal Impact (norcalimpactfh.weebly.com) and of Cal’s camps (californiafieldhockeycamp.com), which refused the read: their quotes are those of 2026-12-21 and 2026-12-12. That check dated the third Nexus weekend (April 10 and 11, Cal Berkeley), confirmed the Stanford 6s from Stanford’s own page, added Fly FHC and the Golden Gate Rippers to the 2027 tournaments their pages now list, and took SF Hawks off the U16 National Indoor Tournament, which their U16 girls did not qualify for.",
+  "builtBy": "By hand on 2026-11-13: the Northern California field hockey associations’ calendars, USA Field Hockey’s events pages, the tournaments’ own pages and the event and schedule pages of the 15 Northern California clubs in data/clubs.json, each read that day; spot-checked against the pages afterwards. Re-checked by hand on 2026-11-29 (the SF Hawks list, the Stick Together calendar and feed, the NCFHA calendar, USA Field Hockey’s events pages, the Cal Cup, Cal, UC Davis and 4Goals tournament pages and the clubs’ tournament pages), adding the links and the event below that the re-check found; the same day, the 2026 editions of four spring tournaments, read from the schedules of the clubs that had no 2026-27 schedule of their own. Re-checked by hand on 2026-12-12: every source of the events still to come and of those with no dates posted, each quote read again on its page (the four whose pages need a browser, in one), the six resources, and HTC California’s tournament pages; that check added HTC to the three winter tournaments its pages list and moved Cal Cup 2027 to the events with no dates posted. Two additions on 2026-12-21, with no full re-check: the NFHCA Winter Escape Showcase, at the owner’s ask, which NorCal Impact’s tournaments page lists (notes[4]), and the second Northern California Nexus weekend, which USA Field Hockey’s Region 11 schedule now dates (March 20 and 21, UC Davis), as its own entry; the first weekend’s entry was read again that day, and the third weekend (Cal Berkeley) is still not dated. The same day NorCal Impact’s tournaments page, which now lists its 2027 tournaments, was read: the club joins seven entries, the Lions 7v7 Championship is a new entry, and Cal Cup 2027’s entry says the club lists it as cancelled (notes[4]). Re-checked by hand on 2026-12-31: every source of the events still to come and of those with no dates posted, and the six resources, in a browser where a page needs one, except the pages of NorCal Impact (norcalimpactfh.weebly.com) and of Cal’s camps (californiafieldhockeycamp.com), which refused the read: their quotes are those of 2026-12-21 and 2026-12-12. That check dated the third Nexus weekend (April 10 and 11, Cal Berkeley), confirmed the Stanford 6s from Stanford’s own page, added Fly FHC and the Golden Gate Rippers to the 2027 tournaments their pages now list, and took SF Hawks off the U16 National Indoor Tournament, which their U16 girls did not qualify for. One addition on 2027-01-01, at the owner’s ask, with no full re-check: the Grand Canyon Field Hockey Tournament, from Phoenix Hockey Club’s tournament page and its youth schedule and Roseville FHC’s schedule (notes[4]).",
   "capturedAt": "2026-12-31",
   "notes": [
-    "Scope: tournaments, play days, leagues, pickup sessions and national events that Northern California club teams or players take part in, from the 2026-27 club season (with the fall 2026 events as earlier entries), plus Cal Cup, held in Ventura County, which Northern California clubs travel to. National events out of state are listed only when a Northern California club’s own page lists them, or when they are the qualifying path from the West (the National Club Championship).",
-    "A club is in an event’s `clubs` only when that club’s own page says it enters or entered it; team names on another club’s schedule do not count.",
+    "Scope: tournaments, play days, leagues, pickup sessions and national events that Northern California club teams or players take part in, from the 2026-27 club season (with the fall 2026 events as earlier entries), plus Cal Cup, held in Ventura County, which Northern California clubs travel to. National events out of state are listed only when a Northern California club’s own page lists them, or when they are the qualifying path from the West (the National Club Championship); the Grand Canyon tournament in Arizona, which is no national event, is listed at the owner’s ask (notes[4]).",
+    "A club is in an event’s `clubs` only when that club’s own page says it enters or entered it; team names on another club’s schedule do not count. The one exception is the Grand Canyon tournament’s three Moorpark clubs, Kings, LA Tigers and Bulldogs: no page of theirs that can be read lists it, and they are there on the owner’s word and the organizer’s schedule.",
     "Dates are the organizer’s when it posts them. When only a club’s page gives them the event is `tentative`, and the summary says whose dates they are. An event that recurs but has no posted dates is `expected`, with no dates, and `lastHeld` gives the last edition.",
     "Social media is never a source. Events posted only there (Fog City pickup, NorCal Sharks) are left out; the USA Gold Cup and the Bay Area Hawks Cup are cited from the Stick Together community calendar, which lists them.",
-    "Left out: Hockey Gobble (no host or date on any page), Stryker’s events (its site stops in 2022), out-of-state club trips no national body runs that no Northern California club lists (the Pumpkin Classic; the Winter Escape showcase was left out with it until 2026-12-21, when the owner asked for it and said NorCal Impact fields a team: the club’s tournaments page lists the trip for a U19 select travel team, so it is in the entry’s `clubs` with HTC), the National Indoor Festivals and the U-8 to U-12 National Indoor Tournament (no Northern California club lists them). The spring 2026 tournaments whose 2027 editions are listed were left out until 2026-11-29, when the 2026 Cal 6s, Stanford 6s, UC Davis 7s and Region 11 Regional Club Championship were added as earlier entries, so that a club with no 2026-27 schedule of its own (NorCal Impact, Chico Hotshots) shows the tournaments its own pages list for last season; each names the clubs whose own pages list that edition. Fly FHC’s 2026 spring list (UC Berkeley 6v6, Stanford 6s, UC Davis 7v7, Infinity 7v7, Cal Cup) is tagged in full except its “USA FH Regional Club Championships - late March thru June”: Fly is not among the teams of the Region 11 U16 and U19 tournament on TourneyMachine, and no U-14 results were posted, so it is not in `rcc-region-11-2026`. Lightning’s SportsEngine calendar (Jan-May 2026) gives the Cal 6v6, the Rippers play day (Mar 8), the Stanford 6s, the Bay Area Hawks Cup (Apr 18), the UC Davis 7v7 and Cal Cup; its one-day “Stanford Tournament: U19G” on Wed Jan 21, 2026 has no other source and is left out. Infinity has no dated 2026 calendar; its tournaments page lists the Stanford 6v6, Cal 6v6 and UC Davis 7v7 (as it does Cal Cup), so it is in those three 2026 editions. Infinity is in USA Field Hockey’s Region 11 U-19 results too, but its own pages do not list the RCC, so it is not in `rcc-region-11-2026`. NorCal Impact posted its 2027 list after those sweeps: read on 2026-12-21, it put the club in the 2027 entries its page lists (the Winter Escape, the UC Davis 11v11, the Cal 6s, the Stanford 6s, the UC Davis 7s, the Infinity Spring Fling and the Region 11 championship), added the Lions 7v7 Championship, which had been left out because the host’s site shows only its 2024 edition, and gave Cal Cup 2027 a second reading: the organizer says on hold, the club’s page says cancelled, so the club is not listed as entering it.",
+    "Left out: Hockey Gobble (no host or date on any page), Stryker’s events (its site stops in 2022), out-of-state club trips no national body runs that no Northern California club lists (the Pumpkin Classic; the Winter Escape showcase was left out with it until 2026-12-21, when the owner asked for it and said NorCal Impact fields a team: the club’s tournaments page lists the trip for a U19 select travel team, so it is in the entry’s `clubs` with HTC), the National Indoor Festivals and the U-8 to U-12 National Indoor Tournament (no Northern California club lists them). The spring 2026 tournaments whose 2027 editions are listed were left out until 2026-11-29, when the 2026 Cal 6s, Stanford 6s, UC Davis 7s and Region 11 Regional Club Championship were added as earlier entries, so that a club with no 2026-27 schedule of its own (NorCal Impact, Chico Hotshots) shows the tournaments its own pages list for last season; each names the clubs whose own pages list that edition. Fly FHC’s 2026 spring list (UC Berkeley 6v6, Stanford 6s, UC Davis 7v7, Infinity 7v7, Cal Cup) is tagged in full except its “USA FH Regional Club Championships - late March thru June”: Fly is not among the teams of the Region 11 U16 and U19 tournament on TourneyMachine, and no U-14 results were posted, so it is not in `rcc-region-11-2026`. Lightning’s SportsEngine calendar (Jan-May 2026) gives the Cal 6v6, the Rippers play day (Mar 8), the Stanford 6s, the Bay Area Hawks Cup (Apr 18), the UC Davis 7v7 and Cal Cup; its one-day “Stanford Tournament: U19G” on Wed Jan 21, 2026 has no other source and is left out. Infinity has no dated 2026 calendar; its tournaments page lists the Stanford 6v6, Cal 6v6 and UC Davis 7v7 (as it does Cal Cup), so it is in those three 2026 editions. Infinity is in USA Field Hockey’s Region 11 U-19 results too, but its own pages do not list the RCC, so it is not in `rcc-region-11-2026`. NorCal Impact posted its 2027 list after those sweeps: read on 2026-12-21, it put the club in the 2027 entries its page lists (the Winter Escape, the UC Davis 11v11, the Cal 6s, the Stanford 6s, the UC Davis 7s, the Infinity Spring Fling and the Region 11 championship), added the Lions 7v7 Championship, which had been left out because the host’s site shows only its 2024 edition, and gave Cal Cup 2027 a second reading: the organizer says on hold, the club’s page says cancelled, so the club is not listed as entering it. The Grand Canyon Field Hockey Tournament (Glendale, Ariz.) was left out as an out-of-state trip until 2027-01-01, when the owner asked for it because three Moorpark clubs send youth teams. Roseville FHC is in the entry’s `clubs` by its own schedule, which says U12, U15 and adults; the organizer’s has it in the Masters O40 division alone. Phoenix Hockey Club, which hosts it and has teams in both youth divisions, has no page at /clubs, so it is in `national`. San Jose Khalsa (O55) and SoCal Strikers (O40) are in the organizer’s schedule with adult teams and are not listed.",
     "Southern California clubs’ pages were not swept for this calendar, which is Northern California’s. HTC California’s tournament pages were read on 2026-12-12, so HTC is in the 4Goals Challenge, the UC Davis 11v11 and the Cal 6s; its two West Coast teams at the NFHCA Winter Escape Showcase are on that event’s tournament pages (/tournaments/winter-escape/2027, since the schedule was posted, 2026-12-20), and since 2026-12-21 the showcase is listed here too, with NorCal Impact and HTC (notes[4])."
   ],
   "resources": [
@@ -264,6 +264,75 @@
         }
       ],
       "checkedOn": "2026-12-31"
+    },
+    {
+      "id": "grand-canyon-2027",
+      "name": "Grand Canyon Field Hockey Tournament",
+      "organizer": "Phoenix Hockey Club",
+      "hostClub": null,
+      "clubs": [
+        "roseville-fhc",
+        "kings",
+        "la-tigers",
+        "bulldogs"
+      ],
+      "national": [
+        "phoenix-hc"
+      ],
+      "kind": "tournament",
+      "level": "open",
+      "divisions": "U12 and U15 mixed (7v7); men’s, women’s and mixed (11v11); Masters O40 and O55 (7v7)",
+      "dateStatus": "confirmed",
+      "start": "2027-01-15",
+      "end": "2027-01-17",
+      "sessions": [],
+      "expectedWhen": null,
+      "lastHeld": null,
+      "venue": "Phoenix Hockey Club",
+      "place": "Glendale, AZ",
+      "inNorCal": false,
+      "summary": "Youth and adult divisions on water-based turf, four games guaranteed. Three Moorpark clubs are in the youth schedule: Kings and LA Tigers at U15, and Bulldogs at U12 and U15.",
+      "url": "https://phoenixhockeyclub.org/tournament-registration/",
+      "fixturesUrl": "https://phoenixhockeyclub.org/wp-content/uploads/2026/12/Youth-Masters-Divisions.pdf",
+      "registrationUrl": null,
+      "sources": [
+        {
+          "url": "https://phoenixhockeyclub.org/tournament-registration/",
+          "what": "Phoenix Hockey Club’s tournament page: dates",
+          "quote": "2027 GRAND CANYON FIELD HOCKEY TOURNAMENT January 15-17, 2027"
+        },
+        {
+          "url": "https://phoenixhockeyclub.org/tournament-registration/",
+          "what": "Phoenix Hockey Club’s tournament page: the youth divisions",
+          "quote": "15 & Under Mixed 7 v 7 Format (6 + goalie)"
+        },
+        {
+          "url": "https://phoenixhockeyclub.org/tournament-registration/",
+          "what": "Phoenix Hockey Club’s tournament page: games a team",
+          "quote": "All teams are guaranteed to play four (4) 50-minute games."
+        },
+        {
+          "url": "https://phoenixhockeyclub.org/wp-content/uploads/2026/12/Youth-Masters-Divisions.pdf",
+          "what": "Phoenix Hockey Club’s youth and Masters schedule: Kings and LA Tigers at U15",
+          "quote": "LA Kings(U15) LA Tigers(U15)"
+        },
+        {
+          "url": "https://phoenixhockeyclub.org/wp-content/uploads/2026/12/Youth-Masters-Divisions.pdf",
+          "what": "Phoenix Hockey Club’s youth and Masters schedule: Bulldogs at U12",
+          "quote": "Bulldogs(U12) Sonora Mexico (U12)"
+        },
+        {
+          "url": "https://phoenixhockeyclub.org/wp-content/uploads/2026/12/Youth-Masters-Divisions.pdf",
+          "what": "Phoenix Hockey Club’s youth and Masters schedule: Bulldogs at U15",
+          "quote": "Bulldogs(U15) LA Tigers(U15)"
+        },
+        {
+          "url": "https://rosevillefhc.org/schedule",
+          "what": "Roseville FHC’s schedule",
+          "quote": "2027 Grand Canyon Field Hockey Tournament All day Grand Canyon Tournament, Glendale U12 · U15 · Adults"
+        }
+      ],
+      "checkedOn": "2027-01-01"
     },
     {
       "id": "winter-escape-2027",

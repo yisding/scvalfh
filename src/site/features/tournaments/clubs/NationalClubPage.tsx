@@ -16,9 +16,9 @@ import ClubTournaments from './ClubTournaments';
 import { nationalClubView } from './national-club-view';
 
 /**
- * /national-clubs/<club>: the one page of a club this site knows from the tournaments alone (DESIGN §59, §74.1, §74.3):
- * what it is, then ClubTournaments.tsx. A club that is also in data/field-hockey/clubs.json has its one page at /clubs,
- * and no page here (§75.1).
+ * /national-clubs/<club>: the one page of a club of another state, or of one this site knows from the tournaments
+ * alone (DESIGN §59, §74.1, §74.3): what it is, then ClubTournaments.tsx, which for a club with no team here (§82) is
+ * one line. A club that is also in data/field-hockey/clubs.json has its one page at /clubs, and no page here (§75.1).
  *
  * Field hockey's alone: another sport's build renders a 404. Takes the root OG card.
  */
@@ -31,9 +31,11 @@ export function nationalClubStaticParams(): { club: string }[] {
 export function nationalClubMetadata(slug: string): Metadata {
   const view = viewOf(slug);
   if (!view) return { title: 'Page not found' };
-  const title = `${view.name} at the tournaments`;
+  const played = view.events > 0;
+  const title = played ? `${view.name} at the tournaments` : view.name;
   const where = view.region ? `, ${view.region}` : '';
-  const description = `${view.name}${where}: what its teams play next, and ${plural(view.events, 'tournament')} on this site with each team’s record and finish. Unofficial.`;
+  const says = played ? `what its teams play next, and ${plural(view.events, 'tournament')} on this site with each team’s record and finish.` : 'what the club runs and who it is for, with a link to its website.';
+  const description = `${view.name}${where}: ${says} Unofficial.`;
   const url = nationalClubPath(slug);
   return { title, description, alternates: { canonical: url }, openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title, description, url } };
 }

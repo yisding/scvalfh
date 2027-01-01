@@ -187,7 +187,7 @@ describe('the national club registry, as the rating reads it', () => {
     for (const t of left) expect(t.note, t.name).toBeTruthy();
   });
 
-  it('has no entry, and no club outside the tournament pages, that no rated team uses', () => {
+  it('has no entry, and no club outside the tournament pages, that no rated team uses, unless the registry lists it without one', () => {
     // A club of the tournament pages is at one of the events, or an archived team is tied by hand to its page at /clubs.
     const used = new Set(names.flatMap((n) => {
       const r = resolver.resolve(n);
@@ -196,7 +196,7 @@ describe('the national club registry, as the rating reads it', () => {
     const atEvents = new Set(Object.values(identity.events).flatMap((e) => e.clubs));
     const handTied = new Set(readPastEditions(REPO).flatMap((e) => e.divisions.flatMap((d) => d.teams.map((t) => t.club))));
     const onPages = (c: (typeof identity.clubs)[number]) => atEvents.has(c.slug) || (c.siteClub !== undefined && handTied.has(c.siteClub));
-    const unused = identity.clubs.filter((c) => !used.has(c.slug) && !c.joint && !onPages(c)).map((c) => c.slug);
+    const unused = identity.clubs.filter((c) => !used.has(c.slug) && !c.joint && !c.listed && !onPages(c)).map((c) => c.slug);
     expect(unused).toEqual([]);
     const teamNames = new Set(names);
     expect(identity.teams.filter((t) => !teamNames.has(t.name)).map((t) => t.name)).toEqual([]);

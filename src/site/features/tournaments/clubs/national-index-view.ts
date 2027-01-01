@@ -1,7 +1,7 @@
 /**
- * The view of /national-clubs (DESIGN §59, §74.3, §75.3): every club from another state with a team at a tournament this
- * site has pages for, by state, each with its town and the words a search finds it by. California's are listed at /clubs,
- * and are here for the search alone.
+ * The view of /national-clubs (DESIGN §59, §74.3, §75.3, §82): every club from another state with a page here, by
+ * state, each with its town and the words a search finds it by. California's are listed at /clubs, and are here for
+ * the search alone.
  *
  * The builder takes the pages, the registry's clubs and this site's, so the tests feed it their own.
  */

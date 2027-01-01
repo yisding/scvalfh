@@ -11,8 +11,9 @@ the organizers' own pages and the 15 Northern California clubs' event and schedu
 then re-checked against its page (again on 2026-11-29, 2026-12-12 and 2026-12-31, its `capturedAt`); nothing refreshes it
 (`docs/DATA-SOURCES.md` §1.9).
 
-An event has an id (its anchor), its name and organizer, the host club and the clubs whose own pages
-list it (each a slug in `data/field-hockey/clubs.json`), its kind and who plays, its dates and how sure they are
+An event has an id (its anchor), its name and organizer, the host club and the clubs whose own pages,
+or the event's own schedule, list it (each a slug in `data/field-hockey/clubs.json`; in `national`, by its slug in `national-clubs.json`, one with its page at
+`/national-clubs`, for that page's Next), its kind and who plays, its dates and how sure they are
 (`confirmed` from the organizer, `tentative` when only a club's page or a save-the-date gives them,
 `expected` when it recurs with no dates posted: then no dates at all, when it usually runs and when it
 was last held), where, a sentence, the event page, the fixtures and results page and the
@@ -22,7 +23,8 @@ and never rendered). `resources` are the standing pages where club fixtures are 
 Checked at load (`src/domain/clubs/club-events-schema.ts`, then `src/store/clubs/club-events.ts`): unique ids;
 https only and never social media (the clubs file's banned hosts); at least one source per event; an
 end on or after the start, league days in order and inside the dates; an expected event with no dates
-and a "usually" line; and every club slug in the build's `clubs.json`. A bad file fails `pnpm test` and the
+and a "usually" line; and every club slug in the build's `clubs.json`. That each `national` slug has a page at
+`/national-clubs` is checked by `tests/data/club-events-file.test.ts`. A bad file fails `pnpm test` and the
 build.
 
 Coverage on 2026-11-13: **34 events** (1 under way, 16 coming up, 11 with no dates posted, 6 already
@@ -40,7 +42,8 @@ added the same way, with two more earlier entries from Lightning's calendar: the
 day (Mar 8) and the 2026 Bay Area Hawks Cup (Apr 18). Coverage on 2026-11-29: **41 events** (none
 under way, 14 coming up, 12 with no dates posted, 15 already over) and **6 places where fixtures are posted** (the Stick Together community calendar and its feed,
 SF Hawks' tournament list, the NCFHA calendar, USA Field Hockey's events calendar and future dates, and
-Cal Cup's standings). Coverage on 2026-12-31: **45 events** (2 under way, 14 coming up, 14 with no dates posted, 15 already over) and **6 places where fixtures are posted**. What is left out, and why, is in the file's `notes`. To refresh it, re-read the
+Cal Cup's standings). Coverage on 2026-12-31: **45 events** (2 under way, 14 coming up, 14 with no dates posted, 15 already over) and **6 places where fixtures are posted**.
+One was added on 2027-01-01, the Grand Canyon Field Hockey Tournament in Arizona, at the owner's ask: **46 events**, 15 coming up. What is left out, and why, is in the file's `notes`. To refresh it, re-read the
 pages its `sources` and `resources` cite (the SF Hawks list and the Stick Together calendar find most
 new events), edit the file by hand, move `capturedAt` to the day you read them, and run `pnpm test`.
 

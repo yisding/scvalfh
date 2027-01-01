@@ -119,9 +119,10 @@ export interface NationalClubPage {
 }
 
 /**
- * Every page: one per root club (no program) with at least one team of its own, a joint squad's included, in the
- * registry's order. A member club's page lists the teams of a squad it is one with (`joint.together`) beside its own; a
- * club whose only teams are its squad's has no page of its own (its squad's page lists it, unlinked).
+ * Every page: one per root club (no program) with at least one team of its own, a joint squad's included, or that the
+ * registry lists without one (`listed`, DESIGN §82), in the registry's order. A member club's page lists the teams of
+ * a squad it is one with (`joint.together`) beside its own; a club whose only teams are its squad's has no page of
+ * its own (its squad's page lists it, unlinked).
  */
 export function nationalClubPages(file: NationalClubsFile, teams: readonly NationalTeam[]): NationalClubPage[] {
   const bySlug = new Map(file.clubs.map((c) => [c.slug, c]));
@@ -133,10 +134,10 @@ export function nationalClubPages(file: NationalClubsFile, teams: readonly Natio
   const squadsOf = new Map<string, NationalClub[]>();
   for (const c of file.clubs) for (const m of c.joint?.members ?? []) squadsOf.set(m, [...(squadsOf.get(m) ?? []), c]);
   return file.clubs
-    .filter((c) => c.programOf === undefined && (ownOf.get(c.slug)?.length ?? 0) > 0)
+    .filter((c) => c.programOf === undefined && (c.listed || ownOf.has(c.slug)))
     .map((club) => ({
       club,
-      own: ownOf.get(club.slug)!,
+      own: ownOf.get(club.slug) ?? [],
       squads: (squadsOf.get(club.slug) ?? []).flatMap((squad) => {
         const list = ownOf.get(squad.slug) ?? [];
         return list.length > 0 ? [{ squad: bySlug.get(squad.slug)!, teams: squad.joint!.together ? list : [] }] : [];
