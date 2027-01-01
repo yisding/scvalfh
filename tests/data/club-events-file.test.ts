@@ -12,8 +12,9 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { ClubEventsFileSchema, lastDay, type ClubEventsFile } from '../../src/domain/clubs/club-events-schema';
-import { getClubEvents, getClubEventsFile, getClubEventsFor, getClubEventsLastChecked, loadClubEvents } from '../../src/store/clubs/club-events';
+import { getClubEvents, getClubEventsFile, getClubEventsFor, getClubEventsForNational, getClubEventsLastChecked, loadClubEvents } from '../../src/store/clubs/club-events';
 import { getClub } from '../../src/store/clubs/clubs';
+import { hasNationalClubPage, siteClubsOfNational } from '../../src/store/tournaments/national-club-directory';
 import { REPO } from '../support/helpers';
 import { restoreBuild, stubBuild } from '../support/home-build';
 
@@ -51,6 +52,16 @@ describe('data/field-hockey/club-events.json', () => {
       }
     }
     expect(getClubEventsFor('no-such-club')).toEqual([]);
+  });
+
+  it('gives a club with its page at /national-clubs its events, and names none that has a page at /clubs instead', () => {
+    const named = raw.events.flatMap((e) => (e.national ?? []).map((slug) => ({ id: e.id, slug })));
+    expect(named).toContainEqual({ id: 'grand-canyon-2027', slug: 'phoenix-hc' });
+    for (const { id, slug } of named) {
+      expect([hasNationalClubPage(slug), siteClubsOfNational().has(slug)], `${id} ${slug}`).toEqual([true, false]);
+      expect(getClubEventsForNational(slug).map((e) => e.id)).toContain(id);
+    }
+    expect(getClubEventsForNational('door5')).toEqual([]);
   });
 
   it('dates the file by its capturedAt or a later check', () => {

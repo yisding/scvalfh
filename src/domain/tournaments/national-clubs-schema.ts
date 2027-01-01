@@ -17,6 +17,9 @@
  * members are one: their teams are its sides in the rating, and its teams are listed on their pages. Without, each is a
  * club of its own at both (§52.2).
  *
+ * A club has a page for the teams it has at the tournaments here. A `listed` club has one without any (DESIGN §82): a
+ * youth club whose own site says it is running, with no team tied to it yet.
+ *
  * The profile facts (`region`, `california`, `norCal`, `siteClub`, `website`, `description`) are each claimed only
  * with `evidence`: the page it was read from and the words it says.
  *
@@ -39,7 +42,9 @@
  *      cites at least one piece of evidence; a description is at most 25 words;
  *   8. an event lists a club once, overrides only a club it lists, and ties a team only to a club it lists;
  *   9. a club with a `siteClub` has no website or description here: data/field-hockey/clubs.json has them, once (DESIGN
- *      §75.2).
+ *      §75.2);
+ *  10. a `listed` club has a state, a website and a description, which are all its page may have to say, and is no
+ *      program, joint squad or `siteClub`.
  * That every siteClub names a club in data/field-hockey/clubs.json is checked by
  * src/domain/tournaments/national-club-registry.ts, which can see the clubs; this file cannot.
  *
@@ -72,6 +77,8 @@ export const NationalClubSchema = z.object({
    * The club this one is a team or program of: its pages are its own, and the rating counts its games as the parent's.
    */
   programOf: slugId.optional(),
+  /** The club has a page though no team is tied to it: its own website shows a youth club that is running (DESIGN §82). */
+  listed: z.literal(true).optional(),
   /**
    * A US state's postal code, or a country ('Canada'): as USA Field Hockey's rankings list the club, else as its
    * `evidence` or a `note` says (DESIGN §63); absent where no page says.
@@ -219,6 +226,12 @@ function checkNationalClubs(f: z.infer<typeof NationalClubsObject>, ctx: Ctx): v
     }
     if (c.siteClub !== undefined && (c.website !== undefined || c.description !== undefined)) {
       issue(ctx, ['clubs', i, 'siteClub'], `${c.slug}'s website and description are ${c.siteClub}'s in data/field-hockey/clubs.json`);
+    }
+    if (c.listed && (!c.state || !c.website || !c.description)) {
+      issue(ctx, ['clubs', i, 'listed'], `${c.slug} has a page with no team on it, so it needs a state, a website and a description`);
+    }
+    if (c.listed && (c.programOf !== undefined || c.joint || c.siteClub !== undefined)) {
+      issue(ctx, ['clubs', i, 'listed'], `${c.slug} is a program, a joint squad or a club of /clubs, whose page is not this entry's`);
     }
     if (c.description && descriptionWords(c.description) > 25) {
       issue(ctx, ['clubs', i, 'description'], 'a club description is one sentence of at most 25 words');

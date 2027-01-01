@@ -23,9 +23,10 @@ import FindClub from './FindClub';
 import { buildNationalIndex, type SiteClubPlace } from './national-index-view';
 
 /**
- * /national-clubs (DESIGN §59, §74.3, §75.3): every club from another state with a team at the tournaments this site has
- * pages for, with a box to find one, California's too. Each leads to the club's page (NationalClubPage.tsx). California's
- * own list is /clubs, one switch away (ClubLists.tsx).
+ * /national-clubs (DESIGN §59, §74.3, §75.3): every club from another state with a page here, which is one with a
+ * team at the tournaments this site has pages for or a youth club without one yet (§82), with a box to find one,
+ * California's too. Each leads to the club's page (NationalClubPage.tsx). California's own list is /clubs, one switch
+ * away (ClubLists.tsx).
  *
  * Field hockey's alone (HAS_NATIONAL_CLUBS): another sport's build renders a 404 and links to none. Takes the root OG
  * card. Heading outline: h1 → h2 per state (no state last).
@@ -39,7 +40,7 @@ const view = () => buildNationalIndex(getNationalOnlyPages(), getNationalClubs()
 
 export function nationalIndexMetadata(): Metadata {
   if (!HAS_NATIONAL_CLUBS) return { title: 'Page not found' };
-  const description = `The ${plural(view().clubs, 'club')} from outside California with teams at the club field hockey tournaments on this site, by state: what each plays next, its titles, and its teams’ records and finishes. Unofficial.`;
+  const description = `The ${plural(view().clubs, 'club')} from outside California on this site, by state: what each plays next, its titles, and its teams’ records and finishes at the club field hockey tournaments. Unofficial.`;
   return {
     title: TITLE,
     description,

@@ -15,6 +15,7 @@ import { archiveAddress, editionAnchor } from '../../../../domain/tournaments/ed
 import { festivalEventOf } from '../../../../domain/tournaments/event-keys';
 import type { FestivalEventId } from '../../../../domain/tournaments/live-events';
 import type { NationalClub } from '../../../../domain/tournaments/national-clubs-schema';
+import { getClubEventsFor, getClubEventsForNational } from '../../../../store/clubs/club-events';
 import { getFestival } from '../../../../store/tournaments/live-event-files';
 import { clubPagePath, teamEditionEnd, teamEditionStart, teamSeason } from '../../../../store/tournaments/national-club-directory';
 import { seriesName } from '../../../../store/tournaments/tournaments';
@@ -159,7 +160,7 @@ export function buildNationalClubView(page: NationalClubPage, deps: NationalView
   const rows = (list: readonly Entry[]) => clubTeamRows(list, c.slug, nameOf, deps.hasPage);
   const byEdition = groupBy(entries, (e) => teamEditionKey(e.t.team));
 
-  const next = clubNext(entries.map((e) => e.t), site, deps.day, deps.calendarDay);
+  const next = clubNext(entries.map((e) => e.t), site === null ? getClubEventsForNational(c.slug) : getClubEventsFor(site), deps.day, deps.calendarDay);
   for (const e of next.events) {
     if (e.kind !== 'live') continue;
     const teams = rows(byEdition.get(e.key)!);

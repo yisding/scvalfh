@@ -149,15 +149,16 @@ describe('which team is whose', () => {
 });
 
 describe('the pages', () => {
-  it('has one page per root club with a tied team, and none for a program', () => {
+  it('has one page per root club with a tied team or listed without one (§82), and none for a program', () => {
     const slugs = (nationalParams() as Array<{ club: string }>).map((p) => p.club);
     expect(slugs.length).toBeGreaterThan(150);
     expect(slugs).toEqual(away.map((p) => p.club.slug));
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const c of registry.clubs.filter((x) => x.programOf)) expect(pages.map((p) => p.club.slug)).not.toContain(c.slug);
     for (const s of ['rush-devils', 'htc-fhc', 'agh', 'omega']) expect(slugs).toContain(s);
-    // Every page has a team, so none is an empty page about a name.
-    for (const p of pages) expect(p.own.length, p.club.slug).toBeGreaterThan(0);
+    // No page is an empty one about a name: each has a team, or is a listed club's.
+    for (const p of pages) expect(p.own.length > 0 || p.club.listed, p.club.slug).toBe(true);
+    expect(slugs).toEqual(expect.arrayContaining(registry.clubs.filter((c) => c.listed).map((c) => c.slug)));
   });
 
   it('is at /clubs for a club of this site, with nothing left at /national-clubs, and the other way for the rest', async () => {
@@ -211,6 +212,32 @@ describe('the pages', () => {
     }
   });
 
+  it('is there for a club the registry lists without a team, and says that none of its tournaments are (§82)', async () => {
+    const none = away.filter((p) => p.own.length === 0);
+    expect(none.length).toBeGreaterThan(0);
+    for (const { club, squads } of none) {
+      expect([club.listed, squads], club.slug).toEqual([true, []]);
+      const html = await page(club.slug);
+      const text = textOf(html);
+      expect(text, club.slug).toContain(club.description);
+      expect(html, club.slug).toContain(`href="${club.website}"`);
+      expect(text, club.slug).toContain('None of this club’s tournaments are on this page yet.');
+      expect(html, club.slug).not.toContain('<h2');
+      const meta = await nationalMetadata(params({ club: club.slug }));
+      expect([meta.title, meta.description], club.slug).toEqual([club.name, expect.not.stringContaining('0 tournaments')]);
+      expect(linksTo(index, nationalClubPath(club.slug)), club.slug).toEqual([nationalClubPath(club.slug)]);
+    }
+  });
+
+  it('has the tournaments of a listed club whose teams have played one', async () => {
+    const team: NationalTeam = { club: 'door5', team: { kind: 'live', edition: { path: '/x' } as LiveEdition, teamId: 't' } };
+    const listed = (teams: NationalTeam[]) => nationalClubPages(registry, teams).find((p) => p.club.slug === 'door5')!.own;
+    expect([listed([]), listed([team])]).toEqual([[], [team]]);
+    const text = textOf(await page('phoenix-hc'));
+    expect(text).toContain('Cal Cup');
+    expect(text).not.toContain('None of this club’s tournaments');
+  });
+
   it('lists a program’s teams on its parent’s page, and says so', async () => {
     const omega = getNationalClubPage('omega')!;
     expect(omega.own.some((t) => t.club === 'omega-blue')).toBe(true);
@@ -219,7 +246,7 @@ describe('the pages', () => {
     expect(textOf(await page('norcal-impact'))).toContain('Teams that play as NorCal Wolves, a program of NorCal Impact, are listed with its own.');
     // The same rule, on a made-up list: a program's team is the parent's.
     const team: NationalTeam = { club: 'norcal-wolves', team: { kind: 'live', edition: { path: '/x' } as LiveEdition, teamId: 't' } };
-    expect(nationalClubPages(registry, [team]).map((p) => p.club.slug)).toEqual(['norcal-impact']);
+    expect(nationalClubPages(registry, [team]).filter((p) => p.own.length > 0).map((p) => p.club.slug)).toEqual(['norcal-impact']);
   });
 
   it('keeps a joint squad apart from its clubs: each page has its own teams alone, and a way to the others’ (§52.2)', async () => {
@@ -244,7 +271,7 @@ describe('the pages', () => {
   it('lists a joint squad’s teams on its clubs’ pages too where the registry has the three as one', () => {
     const joined = { ...registry, clubs: registry.clubs.map((c) => (c.slug === 'alpha-empower' ? { ...c, joint: { ...c.joint!, together: true } } : c)) };
     const teams = ['alpha-empower', 'alpha-hockey', 'empower-fha'].map((club): NationalTeam => ({ club, team: { kind: 'live', edition: { path: '/x' } as LiveEdition, teamId: club } }));
-    const squadsOf = (file: typeof registry) => nationalClubPages(file, teams).map((p) => [p.club.slug, p.own.length, p.squads.map((q) => q.teams.map((t) => t.club))]);
+    const squadsOf = (file: typeof registry) => nationalClubPages(file, teams).filter((p) => p.own.length > 0).map((p) => [p.club.slug, p.own.length, p.squads.map((q) => q.teams.map((t) => t.club))]);
     expect(squadsOf(joined)).toEqual([
       ['alpha-empower', 1, []],
       ['alpha-hockey', 1, [['alpha-empower']]],

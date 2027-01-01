@@ -204,6 +204,11 @@ The owner also had profiles opened again: Instagram's `robots.txt` no longer sto
 showed about one in three, then its login page for nearly all, and each note says which. 62 clubs still have no account: most have no website and no entry in
 the finder, and Hartford Havoc, Typhoon Elite, Saints and WC Eagles have an entry that gives none. The school teams were not searched again.
 
+**The clubs of §1.16q, 2027-01-01.** 14 of the 20 clubs added that day have an account: Phoenix Hockey Club's (`phoenixfieldhockeyclub`) from the owner, and its
+website shows the account's posts; the other 13 from a link on the club's own website. No profile was opened. Of the six with none, Vermont's site says
+"Follow Us @VermontFHC" without saying where, and its Instagram link is its website builder's own; Syracuse's links a post and no profile; the sites of Monadnock Moose, NC
+TarDevils, Prodigy and Rt. 9 link none.
+
 ### 1.12 HUDL TV BROADCASTS — schools' livestreams on Hudl's fan site
 
 Kept in `data/field-hockey/hudl-streams.json`.

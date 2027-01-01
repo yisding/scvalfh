@@ -13,7 +13,8 @@ import { clubFollowCss } from './club-follow-css';
  * A club at the tournaments (DESIGN §74.3): whose teams are listed with its own, what its teams play next, the titles they
  * have won, then every tournament by season, the newest open and the others folded. It is most of a club's page at
  * /national-clubs (NationalClubPage.tsx) and part of one at /clubs (src/site/features/clubs/pages/ClubPage.tsx, §75.1), and
- * every club and archived team name at a tournament leads to it, opened there (`#ncc-2026`).
+ * every club and archived team name at a tournament leads to it, opened there (`#ncc-2026`). A club with no team here
+ * (DESIGN §82) has a line that says so in place of it all.
  *
  * No player's name and no rating (§17.2, §44.1, §51.8). Heading outline, under the page's h1: h2 Next
  * (ClubNextSection.tsx) → h2 Titles → h2 per season → h3 per tournament.
@@ -21,6 +22,14 @@ import { clubFollowCss } from './club-follow-css';
 export function ClubTournaments({ view }: { view: NationalClubView }) {
   const [newest, ...earlier] = view.seasons;
   const css = clubFollowCss(view);
+  if (view.teams + view.next.events.length + view.next.undated.length === 0) {
+    return (
+      <>
+        <Together view={view} />
+        <p className="mt-6 mb-0 max-w-prose text-body text-ink-2">None of this club’s tournaments are on this page yet.</p>
+      </>
+    );
+  }
   return (
     <>
       {css ? <style dangerouslySetInnerHTML={{ __html: css }} /> : null}

@@ -70,12 +70,12 @@ function build(): { teams: NationalTeam[]; pages: NationalClubPage[] } {
   return built;
 }
 
-/** Every registry club with a team at a tournament here, wherever its page is, in the registry's order. */
+/** Every registry club with a page, wherever that is, in the registry's order: one with a team at a tournament here, or `listed`. */
 export function getNationalClubPages(): readonly NationalClubPage[] {
   return build().pages;
 }
 
-/** One of them, or undefined (no team at any, or another build). */
+/** One of them, or undefined (no page, or another build). */
 export function getNationalClubPage(slug: string): NationalClubPage | undefined {
   return build().pages.find((p) => p.club.slug === slug);
 }
@@ -86,7 +86,7 @@ export function tournamentsPlayed(slug: string): number {
   return page ? new Set([...page.own, ...page.squads.flatMap((s) => s.teams)].map((t) => teamEditionKey(t.team))).size : 0;
 }
 
-/** Whether a registry club has a page of its tournaments, at either address. */
+/** Whether a registry club has a page, at either address. */
 export function hasNationalClubPage(slug: string): boolean {
   return getNationalClubPage(slug) !== undefined;
 }

@@ -239,6 +239,15 @@ describe('a bad registry is refused', () => {
     expect(bad((f) => (at('agh')(f).description = long))).toThrow('a club description is one sentence of at most 25 words');
   });
 
+  it('refuses a club listed without a team that has nothing to say, or whose page is another club’s (DESIGN §82)', () => {
+    for (const k of ['state', 'website', 'description'] as const) {
+      expect(bad((f) => delete at('door5')(f)[k]), k).toThrow('door5 has a page with no team on it, so it needs a state, a website and a description');
+    }
+    const said = 'is a program, a joint squad or a club of /clubs, whose page is not this entry\'s';
+    expect(bad((f) => (at('door5')(f).programOf = 'agh'))).toThrow(`door5 ${said}`);
+    expect(bad((f) => (at('sf-hawks')(f).listed = true))).toThrow(`sf-hawks ${said}`);
+  });
+
   it('names a siteClub that is not a club on this site', () => {
     expect(bad((f) => (at('sf-hawks')(f).siteClub = 'no-such-club'))).toThrow(
       'national-clubs: sf-hawks names siteClub no-such-club, which is not a club in data/field-hockey/clubs.json',

@@ -105,6 +105,29 @@
       ]
     },
     {
+      "slug": "accelerate",
+      "name": "Accelerate Field Hockey Club",
+      "state": "NY",
+      "listed": true,
+      "match": [
+        "accelerate fhc",
+        "accelerate field hockey"
+      ],
+      "region": "Rochester, N.Y.",
+      "website": "https://www.acceleratefieldhockeyclub.com/",
+      "description": "Rochester club with sessions all year for U10 to U19 players, indoors and outdoors, plus private lessons, clinics and optional tournaments.",
+      "evidence": [
+        {
+          "url": "https://www.acceleratefieldhockeyclub.com/",
+          "quote": "Rochester, NY Field Hockey Club."
+        },
+        {
+          "url": "https://www.acceleratefieldhockeyclub.com/season-timeline",
+          "quote": "Summer: June–August | U10–U19 at Regional Sports Center Fall: September–November | U10–U14 at Dicks House of Sport Winter: December–February | U10–U19 location varies Spring: March–May | U10–U19 at Dicks House of Sport"
+        }
+      ]
+    },
+    {
       "slug": "adk",
       "name": "ADK Field Hockey",
       "state": "NY",
@@ -834,6 +857,29 @@
       ]
     },
     {
+      "slug": "buffalo-blizzard",
+      "name": "Buffalo Blizzard",
+      "state": "NY",
+      "listed": true,
+      "match": [
+        "buffalo blizzard"
+      ],
+      "note": "Another club than Buffalo FHC. Never a bare \"blizzard\": Electric Surge and High Styx have teams of that name.",
+      "region": "Orchard Park, N.Y.",
+      "website": "https://www.buffaloblizzardfh.com/",
+      "description": "Club in Orchard Park with off-season travel teams from U12 to U19, and clinics and camps for players from kindergarten to grade 12.",
+      "evidence": [
+        {
+          "url": "https://www.buffaloblizzardfh.com/about",
+          "quote": "We are a club field hockey team that offers clinics, camps and travel teams Location Orchard Park, NY"
+        },
+        {
+          "url": "https://www.buffaloblizzardfh.com/registration",
+          "quote": "Travel U12- 3rd/4th/5th/6th grade U14- 7th/8th grade, U16- 9th/10th grade, U19- 11th/12th grade Travel team takes place during off season."
+        }
+      ]
+    },
+    {
       "slug": "buffalo-fhc",
       "name": "Buffalo FHC",
       "state": "NY",
@@ -1122,6 +1168,33 @@
         {
           "url": "https://www.usafieldhockey.com/news/2024/october/15/2024-25-u-19-girls-nitq-site-assignments",
           "quote": "Cleveland Field Hockey"
+        }
+      ]
+    },
+    {
+      "slug": "charleston",
+      "name": "Charleston Field Hockey",
+      "state": "SC",
+      "listed": true,
+      "match": [
+        "charleston field hockey",
+        "charleston fh"
+      ],
+      "region": "Charleston, S.C.",
+      "website": "https://www.charlestonfieldhockey.com/",
+      "description": "Nonprofit recreational club for girls ages 7 to 19 and boys ages 7 to 12, with youth league sessions on Daniel Island.",
+      "evidence": [
+        {
+          "url": "https://www.charlestonfieldhockey.com/about",
+          "quote": "We welcome all girls ages 7-19 and boys ages 7-12 to join us!"
+        },
+        {
+          "url": "https://www.charlestonfieldhockey.com/about",
+          "quote": "We are the first official USA Field Hockey Club Team in SC!"
+        },
+        {
+          "url": "https://www.charlestonfieldhockey.com/youth-leagues",
+          "quote": "Our sessions include one practice day and one scrimmage day at our new home field on Daniel Island."
         }
       ]
     },
@@ -1489,6 +1562,54 @@
       ]
     },
     {
+      "slug": "dash",
+      "name": "Dash Field Hockey Club",
+      "state": "NC",
+      "listed": true,
+      "match": [
+        "dash field hockey",
+        "dash fhc",
+        "dash fh"
+      ],
+      "region": "Winston-Salem, N.C.",
+      "website": "https://www.dashfh.com/",
+      "description": "Winston-Salem club for players of all levels, with a winter season of weekly sessions for ages U10 to U19.",
+      "evidence": [
+        {
+          "url": "https://www.dashfh.com/Facilities",
+          "quote": "KENTNER STADIUM 1930 Wake Forest Rd. Winston-Salem, NC 27109"
+        },
+        {
+          "url": "https://www.dashfh.com/About%20Us",
+          "quote": "U10: 5:00- 6:00 PM U12- U19: 5:00 - 6:30 PM"
+        }
+      ]
+    },
+    {
+      "slug": "dc-dragons",
+      "name": "DC Dragons",
+      "state": "DC",
+      "listed": true,
+      "match": [
+        "dc dragons",
+        "dcdragons"
+      ],
+      "note": "Its youth teams here are boys’ (Cal Cup 2026, and the 2026 National Indoor Tournament in Richmond), whose divisions tie no team to a club.",
+      "region": "Washington, D.C.",
+      "website": "https://www.dcdragonsfieldhockey.org/",
+      "description": "Washington club with a program for boys ages 12 to 18, and pickup sessions and tournament teams for men and women.",
+      "evidence": [
+        {
+          "url": "https://www.dcdragonsfieldhockey.org/",
+          "quote": "DC Dragons offers adult field hockey opportunities for men and women of all skill levels in the DMV area."
+        },
+        {
+          "url": "https://www.dcdragonsfieldhockey.org/dcboysfieldhockey",
+          "quote": "DC Dragons is dedicated to growing the game here in the DC, Maryland, Virginia area by providing boys ages 12-18 with a space to develop skills, compete, and have fun."
+        }
+      ]
+    },
+    {
       "slug": "delaware-sharks",
       "name": "Delaware Sharks",
       "state": "DE",
@@ -1706,6 +1827,29 @@
         {
           "url": "https://res.cloudinary.com/usopc-prod/image/upload/v1797351951/NGB%20Field%20Hockey/Documents/Club%20Rankings/U16_Rankings_-_December_2026.pdf",
           "quote": "DMV Prime MD 50.0 R7 10th 50.0 50.0"
+        }
+      ]
+    },
+    {
+      "slug": "door5",
+      "name": "DOOR5 Field Hockey Club",
+      "state": "NY",
+      "listed": true,
+      "match": [
+        "door5",
+        "door 5"
+      ],
+      "region": "New York City",
+      "website": "https://door5fieldhockey.com/",
+      "description": "Youth club in New York City offering travel teams from U10 to U19, clinics, camps, private sessions and school programs.",
+      "evidence": [
+        {
+          "url": "https://door5fieldhockey.com/",
+          "quote": "DOOR5 is a youth field hockey club in New York City offering clinics, camps, private sessions, travel teams, and school programs for every level"
+        },
+        {
+          "url": "https://door5fieldhockey.com/",
+          "quote": "U10 TO U19 Age based travel teams"
         }
       ]
     },
@@ -2175,6 +2319,32 @@
       ]
     },
     {
+      "slug": "finch-state",
+      "name": "Finch State Field Hockey",
+      "state": "NJ",
+      "listed": true,
+      "match": [
+        "finch state"
+      ],
+      "region": "Northern New Jersey",
+      "website": "https://www.finchstatefieldhockey.com/",
+      "description": "Club set up in 2026 for players in northern New Jersey, with a winter indoor program by age group in Parsippany and free fall clinics.",
+      "evidence": [
+        {
+          "url": "https://www.finchstatefieldhockey.com/",
+          "quote": "Finch State Field Hockey Is A High-Performance Athlete Development Club Based In Northern New Jersey, Created For Ambitious Players Who Want To Take Their Game Further."
+        },
+        {
+          "url": "https://www.finchstatefieldhockey.com/about-us/",
+          "quote": "whether that means making a school team, competing at club level, pursuing college hockey or striving for representative selection"
+        },
+        {
+          "url": "https://www.finchstatefieldhockey.com/winter-indoor-program/",
+          "quote": "Training takes place twice per week at Parsippany PAL, with dedicated one-hour sessions for each age group."
+        }
+      ]
+    },
+    {
       "slug": "firestyx",
       "name": "FireStyx",
       "state": "PA",
@@ -2311,6 +2481,29 @@
         {
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html",
           "quote": "FSC 1 U16 FSC PA"
+        }
+      ]
+    },
+    {
+      "slug": "fury-hockey-club",
+      "name": "Fury Hockey Club",
+      "state": "PA",
+      "listed": true,
+      "match": [
+        "fury hockey club",
+        "fury hc"
+      ],
+      "note": "United Sports is in Downingtown, Pa. Never a bare \"fury\": PPA, Horizon, Focus and Warhawks have teams of that name.",
+      "website": "https://furyhockeyclub.com/",
+      "description": "Youth club with an indoor season for U8 to U19 players from December through February, and an outdoor program on turf.",
+      "evidence": [
+        {
+          "url": "https://furyhockeyclub.com/program-1/",
+          "quote": "Who: Anyone interested in playing indoor field hockey for the 2026-2027 season. U8, U10, U12, U14, U16, &U19"
+        },
+        {
+          "url": "https://furyhockeyclub.com/contact-us/",
+          "quote": "Find us at the United Sports"
         }
       ]
     },
@@ -3062,6 +3255,35 @@
       ]
     },
     {
+      "slug": "kansas-city",
+      "name": "Kansas City Field Hockey",
+      "state": "MO",
+      "listed": true,
+      "match": [
+        "kansas city field hockey",
+        "kansas city fh",
+        "kc field hockey",
+        "kcfh"
+      ],
+      "region": "Kansas City, Mo.",
+      "website": "https://kcfieldhockey.com/",
+      "description": "Kansas City club with fall and spring leagues, a winter academy from kindergarten through high school, and a summer camp.",
+      "evidence": [
+        {
+          "url": "https://kcfieldhockey.com/",
+          "quote": "Since 2020, Kansas City Field Hockey has been dedicated to growing field hockey in the Kansas City area."
+        },
+        {
+          "url": "https://kcfieldhockey.com/",
+          "quote": "OUR PROGRAMS FALL LEAGUE WINTER ACADEMY SUMMER CAMP SPRING LEAGUE"
+        },
+        {
+          "url": "https://kcfieldhockey.com/programs/winter-academy/",
+          "quote": "7331 Oakwood Dr., Kansas City, MO, 64132"
+        }
+      ]
+    },
+    {
       "slug": "key-biscayne",
       "name": "Key Biscayne Field Hockey",
       "aliases": [
@@ -3293,6 +3515,34 @@
       ]
     },
     {
+      "slug": "lift",
+      "name": "LIFT Field Hockey",
+      "state": "WI",
+      "listed": true,
+      "match": [
+        "lift field hockey",
+        "lift fh"
+      ],
+      "note": "\"Storm/LIFT\" at the 2027 Winter Escape is MetroWest Storm’s.",
+      "region": "Milwaukee, Wis.",
+      "website": "https://www.liftfh.org/",
+      "description": "Milwaukee-area club for girls in kindergarten through grade 12, with year-round play for younger players and off-season programs for high schoolers.",
+      "evidence": [
+        {
+          "url": "https://www.liftfh.org/",
+          "quote": "LIFT Field Hockey will provide K5 through 12th grade girls in the Milwaukee area with an opportunity to play field hockey"
+        },
+        {
+          "url": "https://www.liftfh.org/",
+          "quote": "LIFT currently draws players ages 5 to 18 from over 20 schools"
+        },
+        {
+          "url": "https://www.liftfh.org/",
+          "quote": "We have year-round play for K5-8th graders and off-season programming for high schoolers"
+        }
+      ]
+    },
+    {
       "slug": "lightning",
       "name": "Lightning",
       "state": "CA",
@@ -3465,6 +3715,28 @@
         {
           "url": "https://fieldhockeyky.com/ky-club/",
           "quote": "LOUISVILLE MAGIC Louisville, KY"
+        }
+      ]
+    },
+    {
+      "slug": "maine-flames",
+      "name": "Maine Flames Field Hockey Club",
+      "state": "ME",
+      "listed": true,
+      "match": [
+        "maine flames"
+      ],
+      "region": "Bangor, Maine",
+      "website": "https://maineflames.wordpress.com/",
+      "description": "Club training in Bangor, with fall and winter series for players through grade 12 and small-group sessions for goalkeepers and field players.",
+      "evidence": [
+        {
+          "url": "https://maineflames.wordpress.com/programs/",
+          "quote": "Hillside Athletics located at 73 Hillside Ave, Bangor, ME"
+        },
+        {
+          "url": "https://maineflames.wordpress.com/programs/",
+          "quote": "1:30-3:00pm – Grades K-6 3:00-4:30pm – Grades 7-12"
         }
       ]
     },
@@ -3816,6 +4088,29 @@
       ]
     },
     {
+      "slug": "monadnock-moose",
+      "name": "Monadnock Moose Field Hockey Club",
+      "state": "NH",
+      "listed": true,
+      "match": [
+        "monadnock moose"
+      ],
+      "note": "Never a bare \"monadnock\": Summit has a team of that name, and whose \"U16 monadnock\" and \"U19 Monadnock\" at the 2027 Fitchburg qualifier are is not known.",
+      "region": "Rindge, N.H.",
+      "website": "https://monadnockmoosefhc.squarespace.com/",
+      "description": "Southern New Hampshire club with winter turf teams from U10 to U19, indoor teams, youth clinics, and summer training and camps.",
+      "evidence": [
+        {
+          "url": "https://monadnockmoosefhc.squarespace.com/",
+          "quote": "Bringing competitive offseason field hockey training to Southern NH. Based out of Rindge, NH."
+        },
+        {
+          "url": "https://monadnockmoosefhc.squarespace.com/turfteams",
+          "quote": "U10/U12/U14: Saturdays 4:30-5:30pm December-February U16/U19: Saturdays 5:30-7:30pm December-March"
+        }
+      ]
+    },
+    {
       "slug": "mustang-fhc",
       "name": "Mustang FHC",
       "state": "MD",
@@ -3894,6 +4189,31 @@
         {
           "url": "https://www.ncfusion.org/indoor-program",
           "quote": "We are excited to announce the 2026-2027 NC Fusion Indoor Field Hockey Program."
+        }
+      ]
+    },
+    {
+      "slug": "nc-tardevils",
+      "name": "NC TarDevils",
+      "state": "NC",
+      "listed": true,
+      "match": [
+        "nc tardevils",
+        "tardevils",
+        "nc tar devils",
+        "tar devils"
+      ],
+      "region": "Raleigh and Durham, N.C.",
+      "website": "https://tardevils.com/",
+      "description": "Club coaching boys and girls ages 6 to 18 in several North Carolina cities, with academies, clinics and an indoor winter league.",
+      "evidence": [
+        {
+          "url": "https://tardevils.com/",
+          "quote": "TarDevils is the club name for Indoor Hockey & Field Hockey run out of different areas in NC: Chapel Hill/Durham/Cary/Raleigh, +Asheville + Greensboro."
+        },
+        {
+          "url": "https://tardevils.com/",
+          "quote": "We provide premium coaching to boys & girls from 6 - 18 years old year round."
         }
       ]
     },
@@ -4771,6 +5091,34 @@
       ]
     },
     {
+      "slug": "phoenix-hc",
+      "name": "Phoenix Hockey Club",
+      "alsoNamed": [
+        "Phoenix Field Hockey Club",
+        "PHC"
+      ],
+      "state": "AZ",
+      "listed": true,
+      "match": [
+        "phoenix hc",
+        "phoenix hockey club"
+      ],
+      "note": "Never a bare \"phoenix\": IFHCK and X-Calibur have teams of that name, and Phoenix Elite and Phoenix Performance Academy are clubs of their own.",
+      "region": "Glendale, Ariz.",
+      "website": "https://phoenixhockeyclub.org/",
+      "description": "Club in Glendale for players from age 7 to adults, with youth and adult training, beginner clinics and its own Grand Canyon tournament each January.",
+      "evidence": [
+        {
+          "url": "https://phoenixhockeyclub.org/",
+          "quote": "We are a community of hockey enthusiasts dedicated to the development of our sport here in the Glendale area."
+        },
+        {
+          "url": "https://phoenixhockeyclub.org/hockey-programs/",
+          "quote": "Youth Girls & boys age 7-18 Training 1x per week Tournaments U8, U10, U12 mixed U14, U16 boys & girls"
+        }
+      ]
+    },
+    {
       "slug": "pine-tree-premier",
       "name": "Pine Tree Premier",
       "state": "ME",
@@ -5093,6 +5441,30 @@
         {
           "url": "https://www.princetonfhc.com/what-we-do",
           "quote": "Sunshine Showcase (Disney)"
+        }
+      ]
+    },
+    {
+      "slug": "prodigy",
+      "name": "Prodigy Field Hockey",
+      "state": "FL",
+      "listed": true,
+      "match": [
+        "prodigy field hockey",
+        "prodigy fhc",
+        "prodigy fh"
+      ],
+      "region": "Boynton Beach, Fla.",
+      "website": "https://www.prodigyfieldhockey.org/",
+      "description": "Nonprofit in Boynton Beach that teaches the game to players ages 4 to 18, from first lessons to an advanced level.",
+      "evidence": [
+        {
+          "url": "https://www.prodigyfieldhockey.org/",
+          "quote": "Field Location: Caloosa Park, 1300 SW 35th Avenue, Boynton Beach, FL 33426"
+        },
+        {
+          "url": "https://www.prodigyfieldhockey.org/about",
+          "quote": "Our mission is to create meaningful opportunities for individuals ages 4 to 18 to enjoy, appreciate, and deepen their understanding of the game."
         }
       ]
     },
@@ -5461,6 +5833,34 @@
       "siteClub": "roseville-fhc"
     },
     {
+      "slug": "rt-9",
+      "name": "Rt. 9 Field Hockey Club",
+      "state": "NJ",
+      "listed": true,
+      "match": [
+        "rt. 9",
+        "rt 9",
+        "route 9"
+      ],
+      "region": "Manalapan, N.J.",
+      "website": "https://sites.google.com/view/rt-9-fhc/home",
+      "description": "Small off-season club along Route 9 that trains indoors in Manalapan in fall and winter, for players from U10 to U19.",
+      "evidence": [
+        {
+          "url": "https://sites.google.com/view/rt-9-fhc/home",
+          "quote": "Rt. 9 FHC is a small off-season club for players who want to get better and have fun doing it."
+        },
+        {
+          "url": "https://sites.google.com/view/rt-9-fhc/home",
+          "quote": "We train indoors at Multi-Sports Kingdom in Manalapan."
+        },
+        {
+          "url": "https://sites.google.com/view/rt-9-fhc/program",
+          "quote": "U16 - U19: advanced skills, tactics, and game play for high school players"
+        }
+      ]
+    },
+    {
       "slug": "rush",
       "name": "RUSH",
       "state": "CA",
@@ -5729,6 +6129,30 @@
         {
           "url": "https://www.sharksfhc.org/programs",
           "quote": "Shooting Stars Showcases"
+        }
+      ]
+    },
+    {
+      "slug": "she-wolves",
+      "name": "She-Wolves Field Hockey",
+      "state": "NY",
+      "listed": true,
+      "match": [
+        "she-wolves",
+        "shewolves",
+        "she wolves"
+      ],
+      "region": "Long Island, N.Y.",
+      "website": "https://www.shewolvesfieldhockey.com/",
+      "description": "Long Island program with winter and spring training for kindergarten through grade 12, a fall travel league for grades 3 to 6, and summer clinics.",
+      "evidence": [
+        {
+          "url": "https://www.shewolvesfieldhockey.com/about",
+          "quote": "We are committed to the growth and development of field hockey on Long Island"
+        },
+        {
+          "url": "https://www.shewolvesfieldhockey.com/",
+          "quote": "Winter Training K-12 SHEWOLVES EAST (Riverhead) K-12 Spring Training Summer Clinics and Camp"
         }
       ]
     },
@@ -6052,6 +6476,29 @@
       ]
     },
     {
+      "slug": "st-louis-force",
+      "name": "St. Louis Force Hockey Club",
+      "state": "MO",
+      "listed": true,
+      "match": [
+        "st. louis force",
+        "st louis force"
+      ],
+      "region": "St. Louis, Mo.",
+      "website": "https://stlouisforcehc.com/",
+      "description": "Boys’ club in St. Louis with free beginner clinics and a league of small-sided games for players ages 3 to 14.",
+      "evidence": [
+        {
+          "url": "https://stlouisforcehc.com/",
+          "quote": "We are proud to be the first all-boys field hockey club in St. Louis, dedicated to growing the game and building opportunities for boys across the Midwest."
+        },
+        {
+          "url": "https://stlouisforcehc.com/winter-league/",
+          "quote": "FORCE League is open to athletes aged 3-14."
+        }
+      ]
+    },
+    {
       "slug": "st-storm",
       "name": "Southern Tier Storm",
       "alsoNamed": [
@@ -6357,6 +6804,30 @@
         {
           "url": "https://www.syrfieldhockey.com/",
           "quote": "Join the Syracuse premier youth field hockey club."
+        }
+      ]
+    },
+    {
+      "slug": "syracuse",
+      "name": "Syracuse Field Hockey Club",
+      "state": "NY",
+      "listed": true,
+      "match": [
+        "syracuse fhc",
+        "syracuse field hockey"
+      ],
+      "note": "Another club than SYR Field Hockey, of East Syracuse.",
+      "region": "Syracuse, N.Y.",
+      "website": "https://syracusefhc.com/",
+      "description": "Club for players in and around Syracuse, with winter team training for U14 to U19 and youth sessions for grades 2 to 6.",
+      "evidence": [
+        {
+          "url": "https://syracusefhc.com/our-mission",
+          "quote": "Syracuse Field Hockey Club aims to bring an in-depth and informed level of field hockey to the community of Syracuse and its surrounding areas."
+        },
+        {
+          "url": "https://syracusefhc.com/store-37",
+          "quote": "U19 Sunday Team Training (26'-27') $465.00 SOLD OUT U16/U14 Sunday Team Training (26'-27') $465.00 SOLD OUT Youth 2nd-6th (26'-27')"
         }
       ]
     },
@@ -6684,6 +7155,32 @@
       "match": [
         "vcrd",
         "ventura county red devils"
+      ]
+    },
+    {
+      "slug": "vermont",
+      "name": "Vermont Field Hockey Club",
+      "state": "VT",
+      "listed": true,
+      "match": [
+        "vermont fhc",
+        "vermont field hockey"
+      ],
+      "website": "https://www.vermontfhc.com/",
+      "description": "Club affiliated with the University of Vermont’s field hockey program, for players ages 6 to 18, with a fall league and indoor winter teams.",
+      "evidence": [
+        {
+          "url": "https://www.vermontfhc.com/whoweare",
+          "quote": "Vermont FHC is a field hockey club affiliated with the University of Vermont field hockey program."
+        },
+        {
+          "url": "https://www.vermontfhc.com/whoweare",
+          "quote": "We focus on developing skill, tactical understanding, confidence, camaraderie, and competitive spirit for athletes between the ages of 6-18."
+        },
+        {
+          "url": "https://www.vermontfhc.com/winter-season",
+          "quote": "This season we will be offering opportunities to play indoor field hockey at the U8, U10, U12, U14, U16, and U19 level."
+        }
       ]
     },
     {
