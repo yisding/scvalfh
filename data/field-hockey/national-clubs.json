@@ -4095,7 +4095,7 @@
       "match": [
         "monadnock moose"
       ],
-      "note": "Never a bare \"monadnock\": Summit has a team of that name, and whose \"U16 monadnock\" and \"U19 Monadnock\" at the 2027 Fitchburg qualifier are is not known.",
+      "note": "Never a bare \"monadnock\": Summit has teams of that name, and \"U16 monadnock\" and \"U19 Monadnock\" at the 2027 Fitchburg qualifier are Summit’s.",
       "region": "Rindge, N.H.",
       "website": "https://monadnockmoosefhc.squarespace.com/",
       "description": "Southern New Hampshire club with winter turf teams from U10 to U19, indoor teams, youth clinics, and summer training and camps.",
@@ -9918,6 +9918,26 @@
         },
         {
           "name": "U19 kearsarge",
+          "club": "summit"
+        },
+        {
+          "name": "U16 Liberty",
+          "club": "summit"
+        },
+        {
+          "name": "U16 major",
+          "club": "summit"
+        },
+        {
+          "name": "U16 monadnock",
+          "club": "summit"
+        },
+        {
+          "name": "U19 Monadnock",
+          "club": "summit"
+        },
+        {
+          "name": "U19 Washington",
           "club": "summit"
         }
       ]

@@ -459,12 +459,12 @@ name: 109 such clubs. The `nitq` event now lists 50 clubs, every one a club the 
   Ithaca too and no page names either team. "U19 Purple" (Downingtown): TourneyMachine prints no club, and UPRISE,
   Alpha, Shore Byrds, Marojoka and Maryland Monarchs have all named a team Purple.
 
-- **"U19 kearsarge" (Fitchburg) is Summit's**, 2027-01-01, by the owner. A "Summit Kearsarge" ("Summit Kersarge" at one) has played
-  the Hampton qualifiers of 2025 and 2026, two Winter Bashes and the 2024 Arctic Bash, and no other club has used the name. It is an entry of the event's
-  `teams`, as "U16 Monroe" is. Once Fitchburg's games are rated, the registry's own `teams` needs it too. The site has five more
-  names that Summit has used and no team called Summit: "U16 Liberty", "U16 major", "U16 monadnock", "U19 Monadnock" and "U19
-  Washington". They are tied to no club until the owner says: Monadnock Moose (§1.16q) could be the two Monadnocks. USA Field Hockey
-  had posted no site assignments for 2026-27 by that day, which would give the number of Summit's teams.
+- **Seven names at Fitchburg are Summit's**, 2027-01-01, by the owner: "U16 Liberty", "U16 major", "U16 monadnock", "U16 Monroe",
+  "U19 kearsarge", "U19 Monadnock" and "U19 Washington", and no team there is called Summit. The archive has a Summit team of every one of
+  these names ("Summit Liberty"). Hampton's 2026 qualifier had its Kearsarge and Monadnock at U-19 and its Liberty and Monadnock at U-16, and the
+  seven are in seven pools. Monadnock Moose (§1.16q) runs U16 and U19 teams too, and USA Field Hockey had posted no site
+  assignments for 2026-27 by that day, which would give the number of Summit's. Each is an entry of the event's `teams`; once
+  Fitchburg's games are rated, the registry's own `teams` needs them too.
 
 Profiles the research added or changed, each with its quotes in the club's `evidence`: PPA (Nazareth, Pa., and a
 description), Viper (Royersford, Pa.), Total Dutch and Empower (descriptions), Electric Surge (Kingston, Pa., which its
@@ -1004,8 +1004,8 @@ refreshes them. To check one again, read its website: a club that has closed, or
 - **The least sure**: Finch State, set up in 2026, gives no ages and says it is for players working towards "making a school team, competing at club
   level, pursuing college hockey"; St. Louis Force's league is for ages 3 to 14, so it reaches middle school alone; She-Wolves calls itself no club, and
   runs a travel league for grades 3 to 6 beside its training for every grade.
-- **Names that are another's**: "Storm/LIFT" at the 2027 Winter Escape is MetroWest Storm's. "U16 monadnock" and "U19 Monadnock" at the 2027 Fitchburg
-  qualifier may be Summit's, which has sent a "Summit Monadnock", and stay no one's.
+- **Names that are another's**: "Storm/LIFT" at the 2027 Winter Escape is MetroWest Storm's, and "U16 monadnock" and "U19 Monadnock" at the 2027
+  Fitchburg qualifier are Summit's (§1.16d).
 
 **Left out**, so a later round need not look again:
 
