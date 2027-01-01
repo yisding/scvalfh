@@ -8,7 +8,7 @@ says where that matters most. §33 is the look of the site today.
 
 | § | Section | File | Standing |
 |---:|---|---|---|
-| 1 | [Information architecture](design/pages.md#1-information-architecture) | design/pages.md | §1.2 "No PTS column" superseded by the by-laws (3 points for a win); §1.3 superseded by §33 |
+| 1 | [Information architecture](design/pages.md#1-information-architecture) | design/pages.md | §1.1 and §1.2 are the first plan ([routes.md](routes.md) lists today's routes); §1.2 "No PTS column" superseded by the by-laws (3 points for a win); §1.3 superseded by §33 |
 | 2 | [The reference data every wireframe in this spec is drawn against](design/pages.md#2-the-reference-data-every-wireframe-in-this-spec-is-drawn-against) | design/pages.md |  |
 | 3 | [Page-by-page wireframes](design/pages.md#3-page-by-page-wireframes) | design/pages.md |  |
 | 4 | [Visual system](design/visual-system.md#4-visual-system) | design/visual-system.md | type and the color matrix superseded by §33 |
@@ -35,7 +35,7 @@ says where that matters most. §33 is the look of the site today.
 | 25 | [Recruiting amendment (2026-10)](design/clubs-and-recruiting.md#25-recruiting-amendment-2026-10) | design/clubs-and-recruiting.md |  |
 | 26 | [Visual refresh amendment (2026-10)](design/visual-system.md#26-visual-refresh-amendment-2026-10) | design/visual-system.md | the card look superseded by §33 |
 | 27 | [Elo-adjusted scoring amendment (2026-10)](design/leaders-and-ratings.md#27-elo-adjusted-scoring-amendment-2026-10) | design/leaders-and-ratings.md |  |
-| 28 | [Leaders reading amendment (2026-10)](design/leaders-and-ratings.md#28-leaders-reading-amendment-2026-10) | design/leaders-and-ratings.md |  |
+| 28 | [Leaders reading amendment (2026-10)](design/leaders-and-ratings.md#28-leaders-reading-amendment-2026-10) | design/leaders-and-ratings.md | the board index, the notes and the disclosures superseded by §33 |
 | 29 | [The independents' table is their league on /leaders (2026-10)](design/leagues-and-regions.md#29-the-independents-table-is-their-league-on-leaders-2026-10) | design/leagues-and-regions.md |  |
 | 30 | [Text-width amendment (2026-10)](design/visual-system.md#30-text-width-amendment-2026-10) | design/visual-system.md |  |
 | 31 | [Postseason week and brackets (2026-10-29)](design/postseason.md#31-postseason-week-and-brackets-2026-10-29) | design/postseason.md | wins over §3.8, §7.11, §8, §22.4 and §24.4–24.8; §32 changed its layout |

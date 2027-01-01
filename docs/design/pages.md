@@ -2,6 +2,9 @@
 
 ## 1. Information architecture
 
+> **Amended 2026-12-31.** §1.1 and §1.2 are the plan for the first site, two divisions of one league. Every route of
+> today's sites is in [routes.md](../routes.md), and the header has a team search.
+
 ### 1.1 Routes — exact and complete
 
 | URL | Answers first | Rendering | Params |
@@ -733,8 +736,7 @@ collected** — a game MaxPreps marks as in progress is shown as scheduled, with
 `#corrections` — the forum's Data errors thread (`DATA_CORRECTIONS_URL`), what to include in a
 report, and the advice to check the primary source and the cross-check log first.
 `#a11y` — the contrast floor, the no-color-only rule, the keyboard model, and the statement
-that the site stores nothing but a theme choice, a pinned team and the league the visitor chose
-to see (§15), all locally.
+of what the site stores, all locally (§10.12).
 
 ---
 
@@ -757,7 +759,7 @@ because a skeleton reads as real data.
 | **Seeded, rounds unplayed** | `/playoffs` | Real bracket with unplayed slots as `TBD` and the scheduled time/venue in each. Seeds always shown. (2026-10-30, §31.3: "seeded" means a path to draw, `paths.length > 0`; a slot MaxPreps has not listed is a pairing card, "Winner of 1 v 8" or "TBD", only when the seed file is filled; seeds show only from it. An unplayed game card prints "Sat Nov 7 · time TBA" and its location.) |
 | **A CCS division posted, its games not yet read** | `/playoffs` | "CCS has posted CCS Division 1; its games appear here after the next update." (from `playoffs.divisionsPublished`, while that division has nothing to draw; 2026-10-30) |
 | **Nothing postseason in the next week** | `/playoffs`, `/` | The "This week in the postseason" strip is not rendered at all, never an empty strip (§31.1). |
-| **Team with no reported results** (Wilcox) | `/standings`, `/teams/wilcox` | Standings: sorted **last**, rank `—`, every cell `—`, GD `·`, note *"no results reported yet"*, and a table footnote naming the team and saying it is in the league but absent from the source. Still a link. Team page: identity block, links and the **full schedule** all render normally; the `StatTile` row shows `—` in every tile at full height; `FormStrip` and `MarginStrip` are replaced by one `EmptyState` — *"No results reported for Wilcox. Their schedule is below, and MaxPreps may have results we haven't picked up yet ↗"*. **A team with no data still gets a complete, useful page.** |
+| **Team with no reported results** (Wilcox) | `/standings`, `/teams/wilcox` | Standings: sorted **last**, rank `—`, every cell `—`, GD `·`, note *"no league results yet"*, and a table footnote naming the team and saying it is in the league but absent from the source. Still a link. Team page: identity block, links and the **full schedule** all render normally; the `StatTile` row shows `—` in every tile at full height; `FormStrip` and `MarginStrip` are replaced by one `EmptyState` — *"No results reported for Wilcox. Their schedule is below, and MaxPreps may have results we haven't picked up yet ↗"*. **A team with no data still gets a complete, useful page.** |
 | **A team with a genuine `0`** (Cupertino, Homestead, Monta Vista) | `/standings`, `/teams/[slug]` | `0` renders as full-strength mono `0`; the standings footnote distinguishes it from `—` in words (§5.3). `GOALS/GAME` reads `0.0`, not `—`. The `MarginStrip` renders five real columns below the zero rule; `worst loss −7` is direct-labelled. Nothing is hidden because it is unflattering. |
 | **A non-SCVAL opponent** | `/schedule`, team pages | Plain text name, **no monogram fill, no link, no record**. A `TeamRef` of kind `outside` cannot fake its way into the design. |
 | **Team not in the CCS field** | `/teams/[slug]` | The playoffs block reads *"Homestead is not in the CCS field"* with a link to the bracket, rather than disappearing. |
@@ -765,7 +767,7 @@ because a skeleton reads as real data.
 | **`localStorage` unavailable** | `/`, `PinControl`, `ThemeToggle` | Every access is in `try/catch`. Pin falls back to `PinPrompt` with the button hidden; the theme toggle still works for the session and simply doesn't persist. **The page is fully correct without storage.** |
 | **Snapshot stale** (> 36h) | every page | §7.15 — the footer stamp becomes body ink and reads *"Not updated since <date>, so newer scores may be missing. Why?"*; the top bar shows the pill *"Updated N days ago"*, linking to `/about#updates`. Neither shows when `getSitePhase() === 'complete'`. |
 | **Reader's day past the snapshot's** (no refresh landed since: one failed, or never ran, as on 2026-12-02) | `/`, `/schedule` (`/schedule` alone while `/` is the club season's home, §40), the date bar and calendar everywhere, the league schedule's rail | A blocking head script (src/site/features/schedule/day-behind.ts) compares the reader's clock with the Pacific midnights of the next eight days, which each of these pages carries (DayAhead.tsx), and stamps `<html data-day-behind data-day-ahead="k">` (k days past; 8 is more than a week). `/` and `/schedule` then open on the latest game day up to the reader's (`location.replace`, before first paint), and a click on a link to either (the wordmark, the Scores tab) goes there too, at once from a page that carries the days, else by way of today's view; a link that means the snapshot's own day (the date bar, a "Next games" link) carries `data-keep-day` and is left alone. CSS alone moves the date bar's and calendar's "Today" to the cell k days later (`data-ahead-day`), relabels the snapshot's cell with its weekday, turns its "No games today." into "No games on <day>." when no game day has passed since (the snapshot's view then stays on `/`) and hides the league schedule's Today chip. No banner (owner decision, 2026-12-03): the header's 36-hour stale strip stays the one freshness alarm. Server-rendered text never changes, so nothing hydrates differently; without JavaScript the build's own words stand. An open tab relabels at midnight (one timer, and a check whenever it is shown again) but is never redirected. Not when `getSitePhase() === 'complete'`. A refresh that finds no new score on a new Pacific day still commits the snapshot (the update workflows compare `today` as well as `contentHash`), so a working refresh always moves the day. |
-| **The season is over** (every league done, no game left: src/store/season/phase.ts `isSeasonOver`) | `/`, `/schedule` | The refreshes have stopped, so the snapshot's day is not today and nothing is called "Today": the date bar is the last seven game days with none selected, and the page says *"The Fall 2026 season is over."* over the latest results. |
+| **The season is over** (every league done, no game left, and the refreshes' days past: src/store/season/phase.ts `isSeasonOver`) | `/`, `/schedule` | The refreshes have stopped, so the snapshot's day is not today and nothing is called "Today": the date bar is the last seven game days with none selected, and the page says *"The Fall 2026 season is over."* over the latest results. |
 | **A standings disagreement with MaxPreps** | `/standings`, `/about#cross-check` | A `⚑` on the row and a footnote: *"Fremont: we compute 1-4-0, MaxPreps shows 2-4-0 (MaxPreps ↗). We show our computation."* §9. |
 
 ---

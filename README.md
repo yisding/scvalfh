@@ -57,8 +57,9 @@ systemic failure stops the run, and then nothing is written
 for every team's strength at once by least squares, starting from last season. [docs/ratings.md](docs/ratings.md) says
 how each constant was chosen, by replaying two seasons day by day.
 
-**No page is built from the clock.** "Today" is the time the data was fetched. Only the notice that the data is old is
-measured against the build's own time: pin that (`SCVAL_BUILD_AT`) and two builds of a commit are the same bytes.
+**No page is built from the clock.** "Today" is the time the data was fetched. What has to go by the real day, such as the
+notice that the data is old or the home page's notice of an event, goes by the build's own time: pin that
+(`SCVAL_BUILD_AT`) and two builds of a commit are the same bytes.
 
 **Five sports, and each Worker carries one.** A `bySport` choice names all five sports or does not compile. The bundler
 plugin [`scripts/bundler/fold-by-sport.ts`](scripts/bundler/fold-by-sport.ts) reduces each one to the build's own answer,
@@ -107,7 +108,7 @@ Without `--fixtures`, `pnpm fetch-data` reads the live sources. The scheduled jo
 | `src/site` | components, and the view models that decide what they show |
 | `app` | the routes |
 | `scripts` | command lines: refresh jobs, checks, the bundler steps, new-season tools |
-| `workers` | the refresh timer, a Worker that starts the refreshes GitHub drops |
+| `workers` | two Workers beside the sites': the refresh timer, which starts the refreshes GitHub drops, and the logos |
 | `data` | the committed data, a folder per sport |
 | `tests` | the tests, in the shape of the tree they test |
 

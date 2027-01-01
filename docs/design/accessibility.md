@@ -54,13 +54,13 @@ Every line is a gate, not an aspiration; §10.9 lists which ones CI enforces.
     transition. **Nothing on the site conveys meaning through motion.**
 11. **Language & units.** `lang="en"`, `<time datetime>` on every date, every time labelled
     `PT`, all formatting done server-side in `America/Los_Angeles` so no client reformats a date.
-12. **Privacy, stated on `/about#a11y`.** The site stores exactly three things, all in this
-    browser only: a theme choice, a pinned team and the league the visitor chose to see on the home
-    page (`localStorage` keys `scvalfh.theme`, `scvalfh.pinnedTeam`, `scvalfh.league`; the league
-    key is written only by an explicit choice, never by following a link). No accounts, no
+12. **Privacy, stated on `/about#a11y`.** The site stores exactly four things in every build, all in this
+    browser only: a theme choice, a pinned team, the league the visitor chose to see on the home
+    page and the region (`localStorage` keys `scvalfh.theme`, `scvalfh.pinnedTeam`, `scvalfh.league`, `scvalfh.region`;
+    the last two are written only by an explicit choice, never by following a link). Field hockey's build adds a list
+    of followed teams for each live event (§35.7), and volleyball's the club teams a reader follows (§41.8). The page
+    counts and names them from one list, `src/site/features/about/stored-things.ts`. No accounts, no
     analytics cookies, no third-party requests on any page (no hotlinked images, self-hosted
-    fonts). *(Amended in §15; this item originally said "exactly two things". §24.3 added the region, and
-    §35.7 a fifth key in field hockey's build alone, `scvalfh.festivalTeams`, the festival teams a reader follows;
-    §41.8 a fifth key in volleyball's build alone, `scvalfh.clubTeams`, the club teams a reader follows.)*
+    fonts).
 
 ---
