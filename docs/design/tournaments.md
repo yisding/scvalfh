@@ -47,7 +47,7 @@ so the event's own links are the way to its schedule. Then, in order:
 4. **Earlier in 2026** (`#earlier`): events over by the day the list was read, latest first, for
    their results pages.
 5. **How this list is made** (`#how-made`): organizers' pages only, never social media; a club is
-   named on an event only when its own page lists it; incomplete and not updated with each change; a link to
+   named on an event only when its own page, or since 2027-01-01 the event's own schedule, lists it; incomplete and not updated with each change; a link to
    report a missing event.
 
 **The split is the day the list was read, not the build's clock.** Field hockey builds run with the

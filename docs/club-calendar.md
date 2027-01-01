@@ -11,8 +11,8 @@ the organizers' own pages and the 15 Northern California clubs' event and schedu
 then re-checked against its page (again on 2026-11-29, 2026-12-12 and 2026-12-31, its `capturedAt`); nothing refreshes it
 (`docs/DATA-SOURCES.md` §1.9).
 
-An event has an id (its anchor), its name and organizer, the host club and the clubs whose own pages
-list it (each a slug in `data/field-hockey/clubs.json`; in `national`, by its slug in `national-clubs.json`, one with its page at
+An event has an id (its anchor), its name and organizer, the host club and the clubs whose own pages,
+or the event's own schedule, list it (each a slug in `data/field-hockey/clubs.json`; in `national`, by its slug in `national-clubs.json`, one with its page at
 `/national-clubs`, for that page's Next), its kind and who plays, its dates and how sure they are
 (`confirmed` from the organizer, `tentative` when only a club's page or a save-the-date gives them,
 `expected` when it recurs with no dates posted: then no dates at all, when it usually runs and when it
@@ -23,7 +23,8 @@ and never rendered). `resources` are the standing pages where club fixtures are 
 Checked at load (`src/domain/clubs/club-events-schema.ts`, then `src/store/clubs/club-events.ts`): unique ids;
 https only and never social media (the clubs file's banned hosts); at least one source per event; an
 end on or after the start, league days in order and inside the dates; an expected event with no dates
-and a "usually" line; and every club slug in the build's `clubs.json`. A bad file fails `pnpm test` and the
+and a "usually" line; and every club slug in the build's `clubs.json`. That each `national` slug has a page at
+`/national-clubs` is checked by `tests/data/club-events-file.test.ts`. A bad file fails `pnpm test` and the
 build.
 
 Coverage on 2026-11-13: **34 events** (1 under way, 16 coming up, 11 with no dates posted, 6 already
