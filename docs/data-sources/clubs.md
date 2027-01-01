@@ -91,7 +91,8 @@ and 2026-12-12, and `lions-championship-2027` and `cal-tiny-tourney`, which rest
 - **Still undated**: the UC Davis 7s, the Spring Fling (three clubs name three towns), the Region 11 championship, the
   Bay Area Hawks Cup, Queens of the Turf, Thunderstruck. Cal Cup is still on hold.
 - **Seen, not added**: Roseville FHC's schedule has the Grand Canyon Field Hockey Tournament (Glendale, Ariz.,
-  Jan 15–17, 2027; U12, U15 and adults).
+  Jan 15–17, 2027; U12, U15 and adults). Phoenix Hockey Club runs it, and the only out-of-state events in the
+  calendar's scope (`notes[0]`) are national ones; the owner decides on any other, as with the Winter Escape.
 
 - **Stick Together community calendar** (`sticktogetherfh.com/calendar/`): an embedded Google
   Calendar whose public feed (`calendar.google.com/calendar/ical/c_c464…%40group.calendar.google.com/public/basic.ics`)
