@@ -1,13 +1,13 @@
 {
   "cifssCrossCheck": {
-    "agreements": 114,
+    "agreements": 116,
     "cifssOnlyScored": 0,
-    "compared": 117,
+    "compared": 119,
     "conflicts": 3,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "03c6755fb31a135679305a9de89b6a4c5c7d0500561d5ac2c3eda0bd74191bd0",
+  "contentHash": "7cb92141ef415c5adc403dd5c2e4c30345921557733a49c74e5e93b90369c27d",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -89,13 +89,13 @@
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 80,
+    "agreements": 77,
     "backfilled": 0,
-    "compared": 105,
-    "conflicts": 0,
+    "compared": 103,
+    "conflicts": 1,
     "sbliveOnlyScored": 5
   },
-  "fetchedAt": "2027-01-01T06:22:48.458Z",
+  "fetchedAt": "2027-01-01T15:14:45.426Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -193,7 +193,7 @@
   "requests": {
     "maxpreps": 201,
     "official": 7,
-    "sblive": 45
+    "sblive": 44
   },
   "sources": [
     {
@@ -1278,7 +1278,7 @@
     },
     {
       "label": "sblive 2125-bval-mt-hamilton scoreboard 2026-12-30",
-      "rowCount": 4,
+      "rowCount": 3,
       "status": "ok"
     },
     {
@@ -1398,7 +1398,7 @@
     },
     {
       "label": "sblive 31322-bval-santa-teresa-north scoreboard 2026-12-30",
-      "rowCount": 2,
+      "rowCount": 1,
       "status": "ok"
     },
     {
@@ -1409,11 +1409,6 @@
     {
       "label": "sblive 31323-bval-santa-teresa-south scoreboard 2026-12-30",
       "rowCount": 4,
-      "status": "ok"
-    },
-    {
-      "label": "sblive scoreboard 2026-12-17",
-      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -1493,7 +1488,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section basketball",
-      "rowCount": 571,
+      "rowCount": 577,
       "status": "ok"
     },
     {
@@ -1507,7 +1502,7 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-31",
+  "today": "2027-01-01",
   "warnings": 19,
   "window": {
     "firstGame": "2026-11-13T18:00:00",

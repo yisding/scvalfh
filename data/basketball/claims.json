@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T06:22:48.458Z",
+  "fetchedAt": "2027-01-01T15:14:45.426Z",
   "fixtures": [
     {
       "claims": {
@@ -26514,7 +26514,7 @@
       "id": "2026-12-10-ruth-asawa-sota-at-june-jordan",
       "published": [
         {
-          "builtAt": "2027-01-01T06:22:48.458Z",
+          "builtAt": "2027-01-01T15:14:45.426Z",
           "contestId": "official:2026-12-10-ruth-asawa-sota-at-june-jordan"
         }
       ]
@@ -37635,7 +37635,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2027-01-01T06:22:48.458Z",
+          "builtAt": "2027-01-01T15:14:45.426Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -46710,7 +46710,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-27T15:47:04",
+              "maxprepsModifiedOn": "2027-01-01T14:40:29",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -50727,17 +50727,17 @@
         "maxpreps": {
           "game": {
             "away": {
-              "city": "Atherton",
-              "name": "Menlo-Atherton",
-              "result": "L",
-              "score": 50,
-              "slug": "menlo-atherton",
-              "teamId": "1a39c6b4-e457-463a-9cfc-8dc568876c5a"
+              "city": "Mill Valley",
+              "name": "Tamalpais",
+              "result": "W",
+              "score": 61,
+              "slug": null,
+              "teamId": "7298608f-2310-4399-aa07-d6bc50df3f4e"
             },
             "contestId": "10e78903-c7ef-4660-9464-c133f4ed1535",
             "contestTypes": {
-              "away": 1,
-              "home": 1
+              "away": 2,
+              "home": 2
             },
             "countsFor": null,
             "dateKey": "2026-12-29",
@@ -50746,12 +50746,12 @@
             "decider": "REG",
             "forfeitBy": null,
             "home": {
-              "city": "Mill Valley",
-              "name": "Tamalpais",
-              "result": "W",
-              "score": 61,
-              "slug": null,
-              "teamId": "7298608f-2310-4399-aa07-d6bc50df3f4e"
+              "city": "Atherton",
+              "name": "Menlo-Atherton",
+              "result": "L",
+              "score": 50,
+              "slug": "menlo-atherton",
+              "teamId": "1a39c6b4-e457-463a-9cfc-8dc568876c5a"
             },
             "isDateTba": false,
             "isForfeit": false,
@@ -50762,12 +50762,12 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T08:48:32",
+              "maxprepsModifiedOn": "2027-01-01T14:40:31",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
-            "site": "neutral",
+            "site": "home",
             "status": "final",
             "urls": {
               "goFan": null,
@@ -54116,7 +54116,7 @@
               "city": "Mountain View",
               "name": "Mountain View",
               "result": "L",
-              "score": 36,
+              "score": 37,
               "slug": "mountain-view",
               "teamId": "09beba1b-240a-45b8-aa6e-281decefa275"
             },
@@ -54129,7 +54129,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-31T14:08:22",
+              "maxprepsModifiedOn": "2027-01-01T07:05:04",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -54146,7 +54146,26 @@
             }
           },
           "ref": "2bd7e813-ee07-46c9-b0dd-dd0e2bcb808c"
-        }
+        },
+        "sblive": [
+          {
+            "conflict": {
+              "contestId": "2bd7e813-ee07-46c9-b0dd-dd0e2bcb808c",
+              "published": {
+                "away": 54,
+                "home": 37
+              },
+              "scoreConflict": {
+                "note": "Sources disagree: we show MaxPreps’ 54-37 (Moon Area–Mountain View); si.com reports 54-36. MaxPreps’ score stands.",
+                "sblive": {
+                  "away": 54,
+                  "home": 36
+                }
+              }
+            },
+            "ref": "contest:2bd7e813-ee07-46c9-b0dd-dd0e2bcb808c"
+          }
+        ]
       },
       "id": "2026-12-30-name:moonarea-at-mountain-view",
       "published": [
@@ -59600,7 +59619,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T22:38:26",
+              "maxprepsModifiedOn": "2027-01-01T08:32:07",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -76845,7 +76864,7 @@
       "id": "2027-01-15-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2027-01-01T06:22:48.458Z",
+          "builtAt": "2027-01-01T15:14:45.426Z",
           "contestId": "official:2027-01-15-jefferson-at-south-san-francisco"
         }
       ]
@@ -76876,7 +76895,7 @@
       "id": "2027-01-15-kipp-sf-at-oconnell",
       "published": [
         {
-          "builtAt": "2027-01-01T06:22:48.458Z",
+          "builtAt": "2027-01-01T15:14:45.426Z",
           "contestId": "official:2027-01-15-kipp-sf-at-oconnell"
         }
       ]
@@ -112708,7 +112727,7 @@
       "id": "2027-02-05-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2027-01-01T06:22:48.458Z",
+          "builtAt": "2027-01-01T15:14:45.426Z",
           "contestId": "official:2027-02-05-jefferson-at-south-san-francisco"
         }
       ]
@@ -113809,7 +113828,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2027-01-01T02:28:46",
+              "maxprepsModifiedOn": "2027-01-01T08:32:13",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -123196,7 +123215,7 @@
             "site": "home",
             "status": "scheduled",
             "urls": {
-              "goFan": "https://gofan.co/event/7105947?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7105961?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/half-moon-bay-vs-hillsdale-fighting-knights-san-mateo/2-12-2027/?c=f9806118-254f-4231-af48-5da8adaa05c7",
               "nfhsStream": null
             },
