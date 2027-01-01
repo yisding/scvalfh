@@ -4,7 +4,7 @@ import { drawImage } from '../../metadata/draw-image';
 import { buildGameView, gameStaticParams, type GameModel } from './game-view';
 import { gameKicker } from './game-sentences';
 import { OG, OG_SIZE } from '../../metadata/og-theme';
-import { SITE_NAME } from '../../metadata/site';
+import { MAIN_SOURCE, SITE_NAME } from '../../metadata/site';
 import { dateWithYear, timeOfDayPT } from '../../../core/dates';
 
 /**
@@ -30,9 +30,9 @@ import { dateWithYear, timeOfDayPT } from '../../../core/dates';
  * side's current league record instead.
  */
 
-/** The card's source words: where a score that is not MaxPreps' own came from (the game page's source line). */
+/** The card's source words: where a score that is not the build's main source's came from (the game page's source line). */
 function ogSourceWords(source: GameModel['source']): string {
-  if (!source) return 'data from MaxPreps';
+  if (!source) return `data from ${MAIN_SOURCE}`;
   if (source.sheetUrl) return source.marked ? 'Score via the CIF San Diego Section' : 'Listed by the CIF San Diego Section';
   return 'Score via si.com';
 }

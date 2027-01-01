@@ -1,5 +1,7 @@
 import SectionHeader from '../../../ui/SectionHeader';
+import { isSeasonOver } from '../../../../store/season/phase';
 import { getFetchedAt } from '../../../../store/season/snapshot';
+import { BUILD_INSTANT } from '../../../layout/build-instant';
 import { formatStamp } from '../../../../core/dates';
 import { plural } from '../../../../core/words';
 import type { AboutFreshness } from '../views/last-run';
@@ -24,8 +26,10 @@ export function FreshnessSection({ freshness }: { freshness: AboutFreshness }) {
           is shown as scheduled, with no score.
         </p>
         <p>
-          The data on this page was last updated {formatStamp(getFetchedAt())}. A &ldquo;last
-          updated&rdquo; stamp more than 36 hours old means this site&rsquo;s update may be failing.
+          The data on this page was last updated {formatStamp(getFetchedAt())}.{' '}
+          {isSeasonOver(BUILD_INSTANT)
+            ? 'The season is over, so the automatic update has stopped.'
+            : 'A “last updated” stamp more than 36 hours old means this site’s update may be failing.'}{' '}
           Per-league detail is under{' '}
           <a href="#health">
             data health

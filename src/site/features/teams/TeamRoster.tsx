@@ -84,7 +84,7 @@ function Sources({ view }: { view: RosterView }) {
       <ul className="sx-linkrow mt-0">
         {view.sources.map((s) => (
           <li key={s.url}>
-            <ExternalLink href={s.url} className="sx-action">
+            <ExternalLink href={s.url} className="sx-action whitespace-normal">
               {s.label}
             </ExternalLink>
           </li>

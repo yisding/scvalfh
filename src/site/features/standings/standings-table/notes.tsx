@@ -9,7 +9,7 @@ import type { StandingsRowData } from './types';
 
 /**
  * The facts a table's rows need explained under it, one note each: why a place is shared, a team with
- * no results, a row MaxPreps publishes differently (`standing.mismatch`).
+ * no results in a table that has some, a row MaxPreps publishes differently (`standing.mismatch`).
  *
  * `statedElsewhere`: teams whose MaxPreps difference the Notes block already states in its comparison
  * list (StandingsNotes). Their mismatch note is left out, so one fact is not said twice in one list in
@@ -38,8 +38,10 @@ export function collectStandingsNotes({
     );
   }
   for (const note of sharedGroups.values()) notes.push(note);
+  // Before the first result of the table every row is empty, and the division's own footnote says so once.
+  const started = rows.some((row) => row.standing.hasReportedResults);
   for (const row of rows) {
-    if (!row.standing.hasReportedResults) {
+    if (started && !row.standing.hasReportedResults) {
       // A league with no documents of its own (`official.mode: 'none'`) publishes no alignment, so
       // nothing says "official". "As MaxPreps lists it" only where MaxPreps' table for this division
       // lists the team (the EAL); otherwise the league's membership source is named (Newport
@@ -53,7 +55,7 @@ export function collectStandingsNotes({
             ? `is in the official ${table} alignment`
             : `is ${articleFor(table)} ${table} team (${source.source})`;
       notes.push(
-        `${row.team.name} ${is} but has no results in the source table — no record is invented for them.`,
+        `${row.team.name} ${is}, but has no result that counts in this table, so it has no record here.`,
       );
     }
     if (row.standing.mismatch && !statedElsewhere?.includes(row.team.slug)) {

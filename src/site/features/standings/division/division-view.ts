@@ -12,24 +12,20 @@
  *    own table names are never a string here.
  */
 import { comparisonOf, mismatchNotes } from './comparison';
-import { type StatusGroup, postseasonLinks, statusGroupsOf } from './status-band';
 import { standingsRows } from '../standings-rows';
-import type { DivisionConfig, LeagueConfig } from '../../../../catalog/leagues/config/shape';
+import type { LeagueConfig } from '../../../../catalog/leagues/config/shape';
 import { getDivision, getLeague, leagueStandingsUrl, regionOf } from '../../../../catalog/leagues/leagues';
 import { divisionHeading } from '../../../../catalog/leagues/league-names';
 import { shortDate } from '../../../../core/dates';
-import { ordinal } from '../../../../core/words';
-import { postseasonCitation } from '../../../../domain/postseason/postseason-kind';
+import { postseasonHref } from '../../../../domain/postseason/postseason-kind';
 import { crossCheckSkipReason } from '../../../../domain/standings/cross-check';
-import { pictureNotYetSentence } from '../../../../domain/standings/picture';
 import type { DivisionId, LeagueId, TeamId } from '../../../../model/ids';
 import type { CrossCheckRow } from '../../../../model/run-report';
 import type { Standing } from '../../../../model/standings';
 import type { Team } from '../../../../model/team';
 import type { MissingOfficialResult, StandingContext } from '../../../../store/season/standings';
-import { EMPTY_RECORD } from '../../../words/score-words';
 import { ladderLineAfter, ladderRow } from '../ladder-line';
-import { officialScheduleLabel, orderLegendText, rankRuleText, scheduledPerText } from '../rule-words';
+import { officialScheduleLabel, rankRuleText, scheduledPerText } from '../rule-words';
 import type { StandingsRowData } from '../standings-table/types';
 import type { ComparisonView, MismatchNote } from './comparison';
 import type { MissingRowView } from './missing-results';
@@ -50,30 +46,15 @@ export interface DivisionView {
   caption: string;
   /** Division-specific notes (pending games, no league results yet), visible in the Notes block. */
   footnotes: string[];
-  /** Generic sentences, printed once per page. */
-  legendNotes: string[];
   /** 1-based row index to draw the 2px ladder line after (`DivisionConfig.ladderLine`). */
   berthRuleAfter?: number;
-  /** `Automatic-berth line`, `Play-in host`, `Tournament line`; null when the division draws no line (EAL). */
-  ladderLineLabel: string | null;
-  statusGroups: StatusGroup[];
-  /** `CCS qualifying, as things stand` / `MCAL tournament, as things stand` / `Super Regional, as things stand`. */
-  statusHeading: string;
-  /**
-   * The San Diego Section's `qualificationLine`, from config: who the Section places, and the one place a league table
-   * decides. null for every other postseason kind.
-   */
-  statusIntro: string | null;
   /** A league with no postseason (the Sunset): `postseason.note` and its source link; null for every other league. */
   noPostseason: { note: string; sourceLabel: string; sourceUrl: string } | null;
-  /** The league has a fixed number of league games per team (`gamesPerTeam` set); false for the Sunset. */
-  fixedSchedule: boolean;
   /**
    * `/playoffs#<league>` for a CCS league or an unbracketed tournament (its card on /playoffs),
    * `/playoffs/<league>` for a league tournament.
    */
   playoffsHref: string;
-  playoffsLinkText: string;
   mismatches: MismatchNote[];
   comparison: ComparisonView;
   /** Rows of kind 'missing', then the postponed ones (listed after them, never counted). */
@@ -89,8 +70,6 @@ export interface DivisionView {
   missingBanner: string | null;
   /** The banner's link target, `missing-<division>`. */
   missingId: string;
-  /** Counted games of this table whose score came from si.com. */
-  backfilledGames: number;
   /** The † footnote; null when no counted score came from si.com. */
   backfillFootnote: string | null;
   /** The league's schedule document; null when it publishes none (`official.mode: 'none'`). */
@@ -133,8 +112,7 @@ export interface DivisionViewInput {
   pendingLeagueGames: number;
   /**
    * src/store/season/postseason.ts `isPlayoffPictureReady(league)`: false while too few league games are in for the
-   * table to speak for the postseason, so the table draws no qualification line and groups no team under a status.
-   * Default true.
+   * table to speak for the postseason, so the table draws no qualification line. Default true.
    */
   pictureReady?: boolean;
 }
@@ -151,24 +129,6 @@ function tableWords(league: LeagueConfig, heading: string | null): string {
   return league.independents ? `${league.name} standings` : `${league.shortName} league standings`;
 }
 
-/** The two sentences printed once per page: what the labelled line is, and whose order the table is. */
-function legendNotesOf(
-  league: LeagueConfig,
-  line: DivisionConfig['ladderLine'],
-  berthRuleAfter: number | undefined,
-  pictureReady: boolean,
-): string[] {
-  const citation = postseasonCitation(league);
-  const lineNote = !line
-    ? `${citation}.`
-    : !pictureReady
-      ? `${pictureNotYetSentence(league.shortName)} ${line.label}: ${citation}.`
-      : berthRuleAfter
-        ? `The labelled line after ${ordinal(berthRuleAfter)} place is the ${line.label} — ${citation}.`
-        : `${line.label}: ${citation}.`;
-  return [lineNote, orderLegendText(league)];
-}
-
 /** The division's own notes. In words, not a list of column codes: "anywhere above" is the whole claim. */
 function footnotesOf(pendingLeagueGames: number, leagueFinals: number): string[] {
   const notes: string[] = [];
@@ -180,7 +140,7 @@ function footnotesOf(pendingLeagueGames: number, leagueFinals: number): string[]
     );
   }
   if (leagueFinals === 0) {
-    notes.push(`No league result has been published yet, so no team is ranked and every record reads ${EMPTY_RECORD}.`);
+    notes.push('No league result has been published yet, so no team has a record or a place.');
   }
   return notes;
 }
@@ -192,13 +152,11 @@ export function buildDivisionView(input: DivisionViewInput): DivisionView {
   const heading = divisionHeading(input.division);
   const label = heading ?? league.shortName;
   const rows = standingsRows(input.standings, input.teams);
-  const ranked = rows.filter((r) => r.standing.hasReportedResults);
 
   // COUNTED, not assumed (ladderLineAfter). A division with no line (the EAL: every team is inside
   // the Super Regional's top six) draws none.
   const line = config.ladderLine;
-  const pictureReady = input.pictureReady ?? true;
-  const berthRuleAfter = pictureReady ? (ladderLineAfter(rows.map(ladderRow), line?.after) ?? undefined) : undefined;
+  const berthRuleAfter = (input.pictureReady ?? true) ? (ladderLineAfter(rows.map(ladderRow), line?.after) ?? undefined) : undefined;
 
   const mismatches = mismatchNotes(rows, input.crossCheck);
   const missingOfKind = (kind: MissingOfficialResult['kind']) =>
@@ -207,7 +165,6 @@ export function buildDivisionView(input: DivisionViewInput): DivisionView {
 
   const through = input.throughDate ? shortDate(input.throughDate) : null;
   const words = tableWords(league, heading);
-  const links = postseasonLinks(league);
   return {
     division: input.division,
     leagueId: league.id,
@@ -220,19 +177,12 @@ export function buildDivisionView(input: DivisionViewInput): DivisionView {
       ? `${words}, league games only, through ${through}. Computed from published results; unofficial.`
       : `${words}. No league game has been reported yet.`,
     footnotes: footnotesOf(input.pendingLeagueGames, input.leagueFinals),
-    legendNotes: legendNotesOf(league, line, berthRuleAfter, pictureReady),
     ...(berthRuleAfter ? { berthRuleAfter } : {}),
-    ladderLineLabel: line?.label ?? null,
-    statusGroups: statusGroupsOf(input.division, league, ranked, pictureReady),
-    statusHeading: links.heading,
-    statusIntro: postseason.kind === 'section-playoffs' ? postseason.qualificationLine : null,
     noPostseason:
       postseason.kind === 'no-postseason'
         ? { note: postseason.note, sourceLabel: postseason.sourceLabel, sourceUrl: postseason.sourceUrl }
         : null,
-    fixedSchedule: config.gamesPerTeam !== null,
-    playoffsHref: links.href,
-    playoffsLinkText: links.linkText,
+    playoffsHref: postseasonHref(league),
     mismatches,
     comparison: comparisonOf(config, label, input.teams, mismatches),
     missing,
@@ -241,7 +191,6 @@ export function buildDivisionView(input: DivisionViewInput): DivisionView {
     missingBanner:
       missing.length > 0 ? missingBannerText(missing.length, { official: config.official.mode !== 'none' }) : null,
     missingId: `missing-${input.division}`,
-    backfilledGames: input.backfilledGames,
     backfillFootnote: input.backfilledGames > 0 ? backfillFootnoteText(input.backfilledGames) : null,
     officialSchedule:
       config.official.mode === 'none'

@@ -246,13 +246,13 @@ describe('the season’s page, /tournaments/nitq/2026-27', () => {
   const view = buildNitqSeasonView();
   const weekends = nitqWeekends();
   const weekendOf = (slug: string) => weekends.findIndex((w) => w.sites.some((s) => s.slug === slug));
-  /** The last weekend with a game played, or -1. */
-  const lastBegun = weekends.findLastIndex((w) => w.sites.some((s) => ['playing', 'final'].includes(stateOf(s.slug))));
+  /** The last weekend with a game played or a site's first day past, or -1. */
+  const lastBegun = weekends.findLastIndex((w) => w.sites.some((s) => ['playing', 'final'].includes(stateOf(s.slug)) || s.startDate < tournamentDataDay()));
   const qualified = sectionOf(season, 'qualified');
-  /** An age group's sites in the list of who qualified, each from its heading to the next: [division page, markup]. */
+  /** An age group's posted sites in the list of who qualified, each from its heading to the next: [division page, markup]. */
   const listed = (age: string): Array<[string, string]> => {
     const own = qualified.split(' id="qualified-').find((s) => s.startsWith(`${age.toLowerCase()}"`)) ?? '';
-    return own.split('<h4').slice(1).map((s) => [/href="([^"]*)"/.exec(s)![1]!, s]);
+    return own.split('<h4').slice(1).flatMap((s) => (s.split('</h4>')[0]!.includes('href="') ? [[/href="([^"]*)"/.exec(s)![1]!, s]] : []));
   };
   const blocks = new Map((['U16', 'U19'] as const).flatMap(listed));
 
@@ -367,7 +367,7 @@ describe('the season’s page, /tournaments/nitq/2026-27', () => {
   it('marks a site Official once USA Field Hockey lists it, and names its teams as the list does', () => {
     const lists = getNitqOfficial().lists;
     const official = view.ages.flatMap((a) => a.sites).filter((g) => g.official);
-    expect(official.length).toBe(lists.length);
+    expect(official.length + view.ages.flatMap((a) => a.lists).length).toBe(lists.length);
     for (const g of official) expect(lists.map((l) => l.teams.length), g.slug).toContain(g.teams.length);
     expect(t).toContain('Collegeville, Pa. Dec 12 · Official');
     expect(t).toContain('Brighton, Mich. Dec 19 · Official');
@@ -411,7 +411,8 @@ describe('the season’s page, /tournaments/nitq/2026-27', () => {
       const row = words(`<li${rows[i]!}`);
       expect(row).toContain(s.place);
       expect(rows[i]!.includes('href="'), s.slug).toBe(stateOf(s.slug) !== 'unposted');
-      expect(row.includes('Schedule not posted yet'), s.slug).toBe(stateOf(s.slug) === 'unposted');
+      const unposted = s.endDate < tournamentDataDay() ? 'No schedule was posted' : 'Schedule not posted yet';
+      expect(row.includes(unposted), s.slug).toBe(stateOf(s.slug) === 'unposted');
     });
     expect(words(rows.at(-1)!)).toContain('U16 only');
     expect(season).toContain(`href="${NITQ_SEASON.infoUrl}"`);
@@ -421,10 +422,14 @@ describe('the season’s page, /tournaments/nitq/2026-27', () => {
 
 describe('the season view, on parts of the season', () => {
   const all = nitqSites();
-  const only = (...slugs: string[]) => buildNitqSeasonView(all.filter((s) => slugs.includes(s.site.slug)));
+  const only = (...slugs: string[]) => {
+    const sites = all.filter((s) => slugs.includes(s.site.slug));
+    const lists = getNitqOfficial().lists.filter((l) => sites.some((s) => s.file.tournament.id === l.tournamentId));
+    return buildNitqSeasonView(sites, sites.at(-1)!.site.endDate, lists);
+  };
 
   it('before any site is posted: the first weekend is next, nothing qualified', () => {
-    const view = buildNitqSeasonView([]);
+    const view = buildNitqSeasonView([], '2026-12-01', []);
     expect(view.weekends.map((w) => [w.id, w.heading, w.dates])).toEqual([['next', 'First weekend', 'Dec 12–13']]);
     expect(view.filled).toBe(0);
     expect(view.ages.flatMap((a) => a.sites)).toEqual([]);
@@ -449,6 +454,28 @@ describe('the season view, on parts of the season', () => {
   it('does not keep a weekend on for a site whose schedule was never posted', () => {
     // The second weekend is Brighton's and Ithaca's.
     expect(only('collegeville', 'brighton').weekends.map((w) => w.heading)).toEqual(['Next']);
+  });
+
+  it('moves on from a weekend none of whose sites posted a schedule, and says so of each', () => {
+    const view = buildNitqSeasonView(all.filter((s) => s.site.slug === 'collegeville'), '2026-12-21', []);
+    expect(view.weekends.map((w) => [w.heading, w.dates])).toEqual([['Next', 'Dec 27']]);
+    expect(view.status).toContain('Weekend 2 of 6 · 1 of 14 sites played');
+    expect(view.sites.filter((s) => s.status === 'No schedule was posted').map((s) => s.slug)).toEqual(['brighton', 'ithaca']);
+    expect(buildNitqSeasonView([], '2027-01-20', []).weekends).toEqual([]);
+    // From the day after its first day, as the index's line does (season-summary.test.ts).
+    expect(buildNitqSeasonView([], '2026-12-19', []).weekends.map((w) => w.dates)).toEqual(['Dec 19–20']);
+    expect(buildNitqSeasonView([], '2026-12-20', []).weekends.map((w) => w.dates)).toEqual(['Dec 27']);
+  });
+
+  it('has a list of USA Field Hockey’s from a site with no results here under its own heading, and counts its teams', () => {
+    const collegeville = all.filter((s) => s.site.slug === 'collegeville');
+    const own = getNitqOfficial().lists.filter((l) => l.tournamentId === collegeville[0]!.file.tournament.id);
+    const sheet = { age: 'U16' as const, heading: 'Meadowbrook Athletic Complex | January 2', tournamentId: null, teams: ['Freedom Hkey Blue', 'H2O Red'] };
+    const view = buildNitqSeasonView(collegeville, '2027-01-04', [...own, sheet]);
+    expect(view.ages.map((a) => a.lists)).toEqual([[{ heading: 'Meadowbrook Athletic Complex · January 2', teams: sheet.teams }], []]);
+    expect(view.filled).toBe(26);
+    // One of a site that is here, its link forgotten, is that site's and not counted again.
+    expect(buildNitqSeasonView(collegeville, '2027-01-04', [{ ...own[0]!, tournamentId: null }]).ages.flatMap((a) => a.lists)).toEqual([]);
   });
 });
 
@@ -765,7 +792,7 @@ describe('a division’s page', () => {
     const t = words(division);
     expect(t).toContain(CROSSOVERS_SUMMARY);
     expect(CROSSOVERS_SUMMARY).toMatch(/^No knockout bracket: after pool play, paired pools meet by place\./);
-    expect(CROSSOVERS_SUMMARY).toContain('A level crossover goes to a shoot-out, and TourneyMachine does not post who won it.');
+    expect(CROSSOVERS_SUMMARY).toContain('A level crossover goes to a shoot-out, whose winner TourneyMachine does not always post.');
     expect(t).toContain('TourneyMachine’s order among them settles nothing.');
     expect(t).not.toContain('alphabetically');
   });

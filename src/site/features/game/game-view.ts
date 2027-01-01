@@ -65,8 +65,7 @@ export interface GameModel {
    * records as of Thu Sep 24" (any other final), "League records going in" (anything not yet
    * decided) or "League records to date" (postponed — no date to measure from — and any
    * regular-season non-league game, which is in neither table). Singular when only
-   * one side is one of the teams this site follows; `null` when neither is, since then there is no
-   * record to explain.
+   * one side has a record; `null` when neither has, since then there is nothing to explain.
    */
   recordsCaption: string | null;
   conflict: GameConflict | null;
@@ -163,7 +162,7 @@ function buildGameModel(game: Game): GameModel {
     resultLinks: resultLinksFor(game),
     away,
     home,
-    recordsCaption: recordsCaptionFor(game, display, away, home),
+    recordsCaption: recordsCaptionFor(game, display),
     division,
     league,
     contextLabel: post?.contextLabel ?? (division ? divisionDisplay(division) : 'Non-league'),

@@ -14,13 +14,12 @@ import { getStandingContext, getStandingFor } from '../../../store/season/standi
 import type { StandingContext } from '../../../store/season/standings';
 import { getTeams } from '../../../store/season/teams';
 import { getToday } from '../../../store/season/snapshot';
-import { getLeagueTournament } from '../../../store/season/postseason';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import type { TeamPostseasonLine } from '../playoffs/team-postseason-line';
 import { monthDay } from '../../../core/dates';
 import { renderScore } from '../../../domain/games/score';
 import { gameHref } from '../../../domain/games/game-id';
-import { getDivision, getLeague } from '../../../catalog/leagues/leagues';
+import { getDivision } from '../../../catalog/leagues/leagues';
 import { divisionHeading, standingsLabel } from '../../../catalog/leagues/league-names';
 import { pinLabel } from '../../words/pin-label';
 import type { Game, OfficialFixture } from '../../../model/game';
@@ -134,12 +133,7 @@ export function buildTeamPageView(slug: string): TeamPageView | undefined {
   if (!team) return undefined;
 
   const today = getToday();
-  const leagueConfig = getLeague(team.league);
-  const league = leagueCopy(
-    team.league,
-    today,
-    leagueConfig.postseason.kind === 'league-tournament' ? getLeagueTournament(leagueConfig.id).status : undefined,
-  );
+  const league = leagueCopy(team.league);
   const division = getDivision(team.division);
   const heading = divisionHeading(team.division);
   const all = getGames({ teamId: team.slug }).sort(byDate);
@@ -202,7 +196,7 @@ export function buildTeamPageView(slug: string): TeamPageView | undefined {
     leagueScheduled: context?.scheduled ?? division.gamesPerTeam,
     unbeaten: buildUnbeaten(team, leagueLog, today),
     formEntries,
-    nextCard: buildNextCard(team, next, officialFixtures, today, league),
+    nextCard: buildNextCard(team, next, officialFixtures, today),
     elo: teamElo(team),
     today,
   };

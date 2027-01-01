@@ -143,15 +143,10 @@ function subFor(
 }
 
 /** The scoreboard caption — see `GameModel.recordsCaption`. */
-export function recordsCaptionFor(
-  game: Game,
-  display: GameDisplay,
-  away: GameSideModel,
-  home: GameSideModel,
-): string | null {
-  const members = [away, home].filter((side) => side.team).length;
-  if (members === 0) return null;
-  const subject = members === 1 ? 'League record' : 'League records';
+export function recordsCaptionFor(game: Game, display: GameDisplay): string | null {
+  const records = [game.away, game.home].filter((side) => (recordAsOf(game, side)?.gp ?? 0) > 0).length;
+  if (records === 0) return null;
+  const subject = records === 1 ? 'League record' : 'League records';
   if (game.status === 'postponed' || isRegularNonLeague(game)) return `${subject} to date`;
   if (display.kind === 'final') {
     // A counted final is in each side's league list, so its record includes it; a postseason

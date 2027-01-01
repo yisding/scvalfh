@@ -9,6 +9,8 @@
  * current standing has.
  */
 
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { divisionHeading } from '../../../../src/catalog/leagues/league-names';
@@ -127,8 +129,21 @@ describe('recordAsOf', () => {
         expect(side.sub, game.contestId).toBe(`${fmt.recordString(computed)} ${scope}`);
         checked += 1;
       }
-      expect(model.recordsCaption?.endsWith(' to date'), game.contestId).toBe(true);
+      const records = [model.away, model.home].filter((side) => (side.standing?.computed.gp ?? 0) > 0).length;
+      expect(model.recordsCaption, game.contestId).toBe([null, 'League record to date', 'League records to date'][records]);
     }
     expect(checked, 'a vacuous pass is a failure').toBeGreaterThan(d.getTeams().length);
+  });
+
+  it('the page says under the scoreboard when the records are from', async () => {
+    const { GamePage } = await import('../../../../src/site/features/game/pages/GamePage');
+    const pageOf = (wanted: (model: NonNullable<ReturnType<Model['buildGameView']>>) => boolean) => {
+      const model = d.getGames().map((g) => m.buildGameViewOf(g.contestId)!).find(wanted)!;
+      return renderToStaticMarkup(createElement(GamePage, { id: model.param }));
+    };
+    for (const caption of ['League records to date', 'League records after this game', 'League records going in']) {
+      expect(pageOf((model) => model.recordsCaption === caption), caption).toContain(`<p class="sx-note mt-1">${caption}</p>`);
+    }
+    expect(pageOf((model) => model.recordsCaption === null)).not.toMatch(/League records? (to date|after|going in|as of)/);
   });
 });

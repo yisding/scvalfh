@@ -54,7 +54,7 @@ export interface UnbracketedResultsView {
 /** Printed when MaxPreps lists no Super Regional game yet (2025's rows were entered the day after). */
 export const NO_UNBRACKETED_GAME = 'No Super Regional game is on MaxPreps yet; in 2025 the results were entered the day after.';
 
-const ROUND_ORDER: readonly LocationRound[] = ['quarterfinal', 'semifinal', 'third-place', 'final'];
+const ROUND_ORDER: readonly LocationRound[] = ['first-round', 'quarterfinal', 'semifinal', 'third-place', 'final'];
 
 /** The rounds one day's rows name, in round order, as a heading ('Semifinals and final'); null when none does. */
 function dayLabel(games: readonly Game[]): string | null {

@@ -10,10 +10,16 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { stubFinal2026Snapshot } from '../../../support/helpers';
 import { textOf } from '../../../support/html-text';
 import { importSeason, type Season } from '../../../support/season';
+import { seasonWindowBounds } from '../../../../src/catalog/leagues/league-rules';
 
 stubFinal2026Snapshot();
 
+/** Noon in California on the last day the refreshes run, and the day after it. */
+const LAST_REFRESHES = `${seasonWindowBounds().end}T20:00:00.000Z`;
+const AFTER = new Date(Date.parse(LAST_REFRESHES) + 86_400_000).toISOString();
+
 let data: Season;
+let header: (now: string) => string;
 let home: string;
 let schedule: string;
 let lastDay: string;
@@ -24,7 +30,9 @@ beforeAll(async () => {
   const { default: HomeScoreDay } = await import('../../../../src/site/features/home/HomeScoreDay');
   const { ScoreDay } = await import('../../../../src/site/features/schedule/ScoreDay');
   const { LeagueSchedulePage } = await import('../../../../src/site/features/schedule/pages/LeagueSchedulePage');
+  const { SiteHeader } = await import('../../../../src/site/shell/SiteHeader');
   const html = (element: ReactElement) => renderToStaticMarkup(element);
+  header = (now) => html(SiteHeader({ snapshotAt: '2026-11-20T20:00:00.000Z', now }));
   home = html(HomeScoreDay());
   schedule = html(ScoreDay({ date: data.getToday() }));
   lastDay = html(ScoreDay({ date: data.getGameDates().at(-1)! }));
@@ -33,10 +41,26 @@ beforeAll(async () => {
 
 const cells = (html: string) => [...html.matchAll(/<a\b[^>]*\bclass="sx-day"[^>]*>/g)].map((m) => m[0]);
 
-describe('once the season is over', () => {
-  it('is what the frozen season is, on a day after its last game', () => {
-    expect(data.isSeasonOver()).toBe(true);
+describe('while the refreshes still run', () => {
+  // Between two rounds of the State playoffs no game is listed, though every league is done: volleyball, Nov 18-21, 2026.
+  it('the season is not over, though every league is done and no game is left', () => {
+    expect(data.getSitePhase()).toBe('complete');
     expect(data.getGameDates().at(-1)! < data.getToday()).toBe(true);
+    expect(data.isSeasonOver(LAST_REFRESHES)).toBe(false);
+  });
+
+  it('the header warns of old scores', () => {
+    expect(header(LAST_REFRESHES)).toContain('aria-label="Data freshness"');
+  });
+});
+
+describe('once the season is over', () => {
+  it('is what the frozen season is, from the day after the last refreshes', () => {
+    expect(data.isSeasonOver(AFTER)).toBe(true);
+  });
+
+  it('the header warns of nothing: the updates stopped on purpose', () => {
+    expect(header(AFTER)).not.toContain('Data freshness');
   });
 
   it('no page says "today", or carries the days that would move it', () => {

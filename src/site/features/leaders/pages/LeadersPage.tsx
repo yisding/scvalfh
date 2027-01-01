@@ -16,16 +16,33 @@ import LeaderSection from '../LeaderSection';
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'Season leaders';
 
+/** What the build's sport ranks, in the description: its school boards, and its player boards where it lists players. */
+function boardWords(): { schools: string; players: string } {
+  switch (SPORT.stats.model) {
+    case 'basketball':
+      return {
+        schools: 'the schools with the best records, the most points per game, the best average margins and the highest Elo ratings',
+        players: 'the players with the most points, rebounds and assists per game, steals, blocks and three-pointers',
+      };
+    case 'volleyball':
+      return {
+        schools: 'the schools with the best records, the best average margins and the highest Elo ratings',
+        players: 'the players with the most kills, aces, digs and assists per set, kills and solo blocks',
+      };
+    default:
+      return {
+        schools: 'the schools with the best records, the most goals per game (raw and Elo-adjusted) and the highest Elo ratings',
+        players: 'the players with the most points (raw and Elo-adjusted), goals, assists, saves and clean sheets',
+      };
+  }
+}
+
 export function leadersMetadata(): Metadata {
-  const leagues = coveredLeagueWords();
+  const { schools, players } = boardWords();
+  const boards = LISTS_PLAYERS ? `${schools}, and ${players}` : schools;
   return {
     title: PAGE_TITLE,
-    description:
-      SPORT.stats.model === 'basketball'
-        ? `${capitalized(SPORT_AUDIENCE)} leaders across ${leagues}, unofficial: the schools with the best records, the most points per game, the best average margins and the highest Elo ratings, and the players with the most points, rebounds and assists per game, steals, blocks and three-pointers.`
-        : SPORT.stats.model === 'volleyball'
-          ? `${capitalized(SPORT_AUDIENCE)} leaders across ${leagues}, unofficial: the schools with the best records, the best average margins and the highest Elo ratings, and the players with the most kills, aces, digs and assists per set, kills and solo blocks.`
-          : `${capitalized(SPORT_AUDIENCE)} leaders across ${leagues}, unofficial: the schools with the best records, the most goals per game (raw and Elo-adjusted) and the highest Elo ratings, and the players with the most points (raw and Elo-adjusted), goals, assists, saves and clean sheets.`,
+    description: `${capitalized(SPORT_AUDIENCE)} leaders across ${coveredLeagueWords()}, unofficial: ${boards}.`,
     alternates: { canonical: '/leaders' },
     openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title: PAGE_TITLE, url: '/leaders' },
   };

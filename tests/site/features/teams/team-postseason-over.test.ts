@@ -83,8 +83,7 @@ describe('team pages after the postseason (the frozen 2026 snapshot)', () => {
     for (const team of teams.TEAMS) {
       const page = view.buildTeamPageView(team.slug)!;
       const line = page.postseasonLine;
-      const card = page.nextCard;
-      const texts = [line?.label ?? '', line?.sentence ?? '', line?.caveat ?? '', card.kind === 'none' ? card.body : ''];
+      const texts = [line?.label ?? '', line?.sentence ?? '', line?.caveat ?? ''];
       for (const text of texts) {
         for (const pattern of stale) if (pattern.test(text)) problems.push(`${team.slug}: ${pattern} — “${text}”`);
       }

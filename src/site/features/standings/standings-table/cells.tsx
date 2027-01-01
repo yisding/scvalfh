@@ -63,7 +63,7 @@ export function tableName(division: DivisionId): string {
 }
 
 /**
- * '1', 'T7' for a shared place, an em dash for a team with no reported results. The colour and the
+ * '1', 'T7' for a shared place, an em dash for a team with no league results. The colour and the
  * figures come from the cell. `whitespace-nowrap` (PlaceMark): "T7" must never break into a "T"
  * over a "7".
  */
@@ -115,7 +115,7 @@ export function dash(value: number | null, hasResults: boolean): string {
 /** The row link's name (TeamRowLink, src/site/ui/PinNote.tsx), after the pin note. */
 export function rowLabel(row: StandingsRowData): string {
   const { standing, team } = row;
-  if (!standing.hasReportedResults) return `${team.name}: no results reported yet`;
+  if (!standing.hasReportedResults) return `${team.name}: no league results yet`;
   const place = placeWords(standing.computed.place, standing.tiebreak.shared);
   // The record in WORDS: "4-1-0" read aloud is a subtraction or a date, depending on the voice.
   return `${team.name}, ${place} in ${tableName(team.division)}, ${recordWords(

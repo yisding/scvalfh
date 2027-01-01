@@ -24,7 +24,7 @@ describe('the schools’ own JV pages on /about#jv', () => {
       vi.stubEnv('SCVAL_SPORT', sport);
       vi.resetModules();
       const { JV_SCHOOL_SITES } = await import('../../../../src/domain/levels/jv-school-sites');
-      const { getJvSchoolSiteMerge } = await import('../../../../src/store/levels/jv');
+      const { getJvGames, getJvSchoolSiteMerge } = await import('../../../../src/store/levels/jv');
       const { buildAboutView } = await import('../../../../src/site/features/about/about-view');
       const { JvSection } = await import('../../../../src/site/features/about/sections/JvSection');
       const { jv } = buildAboutView();
@@ -36,6 +36,10 @@ describe('the schools’ own JV pages on /about#jv', () => {
       expect(text).toMatch(JV_SCHOOL_SITES.length === 1 ? /One school publishes/ : /schools publish/);
       expect(text).toContain(`fill ${filled.length} score${filled.length === 1 ? '' : 's'}`);
       if (added.length > 0) expect(text).toContain(`add ${added.length} game${added.length === 1 ? '' : 's'}`);
+      // The count over the section and the one in its text are the games the site lists, nothing else.
+      const games = `${getJvGames().length} games`;
+      expect(text).toContain(`JV games ${games} `);
+      expect(text).toContain(`Today there are ${games} for `);
     }, 60_000);
   }
 });

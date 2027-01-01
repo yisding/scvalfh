@@ -13,7 +13,7 @@ import OfficialFixtures from '../OfficialFixtures';
 import ScheduleFilters, { ScheduleFiltersFallback } from '../ScheduleFilters';
 import ScheduleList from '../ScheduleList';
 import TimelineRail from '../TimelineRail';
-import { countGames } from '../../../shared/game-list/filter-data';
+import { countGames, playedWords } from '../../../shared/game-list/filter-data';
 import { scheduleFilterProps } from '../../../shared/game-list/filter-data-server';
 import LeagueHealthNote from '../../../ui/LeagueHealthNote';
 import SectionHeader from '../../../ui/SectionHeader';
@@ -57,7 +57,7 @@ export function leagueScheduleMetadata(league: string): Metadata {
   const title = scheduleTitle(summary).replace('schedule and results', `${SPORT.noun} schedule and results`);
   // 'involving SCVAL teams'; the LA independents are named by their standaloneName: 'involving the LA independents'.
   const involving = isIndependentLeague(summary.id) ? standaloneName(summary.id) : `${summary.shortName} teams`;
-  const description = `All ${plural(counts.total, `${SPORT_AUDIENCE} game`)} involving ${involving} for ${SEASON_DISPLAY}, grouped by date: ${plural(counts.final, 'final score')}, ${counts.upcoming} still to come. Filter by team, game type or status.`;
+  const description = `All ${plural(counts.total, `${SPORT_AUDIENCE} game`)} involving ${involving} for ${SEASON_DISPLAY}, grouped by date: ${playedWords(counts)}, ${counts.upcoming} still to come. Filter by team, game type or status.`;
   return {
     title,
     description,

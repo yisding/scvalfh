@@ -15,7 +15,6 @@ import { buildPrefsScript } from '../prefs/prefs-script';
 import { PINNED_TEAM_SCRIPT } from '../prefs/pinned-team-script';
 import { THEME_SCRIPT } from '../prefs/theme-script';
 import PinnedTeamMarks from '../prefs/PinnedTeamMarks';
-import TwinMarks from './TwinMarks';
 import { getFetchedAt } from '../../store/season/snapshot';
 import { getTeams } from '../../store/season/teams';
 import { getFestival } from '../../store/tournaments/live-event-files';
@@ -139,7 +138,6 @@ export default function RootShell({ children, fontVariables }: { children: React
           Skip to content
         </a>
         <PinnedTeamMarks />
-        <TwinMarks />
         <SiteHeader snapshotAt={snapshotAt} now={BUILD_INSTANT} slugLeague={SLUG_LEAGUE} />
         {/* `tabIndex={-1}` is what makes the skip link actually MOVE focus. Without it only
             browsers that implement the sequential-focus-navigation starting point continue from

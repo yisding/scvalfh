@@ -4,14 +4,14 @@
  * Every expandable thing on this site is a native `<details>`/`<summary>` (a game row's venue and
  * sources, the "How to read …" notes), so it opens with zero JavaScript. What the browser does NOT
  * do is bring the panel into view: tap a game row in the bottom band of a phone screen and its new
- * panel opens BELOW the fold, behind the fixed 56px tab bar, so the tap looks like it did nothing.
+ * panel opens BELOW the fold, behind the fixed 52px tab bar, so the tap looks like it did nothing.
  *
  * This ~500-byte head script listens for clicks on a `<summary>` that is the first child of its
  * `<details>` (the only summary the browser treats as the toggle), notes the summary's viewport top
  * (the listener runs before the default toggle) and, one frame later, once the element is open,
  * first puts the summary back where it was tapped (see scroll anchoring below), then, if its
  * bottom ends under the tab bar (below `innerHeight` minus html's computed
- * `scroll-padding-bottom` in globals.css: 57px on phones, 0 from 768px), calls
+ * `scroll-padding-bottom` in globals.css: 53px on phones, 0 from 768px), calls
  * `scrollIntoView({ block: 'nearest' })`. A short panel is lifted just far enough to clear the tab
  * bar, and one taller than the screen is aligned by its TOP, under `scroll-padding-top`, so its
  * summary stays visible. Closing never scrolls (the frame callback checks `open`).

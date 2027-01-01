@@ -188,9 +188,9 @@ export interface CrossRegionFinals {
   lastSeason: number;
   /**
    * 'The ratings are on one scale across all nine leagues; comparisons between NorCal and SoCal rest on 7
-   * finals between the regions this season and 11 last season, so treat them as rough.'
+   * finals between the regions this season and 11 last season, so treat them as rough.' Null in a build of one league.
    */
-  sentence: string;
+  sentence: string | null;
 }
 
 export interface LeadersView {

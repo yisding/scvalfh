@@ -22,12 +22,12 @@ export interface KeyDatesProps {
   confirmed?: boolean;
   /** true once the page draws a CCS bracket: the seeding meeting is over. */
   seeded?: boolean;
-  /** getToday(): a date before it is drawn grey. */
+  /** getToday(): a date before it is drawn grey, and a round before it promises no site. */
   today?: string;
 }
 
 export function KeyDates({ keyDates, leagueDates = [], confirmed, seeded = false, today }: KeyDatesProps) {
-  const rows = keyDateRows(keyDates, leagueDates, undefined, seeded);
+  const rows = keyDateRows(keyDates, leagueDates, undefined, seeded, today);
 
   return (
     <div>

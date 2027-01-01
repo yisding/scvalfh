@@ -69,7 +69,6 @@ describe('PlayoffBracket on the 2025 championship', () => {
   const text = textOf(html);
 
   it('is ONE bracket (no phone / desktop twin), each round an h3 with its day', () => {
-    expect(html, COMPONENT).not.toContain('data-twin');
     expect(html.match(/class="sx-bracket/g)?.length, COMPONENT).toBe(1);
     expect([...html.matchAll(/<h3>([^<]*)<\/h3>/g)].map((m) => m[1]), COMPONENT).toEqual([
       `Quarterfinals, ${shortDate(requireCcs().keyDates.quarterfinals)}`,

@@ -25,14 +25,13 @@ import { dateWithYear, shortDate, toLocalTimestamp } from '../../../core/dates';
 import { summarizeClubTeams } from '../../../domain/clubs/club-team-summary';
 import type { SummaryGroup } from '../../../domain/clubs/club-team-summary';
 import type { TeamSlug } from '../../../model/ids';
-import { getCommitsFile } from '../../../store/players/commits';
 import { getEnrichedTeamRoster } from '../../../store/players/rosters';
 import type { MergedTeamRoster } from '../../../store/players/rosters';
 import { sortedPlayers } from '../../../domain/players/roster-row';
 import type { MergedPlayer } from '../../../domain/players/roster-row';
 import type { OtherRosters } from '../../../domain/players/roster-overlay-schema';
 import { playerAnchors, rowPositionWords } from '../../shared/players/player-anchors';
-import { PROFILE_ORDER, PROFILE_WORDS, profileLinks } from '../../shared/players/profile-links';
+import { profileLinks } from '../../shared/players/profile-links';
 import type { RosterProfileLink } from '../../shared/players/profile-links';
 import { gradeWord } from '../../words/grade-word';
 import { playerClubGroups } from '../../shared/players/club-lines';
@@ -42,7 +41,7 @@ import type { RosterCommitLine } from '../../shared/players/commit-line';
 import { conflictLine } from './roster-conflicts';
 import type { RosterConflictLine } from './roster-conflicts';
 import { elsewhereSource } from './roster-pages';
-import { elsewhereSources, sourceLinks } from './roster-sources';
+import { sourceLinks } from './roster-sources';
 import type { RosterSourceLink } from './roster-sources';
 
 export interface RosterFact {
@@ -100,31 +99,11 @@ export interface RosterView {
   jvLeftOut: number;
   /** Any value on the list came from a page other than its list of record. */
   hasElsewhere: boolean;
-  /** Some grade is worked out from a class year on another season (Los Altos, Saratoga). */
-  hasDerivedGrade: boolean;
   /**
-   * The platforms the listed rows link to, as the footnote names them ("NCSA", "SportsRecruits"),
-   * matched by name; claimed MaxPreps profiles are not matched, so they have their own flag.
-   */
-  profilePlatforms: string[];
-  /** Some listed row links its own MaxPreps career page, which the player or a parent has claimed. */
-  hasClaimedMaxPreps: boolean;
-  /** Some listed row has a club line: the footnote explains them. */
-  hasClubs: boolean;
-  /** Some club line is a "Listed club" (status unknown): the footnote says what that means. */
-  hasListedClub: boolean;
-  /**
-   * The listed players by club team, above the footnote (volleyball's build, `clubTeamGroups`; DESIGN §17.8): absent
+   * The listed players by club team, under the legend (volleyball's build, `clubTeamGroups`; DESIGN §17.8): absent
    * when the build does not group, or no listed row has a link to a team.
    */
   clubTeams?: SummaryGroup[];
-  /** Some listed row has a commitment line: the footnote explains them. */
-  hasCommitments: boolean;
-  /**
-   * "Oct 3, 2026": when the commitments were researched. The footnote dates them, since the roster's
-   * other "as of" is MaxPreps' twice-daily read and a commitment line is not refreshed with it.
-   */
-  commitsCheckedOn: string;
   /**
    * `/recruiting#<slug>`: this school's block on the page that gathers every school's profiles, clubs
    * and commitments; null when no listed row has any of them (the school is not listed there).
@@ -139,8 +118,6 @@ export interface RosterView {
   asOf: string | null;
   /** For a squad read from the school's list: "Nov 26, 2026", the day that list was read. */
   schoolListAsOf: string | null;
-  /** The kinds of source the †-marked values came from, as the footnote names them. */
-  elsewhereSources: string[];
   /**
    * What other public sources showed for the current roster, as the enrichment file records it per team
    * (src/domain/players/roster-overlay-schema.ts `OtherRosters`). The empty state says only what this says: "none" is
@@ -216,16 +193,7 @@ export function buildRosterView(slug: TeamSlug): RosterView | null {
     numberChars: Math.max(0, ...rows.map((r) => r.jersey?.text.length ?? 0)),
     jvLeftOut: team.jvLeftOut,
     hasElsewhere: rows.some((r) => r.nameElsewhere || r.jersey?.elsewhere || r.facts.some((f) => f.elsewhere)),
-    hasDerivedGrade: players.some((p) => elsewhereSource(p.provenance.grade)?.derived === true),
-    profilePlatforms: PROFILE_ORDER.filter(
-      (k) => k !== 'maxpreps' && players.some((p) => p.profiles.some((x) => x.platform === k)),
-    ).map((k) => PROFILE_WORDS[k].footnote),
-    hasClaimedMaxPreps: players.some((p) => p.profiles.some((x) => x.platform === 'maxpreps')),
-    hasClubs: rows.some((r) => r.clubs.length > 0),
-    hasListedClub: rows.some((r) => r.clubs.some((g) => g.status === 'unknown')),
     ...clubTeamsOf(rows),
-    hasCommitments: rows.some((r) => r.commitment !== null),
-    commitsCheckedOn: dateWithYear(getCommitsFile().capturedAt),
     recruitingHref: rows.some((r) => r.commitment !== null || r.clubs.length > 0 || r.profiles.length > 0)
       ? `/recruiting#${slug}`
       : null,
@@ -235,7 +203,6 @@ export function buildRosterView(slug: TeamSlug): RosterView | null {
     rosterUrl: team.rosterUrl,
     asOf: team.fetchedAt ? shortDate(toLocalTimestamp(team.fetchedAt)) : null,
     schoolListAsOf: schoolList?.readAt ? dateWithYear(`${schoolList.readAt}T12:00:00`) : null,
-    elsewhereSources: elsewhereSources(players),
     otherRosters: team.otherRosters,
   };
 }

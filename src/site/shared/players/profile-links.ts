@@ -22,7 +22,7 @@ export const PROFILE_WORDS: Record<ProfilePlatform, { link: string; footnote: st
   personal: { link: 'Recruiting site', footnote: 'personal sites' },
 };
 
-export const PROFILE_ORDER = Object.keys(PROFILE_WORDS) as ProfilePlatform[];
+const PROFILE_ORDER = Object.keys(PROFILE_WORDS) as ProfilePlatform[];
 
 /**
  * A profile link's text: "NCSA profile" for field hockey, the site's own sport; a profile in another

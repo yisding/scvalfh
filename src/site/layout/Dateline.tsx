@@ -1,7 +1,5 @@
 import { getFetchedAt } from '../../store/season/snapshot';
-import { getSitePhase } from '../../store/season/phase';
 
-import { BUILD_INSTANT } from './build-instant';
 import LastUpdated from './LastUpdated';
 
 /**
@@ -11,14 +9,7 @@ import LastUpdated from './LastUpdated';
  * carries the long one.
  */
 export function Dateline() {
-  return (
-    <LastUpdated
-      variant="dateline"
-      at={getFetchedAt()}
-      now={BUILD_INSTANT}
-      seasonComplete={getSitePhase() === 'complete'}
-    />
-  );
+  return <LastUpdated variant="dateline" at={getFetchedAt()} />;
 }
 
 export default Dateline;

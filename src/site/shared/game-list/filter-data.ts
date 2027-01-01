@@ -92,6 +92,11 @@ export function countGames(games: readonly Game[]): ScheduleCounts {
   return { total: games.length, final, upcoming, pending };
 }
 
+/** The games already played, in a page's description: '806 final scores, 15 with no score reported'. */
+export function playedWords({ final, pending }: ScheduleCounts): string {
+  return `${plural(final, 'final score')}${pending > 0 ? `, ${pending} with no score reported` : ''}`;
+}
+
 /**
  * The unfiltered count line, shared by the server-rendered fallback and the client component so
  * the two can never disagree: `158 games · 86 final scores · 71 to come · 1 not reported`.

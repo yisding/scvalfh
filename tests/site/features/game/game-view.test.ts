@@ -48,9 +48,9 @@ async function loadModules(): Promise<Loaded> {
   const ids = await import('../../../../src/domain/games/game-id');
   const page = await import('../../../../app/game/[id]/page');
   const og = await import('../../../../app/game/[id]/opengraph-image');
-  // The page is at the game's slug; a test names a game by its contest id (or its legacy param), so that is
-  // looked up here, and anything else (a segment that is no game) goes to the page as written.
-  const paramOf = (id: string): string => d.getGameById(ids.paramToGameId(id))?.slug ?? id;
+  // The page is at the game's slug; a test names a game by its contest id, so that is looked up here, and anything
+  // else (a segment that is no game) goes to the page as written.
+  const paramOf = (id: string): string => d.getGameById(id)?.slug ?? id;
   return {
     d,
     m,
@@ -173,6 +173,11 @@ describe('sub-lines, kicker and context (src/site/features/game/game-view.ts)', 
     expect(L.m.gameDescription(scval), 'src/site/features/game/game-sentences.ts SCVAL description').toContain(
       'Santa Clara Valley Athletic League girls varsity field hockey, Fall 2026',
     );
+    // A non-league game is in neither side's league.
+    const nonLeague = L.d.getGames().find((g) => g.status === 'final' && g.countsFor === null && g.postseason === null)!;
+    const description = L.m.gameDescription(L.m.buildGameViewOf(nonLeague.contestId)!);
+    expect(description, 'src/site/features/game/game-sentences.ts non-league description').toContain(' Girls varsity field hockey, Fall 2026 ');
+    expect(description).not.toContain('Athletic League');
   });
 });
 
@@ -185,7 +190,7 @@ describe('si.com source line and the conflict block (src/site/features/game/Game
       `Score via High School on SI (si.com): ${note}.`,
     );
     expect(model.source?.sbliveUrl, 'src/site/features/game/game-view.ts source link').toBe(g.urls.sblive);
-    const html = await L.renderPage(L.ids.gameIdToParam(g.contestId));
+    const html = await L.renderPage(g.contestId);
     const text = textOf(html);
     expect(text, 'src/site/features/game/GameSources.tsx source line').toContain(`Score via High School on SI (si.com): ${note}.`);
     expect(text, 'src/site/features/game/ScoreBoard.tsx † mark').toContain('† Score via si.com');
@@ -425,7 +430,7 @@ describe('Southern California games (corpus copy with synthetic SoCal games, DES
   it('a San Diego level final MaxPreps marks W/L: the win credited, no SO tag, the rule cited, no shootout asserted', () => {
     // SectionConfig.shootout.inference 'unverified': si.com and the Section's power rankings record
     // Mt. Carmel–Poway (Sep 11) as 2-0 where MaxPreps has 0-0 marked W/L, so no view says a shootout decided
-    // this game. (A team page's "Earlier:" line is src/site/features/teams/next-card.ts, pinned with it.)
+    // this game.
     const model = C.m.buildGameViewOf(shootoutWin.contestId)!;
     expect(model.game.decider).toBe('SO');
     expect(model.display.deciderTag, 'src/site/shared/games/how-decided.ts deciderTagFor').toBeNull();

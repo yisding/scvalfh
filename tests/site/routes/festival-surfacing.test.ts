@@ -13,6 +13,8 @@ import { dateSpan } from '../../../src/core/dates';
 import ClubPage from '../../../app/clubs/[slug]/page';
 import NationalClubPage from '../../../app/national-clubs/[club]/page';
 import PrivacySection from '../../../src/site/features/about/sections/PrivacySection';
+import { STORED_THINGS } from '../../../src/site/features/about/stored-things';
+import { FOLLOW_CONFIG } from '../../../src/site/features/tournaments/event/event-follow-script';
 import EventNotice, { eventNoticeMeta, eventNoticeShown } from '../../../src/site/features/home/EventNotice';
 import { MORE_LINKS } from '../../../src/site/shell/nav-links';
 import { festivalClubs, getFestival } from '../../../src/store/tournaments/live-event-files';
@@ -110,11 +112,13 @@ describe('the one page of a club of this site (DESIGN §75.1)', () => {
 });
 
 describe('the privacy copy on /about', () => {
-  it('counts the followed festival teams among what the browser stores', () => {
+  it('counts the followed teams of each live event among what the browser stores', () => {
     const text = textOf(renderToStaticMarkup(createElement(PrivacySection))).replace(/\s+/g, ' ');
-    expect(text).toContain('This site stores exactly six things, all only in your browser:');
+    expect(text).toContain('This site stores exactly eight things, all only in your browser: a theme choice, a pinned team,');
     expect(text).toContain(
-      'the region you chose (Northern or Southern California), the National Hockey Festival teams you follow, and the Shooting Star Thanksgiving teams you follow.',
+      'the region you chose (Northern or Southern California), the National Hockey Festival teams you follow, the Shooting Star Thanksgiving teams you follow, the National Indoor Tournament Qualifiers teams you follow and the NFHCA Winter Escape Showcase teams you follow.',
     );
+    // The theme, the pinned team, the league and the region, then a list for each event.
+    expect(STORED_THINGS).toHaveLength(4 + Object.keys(FOLLOW_CONFIG).length);
   });
 });

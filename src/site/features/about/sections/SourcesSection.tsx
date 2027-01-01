@@ -139,7 +139,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
             </span>
           </dd>
         </div>
-        {perLeague.map(({ summary, config, noDocument, officialNotes }) => (
+        {perLeague.map(({ summary, config, noDocument, copiesSchedule, officialNotes }) => (
           <div key={summary.id} data-region-scope={summary.region} className={SOURCE}>
             <dt>
               <span className="block text-body font-semibold text-ink">
@@ -155,7 +155,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
                 // A group of independents: no league rules and no league documents to quote. Its note says
                 // what its table counts; the Section's rules govern their games (overtime, the season's last date).
                 <span className="block">
-                  {officialNotes.join(' ')} The Southern Section rules that apply to their games, and how the
+                  {officialNotes.join(' ')} The {summary.section.name} rules that apply to their games, and how the
                   table is ordered, are under{' '}
                   <a href={`#rules-${summary.id}`} className="sx-link">
                     {summary.name}
@@ -174,12 +174,12 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
                 </span>
               ) : (
                 <span className="block">
-                  League membership, the rules quoted under{' '}
+                  League membership{copiesSchedule ? ', ' : ' and '}the rules quoted under{' '}
                   <a href={`#rules-${summary.id}`} className="sx-link">
                     {summary.shortName} rules
                   </a>{' '}
-                  and every scheduled league game come from {summary.shortName}&rsquo;s own documents,
-                  not from MaxPreps.
+                  {copiesSchedule ? 'and every scheduled league game ' : ''}come from {summary.shortName}&rsquo;s own
+                  documents{copiesSchedule ? ', not from MaxPreps.' : '. Its games come from MaxPreps, not from its own schedule.'}
                   {isQuotedLeague(config) ? (
                     officialStandingsPdfUrl === null ? (
                       <> {summary.shortName} has not yet posted an official 2026-27 standings PDF; we check for one every run.</>

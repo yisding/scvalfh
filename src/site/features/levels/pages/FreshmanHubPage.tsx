@@ -90,7 +90,7 @@ const PAGE_TITLE = `${FRESHMAN_LEVEL.longTitle} schedules and scores`;
 
 export const freshmanHubMetadata: Metadata = {
   title: PAGE_TITLE,
-  description: `${GENDER_NAME} ${FRESHMAN_LEVEL.long} ${SPORT.noun}: every school’s freshman games from MaxPreps’ freshman schedules, the latest scores and the next games. Unofficial; no freshman standings.`,
+  description: `${GENDER_NAME} ${FRESHMAN_LEVEL.long} ${SPORT.noun}: every school’s freshman schedule, the latest scores and the next games. Unofficial; no freshman standings.`,
   alternates: { canonical: '/freshman' },
   openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title: PAGE_TITLE, url: '/freshman' },
 };

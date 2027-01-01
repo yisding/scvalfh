@@ -85,6 +85,8 @@ function fixedPageEntries(): SitemapEntry[] {
     // The hub at its own address, listed whichever page `/` renders: it keeps it when `/` goes back to the scores.
     ...(hub !== null ? [entry('/club-season', hub, 'weekly', 0.9)] : []),
     entry('/standings', snapshot, 'daily', 0.9),
+    // Listed in every build, though its canonical address is `/` where that is the score view: the prerender gate holds
+    // the sitemap to every page a build has.
     entry('/schedule', snapshot, 'daily', 0.8),
     entry('/teams', snapshot, 'weekly', 0.7),
     entry('/playoffs', snapshot, 'weekly', 0.7),

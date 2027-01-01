@@ -68,8 +68,9 @@ const nextConfig: NextConfig = {
 
   /**
    * Every route but the build's hashed assets is `public, max-age=0, must-revalidate`: any cache may store it, and none
-   * may use it again without asking the server first. The ETag makes that cheap (a 304 when nothing changed), and the
-   * answer is the new snapshot from the first request after a deploy.
+   * may use it again without asking the server first. An ETag makes that cheap (a 304 when nothing changed), and the
+   * answer is the new snapshot from the first request after a deploy. Every server here sends one, but Cloudflare
+   * dropped it from the live sites' pages on 2026-12-31, and a browser without one downloads the page again.
    *
    * Next's own default for a prerendered page, `s-maxage=31536000`, is wrong for a site whose data changes once or
    * twice a day. So is `stale-while-revalidate`: it is not for shared caches only, and Vercel forwards it as is, so a

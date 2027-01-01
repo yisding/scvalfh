@@ -45,7 +45,7 @@ import type { StandingsRowData, StandingsTableProps } from './types';
  * prefix ("T7") — and `tiebreak.note` goes into the notes. Two teams level on 7th leave no 8th.
  *
  * A row with `hasReportedResults === false` sorts last, renders its rank as an em dash and ONE "No
- * results reported yet" cell across the data columns — never `0-0-0`, never `.000`, never a rank by
+ * league results yet" cell across the data columns — never `0-0-0`, never `.000`, never a rank by
  * merit — and it is still a link.
  *
  * The team cell is the logo (24px, every face, every width) and the name, which is the team-page
@@ -188,14 +188,14 @@ export function StandingsTable(props: StandingsTableProps) {
                        GP still reads 0/12 where the column is on: a fact, not a rank. */
                     <>
                       {gp}
-                      <td colSpan={dataCols} className="sx-col-quiet">
-                        No results reported yet
+                      <td colSpan={dataCols} className="sx-col-quiet min-w-22 whitespace-normal max-md:text-micro">
+                        No league results yet
                       </td>
                     </>
                   ) : !has ? (
                     <>
                       <td className={NUM}>
-                        <MissingValue words="no results reported yet" />
+                        <MissingValue words="no league results yet" />
                       </td>
                       <td className={`${NUM} sx-col-key`} aria-hidden="true">
                         {EM_DASH}

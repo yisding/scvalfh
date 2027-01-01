@@ -2,7 +2,7 @@
 
 import type { SectionConfig } from '../../../../catalog/leagues/config/shape';
 import { getLeague } from '../../../../catalog/leagues/leagues';
-import { publishesNoSchedule } from '../../../../catalog/leagues/official-documents';
+import { hasOfficialDocument, publishesNoSchedule } from '../../../../catalog/leagues/official-documents';
 import type { OfficialFixture } from '../../../../model/game';
 import type { Snapshot } from '../../../../model/snapshot';
 import { getCommitsFile } from '../../../../store/players/commits';
@@ -21,6 +21,8 @@ export interface LeagueSourceCard extends LeagueRulesEntry {
    * leagues): its card names where its rules come from and what stands in for a schedule, never "its own documents".
    */
   noDocument: boolean;
+  /** Its league games are read from its own schedule; false where it publishes one this site does not copy. */
+  copiesSchedule: boolean;
   /** Its divisions' `official.note`s, once each: where its league games come from instead. */
   officialNotes: string[];
 }
@@ -47,6 +49,7 @@ function sourceCard(summary: LeagueSummary): LeagueSourceCard {
     summary,
     config,
     noDocument: config.divisions.every(publishesNoSchedule),
+    copiesSchedule: config.divisions.some(hasOfficialDocument),
     officialNotes: [...new Set(config.divisions.flatMap((d) => (d.official.mode === 'none' ? [d.official.note] : [])))],
   };
 }

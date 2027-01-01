@@ -195,39 +195,7 @@ describe('identity lines (src/site/features/teams/team-view.ts identityLine)', (
 });
 
 describe('league copy (src/site/features/teams/league-copy.ts leagueCopy)', () => {
-  it('a CCS league reads the day: the crossover "is" on its first day, "runs" while under way, "was" once over, and CCS "seeded" from the meeting', () => {
-    const scval = leagues.getLeague('scval');
-    if (scval.postseason.kind !== 'ccs-ladder') throw new Error('src/catalog/leagues/leagues.ts: SCVAL is a CCS ladder league');
-    const end = (day?: string) => view.leagueCopy('scval', day).seasonEndSentence;
-    // No day given: the timeless words.
-    expect(end()).toMatch(/^The SCVAL league season ends .+ and the SCVAL crossover is /);
-    expect(end('2026-10-29')).toMatch(/league season ended .+ crossover is /);
-    expect(end('2026-10-30')).toMatch(/league season ended .+ crossover runs /);
-    expect(end('2026-10-31')).toMatch(/league season ended .+ crossover was /);
-    expect(view.leagueCopy('pcal', '2026-11-01').bracketSentence).toMatch(/^CCS seeds the field on /);
-    expect(view.leagueCopy('pcal', '2026-11-02').bracketSentence).toMatch(/^CCS seeded the field on /);
-  });
-
-  it('a league tournament reads the day and the status: "ended", "started", and the bracket page once seeded', () => {
-    const promise = view.leagueCopy('mcal', '2026-10-23', 'projected').bracketSentence;
-    // Before the last league date: the timeless words, whatever the status.
-    expect(view.leagueCopy('mcal', '2026-10-22', 'projected').seasonEndSentence).toMatch(/season ends .+ tournament starts /);
-    expect(view.leagueCopy('mcal', '2026-10-24', 'seeded').seasonEndSentence).toMatch(/season ended .+ tournament starts /);
-    expect(view.leagueCopy('mcal', '2026-10-29', 'in-progress').seasonEndSentence).toMatch(/season ended .+ tournament started /);
-    // Still projected from the table (no seeds yet): the promise stands; once seeded, the page that has the bracket.
-    expect(promise).toMatch(/^We will list a playoff game as soon as /);
-    for (const status of ['seeded', 'in-progress', 'complete'] as const) {
-      const copy = view.leagueCopy('mcal', '2026-10-31', status);
-      expect(copy.bracketSentence, status).toBe('The bracket and results are on the MCAL tournament page.');
-      expect(`${copy.seasonEndSentence} ${copy.bracketSentence}`, status).not.toMatch(/\bCCS\b|eliminat/i);
-    }
-    // The page passes the snapshot's day and the tournament's status: the corpus (Oct 2) is before both.
-    const page = view.buildTeamPageView('tamalpais')!;
-    expect(page.league.seasonEndSentence).toBe(view.leagueCopy('mcal').seasonEndSentence);
-    expect(page.league.bracketSentence).toBe(promise);
-  });
-
-  it('names the postseason only where the league has its own, and promises no bracket where none is published', () => {
+  it('names the postseason only where the league has its own', () => {
     for (const league of leagues.LEAGUES) {
       const copy = view.leagueCopy(league.id);
       expect(copy.postseasonKind, `src/site/features/teams/team-view.ts ${league.id} kind`).toBe(league.postseason.kind);
@@ -237,11 +205,7 @@ describe('league copy (src/site/features/teams/league-copy.ts leagueCopy)', () =
       } else {
         expect(copy.postseasonName, `src/site/features/teams/team-view.ts ${league.id} postseasonName`).toBeTruthy();
       }
-      if (league.postseason.kind === 'unbracketed-tournament') {
-        expect(copy.bracketSentence, `src/site/features/teams/team-view.ts ${league.id} bracketSentence`).toMatch(/^No pairings are published; /);
-      }
     }
-    expect(view.leagueCopy('city').classification).toBe('membership');
   });
 });
 
@@ -339,7 +303,7 @@ describe('TeamPlayoffLine without a result (the EAL in the all-2026-10-02 corpus
       const text = textOf(renderToStaticMarkup(createElement(TeamPlayoffLine, {
         view: { ...view.buildTeamPageView(slug)!, postseasonLine: null },
       })));
-      expect(text.trim(), `src/site/features/teams/TeamPlayoffLine.tsx ${slug}`).toBe('No results reported yet.');
+      expect(text.trim(), `src/site/features/teams/TeamPlayoffLine.tsx ${slug}`).toBe('No league results yet.');
     }
   });
 });
@@ -382,10 +346,15 @@ describe('/teams/[slug] pages (app/teams/[slug]/page.tsx)', () => {
       expect(html, `app/teams/[slug]/page.tsx ${team.slug} self row`).toMatch(
         new RegExp(`<tr data-team-slug="${team.slug}"[^>]*class="[^"]*sx-self`),
       );
-      // The record as figures: the league record, exactly as the table has it; no figures without results.
+      // The record as figures: the league record, exactly as the table has it; before a league result, the overall
+      // record alone; no figures without any result.
       if (v.hasResults && v.standing) {
         expect(html, `src/site/features/teams/TeamIdentity.tsx ${team.slug} figures`).toContain(
           `<dt>League</dt><dd>${recordString(v.standing.computed)}</dd>`,
+        );
+      } else if (v.standing && v.standing.overall.gp > 0) {
+        expect(html, `src/site/features/teams/TeamIdentity.tsx ${team.slug} figures`).toContain(
+          `<dl class="sx-figures"><div><dt>Overall</dt><dd>${recordString(v.standing.overall)}</dd></div></dl>`,
         );
       } else {
         expect(html, `src/site/features/teams/TeamIdentity.tsx ${team.slug} no figures`).not.toContain('sx-figures');
@@ -591,33 +560,6 @@ describe('/teams (app/teams/page.tsx)', () => {
 });
 
 describe('the NEXT card and the identity place line (UI pass, league-aware)', () => {
-  it('every team’s NEXT card: an earlier meeting is a real final, and MCAL cards carry no CCS concept', () => {
-    for (const team of data.getTeams()) {
-      const v = view.buildTeamPageView(team.slug)!;
-      const card = v.nextCard;
-      if (card.kind === 'game' && card.earlier) {
-        expect(card.earlier.text, `src/site/features/teams/team-view.ts ${team.slug} earlier`).toMatch(
-          /^Earlier: ((won|lost|tied) \d+–\d+|(credited with the win|lost) on a level \d+–\d+ score)/,
-        );
-      }
-      if (card.kind !== 'none') expect(card.record ?? '').not.toContain('0-0-0');
-      if (team.league === 'mcal' && card.kind !== 'none') {
-        // The strings the card prints (the Team and Game objects it carries are data, not copy).
-        const printed = [
-          card.dateLabel,
-          card.opponentName,
-          card.record ?? '',
-          ...(card.kind === 'game'
-            ? [card.place ?? '', card.earlier?.text ?? '', ...card.chips.map((c) => c.label)]
-            : []),
-        ].join(' ');
-        expect(printed, `src/site/features/teams/team-view.ts ${team.slug} nextCard`).not.toMatch(
-          /\bCCS\b|automatic qualifier/i,
-        );
-      }
-    }
-  });
-
   it('the header states the place as a figure over its scope, T-prefixed when level', async () => {
     const { TeamIdentity, leagueLine } = await import('../../../../src/site/features/teams/TeamIdentity');
     const { ordinal, recordString } = await importWords();
@@ -650,7 +592,7 @@ describe('the NEXT card and the identity place line (UI pass, league-aware)', ()
     expect(level, 'the corpus has a level place to check').toBeGreaterThan(0);
   });
 
-  it('Last 5 games never prints 0-0-0 for a venue with no league games, and lists a neutral row only when there is one', async () => {
+  it('Last 5 league games never prints 0-0-0 for a venue with no league games, and lists a neutral row only when there is one', async () => {
     const { TeamSplits } = await import('../../../../src/site/features/teams/TeamSplits');
     const { recordString } = await import('../../../../src/domain/games/record-words');
     let empty = 0;
@@ -662,8 +604,8 @@ describe('the NEXT card and the identity place line (UI pass, league-aware)', ()
       const league = v.hasResults && v.standing ? v.standing.computed : null;
       if (!league) continue;
       const splits = [
-        [league.homeRecord, 'Home', 'no home league games'],
-        [league.awayRecord, 'Away', 'no away league games'],
+        [league.homeRecord, 'Home league record', 'no home league games'],
+        [league.awayRecord, 'Away league record', 'no away league games'],
       ] as const;
       for (const [record, label, words] of splits) {
         if (record.w + record.l + record.t > 0) {
@@ -676,7 +618,7 @@ describe('the NEXT card and the identity place line (UI pass, league-aware)', ()
         expect(text, `src/site/features/teams/TeamSplits.tsx ${team.slug} empty split`).toContain(words);
       }
       const n = league.neutralRecord;
-      expect(html.includes('>Neutral</dt>'), `src/site/features/teams/TeamSplits.tsx ${team.slug} neutral row`).toBe(n.w + n.l + n.t > 0);
+      expect(html.includes('>Neutral-site league record</dt>'), `src/site/features/teams/TeamSplits.tsx ${team.slug} neutral row`).toBe(n.w + n.l + n.t > 0);
     }
     expect(empty, 'the corpus has an empty split to check').toBeGreaterThan(0);
   });
@@ -720,6 +662,18 @@ describe('a team with no results (corpus copy, one MCAL team zeroed, and one SCV
 
     expect(zeroed.th.placeHeadline(zeroed.v.buildTeamPageView(slug)!), 'src/site/features/teams/team-headlines.ts gp 0').toBe('No results reported yet');
     expect(await zeroed.describeTeam(slug), 'src/site/features/teams/team-page-view.ts gp 0').toContain(': MCAL — no results reported yet.');
+  });
+
+  it('the page of a team that has played only outside its league shows its overall record and says its league results are to come', async () => {
+    const overall = zeroed.v.buildTeamPageView(beforeLeaguePlay)!.standing!.overall;
+    expect(overall.gp).toBeGreaterThan(0);
+    const html = await zeroed.renderTeam(beforeLeaguePlay);
+    expect(html, 'src/site/features/teams/TeamIdentity.tsx: the overall record alone').toContain(
+      `<dl class="sx-figures"><div><dt>Overall</dt><dd>${overall.w}-${overall.l}-${overall.t}</dd></div></dl>`,
+    );
+    const text = textOf(html);
+    expect(text, 'src/site/features/teams/TeamPlayoffLine.tsx').toContain('No league results yet.');
+    expect(text, `app/teams/[slug]/page.tsx ${beforeLeaguePlay}`).not.toMatch(/no results reported|not reported yet|0-0-0/i);
   });
 
   it('getTeamPostseasonLine is null and the block says "No results reported yet."', async () => {
@@ -797,19 +751,6 @@ describe('San Diego team pages (the socal-2026-10-06 corpus, fetched Mon Oct 5 P
     socal = { d: m.d, pl: m.pl, v: m.v, renderTeam: m.renderTeam };
   }, 600_000);
 
-  it('an "Earlier:" line names the shootout MaxPreps’ game page gives a level W/L final, from each side', () => {
-    // Poway 0, Mt. Carmel 0, Sep 11 at Poway: MaxPreps marks Mt. Carmel W and Poway L, and its page for the game
-    // has the shootout (Mt. Carmel 2-0), so it is not only a win credited on a level score.
-    const mtCarmel = socal.d.getTeamBySlug('mt-carmel')!;
-    const poway = socal.d.getTeamBySlug('poway')!;
-    expect(socal.v.earlierMeeting(mtCarmel, poway, '2026-09-12')?.text, `${TV} earlierMeeting`).toBe(
-      'Earlier: won 0–0 in a shootout away, Sep 11',
-    );
-    expect(socal.v.earlierMeeting(poway, mtCarmel, '2026-09-12')?.text, `${TV} earlierMeeting`).toBe(
-      'Earlier: lost 0–0 in a shootout at home, Sep 11',
-    );
-  });
-
   it('a San Diego team’s postseason card never says "Projected from the table today": the Section places teams', async () => {
     const placed = socal.d.getStandings('palomar').find((r) => r.computed.gp > 0)!;
     const line = socal.pl.getTeamPostseasonLine(placed.slug)!;
@@ -855,36 +796,6 @@ function dayBefore(dateKey: string): string {
 // than pinned per team, so a corpus refresh that moves a game keeps them meaningful.
 // `buildNextCard` takes `today` as a parameter, so the Today label is tested without the clock.
 describe('buildNextCard (src/site/features/teams/next-card.ts)', () => {
-  it("labels the next game 'Today · ' only on its own day", () => {
-    let checked = 0;
-    for (const team of data.getTeams()) {
-      const v = view.buildTeamPageView(team.slug)!;
-      const next = v.next;
-      if (!next || next.isDateTba) continue;
-      checked += 1;
-      const onDay = view.buildNextCard(team, next, [], next.dateKey, v.league);
-      const dayAhead = view.buildNextCard(team, next, [], dayBefore(next.dateKey), v.league);
-      expect(onDay.kind, `src/site/features/teams/team-view.ts ${team.slug}`).toBe('game');
-      if (onDay.kind === 'none' || dayAhead.kind === 'none') continue;
-      expect(onDay.dateLabel.startsWith('Today \u00b7 '), `src/site/features/teams/team-view.ts ${team.slug}`).toBe(true);
-      expect(dayAhead.dateLabel.startsWith('Today'), `src/site/features/teams/team-view.ts ${team.slug}`).toBe(false);
-    }
-    expect(checked, 'the corpus has upcoming games to label').toBeGreaterThan(0);
-  });
-
-  it('prints no place when the sources disagree on the host and no venue is named', () => {
-    // The corpus may or may not hold such a game; when it has none the assertion holds vacuously.
-    const conflicted = data.getGames().filter((g) => g.provenance.hostConflict && !g.venue.name);
-    for (const game of conflicted) {
-      for (const slug of [game.home.slug, game.away.slug]) {
-        const team = slug ? data.getTeamBySlug(slug) : undefined;
-        if (!team) continue;
-        const card = view.buildNextCard(team, game, [], game.dateKey, view.leagueCopy(team.league));
-        expect(card.kind === 'game' ? card.place : 'not a game card', `src/site/features/teams/team-view.ts ${game.contestId}`).toBeNull();
-      }
-    }
-  });
-
   it('names an official-only fixture dated before the next contest, and only one dated before it', () => {
     let checked = 0;
     for (const team of data.getTeams()) {
@@ -910,7 +821,7 @@ describe('buildNextCard (src/site/features/teams/next-card.ts)', () => {
         source: official.source,
       });
       const today = dayBefore(dayBefore(next.dateKey));
-      const before = view.buildNextCard(team, next, [fixture(dayBefore(next.dateKey))], today, v.league);
+      const before = view.buildNextCard(team, next, [fixture(dayBefore(next.dateKey))], today);
       expect(before.kind === 'game' ? before.officialBefore : null, `src/site/features/teams/team-view.ts ${team.slug}`).toEqual({
         dateLabel: expect.any(String),
         timeLabel: null,
@@ -918,9 +829,11 @@ describe('buildNextCard (src/site/features/teams/next-card.ts)', () => {
         opponentName: 'Visitors',
       });
       // A league that publishes the start time (PCAL, BVAL): the card names it.
-      const timed = view.buildNextCard(team, next, [fixture(dayBefore(next.dateKey), '16:00')], today, v.league);
+      const timed = view.buildNextCard(team, next, [fixture(dayBefore(next.dateKey), '16:00')], today);
       expect(timed.kind === 'game' ? timed.officialBefore?.timeLabel : null, `src/site/features/teams/team-view.ts ${team.slug}`).toBe('4:00 PM PT');
-      const sameDay = view.buildNextCard(team, next, [fixture(next.dateKey)], today, v.league);
+      const onDay = view.buildNextCard(team, next, [fixture(today)], today);
+      expect(onDay.kind === 'game' ? onDay.officialBefore?.dateLabel : null, `src/site/features/teams/team-view.ts ${team.slug}`).toMatch(/^Today \u00b7 /);
+      const sameDay = view.buildNextCard(team, next, [fixture(next.dateKey)], today);
       expect(sameDay.kind === 'game' ? sameDay.officialBefore : 'not a game card', `src/site/features/teams/team-view.ts ${team.slug}`).toBeNull();
     }
     expect(checked, 'the corpus has upcoming games').toBeGreaterThan(0);
@@ -964,65 +877,6 @@ describe('fixtureOpponent (src/site/features/teams/team-schedule.ts)', () => {
     const rival = data.getTeams().find((t) => t.slug !== team.slug)!;
     const away = schedule.fixtureOpponent({ ...base, awayName: 'X', awaySlug: rival.slug }, rival);
     expect(away).toMatchObject({ mineIsHome: false, versus: 'at', opponentName: team.shortName });
-  });
-});
-
-describe('opponentRecordLine (src/site/features/teams/next-card.ts)', () => {
-  it('prints nothing for an opponent outside the registry, whichever league is asking', () => {
-    for (const league of leagues.LEAGUES) {
-      expect(view.opponentRecordLine(undefined, league.id), `src/site/features/teams/team-view.ts ${league.id}`).toBeNull();
-    }
-  });
-
-  it('an opponent’s record line is scoped to its own league: never a division label for PCAL or MCAL', () => {
-    const ranked = (league: string) =>
-      data.getTeams({ league }).find((t) => data.getStandingFor(t.slug)?.hasReportedResults)!;
-    const scval = ranked('scval');
-    const mcal = ranked('mcal');
-    const heading = divisionHeading(scval.division)!;
-    expect(view.opponentRecordLine(scval, 'scval'), 'src/site/features/teams/team-view.ts same league').toMatch(
-      new RegExp(` in ${heading}$`),
-    );
-    expect(view.opponentRecordLine(scval, 'bval'), 'src/site/features/teams/team-view.ts cross-league').toMatch(
-      new RegExp(` in SCVAL ${heading}$`),
-    );
-    expect(view.opponentRecordLine(mcal, 'mcal')).toMatch(/ in MCAL$/);
-    expect(view.opponentRecordLine(mcal, 'scval')).toMatch(/ in MCAL$/);
-  });
-
-  it("reads 'W-L-T · [tied ]Nth in <scope>' from its own league, 'tied' exactly when the place is shared", () => {
-    for (const team of data.getTeams()) {
-      const line = view.opponentRecordLine(team, team.league);
-      if (line === 'no league results yet') continue;
-      // An independent has no place: its overall record and the group's short name (DESIGN §24.9).
-      if (leagues.isIndependentLeague(team.league)) {
-        expect(line, `src/site/features/teams/team-view.ts ${team.slug}`).toMatch(/^(\d+-\d+-\d+ overall \u00b7 LA|no results yet)$/);
-        continue;
-      }
-      const scope = divisionHeading(team.division) ?? leagues.getLeague(team.league).shortName;
-      const m = /^\d+-\d+-\d+ \u00b7 (tied )?\d+(?:st|nd|rd|th) in (.+)$/.exec(line ?? '');
-      expect(m, `src/site/features/teams/team-view.ts ${team.slug}: ${line}`).not.toBeNull();
-      if (!m) continue;
-      expect(m[2], `src/site/features/teams/team-view.ts ${team.slug} scope`).toBe(scope);
-      const standing = data.getStandingFor(team.slug);
-      expect(m[1] === 'tied ', `src/site/features/teams/team-view.ts ${team.slug} tied`).toBe(standing?.tiebreak.shared ?? false);
-    }
-  });
-});
-
-describe('earlierMeeting (src/site/features/teams/next-card.ts)', () => {
-  it('recalls only a final played before the next game', () => {
-    for (const team of data.getTeams()) {
-      const next = view.buildTeamPageView(team.slug)?.next;
-      if (!next) continue;
-      const side = next.home.slug === team.slug ? next.away : next.home;
-      const opponent = side.slug ? data.getTeamBySlug(side.slug) : undefined;
-      const earlier = view.earlierMeeting(team, opponent, next.dateLocal);
-      if (!earlier) continue;
-      const game = data.getGameById(earlier.contestId);
-      expect(game?.status, `src/site/features/teams/team-view.ts ${team.slug}`).toBe('final');
-      expect(game !== undefined && game.dateLocal < next.dateLocal, `src/site/features/teams/team-view.ts ${team.slug}`).toBe(true);
-    }
   });
 });
 

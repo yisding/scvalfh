@@ -23,6 +23,8 @@ import { REPO } from '../../support/helpers';
 
 const CSS = readFileSync(path.join(REPO, 'app', 'globals.css'), 'utf8');
 const HEADER = readFileSync(path.join(REPO, 'src', 'site', 'shell', 'SiteHeader.tsx'), 'utf8');
+const ROSTER = readFileSync(path.join(REPO, 'src', 'site', 'features', 'teams', 'TeamRoster.tsx'), 'utf8');
+const STANDINGS_TABLE = readFileSync(path.join(REPO, 'src', 'site', 'features', 'standings', 'standings-table', 'StandingsTable.tsx'), 'utf8');
 const SCOPE_BAR = readFileSync(path.join(REPO, 'src', 'site', 'prefs', 'ScopeBar.tsx'), 'utf8');
 
 describe('no sideways page scroll', () => {
@@ -73,5 +75,19 @@ describe('no sideways page scroll', () => {
   it('wraps a link set in a paragraph', () => {
     // A sentence-long `.sx-action` set in a paragraph wraps: /playoffs' NFHS link is wider than a 320px phone.
     expect(CSS).toMatch(/(^|\})\s*p > \.sx-action \{[^}]*white-space:\s*normal/m);
+    // So does a roster's source, a list item that names players ("… grades (Anderson, Barraza +25)").
+    expect(ROSTER).toContain('className="sx-action whitespace-normal"');
+  });
+
+  it('wraps what stands beside a school’s name, so the name keeps its width', () => {
+    // A team's games, two columns at 1024: the opponent's cell keeps 8rem beside "Score not reported, Non-league".
+    expect(CSS).toMatch(/^\s*\.sx-logrow \{[^}]*minmax\(8rem, 1fr\) auto;/m);
+    expect(CSS).toMatch(/^\s*\.sx-logrow-note \{[^}]*white-space:\s*normal/m);
+    // A standings row's one sentence, which on a phone took the room of most names before league play.
+    expect(STANDINGS_TABLE).toMatch(/className="[^"]*\bwhitespace-normal\b[^"]*">\s*No league results yet/);
+  });
+
+  it('wraps a long name in a board on /leaders', () => {
+    expect(CSS).toMatch(/^\s*\.sx-leader-name \{[^}]*white-space:\s*normal/m);
   });
 });

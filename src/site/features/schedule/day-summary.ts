@@ -18,6 +18,7 @@ import { countGames } from '../../shared/game-list/filter-data';
 import type { ScheduleCounts } from '../../shared/game-list/filter-data';
 import { capitalized } from '../../words/capitalized';
 import { SPORT_AUDIENCE } from '../../../catalog/sports/current';
+import { MAIN_SOURCE } from '../../metadata/site';
 import { dayRegions, leaguesInvolved } from './day-groups';
 
 export interface DayLine {
@@ -89,7 +90,7 @@ function stateSentences(counts: ScheduleCounts): string[] {
     out.push(`${counts.pending} ${counts.pending === 1 ? 'game has' : 'games have'} no reported score yet.`);
   }
   if (counts.upcoming > 0 && counts.final === 0 && counts.pending === 0) {
-    out.push('Scores appear here once MaxPreps posts them.');
+    out.push(`Scores appear here once ${MAIN_SOURCE} posts them.`);
   }
   return out;
 }

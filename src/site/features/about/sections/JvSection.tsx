@@ -30,21 +30,21 @@ function SchoolSiteLinks() {
  * the JV rosters on the team pages.
  */
 export function JvSection({ jv }: { jv: AboutJv }) {
-  const { school, file, uncounted, shown, merge, corrections, notJv, rosters } = jv;
+  const { listed, school, uncounted, shown, merge, corrections, notJv, rosters } = jv;
   // The league's own JV schedule, where its document sets the JV round (src/domain/levels/jv-official.ts): SCVAL
   // basketball.
   const official = getJvOfficialMerge();
   const byRecord = LEAGUES.every((l) => ordersByRecord(l.rules));
   return (
     <section id="jv" className="sx-section">
-      <SectionHeader kicker="JV games" meta={plural(school.games.length, 'game', 'games')} />
+      <SectionHeader kicker="JV games" meta={plural(listed.games, 'game', 'games')} />
       <div className="sx-prose">
         <p>
           Each team page and each day&rsquo;s scores also list the school&rsquo;s junior varsity
-          games, in a section of their own. They come from MaxPreps&rsquo; JV schedules (the same
-          feed as varsity, for the JV season), read with the rest of the update: today{' '}
-          {plural(file.counts.games, 'game', 'games')} for {file.counts.teamsWithGames} of the{' '}
-          {file.counts.teams} schools, {file.counts.finals} with a score. A school with no JV
+          games, in a section of their own. Most come from MaxPreps&rsquo; JV schedules (the same
+          feed as varsity, for the JV season), read with the rest of the update. Today there are{' '}
+          {plural(listed.games, 'game', 'games')} for {listed.teamsWithGames} of the{' '}
+          {listed.teams} schools, {listed.finals} with a score. A school with no JV
           games on MaxPreps may not field a JV team, or may not have entered its schedule.
         </p>
         <p>
@@ -60,7 +60,7 @@ export function JvSection({ jv }: { jv: AboutJv }) {
           many JV games end with that score, and &ldquo;score not reported&rdquo; if few do. A JV game
           counts for a JV table when its varsity counterpart (the same two schools within three days)
           counts, or when it matches a fixture on the league&rsquo;s official schedule. One with no
-          varsity counterpart is not counted and is named under its table (today{' '}
+          varsity counterpart is not counted, and its own page says so (today{' '}
           {plural(uncounted, 'game', 'games')}).
           {corrections.hosted.length > 0
             ? ` Where MaxPreps lists a JV game at the wrong one of its two schools, going by the game’s stream, its tickets or the league’s schedule, it is shown at the school that hosts (${plural(corrections.hosted.length, 'game', 'games')} today).`
@@ -88,7 +88,7 @@ export function JvSection({ jv }: { jv: AboutJv }) {
           {Math.round(JV_STANDINGS_MIN_REPORTED_SHARE * 100)}% of its division&rsquo;s JV league games
           played so far have a score; today that is{' '}
           {shown.length > 0 ? listWords(shown.map((t) => jvTableTitle(t.division))) : 'none'}.
-          The others say how many of their games have a score, and list their teams unranked until a game is played.
+          Before its first league game, a table lists its teams unranked.
         </p>
         {/* si.com, the hand corrections and the PCAL pairing are field hockey's sources and facts: the other builds
             read MaxPreps and the school sites alone (src/catalog/sports/current.ts). */}

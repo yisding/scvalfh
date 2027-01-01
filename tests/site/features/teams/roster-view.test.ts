@@ -57,13 +57,6 @@ const view = (extra: Partial<RosterView> = {}): RosterView => ({
   numberChars: 0,
   jvLeftOut: 0,
   hasElsewhere: false,
-  hasDerivedGrade: false,
-  profilePlatforms: [],
-  hasClaimedMaxPreps: false,
-  hasClubs: false,
-  hasListedClub: false,
-  hasCommitments: false,
-  commitsCheckedOn: '2026-11-01',
   recruitingHref: null,
   coaches: [],
   conflicts: [],
@@ -71,7 +64,6 @@ const view = (extra: Partial<RosterView> = {}): RosterView => ({
   rosterUrl: ROSTER_URL,
   asOf: '2026-11-01',
   schoolListAsOf: null,
-  elsewhereSources: [],
   otherRosters: { status: 'not-checked' },
   ...extra,
 });
@@ -126,7 +118,6 @@ describe('TeamRoster', () => {
     const marked = view({
       rows: [row('Pat Example', { facts: [{ text: 'Senior', elsewhere: true }] }), row('Sam O’Sample & Co')],
       hasElsewhere: true,
-      elsewhereSources: ['the school site'],
     });
     expect(render(marked)).toContain('†');
     expect(words(render(marked))).toContain('Sam O’Sample & Co');
@@ -142,7 +133,6 @@ describe('TeamRoster', () => {
         { ...second, profiles: [{ label: 'Recruiting site', url: 'https://example.com/two' }] },
         third,
       ],
-      profilePlatforms: ['NCSA', 'personal sites'],
     });
     const html = render(withProfiles);
     const link = linkTag(html, 'https://www.ncsasports.org/x/one');
@@ -160,7 +150,7 @@ describe('TeamRoster', () => {
   it('links a claimed MaxPreps page beside the others', () => {
     const [first, ...rest] = view().rows;
     const url = 'https://www.maxpreps.com/ca/x/y/athletes/z/?careerid=abc';
-    const html = render(view({ rows: [{ ...first, profiles: [{ label: 'MaxPreps profile', url }] }, ...rest], hasClaimedMaxPreps: true }));
+    const html = render(view({ rows: [{ ...first, profiles: [{ label: 'MaxPreps profile', url }] }, ...rest] }));
     expect(linkTag(html, url)).toBeDefined();
     expect(words(html)).toContain(`${first.name}’s MaxPreps profile`);
     // No method sentence on the team page.
@@ -291,7 +281,6 @@ describe('TeamRoster: commitment lines', () => {
         }),
         row('Sam Sample'),
       ],
-      hasCommitments: true,
     });
 
   it('links the player’s row on /commits, named for the player, right under the facts and above the club line', () => {
@@ -352,7 +341,6 @@ describe('TeamRoster: club lines (DESIGN §17.4)', () => {
         row('Sam Sample', { clubs: [group('current', club('Example Club'))] }),
         row('Lee Other'),
       ],
-      hasClubs: true,
       ...extra,
     });
 
@@ -378,7 +366,7 @@ describe('TeamRoster: club lines (DESIGN §17.4)', () => {
     expect(current).not.toContain('Club lines link to the club’s page on this site');
     expect(current).not.toContain('Recall is partial');
     expect(current).not.toMatch(/listed club/i);
-    const listed = render(withClubs([group('unknown', club('Other Club'))], { hasListedClub: true }));
+    const listed = render(withClubs([group('unknown', club('Other Club'))]));
     expect(words(listed)).toContain('Listed club: Pat Example’s listed club: Other Club');
     expect(listed).not.toContain('A “listed club” is one a source names');
     // ONE legend line under a roster that lists players.

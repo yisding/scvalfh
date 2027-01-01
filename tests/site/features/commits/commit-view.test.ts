@@ -364,7 +364,7 @@ describe('the roster’s commitment line', () => {
           expect(row.commitment, `${team.slug} / ${row.name}`).toBeNull();
         }
       }
-      expect(roster.hasCommitments).toBe(committed.size > 0);
+      expect(roster.rows.filter((r) => r.commitment !== null)).toHaveLength(committed.size);
     }
   });
 

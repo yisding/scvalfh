@@ -41,6 +41,7 @@
  */
 
 import { isoDateKey, shortDate, timeOfDayPT } from '../../../core/dates';
+import { sideKey } from '../../../domain/games/side-key';
 import { winnerOf } from '../../../domain/postseason/game-winner';
 import { getTeamBySlug } from '../../../catalog/teams/teams';
 import type { CcsSeeds } from '../../../domain/postseason/ccs-bracket-schema';
@@ -127,11 +128,6 @@ const PLACEHOLDER = /^(tbd|tba|to be determined|winner|loser)\b/i;
 export function isNamedSide(side: GameSide): boolean {
   const name = side.name.trim();
   return name.length > 0 && !PLACEHOLDER.test(name);
-}
-
-/** The identity a side is joined on: our slug, the MaxPreps id, or the printed name. */
-function sideKey(side: GameSide): string {
-  return side.slug ?? side.teamId ?? side.name.trim().toLowerCase();
 }
 
 function participantKeys(game: Game): string[] {

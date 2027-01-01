@@ -44,7 +44,7 @@ function PlainRow({
   time,
   note,
 }: {
-  card: Exclude<NextCard, { kind: 'none' }>;
+  card: Extract<NextCard, { kind: 'official' | 'pairing' }>;
   dateKey: string;
   time: string | null;
   note: string;
