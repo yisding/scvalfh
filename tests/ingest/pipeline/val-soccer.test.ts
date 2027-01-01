@@ -72,6 +72,40 @@ describe('the VAL pipeline, offline from the corpus', () => {
     ]);
   });
 
+  it('lists a game with one side’s score as not scored yet, and warns of it', async () => {
+    const html = readFileSync(path.join(REPO, 'tests/fixtures/corpus', CORPUS, 'teamsideline/schedule/main.html'), 'utf8');
+    const half = html.replace(/(ScheduleGrid_ctl00_ctl\d+_HomeScoreLabel"[^>]*>)(<\/span>)/, '$12$2');
+    expect(half).not.toBe(html);
+    const variant = support.writeTempVariant({ 'teamsideline/schedule/main': { rel: 'teamsideline/schedule/main.html', body: half } });
+    const r = await support.snapshotOf({ corpus: CORPUS, variants: [variant] });
+    expect(r.snapshot.games).toEqual(snapshot.games);
+    expect(r.run.result?.logLines.filter((l) => l.includes('one side'))).toEqual([
+      "WARN teamsideline: teamsideline:731407-sunnyvale-ms-at-lawson has one side's score and not the other's; it is listed with none",
+    ]);
+  }, 120_000);
+
+  it('gives Crittenden’s field its whole name, which the page cuts', () => {
+    const fields = new Set(snapshot.games.map((g) => g.venue.name));
+    expect(fields).toContain('Crittenden Field');
+    expect([...fields].filter((name) => name?.includes('..'))).toEqual([]);
+  });
+
+  it('keeps the second level’s games when its page lists none', async () => {
+    const { fetchJvFromTeamsideline, TEAMSIDELINE_JV_FILE } = await import('../../../src/ingest/levels/jv-from-teamsideline');
+    const dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-val-jv-'));
+    const out = path.join(dir, 'jv.json');
+    const html = readFileSync(path.join(REPO, 'tests/fixtures/jv', CORPUS, TEAMSIDELINE_JV_FILE), 'utf8');
+    const fetched = async (body: string) => {
+      writeFileSync(path.join(dir, TEAMSIDELINE_JV_FILE), body);
+      const code = await fetchJvFromTeamsideline({ fixtures: dir, capture: null, out, dryRun: false }, '2026-11-21T20:00:00.000Z');
+      const file = JSON.parse(readFileSync(out, 'utf8')) as { games: unknown[]; league: { status: string; error: string | null } };
+      return [code, file.games.length, file.league.status, file.league.error];
+    };
+    expect(await fetched(html)).toEqual([0, 55, 'ok', null]);
+    const empty = html.replace(/(id="[^"]*_ScheduleGrid_ctl00"[\s\S]*?<tbody>)[\s\S]*?(<\/table>)/, '$1</tbody>$2');
+    expect(await fetched(empty)).toEqual([1, 55, 'carried-forward', 'the page lists no game but the previous file has 55']);
+  });
+
   it('tells a reader the same of a game past its day with no score on every page that counts it', async () => {
     const later = await support.snapshotOf({ corpus: CORPUS, fetchedAt: '2026-12-16T20:00:00.000Z' });
     expect(later.snapshot.counts).toMatchObject({ games: 55, finals: 0, pending: 5 });

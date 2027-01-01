@@ -70,7 +70,7 @@ ledger every run (§4.2).
 | In the fixture | Means | The pipeline then |
 |---|---|---|
 | `sources.maxpreps` | the MaxPreps contest that is this game | takes from it whatever the fixture does not state: start time, score, links |
-| `sources.maxprepsDuplicates` | other MaxPreps rows for the same game, each with why | drops them (`dropped`, 'excluded-by-config'); a box score entered on one comes off the season's player stats ([Player stats](../people/player-stats.md)) |
+| `sources.maxprepsDuplicates` | other MaxPreps rows for the same game, each with why | drops them while MaxPreps lists the contest above (`dropped`, 'excluded-by-config'), and keeps one left without it, with a warning; a box score entered on one comes off the season's player stats ([Player stats](../people/player-stats.md)) |
 | `sources.official` | the league fixture that is this game, played on another day or at the other school | looks for si.com's score and lists the game on the ledger's day, at its host |
 | `sources.official` with a `listing` | the league fixture the listed game is, on the league's own day or another | gives the game the fixture's stamp, so it counts as the league's own and the fixture is no longer missing |
 | `date` (a citation, with a `time` where it gives one) | the fixture's day is not the one MaxPreps gives, or its start time is wrong | publishes the fixture's day at the cited start, or time TBA with none; MaxPreps' date and start are kept in `provenance.dateCorrection`. With `from`, the start MaxPreps had, it holds only while MaxPreps still has that start, so a game MaxPreps moves again follows MaxPreps; an entry for a game still to be played gives one |
@@ -132,11 +132,11 @@ nothing under `src/ingest/claims/` loads `src/store/season/snapshot.ts` (`tests/
 `src/store/season/snapshot.ts`, `snapshot-load.ts` or `snapshot-migrate.ts` reaches `src/ingest/claims/` or names `claims.json`).
 
 **The file.** Each sport has a claims file beside its snapshot: `data/field-hockey/claims.json`, `data/soccer/claims.json`,
-`data/basketball/claims.json`, `data/volleyball/claims.json`. A run writes it with the snapshot and its meta file
+`data/basketball/claims.json`, `data/volleyball/claims.json`, `data/val-soccer/claims.json`. A run writes it with the snapshot and its meta file
 (`writeOutputs`); for an `--out` that is not named `snapshot.json` it is `<out minus .json>.claims.json`, as the meta
 file is `<out minus .json>.meta.json` (`claimsPathOf`, `src/ingest/claims/file.ts`). It is stable JSON, parsed against
-`src/ingest/claims/claims-schema.ts` (a claim's game is checked against the snapshot's own `GameSchema`), about 2.3 MB for field
-hockey; a run warns over `CLAIMS_WARN_BYTES` (3,000,000). Abridged, one fixture:
+`src/ingest/claims/claims-schema.ts` (a claim's game is checked against the snapshot's own `GameSchema`), about 2.4 MB for field
+hockey and 4.8 MB for volleyball; a run warns over `CLAIMS_WARN_BYTES` (6,000,000). Abridged, one fixture:
 
 ```jsonc
 {
@@ -165,7 +165,7 @@ it. A `seenAt` equal to the file's `fetchedAt` is left out of the file, and so i
 nothing else; reading restores both. A fixture's `published` lists the contest ids its game has been published under, in
 the order it first was (`PublishedUnder`): each with the `seenAt` of the last run that published it so, left out on
 disk when it equals the file's `fetchedAt`, and, for an editor's listing (`official:`), the `builtAt` of the run that
-first built it. The sources are `maxpreps`, `official`, `sblive`, `cifss`, `sdsSheet`, `vnn`,
+first built it. The sources are `maxpreps`, `teamsideline`, `official`, `sblive`, `cifss`, `sdsSheet`, `vnn`,
 `box` and `editor` (`ClaimSource`, `src/ingest/claims/types.ts`). A fixture left with no claim is not written.
 
 **Fixture identity** (`src/ingest/claims/identity.ts`). A fixture's id is `<dateKey>-<away>-at-<home>`, each side by its
@@ -200,7 +200,7 @@ each row is about; it changes no game), "applies" is the per-game function that 
 
 **The stage driver** (`src/ingest/pipeline/run.ts`, `src/ingest/claims/view.ts`, `src/ingest/claims/resolve.ts`). The run keeps a view: the
 fixtures it publishes, in order, and the decisions each stage has taken about them. At each game stage, in the order
-`maxpreps`, `official`, `sblive`, `vnn`, `sdsSheet`, `classify`, `guards`, `results`, three things happen:
+`primary`, `official`, `sblive`, `vnn`, `sdsSheet`, `classify`, `guards`, `results`, three things happen:
 
 1. COLLECT. The step reads its source. A source not read this run is carried from its stored claims, as the table says.
 2. MATCH. The step decides over `state.games`, the view resolved through the stage before: which game each row is
@@ -214,7 +214,7 @@ fixtures it publishes, in order, and the decisions each stage has taken about th
 
 | Stage | Step | What the run records | What resolves it |
 |---|---|---|---|
-| `maxpreps` | 06 | the view's order; which contests and editor listings are carried | `resolveMaxprepsClaim`, or `resolveCarriedClaims` for a carried one |
+| `primary` | 06 | the view's order; which contests and editor listings are carried | `resolveMaxprepsClaim`, or `resolveCarriedClaims` for a carried one |
 | `official` | 07 | each contest's decisions, in the order taken | `applyOfficialDecision` |
 | `sblive` | 08 | the rule-2 games entering; fills and disagreements by contest | `applyBackfillDecision`, `applyReconcile` |
 | `vnn` | 09 | each contest's events and carry decisions | `applyVnnStageDecision` |
@@ -337,7 +337,7 @@ such note means:
 
 - `notes`, by host and note: a registry school, whose address and Directions the game then has; another place, by its
   name, with no address; or null, where the note only says that the game is not at the host's (an event at another
-  school) or another source contradicts it.
+  school) or another source contradicts it. The host's own slug means its own campus, under another name or a typing error.
 - `seasons`: a team whose home games of one season are all at another school. In 2026-27 that is Mountain View, at Los
   Altos in volleyball and basketball: work on Mountain View's gyms runs to the summer of 2027 (Mountain View Voice, Aug
   14, 2026), and MaxPreps' notes on eighteen of its home games say Los Altos (read 2026-12-24). A game whose note
@@ -354,4 +354,6 @@ The header, the list row, the Next card, Details and the event's JSON-LD all rea
 `src/store/season/venue.ts`, on the varsity, JV and freshman pages alike, so none names the host's campus for a game
 that is elsewhere. The host, the sides and the league are not touched: a game at a neutral site, or hosted by the other
 school, belongs to the ledger (§4.1). `SCVAL_SPORT=<sport> pnpm off-campus` prints the entries no game answers to any
-more. A note that is new to MaxPreps changes nothing until someone reads it and adds it.
+more, and the notes that seem to name another place and that nobody has read into the table, which are also warnings on a
+refresh's run page. Such a note changes nothing until someone adds it. A tournament's name is not listed, though its
+games can be at another school.

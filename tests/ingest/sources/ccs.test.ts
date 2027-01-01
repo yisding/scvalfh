@@ -121,6 +121,11 @@ describe('ccs: the iCal feed', () => {
     const bad = 'BEGIN:VCALENDAR\nBEGIN:VEVENT\nSUMMARY:CCS Finals\nEND:VEVENT\nEND:VCALENDAR';
     expect(parseCcsIcal(bad)).toEqual([]);
   });
+
+  it('refuses a page that is no calendar, and reads a calendar with no event as empty', () => {
+    expect(() => parseCcsIcal('<!DOCTYPE html><html><body>Attention Required!</body></html>')).toThrow(/did not answer with a calendar/);
+    expect(parseCcsIcal('BEGIN:VCALENDAR\nEND:VCALENDAR')).toEqual([]);
+  });
 });
 
 describe('ccs: key-date confirmation', () => {

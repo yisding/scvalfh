@@ -27,15 +27,19 @@ describe.each(SPORT_IDS)('the entries of %s', (sport) => {
       const { LEAGUES } = await import('../../../src/catalog/leagues/leagues');
       const divisions = new Set(LEAGUES.flatMap((l) => l.divisions.map((d) => d.id)));
       for (const c of [JV_CORRECTIONS, FRESHMAN_CORRECTIONS]) {
-        const excluded = Object.keys(c.excludedContestIds);
+        const copies = Object.entries(c.copies ?? {});
+        const excluded = [...Object.keys(c.excludedContestIds), ...copies.map(([id]) => id)];
         const league = Object.entries(c.leagueGames ?? {});
         const others = [c.hostFixes, c.opponentFixes, c.dateMoves, c.timeFixes, c.scoreFixes, c.scoresWithheld].flatMap((entries) => Object.keys(entries ?? {}));
         for (const id of [...excluded, ...others]) expect(id).toMatch(GUID);
+        // A copy names the row it repeats, which is no copy itself.
+        for (const [id, { of }] of copies) expect([GUID.test(of), c.copies?.[of], of === id], id).toEqual([true, undefined, false]);
+        expect(new Set(excluded).size).toBe(excluded.length);
         for (const [id] of league) expect(GUID.test(id) || SBLIVE_GAME.test(id), id).toBe(true);
         // A row left out is not also corrected.
         expect([...others, ...league.map(([id]) => id)].filter((id) => excluded.includes(id))).toEqual([]);
         for (const id of Object.keys(c.excludedSbliveGameIds ?? {})) expect(id).toMatch(/^\d+$/);
-        for (const reason of [...Object.values(c.excludedContestIds), ...Object.values(c.excludedSbliveGameIds ?? {})]) expect(reason).not.toBe('');
+        for (const reason of [...Object.values(c.excludedContestIds), ...copies.map(([, copy]) => copy.reason), ...Object.values(c.excludedSbliveGameIds ?? {})]) expect(reason).not.toBe('');
         const registryIds = new Set(teams.TEAMS.map((t) => t.id));
         for (const [id, fix] of Object.entries(c.opponentFixes)) {
           // The wrong team is another school's of the same name, or, with no slug, the school itself.
@@ -91,6 +95,24 @@ describe('applyJvCorrections: another host, and a score of part of the game', ()
     const rescored = { ...played, home: { ...played.home, score: 2 } };
     const left = applyJvCorrections([rescored], { ...none, scoresWithheld });
     expect([left.games, left.withheld, left.unused]).toEqual([[rescored], [], [played.contestId]]);
+  });
+});
+
+describe('applyJvCorrections: a copy of another row', () => {
+  const [HOME, AWAY] = TEAMS;
+  const row = game({ home: HOME.slug, away: AWAY.slug, date: '2026-09-10', status: 'scheduled' });
+  const [kept, copy] = [{ ...row, contestId: 'kept' }, { ...row, contestId: 'copy' }];
+  const config: JvCorrections = { excludedContestIds: {}, copies: { copy: { of: 'kept', reason: 'a second row' } }, opponentFixes: {} };
+
+  it('is left out while the row it repeats is in the file', () => {
+    const r = applyJvCorrections([kept, copy], config);
+    expect([r.games, r.excluded, r.loneCopies, r.unused]).toEqual([[kept], [{ game: copy, reason: 'a second row' }], [], []]);
+  });
+
+  it('is the game once MaxPreps has deleted that row, and is named', () => {
+    const r = applyJvCorrections([copy], config);
+    expect([r.games, r.excluded, r.loneCopies, r.unused]).toEqual([[copy], [], ['copy'], []]);
+    expect(applyJvCorrections([kept], config)).toMatchObject({ games: [kept], loneCopies: [], unused: ['copy'] });
   });
 });
 

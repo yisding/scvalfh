@@ -29,6 +29,8 @@ export function droppedRow(
 export interface Exclusions {
   ghostTeamIds: DataQualityConfig['ghostTeamIds'];
   rejected: Readonly<Record<ContestId, string>>;
+  /** The contest each duplicate row among `rejected` repeats. */
+  duplicates?: Readonly<Record<ContestId, ContestId>>;
   standIns?: Readonly<Record<ContestId, string>>;
 }
 
@@ -37,19 +39,23 @@ export interface Exclusions {
  * ('excluded-by-config': its rows that are no game, its fixtures' duplicate rows, and its stand-ins while MaxPreps
  * names no team for a side, src/domain/corrections/ledger.ts `rejectionOf`); a contest that is both is recorded once, as
  * 'ghost-team'. DATA-SOURCES §5.4 names them and says why.
+ * A duplicate row whose kept contest is neither among `games` nor `carried` (contests the run keeps from its last read)
+ * stays, and is given back in `lone`.
  * `unused` lists the rejected ids that no longer appear among `games` and the stand-ins no game is, in the ledger's
  * order; the caller logs each once as `exclusion no longer needed: <id>`. Order is kept.
  */
 export function applyExclusions(
   games: readonly Game[],
   ex: Exclusions,
-): { games: Game[]; dropped: DroppedContest[]; unused: ContestId[] } {
+  carried: readonly ContestId[] = [],
+): { games: Game[]; dropped: DroppedContest[]; unused: ContestId[]; lone: ContestId[] } {
   const ghosts = new Map(Object.entries(ex.ghostTeamIds));
   const kept: Game[] = [];
   const dropped: DroppedContest[] = [];
-  const seen = new Set<ContestId>();
+  const lone: ContestId[] = [];
+  const seen = new Set(games.map((g) => g.contestId));
+  const listed = new Set([...seen, ...carried]);
   for (const game of games) {
-    seen.add(game.contestId);
     const ghostId = [game.home.teamId, game.away.teamId].find(
       (id): id is string => id !== null && ghosts.has(id),
     );
@@ -57,14 +63,15 @@ export function applyExclusions(
       dropped.push(droppedRow(game, 'ghost-team', ghosts.get(ghostId) as string));
       continue;
     }
-    const why = rejectionOf(game, ex);
+    const why = rejectionOf(game, listed, ex);
     if (why !== undefined) {
       dropped.push(droppedRow(game, 'excluded-by-config', why));
       continue;
     }
+    if (game.contestId in ex.rejected) lone.push(game.contestId);
     kept.push(game);
   }
   const waiting = new Set(games.filter(isCrossLevelGame).map((g) => g.contestId));
   const unused = [...Object.keys(ex.rejected).filter((id) => !seen.has(id)), ...Object.keys(ex.standIns ?? {}).filter((id) => !waiting.has(id))];
-  return { games: kept, dropped, unused };
+  return { games: kept, dropped, unused, lone };
 }

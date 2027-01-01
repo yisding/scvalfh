@@ -11,6 +11,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { localDateKey } from '../../src/core/dates';
+import { withholdImplausibleStarts } from '../../src/domain/levels/level-rows';
 import { isPlaceholderName, isPlaceholderRow } from '../../src/domain/names/placeholder-name';
 import type { SportId } from '../../src/catalog/sports/current';
 import type { Game } from '../../src/model/game';
@@ -112,13 +113,12 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
       expect(m.playerStats.getPlayerStats().teams.every((t) => t.players.length === 0)).toBe(true);
       return;
     }
+    // A stand-in keeps the number of its own MaxPreps row, which a coach may change without naming anybody.
+    const entered = new Set(m.captures.readRosterCapture().teams.flatMap((t) => t.players.map((p) => `${t.slug} ${p.fullName} ${p.jersey}`)));
     for (const t of rosters) {
       for (const p of t.players) {
         expect(p.fullName, t.slug).not.toMatch(/\bnull\b/);
-        // A stand-in reads its own number; one entered with no number reads "Player #Unknown" and has no jersey.
-        if (p.firstName === null && /^Player #/.test(p.fullName)) {
-          expect(p.fullName, t.slug).toBe(p.jersey === null ? 'Player #Unknown' : `Player #${p.jersey}`);
-        }
+        if (p.firstName === null && /^Player #/.test(p.fullName)) expect(entered.has(`${t.slug} ${p.fullName} ${p.jersey}`), `${t.slug} ${p.fullName}`).toBe(true);
       }
     }
   });
@@ -188,7 +188,7 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
     const listed = m.jv.getJvGames().filter((g) => rows.has(g.contestId));
     expect(listed.length + left.filter((d) => rows.has(d.game.contestId)).length).toBe(rows.size);
     // A start no school game has is not shown; a league's schedule may give the game its own.
-    for (const [id, start] of m.jv.getJvWithheldStarts()) {
+    for (const [id, start] of withholdImplausibleStarts(m.jv.getJvCorrections().games).withheld) {
       const g = listed.find((x) => x.contestId === id);
       if (g) expect(g.isTimeTba || g.dateLocal.slice(11, 16) !== start, id).toBe(true);
     }
@@ -217,7 +217,9 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
 
   it('lists a school every JV league game its schedule gives it, each counted for its own division', () => {
     const fixtures = bundledFixtures().filter((f) => f.jv);
-    for (const team of m.teams.TEAMS.filter((t) => m.jv.isJvScheduledDivision(t.division))) {
+    // A bundle carries a JV slot on every fixture of a division or on none.
+    const scheduled = new Set(fixtures.map((f) => f.division));
+    for (const team of m.teams.TEAMS.filter((t) => scheduled.has(t.division))) {
       const league = m.jv.getJvGamesForTeam(team.slug).filter((g) => g.countsFor !== null);
       const expected = fixtures.filter((f) => f.homeSlug === team.slug || f.awaySlug === team.slug).length;
       // A coach may list a league game twice or on a day no slot claims; never fewer than the schedule's. A school
@@ -249,8 +251,10 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
     }
     const varsity = new Set(m.data.getSnapshot().games.map((g) => g.contestId));
     expect(games.some((g) => varsity.has(g.contestId))).toBe(false);
-    // Every row of the file is listed or left out with a reason, and a row left out has no page.
-    expect(games.length + fr.getFreshmanDropped().length).toBe(file.games.length);
+    // Every row of the file is listed or left out with a reason, and a row left out has no page. A school's own site can
+    // list a game MaxPreps does not.
+    const rows = new Set(file.games.map((g) => g.contestId));
+    expect(games.filter((g) => rows.has(g.contestId)).length + fr.getFreshmanDropped().length).toBe(rows.size);
     for (const d of fr.getFreshmanDropped()) {
       expect(d.reason, d.game.contestId).not.toBe('');
       expect(fr.freshmanGameHref(d.game), d.game.contestId).toBeUndefined();
@@ -289,10 +293,13 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
     const [division] = league.divisions;
     const pairsOf = (division.expectedTeams * (division.expectedTeams - 1)) / 2;
     const rounds = league.postseason.kind === 'league-tournament' ? league.postseason.rounds.length : 0;
-    /** At most `meetings` league games a pair, and at most the bracket's games, every one read from the league's page. */
+    /**
+     * At most `meetings` league games a pair, and at most the bracket's games, every one read from the league's page. A
+     * game put off may keep its old row beside the new one, so the league games counted are those with a score.
+     */
     const holdsTheSeason = (games: readonly Game[], scheduleId: string): void => {
       const playoffs = games.filter((g) => /-g\d+$/.test(g.contestId));
-      const regular = games.filter((g) => !/-g\d+$/.test(g.contestId));
+      const regular = games.filter((g) => !/-g\d+$/.test(g.contestId) && g.status === 'final');
       for (const g of games) {
         expect(g.contestId.startsWith(`teamsideline:${scheduleId}-`), g.contestId).toBe(true);
         expect(g.provenance.scores, g.contestId).toBe('teamsideline');

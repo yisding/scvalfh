@@ -10,6 +10,7 @@ import path from 'node:path';
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
+import { monthDay } from '../../../src/core/dates';
 import { classifyGame } from '../../../src/domain/games/classify';
 import { EMPTY_LEDGER } from '../../../src/domain/corrections/ledger';
 import type { FixtureLedger } from '../../../src/domain/corrections/shape';
@@ -236,12 +237,14 @@ describe('trigger c: finals regression', () => {
     expect(run.result?.meta.commitSummary).toMatch(/BVAL frozen \(finals regression\)/);
   });
 
-  it('a drop below the freeze line names the vanished contests in its partial reason', () => {
-    expect(finalsMissingReason('bval', 1, ['abc'])).toBe(
-      '1 BVAL result that was final in the last update is missing from MaxPreps now (abc); the table is computed without it.',
+  it('a loss below the freeze line names the vanished games in its partial reason, by team and day', () => {
+    const [a, b] = divisionGames(previousNaive.games, 'santa-teresa');
+    const named = (g: Game) => `${g.away.name} at ${g.home.name}, ${monthDay(g.dateKey)}`;
+    expect(finalsMissingReason('bval', [a])).toBe(
+      `1 BVAL result that was final in the last update is missing from MaxPreps now (${named(a)}); the table is computed without it.`,
     );
-    expect(finalsMissingReason('pcal', 2, [])).toBe(
-      '2 PCAL results that were final in the last update are missing from MaxPreps now; the table is computed without them.',
+    expect(finalsMissingReason('bval', [a, b])).toBe(
+      `2 BVAL results that were final in the last update are missing from MaxPreps now (${named(a)}; ${named(b)}); the table is computed without them.`,
     );
   });
 
@@ -265,20 +268,39 @@ describe('trigger c: finals regression', () => {
     for (const id of Object.keys(REGRESSED_FINALS)) expect(snapshot.games.find((g) => g.contestId === id)?.status, id).not.toBe('final');
   });
 
-  it('1-2 finals down publish, named in the reasons, league partial', async () => {
-    const st = previousNaive.leagueHealth.find((h) => h.leagueId === 'bval');
-    const twoMore: Snapshot = {
-      ...previousNaive,
-      leagueHealth: previousNaive.leagueHealth.map((h) =>
-        h === st
-          ? { ...h, divisions: h.divisions.map((d) => (d.divisionId === 'santa-teresa' ? { ...d, countedFinals: d.countedFinals + 2 } : d)) }
-          : h,
-      ),
+  describe('counts the finals that vanished, whatever new ones the division has', () => {
+    const finals = () => divisionGames(previousNaive.games, 'santa-teresa');
+    /** The guard over this run's games: the last update's, with the division's first `n` finals gone and as many new ones. */
+    const afterLosing = (n: number, newOne: (gone: Game, i: number) => Game) => {
+      const gone = finals().slice(0, n);
+      const ctx = new PipelineContext({
+        args: testRunArgs({ leagues: null }),
+        transport: { mode: 'fixture', get: async () => ({ url: '', httpStatus: 200, body: '' }) },
+        previous: previousNaive,
+        sink: SILENT_SINK,
+        ledger: EMPTY_LEDGER,
+      });
+      const state = emptyRunState();
+      state.games = [...previousNaive.games.filter((g) => !gone.includes(g)), ...gone.map(newOne)];
+      checkFinalsRegression(ctx, state);
+      return { gone, state: ctx.leagues.state('bval'), reasons: ctx.leagues.reasons('bval') };
     };
-    const { snapshot } = await snapshotOf({ previous: twoMore, steps: NAIVE });
-    const h = health(snapshot, 'bval');
-    expect(h?.state).toBe('partial');
-    expect(h?.reasons).toEqual(['2 BVAL results that were final in the last update are missing from MaxPreps now; the table is computed without them.']);
+    /** A final the last update did not have, between two teams that had none. */
+    const another = (gone: Game, i: number): Game => ({ ...gone, contestId: `new-${i}`, away: { ...gone.away, teamId: `another-${i}` } });
+
+    it('1-2 publish, named in the reason, league partial', () => {
+      const r = afterLosing(2, another);
+      expect([r.state, r.reasons]).toEqual(['partial', [finalsMissingReason('bval', r.gone)]]);
+    });
+
+    it(`${FINALS_REGRESSION_FREEZE} freeze the league`, () => {
+      expect(afterLosing(FINALS_REGRESSION_FREEZE, another)).toMatchObject({ state: 'frozen', reasons: [expect.stringMatching(/^3 BVAL results/)] });
+    });
+
+    it('a final entered again under another contest id has not vanished', () => {
+      const again = (gone: Game, i: number): Game => ({ ...gone, contestId: `again-${i}` });
+      expect(afterLosing(FINALS_REGRESSION_FREEZE, again)).toMatchObject({ state: 'fresh', reasons: [] });
+    });
   });
 });
 
@@ -340,7 +362,7 @@ describe('trigger c against a game a ledger result scores (PR #127 review)', () 
   it('with no ledger result the same feed is one final down, and the league partial', () => {
     const ctx = check(EMPTY_LEDGER);
     expect(ctx.leagues.state('bval')).toBe('partial');
-    expect(ctx.leagues.reasons('bval')).toEqual([finalsMissingReason('bval', 1, [scored.contestId])]);
+    expect(ctx.leagues.reasons('bval')).toEqual([finalsMissingReason('bval', [scored])]);
   });
 });
 

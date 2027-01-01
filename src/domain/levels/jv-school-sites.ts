@@ -10,7 +10,7 @@
  * Pure: no I/O, no clock.
  */
 
-import { dayDiff, toLocalTimestamp } from '../../core/dates';
+import { dayDiff, pacificToUtc } from '../../core/dates';
 import { byDateThenId } from '../games/game-order';
 import { getTeamBySlug } from '../../catalog/teams/teams';
 import type { ContestId, TeamSlug } from '../../model/ids';
@@ -100,14 +100,6 @@ function sideNamed(opponent: TeamSlug | OutsideOpponent): SchoolSiteSide {
 
 function outcome(mine: number, theirs: number): Outcome {
   return mine > theirs ? 'W' : mine < theirs ? 'L' : 'T';
-}
-
-function pacificToUtc(dateLocal: string): string {
-  for (const hours of [7, 8]) {
-    const iso = new Date(Date.parse(`${dateLocal}Z`) + hours * 3_600_000).toISOString().replace('.000Z', 'Z');
-    if (toLocalTimestamp(iso) === dateLocal) return iso;
-  }
-  throw new Error(`jv-school-sites: no Pacific instant for ${dateLocal}`);
 }
 
 /** Every page's games as host-side results; a game two pages list is one result, or none when they disagree. */

@@ -83,6 +83,7 @@ export async function stepTeamsideline(ctx: PipelineContext, state: RunState): P
 
   const read = teamsidelineGames({ page, scheduleId: level.scheduleId, fallYear: fallYearOf(SEASON_YEAR), fetchedAt: ctx.fetchedAt });
   for (const name of read.unknownNames) ctx.warn(`teamsideline: "${name}" is no registry team's name; its games are listed with a side that is not ours`);
+  for (const id of read.halfScored) ctx.warn(`teamsideline: ${id} has one side's score and not the other's; it is listed with none`);
 
   // MATCH: one claim a game, onto the store by contest id; a new game gets a fixture named by its day and sides, minted
   // in day order so a name is the same in every run.

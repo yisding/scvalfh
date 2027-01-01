@@ -1,6 +1,6 @@
 /**
  * Which section's shootout rule reaches a game (SectionConfig.shootout): the one lookup
- * src/ingest/sources/maxpreps/games.ts, src/domain/results/result.ts and the views share. Pure: the registry and the
+ * src/ingest/sources/maxpreps/games.ts, the si.com backfill, src/domain/results/result.ts and the views share. Pure: the registry and the
  * section config only.
  */
 

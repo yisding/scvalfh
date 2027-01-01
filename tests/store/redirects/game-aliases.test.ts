@@ -2,8 +2,13 @@
  * The pure rules of src/store/redirects/games.ts: which of a game's aliases get a next.config.ts redirect, and where an old
  * `official-` id leads. Every sport's committed snapshot is held to them in tests/refresh/game-aliases.test.ts.
  */
-import { describe, expect, it } from 'vitest';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 
+import { describe, expect, it, vi } from 'vitest';
+
+import { LEDGER_VIEW } from '../../../src/domain/corrections/ledger';
 import { legacyGameTarget, renamedGameRedirects } from '../../../src/store/redirects/games';
 
 describe('src/store/redirects/games.ts', () => {
@@ -19,6 +24,27 @@ describe('src/store/redirects/games.ts', () => {
       { source: '/game/2026-10-06-a-at-b/opengraph-image', destination: '/game/2026-10-13-a-at-b/opengraph-image', permanent: true },
     ]);
     expect(renamedGameRedirects([{ ...game, aliases: undefined }])).toEqual([]);
+  });
+
+  it('storedGameAliases: a second row the ledger names leads to the game beside it, and is the game without it', async () => {
+    const [second, kept] = Object.entries(LEDGER_VIEW.duplicates)[0];
+    const side = (slug: string) => ({ slug, name: slug, teamId: slug });
+    const row = (contestId: string, slug: string) => ({
+      contestId, slug, aliases: [contestId], dateKey: '2026-10-13', dateUtc: '2026-10-13T23:00:00.000Z', site: 'home', away: side('a'), home: side('b'),
+    });
+    const targetIn = async (games: unknown[]) => {
+      const file = path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-aliases-')), 'snapshot.json');
+      writeFileSync(file, JSON.stringify({ schemaVersion: 2, games }));
+      vi.stubEnv('SCVAL_SNAPSHOT', file);
+      vi.resetModules();
+      try {
+        return (await import('../../../src/store/redirects/games')).storedGameAliases().get(second);
+      } finally {
+        vi.unstubAllEnvs();
+      }
+    };
+    expect(await targetIn([row(kept, 'the-game'), row(second, 'the-second-row')])).toBe('the-game');
+    expect(await targetIn([row(second, 'the-second-row')])).toBe('the-second-row');
   });
 
   it('legacyGameTarget: an official- id with no table entry leads to the segment without its prefix', () => {

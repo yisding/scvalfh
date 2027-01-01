@@ -13,7 +13,7 @@ import { getTeamById } from '../../../catalog/teams/teams';
 import { localDateKey } from '../../../core/dates';
 import { stableStringify } from '../../../core/stable-json';
 import type { Game } from '../../../model/game';
-import type { DivisionId } from '../../../model/ids';
+import type { ContestId, DivisionId } from '../../../model/ids';
 import type { CifssConflictRow, DivisionHealth, LeagueHealth } from '../../../model/run-report';
 import type { Snapshot } from '../../../model/snapshot';
 import { applyDateCorrection } from '../../corrections/date-correction';
@@ -85,12 +85,12 @@ function hostNoteOf(g: Game): Game {
   return { ...g, provenance: { ...g.provenance, hostConflict: `${note.slice(0, -ONLY_SOURCE_OF_HOST.length)}and this site follows MaxPreps.` } };
 }
 
-/** Why the config now drops a stored game (the pipeline's applyExclusions rule: a ghost side first), or null. */
-function exclusionOf(g: Game): { reason: 'ghost-team' | 'excluded-by-config'; note: string } | null {
+/** Why the config now drops a stored game, one of the file's (`listed`), or null (the pipeline's applyExclusions rule: a ghost side first). */
+function exclusionOf(g: Game, listed: ReadonlySet<ContestId>): { reason: 'ghost-team' | 'excluded-by-config'; note: string } | null {
   for (const id of [g.home.teamId, g.away.teamId]) {
     if (id !== null && id in EXCLUSIONS.ghostTeamIds) return { reason: 'ghost-team', note: EXCLUSIONS.ghostTeamIds[id] };
   }
-  const why = rejectionOf(g);
+  const why = rejectionOf(g, listed);
   return why === undefined ? null : { reason: 'excluded-by-config', note: why };
 }
 
@@ -121,7 +121,8 @@ export function needsRecordedResults(raw: unknown, box?: BoxEvidence): boolean {
     const cifss = cifssRowsOf(raw);
     const games = raw.games as Game[];
     if (withAddedGames(games, String(raw.fetchedAt)) !== games) return true;
-    return games.some((g) => exclusionOf(g) !== null || recorded(g, cifss, box) !== g);
+    const listed = new Set(games.map((g) => g.contestId));
+    return games.some((g) => exclusionOf(g, listed) !== null || recorded(g, cifss, box) !== g);
   } catch {
     return false;
   }
@@ -144,7 +145,8 @@ export function recordStoredResults(raw: unknown, box?: BoxEvidence): unknown {
   // (0) rows since excluded (the ledger's rejected and duplicate rows, DATA_QUALITY.ghostTeamIds: a duplicate found
   //     after the file was written) leave the games, as the pipeline's normalize step would drop them, and are
   //     recorded.
-  const excluded = v2.games.filter((g) => exclusionOf(g) !== null);
+  const listed = new Set(v2.games.map((g) => g.contestId));
+  const excluded = v2.games.filter((g) => exclusionOf(g, listed) !== null);
   for (const g of excluded) {
     for (const side of [g.home, g.away]) {
       const team = side.teamId ? getTeamById(side.teamId) : undefined;
@@ -152,7 +154,7 @@ export function recordStoredResults(raw: unknown, box?: BoxEvidence): unknown {
     }
   }
   // and the ledger's fixtures no feed lists join them. The page of a duplicate row redirects to the row kept.
-  const kept = withAddedGames(withDuplicateUrls(v2.games.filter((g) => exclusionOf(g) === null), excluded, LEDGER_VIEW.duplicates), v2.fetchedAt);
+  const kept = withAddedGames(withDuplicateUrls(v2.games.filter((g) => exclusionOf(g, listed) === null), excluded, LEDGER_VIEW.duplicates), v2.fetchedAt);
   const stored = new Map(v2.games.map((g) => [g.contestId, g]));
   const games = kept.map((g) => recorded(g, cifss, box));
   // A game the ledger moved to another day, or to another time of its day, takes its place in the file's order.
@@ -238,7 +240,7 @@ export function recordStoredResults(raw: unknown, box?: BoxEvidence): unknown {
       ...v2.dropped,
       ...excluded
         .filter((g) => !droppedIds.has(g.contestId))
-        .map((g) => ({ contestId: g.contestId, ...(exclusionOf(g) as { reason: 'ghost-team' | 'excluded-by-config'; note: string }), dateKey: g.dateKey, teams: [g.home.name, g.away.name] as [string, string] })),
+        .map((g) => ({ contestId: g.contestId, ...(exclusionOf(g, listed) as { reason: 'ghost-team' | 'excluded-by-config'; note: string }), dateKey: g.dateKey, teams: [g.home.name, g.away.name] as [string, string] })),
     ],
     ...(changed.size > 0 ? { crossCheck: buildCrossCheck(standings) } : {}),
     ...(sbliveCrossCheck ? { sbliveCrossCheck } : {}),

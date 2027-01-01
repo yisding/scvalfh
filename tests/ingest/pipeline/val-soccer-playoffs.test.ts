@@ -60,7 +60,7 @@ describe('a VAL playoff game', () => {
 
   it('links to its place in the league’s own bracket, with no CCS block to read', () => {
     expect(() => bracketLink.getBracketLink(g1)).not.toThrow();
-    expect(bracketLink.getBracketLink(g1)?.href).toBe('/playoffs#val-bracket');
+    expect(bracketLink.getBracketLink(g1)?.href).toBe('/playoffs#val-qf-1');
     expect(() => bracketPlace.getBracketPlace(g1)).not.toThrow();
   });
 });

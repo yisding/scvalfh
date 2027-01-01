@@ -8,6 +8,9 @@
  * ('official-text', src/ingest/official/bval-live.ts) and its fixtures replace the division's, with no warning. Any
  * other revised document, or a posted change ('official-changes'), marks the row stale, the division `revisedUpstream`
  * and the league `partial`, with one warning, and the bundled fixtures are still used.
+ *
+ * A division last published from its live document is known to differ from the file, so while that document cannot be
+ * checked or read it gets the last publication's annotations back, as a live grid does (./live-pdf-league.ts).
  */
 
 import type { DivisionConfig, LeagueConfig } from '../../../../catalog/leagues/config/shape';
@@ -20,10 +23,14 @@ import { googleDocTextUrl, readLiveBvalSchedule } from '../../../official/bval-l
 import { loadBundledFixtures } from '../../../official/official-schema';
 import { assertDoubleRoundRobin } from '../../../official/validate';
 import type { RunContext } from '../../contract';
+import { carriedFromOf } from '../../previous';
 import { fetchResource } from './fetch';
 import type { StepState } from './match-league';
 import { carryDivision, matchLeague } from './match-league';
 import { changesReason, revisionReason, validationReason } from './reasons';
+
+/** A division's source row, by what its fixtures were read from. The next run tells by it which it was. */
+const scheduleLabel = (d: DocumentDivision, from: 'live document' | 'bundled copy'): string => `${divisionDisplay(d.id)} official schedule (${from})`;
 
 /**
  * A revised BVAL division's live document (its Google Doc's text export), read by the build's own parser
@@ -62,6 +69,8 @@ export async function runBundledLeague(ctx: RunContext, league: LeagueConfig, di
   //    division `revisedUpstream` and the league `partial`.
   const revisionRows: SourceStatus[] = [];
   const liveFixtures = new Map<DivisionId, OfficialFixture[]>();
+  /** The divisions whose document is still the one the file was made from. */
+  const unrevised = new Set<DivisionId>();
   for (const d of divisions) {
     const base = {
       id: d.official.source,
@@ -83,6 +92,7 @@ export async function runBundledLeague(ctx: RunContext, league: LeagueConfig, di
     }
     const hash = res.ok.body.trim().toLowerCase();
     if (hash === d.official.bundledSha256) {
+      unrevised.add(d.id);
       revisionRows.push({ ...base, status: 'ok', httpStatus: res.ok.httpStatus });
       continue;
     }
@@ -100,26 +110,33 @@ export async function runBundledLeague(ctx: RunContext, league: LeagueConfig, di
     ctx.warn(`${d.id}: ${reason}${why}`, base.scope);
     ctx.degrade(league.id, 'partial', reason, 'upstream revised');
   }
-  if (liveFixtures.size > 0) {
+  const carried = new Set<DivisionId>();
+  for (const d of failure === null ? divisions : []) {
+    const wasLive = ctx.previous?.sources.some((r) => r.label === scheduleLabel(d, 'live document')) ?? false;
+    if (wasLive && !liveFixtures.has(d.id) && !unrevised.has(d.id) && carryDivision(ctx, state, league.id, d.id)) carried.add(d.id);
+  }
+  if (liveFixtures.size > 0 || carried.size > 0) {
     // Division by division in config order, as the bundle is (each live division's own rows are in bundle order).
-    const bundled = fixtures;
+    const bundled = fixtures.filter((f) => !carried.has(f.division));
     fixtures = divisions.flatMap((d) => liveFixtures.get(d.id) ?? bundled.filter((f) => f.division === d.id));
   }
 
   for (const d of divisions) {
-    const live = liveFixtures.get(d.id);
+    const label = scheduleLabel(d, liveFixtures.has(d.id) || carried.has(d.id) ? 'live document' : 'bundled copy');
     const base = {
       id: d.official.source,
       kind: 'official-schedule' as const,
       scope: scopeOf(d),
-      label: `${divisionDisplay(d.id)} official schedule (${live ? 'live document' : 'bundled copy'})`,
+      label,
       url: d.official.scheduleUrl,
       fetchedAt: ctx.fetchedAt,
     };
     ctx.source(
-      failure === null
-        ? { ...base, status: 'ok', rowCount: fixtures.filter((f) => f.division === d.id).length }
-        : { ...base, status: 'error', error: failure },
+      failure !== null
+        ? { ...base, status: 'error', error: failure }
+        : carried.has(d.id)
+          ? { ...base, status: 'stale', carriedFrom: carriedFromOf(ctx.previous, (r) => r.label === label), error: 'the document could not be read; its games are as last read' }
+          : { ...base, status: 'ok', rowCount: fixtures.filter((f) => f.division === d.id).length },
     );
   }
   if (failure !== null) {
@@ -163,7 +180,7 @@ export async function runBundledLeague(ctx: RunContext, league: LeagueConfig, di
 
   // 4. Match.
   if (failure !== null) return;
-  for (const d of divisions) state.readDivisions.add(d.id);
+  for (const d of divisions) if (!carried.has(d.id)) state.readDivisions.add(d.id);
   state.fixtures.push(...fixtures);
   matchLeague(ctx, league, fixtures, state);
 }

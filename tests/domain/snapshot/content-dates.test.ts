@@ -190,6 +190,16 @@ describe('gamePageInputs', () => {
       laterOther,
     ]);
   });
+
+  it('takes no game against another outside school of the same name', () => {
+    const against = (teamId: string, date: string) => {
+      const g = game({ home: 'fremont', away: 'cupertino', hs: 2, as: 1, date });
+      return { ...g, away: { ...g.away, slug: null, teamId, name: 'Centennial' } };
+    };
+    const [first, again, namesake] = [against('one', '2026-09-09'), against('one', '2026-09-16'), against('two', '2026-09-23')];
+    expect(first.countsFor, 'a game whose page shows no record to date').not.toBeNull();
+    expect(gamePageInputs(first, [first, again, namesake])).toEqual([first, again]);
+  });
 });
 
 describe('scoreDayInputs', () => {

@@ -4,6 +4,7 @@
  * level score leaves out who won, or when MaxPreps already has a final of the pair within a day.
  */
 
+import { monthDay } from '../../../core/dates';
 import type { Game } from '../../../model/game';
 import { bothScored } from './eligible';
 import { fillContest, nameOnlyNear, type FillRun } from './fill-run';
@@ -41,6 +42,6 @@ export function decideScorePending(g: Game, run: FillRun): BackfillDecision | nu
   const otherFinal = run.games.find(
     (o) => o.contestId !== g.contestId && o.status === 'final' && bothScored(o) && gamePair(o) === pairKey && within(o.dateKey, g.dateKey, SBLIVE_DATE_TOLERANCE_DAYS),
   );
-  if (otherFinal) return skip(s, pick.row.url, `MaxPreps already has a final score for this pair within a day (${otherFinal.contestId}).`);
+  if (otherFinal) return skip(s, pick.row.url, `MaxPreps already has a final score for this pair within a day, on ${monthDay(otherFinal.dateKey)}.`);
   return fillContest(run, pick.row, s, 'score-pending', 'MaxPreps lists this game without a score, so the score is si.com’s.');
 }

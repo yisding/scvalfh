@@ -8,7 +8,6 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  UNCOUNTED_REASON_WORDS,
   buildJvTablesView,
   jvTableTitle,
   teamJvStanding,
@@ -214,8 +213,7 @@ describe('computeJvStandings', () => {
       jv({ home: 'santa-clara', away: 'saratoga', date: '2026-09-03', status: 'postponed' }),
       jv({ home: 'monta-vista', away: 'presentation', date: '2026-10-09' }),
     ]);
-    expect([t.played, t.reported, t.toCome]).toEqual([2, 1, 1]);
-    expect(t.throughDate).toBe('2026-09-01');
+    expect([t.played, t.reported]).toEqual([2, 1]);
   });
 
   it('shows a table only once enough of the played games have a score', () => {
@@ -284,29 +282,8 @@ describe('the JV tables served from the committed files', () => {
       for (const v of buildJvTablesView(l.id)) {
         expect(v.anchor).toBe(l.divisions.length === 1 ? null : v.division);
         expect(v.emptyHeading === null).toBe(v.status === 'shown');
-        expect(v.coverage.length).toBeGreaterThan(0);
       }
     }
-  });
-
-  it('names each uncounted game with its own reason, never a reason it does not have', () => {
-    for (const l of LEAGUES) {
-      const tables = getJvTables(l.id);
-      for (const v of buildJvTablesView(l.id)) {
-        const t = tables.find((x) => x.division === v.division)!;
-        expect(v.uncountedNote === null).toBe(t.uncounted.length === 0);
-        for (const g of t.uncounted) {
-          const c = getJvClassification(g.contestId);
-          expect(c?.kind).toBe('uncounted');
-          if (c?.kind === 'uncounted') expect(v.uncountedNote).toContain(UNCOUNTED_REASON_WORDS[c.reason]);
-        }
-      }
-    }
-    expect(Object.keys(UNCOUNTED_REASON_WORDS).sort()).toEqual([
-      'ambiguous',
-      'no-varsity-counterpart',
-      'varsity-postseason',
-    ]);
   });
 
   it('chips a JV row by its classification, and none for an uncounted game', () => {

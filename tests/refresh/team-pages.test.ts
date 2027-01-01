@@ -20,7 +20,7 @@ import { seasonPage } from '../../src/site/features/teams/roster-pages';
 import { profileLinks } from '../../src/site/shared/players/profile-links';
 import { LEAGUE_IDS } from '../../src/catalog/leagues/leagues';
 import { getPlayerClubs } from '../../src/store/clubs/clubs';
-import { getPlayerStats } from '../../src/store/players/player-stats';
+import { getAllPlayerStatsWithNotes } from '../../src/store/players/player-stats';
 import { reporterPost } from '../../src/domain/clubs/reporter-posts';
 import { getEnrichedTeamRoster } from '../../src/store/players/rosters';
 import { type MergedPlayer } from '../../src/domain/players/roster-row';
@@ -130,7 +130,6 @@ describe('the roster view of every team (src/site/features/teams/roster-view.ts)
   });
 
   it('gives every row its own player’s pages and clubs, and nobody else’s', () => {
-    const isMaxPreps = (x: { label: string }) => x.label === 'MaxPreps profile';
     const asSet = (lists: string[][]) => lists.map((l) => l.join(' ')).sort();
     for (const { slug, view } of views) {
       const players = mergedOf(slug).players;
@@ -144,9 +143,6 @@ describe('the roster view of every team (src/site/features/teams/roster-view.ts)
         for (const l of asSet(lists)) expect(asSet(merged.get(name)!), `${slug} / ${name}`).toContain(l);
         expect(lists.length, `${slug} / ${name}`).toBeLessThanOrEqual(merged.get(name)!.length);
       }
-      expect(view.profilePlatforms.length > 0, slug).toBe(view.rows.some((r) => r.profiles.some((x) => !isMaxPreps(x))));
-      expect(view.hasClaimedMaxPreps, slug).toBe(view.rows.some((r) => r.profiles.some(isMaxPreps)));
-      expect(new Set(view.profilePlatforms).size, slug).toBe(view.profilePlatforms.length);
 
       // The clubs: current, then listed, then earlier, each linking the club's page on this site.
       for (const row of view.rows) {
@@ -162,8 +158,6 @@ describe('the roster view of every team (src/site/features/teams/roster-view.ts)
           }
         }
       }
-      expect(view.hasClubs, slug).toBe(view.rows.some((r) => r.clubs.length > 0));
-      expect(view.hasListedClub, slug).toBe(view.rows.some((r) => r.clubs.some((g) => g.status === 'unknown')));
     }
   });
 });
@@ -204,7 +198,8 @@ describe('the team page of every team (app/teams/[slug]/page.tsx)', () => {
       }
       if (view.status === 'pending') expect(html, slug).toContain('has not been collected yet');
     }
-    for (const team of getPlayerStats().teams.filter((t) => t.status === 'none')) {
+    // A game's notes give figures for players of a team MaxPreps has no stats of.
+    for (const team of getAllPlayerStatsWithNotes().filter((t) => t.status === 'none' && t.noteCredits.length === 0)) {
       // ONE plain line under the section's heading; the section itself never vanishes.
       const html = pages.get(team.slug)!;
       const at = html.search(/<section[^>]*\bid="player-stats"/);

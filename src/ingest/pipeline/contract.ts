@@ -254,10 +254,9 @@ export interface SecondaryStepResult {
 export interface PipelineSteps { official: OfficialStep; sblive: SbliveStep }
 
 /**
- * A sport's snapshot.meta.json, written by src/ingest/pipeline/steps/assemble-step.ts. Besides the tests, two scripts of
- * the refresh read it through this type: scripts/refresh/season/commit.ts, whether the results changed (`contentHash`,
- * `today`) and what the commit says of them (`counts`, `commitSummary`), and scripts/refresh/data-issues.ts (`fetchedAt`,
- * and the previous run's `leagues`).
+ * A sport's snapshot.meta.json, written by src/ingest/pipeline/steps/assemble-step.ts. Besides the tests, one script of
+ * the refresh reads it through this type: scripts/refresh/season/commit.ts, whether the results changed (`contentHash`,
+ * `today`) and what the commit says of them (`counts`, `commitSummary`).
  */
 export interface SnapshotMeta {
   fetchedAt: string;

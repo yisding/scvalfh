@@ -1,14 +1,14 @@
 /**
- * MaxPreps (stage `maxpreps`): COLLECT the team feeds' rows as one claim per contest, and MATCH them against
+ * MaxPreps (stage `primary`): COLLECT the team feeds' rows as one claim per contest, and MATCH them against
  * the stored claims. Step 06 (src/ingest/pipeline/steps/normalize-step.ts) publishes the view this returns, resolved.
  *
  * COLLECT is normalize with no ledger fact: the contest exactly as toGame builds it. MATCH applies the editor's day and
- * host (resolve), drops the editor's rejected and duplicate rows and the ghost teams' contests, dedupes phantom pairs,
- * and carries a stored claim forward only while a side's feed was not read this run. A carried contest, and an editor's
- * listing the last run published that touches an unread feed, is folded from its fixture's stored claims
- * (src/ingest/claims/resolve.ts resolveCarriedClaims), which hold what the last publication showed from each source: it
- * is the game the previous run published, classification cleared, and keeps what the other sources added to it then
- * while its feed is not read.
+ * host (resolve), drops the editor's rejected rows, its duplicate rows while the contest they repeat is listed, and the
+ * ghost teams' contests, dedupes phantom pairs, and carries a stored claim forward only while a side's feed was not read
+ * this run. A carried contest, and an editor's listing the last run published that touches an unread feed, is folded
+ * from its fixture's stored claims (src/ingest/claims/resolve.ts resolveCarriedClaims), which hold what the last
+ * publication showed from each source: it is the game the previous run published, classification cleared, and keeps what
+ * the other sources added to it then while its feed is not read.
  */
 
 import { rejectionOf } from '../../../domain/corrections/ledger';
@@ -75,6 +75,8 @@ export interface MaxprepsMatch {
   /** Exclusions, dedupe, carry-dedupe; plus TBA rows not published. In step 06's ctx.drop order. */
   dropped: DroppedContest[];
   unusedExclusions: ContestId[];
+  /** The ledger's duplicate rows published because MaxPreps no longer lists the contest they repeat. */
+  loneDuplicates: ContestId[];
   /** How many of this run's contests the exclusions and the phantom dedupe dropped (step 06's log line). */
   droppedByConfig: number;
   /** Contest ids carried forward this run (a side's feed not read): stored contests, and editor listings last published. */
@@ -108,7 +110,10 @@ export function matchMaxpreps(input: {
 
   // Fresh claims through the editor's day and host, in normalize's order.
   const view1 = fresh.map((c) => resolveMaxprepsClaim(c, editor)).sort(byDateThenId);
-  const excluded = applyExclusions(view1, exclusionsOf(editor));
+  // The stored contests of an unread feed that no other feed reported deleted: the ones the carry below may bring back.
+  const readScope = maxprepsReadScope(input.feeds);
+  const unread = store.claimsOf('maxpreps').map(({ claim }) => claim).filter((c) => !readScope(c) && !input.deletedThisRun.has(c.ref));
+  const excluded = applyExclusions(view1, exclusionsOf(editor), unread.map((c) => c.ref));
   const differentScores = (a: Game, b: Game): boolean => {
     const [x, y] = [periodScores.get(a.contestId), periodScores.get(b.contestId)];
     return x !== undefined && y !== undefined && x !== y;
@@ -120,17 +125,13 @@ export function matchMaxpreps(input: {
   dropped.push(...excluded.dropped, ...deduped.dropped);
 
   // Carry: stored claims of an unread feed that this run neither has, dropped nor saw deleted.
-  const readScope = maxprepsReadScope(input.feeds);
   const missing = missingTeams(input.feeds);
   const kept = new Set(deduped.games.map((g) => g.contestId));
   const droppedIds = new Set([...excluded.dropped, ...deduped.dropped].map((d) => d.contestId));
-  const stored = store.claimsOf('maxpreps').map(({ claim }) => claim);
   // A stored contest the editor has since rejected (or whose side is a ghost team) is not in this run's feeds to be
   // dropped above, so it is refused here: a feed that fails must not bring a rejected row back into the games.
-  const excludedNow = (c: MaxprepsClaim): boolean => isExcludedNow(c, editor);
-  const candidates = missing.size === 0
-    ? []
-    : stored.filter((c) => !readScope(c) && !kept.has(c.ref) && !droppedIds.has(c.ref) && !input.deletedThisRun.has(c.ref) && !excludedNow(c));
+  const listed = new Set([...freshRefs, ...unread.map((c) => c.ref)]);
+  const candidates = unread.filter((c) => !kept.has(c.ref) && !droppedIds.has(c.ref) && !isExcludedNow(c, editor, listed));
   const fold = (id: FixtureId) => resolveCarriedClaims(store.get(id) as Fixture, editor);
   const carriedGames = new Map<ContestId, { id: FixtureId; game: Game }>();
   for (const c of candidates) {
@@ -172,14 +173,14 @@ export function matchMaxpreps(input: {
     if (carry) decisions.set(id, { from: 'primary', carried: true });
     return id;
   });
-  return { view, decisions, dropped, unusedExclusions: excluded.unused, droppedByConfig: excluded.dropped.length + deduped.dropped.length, carried: carried.map((g) => g.contestId), games };
+  return { view, decisions, dropped, unusedExclusions: excluded.unused, loneDuplicates: excluded.lone.filter((id) => kept.has(id)), droppedByConfig: excluded.dropped.length + deduped.dropped.length, carried: carried.map((g) => g.contestId), games };
 }
 
-/** Whether the editor's ledger drops the claim's contest today, or a side of it is a ghost team (applyExclusions' rule). */
-function isExcludedNow(c: MaxprepsClaim, editor: EditorView): boolean {
+/** Whether the editor's ledger drops the claim's contest, one of `listed`, today, or a side of it is a ghost team (applyExclusions' rule). */
+function isExcludedNow(c: MaxprepsClaim, editor: EditorView, listed: ReadonlySet<ContestId>): boolean {
   const exclusions = exclusionsOf(editor);
   return (
-    rejectionOf({ contestId: c.ref, home: c.game.home, away: c.game.away }, exclusions) !== undefined ||
+    rejectionOf({ contestId: c.ref, home: c.game.home, away: c.game.away }, listed, exclusions) !== undefined ||
     [c.game.home.teamId, c.game.away.teamId].some((id) => id !== null && Object.hasOwn(exclusions.ghostTeamIds, id))
   );
 }
@@ -200,11 +201,12 @@ export function keepFrozenClaims(input: {
   editor: EditorView;
 }): void {
   const { store, asRead, editor } = input;
+  const listed = new Set(asRead.keys());
   for (const { claim } of store.claimsOf('maxpreps')) {
     if (input.inLeague(claim.game) && !asRead.has(claim.ref)) store.detach('maxpreps', claim.ref);
   }
   for (const { id, claim } of asRead.values()) {
-    if (!input.inLeague(claim.game) || isExcludedNow(claim, editor)) continue;
+    if (!input.inLeague(claim.game) || isExcludedNow(claim, editor, listed)) continue;
     const home = store.get(id) !== undefined ? id : (store.fixtureOf('maxpreps', claim.ref) ?? store.create(maxprepsBaseId(claim, editor)));
     store.attach(home, 'maxpreps', structuredClone(claim));
   }

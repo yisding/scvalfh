@@ -11,7 +11,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { LEDGER, LEDGER_VIEW, assertLedger, fixtureKey, ledgerProblems, ledgerView } from '../../../src/domain/corrections/ledger';
+import { LEDGER, LEDGER_VIEW, assertLedger, fixtureKey, ledgerProblems, ledgerView, rejectionOf } from '../../../src/domain/corrections/ledger';
 import type { CanonicalFixture, FixtureLedger } from '../../../src/domain/corrections/shape';
 import { loadSnapshot } from '../../../src/domain/snapshot/snapshot-load';
 import type { Game } from '../../../src/model/game';
@@ -61,6 +61,13 @@ describe('the ledger: one fixture per game', () => {
     for (const [id, kept] of Object.entries(LEDGER_VIEW.duplicates)) {
       expect(Object.keys(LEDGER_VIEW.byContest.get(kept)!.sources.maxprepsDuplicates!), id).toContain(id);
     }
+  });
+
+  it('drops a second row only while the contest it repeats is listed', () => {
+    const [second, kept] = Object.entries(LEDGER_VIEW.duplicates)[0];
+    const row = game({ home: 'fallbrook', away: 'valley-center', date: '2026-09-29', status: 'scheduled', contestId: second });
+    expect(rejectionOf(row, new Set([second, kept]))).toBe(LEDGER_VIEW.rejected[second]);
+    expect(rejectionOf(row, new Set([second]))).toBeUndefined();
   });
 
   it('files San Pasqual’s Bonita Vista row under its draw with Bonita of La Verne, half an hour apart as captured', () => {

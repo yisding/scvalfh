@@ -158,30 +158,27 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
         },
       },
     },
-    // St. Francis has two Mission rows each for its games with Monte Vista Christian and at Alisal that the PCAL's
-    // schedule has once. St. Francis entered the Jan 12 game on Dec 22, 2026, and the NFHS Network has it on the school's
-    // channel that night; the pair's other game, on Feb 3, is at Monte Vista Christian. The row for the Jan 13 game there
-    // is the schedule's own day, from Nov 20. The Alisal game is on Feb 10 on the PCAL's schedule, on Alisal's ticket and
-    // on the NFHS Network.
-    {
-      dateKey: '2027-01-12',
-      home: 'st-francis-watsonville',
-      away: 'monte-vista-christian',
-      sources: {
-        maxpreps: 'eb93690c-9c88-44e8-8a58-f97856530685',
-        maxprepsDuplicates: {
-          '5c6d00f5-c6a2-4105-b2a4-993266d2de49': 'St. Francis at Monte Vista Christian, Jan 13: the earlier day and site of their Mission game of Jan 12 at St. Francis (eb93690c); the pair’s other game, at Monte Vista Christian, is on Feb 3 (07a3bb2c)',
-        },
-      },
-    },
+    // The PCAL's schedule has the game on Wed Feb 10, as the pair's JV and freshman rows do.
     {
       dateKey: '2027-02-10',
       home: 'alisal',
       away: 'st-francis-watsonville',
+      sources: { maxpreps: '0713580b-64aa-4f29-866f-9b04d5126c18' },
+      date: {
+        time: '19:00',
+        from: '2027-02-11T19:00',
+        source: 'The PCAL’s Mission schedule has St. Francis at Alisal on Wed Feb 10, varsity at 7:00; MaxPreps has Feb 11',
+      },
+    },
+    // Two rows that carry the same ticket and the same NFHS event: one game.
+    {
+      dateKey: '2026-12-30',
+      home: 'soquel',
+      away: 'watsonville',
       sources: {
-        maxpreps: '3c5ddf8e-93ec-4938-8583-45b32ad837fe',
+        maxpreps: 'fb72fcbb-cd2a-48a6-be10-f143d53811bb',
         maxprepsDuplicates: {
-          '0713580b-64aa-4f29-866f-9b04d5126c18': 'St. Francis at Alisal, Feb 11: a second MaxPreps row, entered on Dec 23, 2026, for their Mission game of Feb 10 (3c5ddf8e), the day the PCAL’s schedule, the ticket and the NFHS Network have',
+          'd018f2c0-d525-4352-9550-9e2df3e75fa8': 'Watsonville at Soquel, Dec 29 with no score: a second MaxPreps row for the game scored on Dec 30 (fb72fcbb, Soquel 77-33)',
         },
       },
     },

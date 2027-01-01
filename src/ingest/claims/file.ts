@@ -24,8 +24,8 @@ export function claimsPathOf(snapshotOut: string): string {
   return snapshotOut.replace(/\.json$/, '') + '.claims.json';
 }
 
-/** Over this many bytes the run warns (src/ingest/pipeline/stages.ts), as the snapshot has SNAPSHOT_MAX_BYTES. */
-export const CLAIMS_WARN_BYTES = 3_000_000;
+/** Over this many bytes the run warns (src/ingest/pipeline/stages.ts): the largest build's file, volleyball's, ended its season at 4.8 MB. */
+export const CLAIMS_WARN_BYTES = 6_000_000;
 
 type AnyClaim = { seenAt?: string; game?: { provenance: Record<string, unknown> } };
 

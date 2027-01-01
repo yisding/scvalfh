@@ -40,6 +40,7 @@ export function stepNormalize(ctx: PipelineContext, state: RunState): void {
   });
   attachEditorClaims(ctx.claims, ctx.editorClaims);
   for (const id of m.unusedExclusions) ctx.log(`  exclusion no longer needed: ${id}`);
+  for (const id of m.loneDuplicates) ctx.warn(`ledger: contest ${id} is published, though its entry calls it a second row of ${ctx.editor.duplicates[id]}: MaxPreps no longer lists that one`);
   for (const row of m.dropped) ctx.drop(row);
 
   const missing = [...state.feeds.values()].filter((f) => f.status === 'failed' || f.status === 'not-fetched');

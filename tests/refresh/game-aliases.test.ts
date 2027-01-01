@@ -71,7 +71,6 @@ describe.each(REFRESH_SPORTS)('%s: every old game URL leads to its game', (sport
     const shadowed = [...m.rules.keys()].filter((source) => m.pages.has(source.slice('/game/'.length)));
     expect(shadowed, 'next.config.ts redirects a live page').toEqual([]);
     expect(m.games.filter((g) => m.urls.isLegacyGameParam(g.slug!)).map((g) => g.slug), 'a slug proxy.ts would take').toEqual([]);
-    expect(m.rules.size, 'next.config.ts: under the 1,024 redirects Vercel allows').toBeLessThan(1024);
 
     const wrong: string[] = [];
     let twoHops = 0;

@@ -31,7 +31,7 @@ export function editorView(claims: readonly EditorClaim[], ledger: Pick<FixtureL
 
 /** What applyExclusions drops: the ghost teams' contests (DATA_QUALITY) and the editor's dropped rows. */
 export function exclusionsOf(view: EditorView): Exclusions {
-  return { ghostTeamIds: DATA_QUALITY.ghostTeamIds, rejected: view.rejected, standIns: view.standIns };
+  return { ghostTeamIds: DATA_QUALITY.ghostTeamIds, rejected: view.rejected, duplicates: view.duplicates, standIns: view.standIns };
 }
 
 /** A ledger (default: this build's) as the editor's claims and their view, stamped `fetchedAt`. */

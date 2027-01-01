@@ -11,7 +11,7 @@
  *     a school links as its roster) publish for 2026-27, transcribed by hand with the date each was read
  *     and the evidence for its season (the posture of src/domain/levels/jv-school-sites.ts for JV results). Its contract is
  *     src/domain/levels/school-site-rosters-schema.ts; neither file is bundled, and nothing here reads one
- *     (src/ingest/player-registry/roster-captures.ts does, for the scripts and the tests).
+ *     (src/ingest/player-registry/roster-captures.ts does, for the tests).
  *
  * A player on the school's varsity squad is not repeated on its JV list, and the list counts them (`onVarsity`):
  * several MaxPreps JV pages carry the whole program (Marin Academy's lists all 18 varsity players with

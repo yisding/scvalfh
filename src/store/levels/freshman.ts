@@ -76,11 +76,6 @@ export function getFreshmanLevelScoreNote(game: Game): string | null {
   return FRESHMAN.levelScoreNote(game);
 }
 
-/** What the schools' own sites (src/domain/levels/jv-school-sites.ts) filled, added and disagreed with; null in a build without the level. */
-export function getFreshmanSchoolSiteMerge(): JvSchoolSiteMergeResult | null {
-  return schoolSites;
-}
-
 /** The sentence beside a freshman final a school's own page scores differently, or null. */
 export function getFreshmanSchoolSiteDiffersNote(contestId: ContestId): string | null {
   return SCHOOL_SITE_DIFFERS.get(contestId) ?? null;
@@ -102,11 +97,6 @@ export function getFreshmanFile(): FreshmanFile | null {
  */
 export function getFreshmanDropped(): readonly UnlistedGame[] {
   return [...dropped, ...(corrections?.excluded ?? [])];
-}
-
-/** What src/domain/levels/jv-corrections.ts `FRESHMAN_CORRECTIONS` changed; null in a build without the level. */
-export function getFreshmanCorrections(): JvCorrectionResult | null {
-  return corrections;
 }
 
 /** The address each game listed at the wrong school had → the one it has now (src/store/redirects/jv-games.ts). */

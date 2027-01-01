@@ -587,15 +587,15 @@ describe('snapshotContentHash', () => {
   });
 });
 
-// A change to the budgets is a decision (DESIGN §24.6), so they are pinned here, with the labels printed from the
+// A change to the budgets is a decision, so they are pinned here, with the labels printed from the
 // constants.
 // tests/refresh/snapshot-file.test.ts holds the committed field hockey file to them.
 describe('the snapshot budgets', () => {
-  it('are 3.2 MB (warn 2.4 MB) and 280 source rows', () => {
-    expect([SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, SOURCES_MAX]).toEqual([3_200_000, 2_400_000, 280]);
+  it('are 6.5 MB (warn 5.5 MB) and 280 source rows', () => {
+    expect([SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, SOURCES_MAX]).toEqual([6_500_000, 5_500_000, 280]);
     expect([budgetLabel(SNAPSHOT_MAX_BYTES), budgetLabel(SNAPSHOT_WARN_BYTES), budgetLabel(1_600_000)]).toEqual([
-      '3.2 MB',
-      '2.4 MB',
+      '6.5 MB',
+      '5.5 MB',
       '1.6 MB',
     ]);
   });

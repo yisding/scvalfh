@@ -56,7 +56,7 @@ export interface LedgerView {
    */
   byContest: ReadonlyMap<ContestId, CanonicalFixture>;
   /**
-   * MaxPreps contests that are not games, or are a fixture's duplicate rows: dropped.
+   * MaxPreps contests that are not games, or are a fixture's duplicate rows: dropped (`rejectionOf`).
    * Pipeline: src/ingest/claims/sources/maxpreps-claims.ts matchMaxpreps (applyExclusions, through exclusionsOf).
    * Default: EXCLUSIONS below, for a stored file (src/domain/snapshot/migrations/recorded-results.ts). Also
    * src/domain/players/duplicate-games.ts, which takes a rejected contest's box score off the season's stats.
@@ -282,13 +282,22 @@ export const LEDGER_VIEW: LedgerView = ledgerView(LEDGER);
  * Every contest the pipeline drops on sight: a ghost team's (DATA_QUALITY), the ledger's rejected and duplicate rows,
  * and its stand-ins.
  */
-export const EXCLUSIONS = { ghostTeamIds: DATA_QUALITY.ghostTeamIds, rejected: LEDGER_VIEW.rejected, standIns: LEDGER_VIEW.standIns };
+export const EXCLUSIONS = {
+  ghostTeamIds: DATA_QUALITY.ghostTeamIds, rejected: LEDGER_VIEW.rejected, duplicates: LEDGER_VIEW.duplicates, standIns: LEDGER_VIEW.standIns,
+};
 
-/** Why the ledger drops `game`, or undefined: it is a rejected or duplicate row, or a stand-in with a side not named yet. */
+/**
+ * Why the ledger drops `game`, one of the contests `listed`, or undefined: it is a rejected or duplicate row, or a
+ * stand-in with a side not named yet. A duplicate row is dropped only beside the contest its fixture keeps: MaxPreps can
+ * delete that one and leave the duplicate, which is then the game.
+ */
 export function rejectionOf(
   game: Pick<Game, 'contestId' | 'home' | 'away'>,
-  ex: Pick<LedgerView, 'rejected'> & Partial<Pick<LedgerView, 'standIns'>> = EXCLUSIONS,
+  listed: ReadonlySet<ContestId>,
+  ex: Pick<LedgerView, 'rejected'> & Partial<Pick<LedgerView, 'duplicates' | 'standIns'>> = EXCLUSIONS,
 ): string | undefined {
+  const kept = ex.duplicates?.[game.contestId];
+  if (kept !== undefined && !listed.has(kept)) return undefined;
   return ex.rejected[game.contestId] ?? (isCrossLevelGame(game) ? ex.standIns?.[game.contestId] : undefined);
 }
 
@@ -297,7 +306,7 @@ export function rejectionOf(
  * applied), is not the game the fixture states: other teams, another day, or the other school at home. One line
  * each, for the run log and a test over a finished season's snapshot (tests/domain/corrections/ledger.test.ts). A
  * fixture whose contest is not among `games` says nothing here (another league's run, or a contest MaxPreps has since
- * removed).
+ * removed, whose duplicate row the normalize step warns of).
  */
 export function ledgerProblems(games: readonly Game[], view: Pick<LedgerView, 'byContest'> = LEDGER_VIEW): string[] {
   const out: string[] = [];

@@ -29,6 +29,9 @@
  * moved, is not listed (jv-corrections.ts), and its address leads to the game. Christopher at Pioneer of Feb 5 is neither
  * and leads to the pair's game at Pioneer.
  *
+ * Basketball, 2026-12-31: St. Francis and Monte Vista Christian meet on the PCAL's days again, and MaxPreps' row of Los
+ * Altos at Cupertino, at a neutral site by its own word, took the place of the one from the SCVAL's schedule.
+ *
  * Volleyball, 2026-12-24: four addresses of rows that are no longer listed, on that sitemap too. Lynbrook at Saratoga of
  * Sep 23 is the match the two played on Aug 31. The other three are left over from a schedule since redrawn
  * (jv-corrections.ts): each leads to the pair's JV match at the same school, or, for The King's Academy and Notre Dame
@@ -56,6 +59,7 @@ export const RENAMED_JV_GAMES: Readonly<Record<string, string>> = bySport<Readon
     '2026-12-12-sacred-heart-prep-at-aptos': '2026-12-12-sacred-heart-cathedral-at-aptos',
     '2026-12-19-fremont-at-harbor-2': '2026-12-19-fremont-at-harbor',
     '2027-01-30-evergreen-valley-at-live-oak': '2027-02-01-evergreen-valley-at-live-oak',
+    '2027-02-11-alisal-at-soledad': '2027-02-10-alisal-at-soledad',
     '2026-12-01-york-at-gonzales': '2026-12-01-santa-catalina-at-gonzales',
     '2026-12-04-seaside-at-york': '2026-12-04-seaside-at-santa-catalina',
     '2026-12-07-york-at-greenfield': '2026-12-07-santa-catalina-at-greenfield',
@@ -69,8 +73,9 @@ export const RENAMED_JV_GAMES: Readonly<Record<string, string>> = bySport<Readon
     '2027-02-03-north-salinas-at-soledad': '2027-02-02-north-salinas-at-soledad',
     '2026-12-10-live-oak-at-westmont': '2026-12-10-westmont-vs-live-oak',
     '2026-12-17-gonzales-at-soledad': '2026-12-18-soledad-at-gonzales',
-    '2027-01-13-st-francis-watsonville-at-monte-vista-christian': '2027-01-12-st-francis-watsonville-at-monte-vista-christian',
-    '2027-02-04-monte-vista-christian-at-st-francis-watsonville': '2027-02-03-monte-vista-christian-at-st-francis-watsonville',
+    '2027-01-02-los-altos-at-cupertino': '2027-01-02-los-altos-vs-cupertino',
+    '2027-01-12-st-francis-watsonville-at-monte-vista-christian': '2027-01-13-st-francis-watsonville-at-monte-vista-christian',
+    '2027-02-03-monte-vista-christian-at-st-francis-watsonville': '2027-02-04-monte-vista-christian-at-st-francis-watsonville',
     '2027-02-05-christopher-at-pioneer': '2027-01-13-christopher-at-pioneer',
     '2027-02-05-saint-francis-at-mitty': '2027-02-02-saint-francis-at-mitty',
     '2027-02-05-serra-at-bellarmine-2': '2027-02-05-serra-at-bellarmine',

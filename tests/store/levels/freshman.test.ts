@@ -3,16 +3,18 @@
  * offline over the WCAL captures in tests/fixtures/freshman (README there). What the committed
  * data/<sport>/freshman.json files must hold, whatever status a refresh wrote, is tests/refresh/live-data.test.ts's.
  */
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import type { JvFile } from '../../../src/domain/levels/level-file-schema';
 import { REPO, runScript } from '../../support/helpers';
 import { runMain } from '../../support/run-main';
 
 afterEach(() => {
+  vi.doUnmock('../../../src/domain/levels/jv-corrections');
   vi.unstubAllEnvs();
   vi.resetModules();
 });
@@ -49,6 +51,37 @@ describe('scripts/fetch-jv.ts --level freshman, offline over the WCAL captures',
     expect(sfGames.map((g) => g.dateKey)).toEqual(['2026-12-05', '2026-12-05', '2026-12-10']);
     // Five WCAL schools with games (Riordan has none) and two registry opponents of theirs from other leagues.
     expect(file.counts.teamsWithGames).toBe(7);
+  });
+
+  it('takes a school’s rows all marked deleted as an answer, an empty feed as none, and names a copy left without its row', async () => {
+    vi.stubEnv('SCVAL_SPORT', 'soccer');
+    vi.resetModules();
+    const SCHED = 'freshman-sched-saint-francis.json';
+    const feed = JSON.parse(readFileSync(path.join(FIXTURES, SCHED), 'utf8')) as { data: Array<{ contest: { contestId: string }; calculatedFields: { contestState: number } }> };
+    const copy = feed.data.find((r) => r.calculatedFields.contestState !== 1)!.contest.contestId;
+    const corrections = await import('../../../src/domain/levels/jv-corrections');
+    vi.doMock('../../../src/domain/levels/jv-corrections', () => ({
+      ...corrections,
+      FRESHMAN_CORRECTIONS: { ...corrections.FRESHMAN_CORRECTIONS, copies: { [copy]: { of: 'a row MaxPreps deleted', reason: 'a second row' } } },
+    }));
+    const { main } = await import('../../../scripts/refresh/fetch-jv');
+    const dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-freshman-'));
+    cpSync(FIXTURES, dir, { recursive: true });
+    const out = path.join(dir, 'freshman.json');
+    const run = async (data: unknown[]) => {
+      writeFileSync(path.join(dir, SCHED), JSON.stringify({ ...feed, data }));
+      const r = await runMain(main, ['--level', 'freshman', '--fixtures', dir, '--leagues', 'wcal', '--out', out, '--fetched-at', fetchedAt]);
+      const file = JSON.parse(readFileSync(out, 'utf8')) as JvFile;
+      const games = file.games.filter((g) => g.home.slug === 'saint-francis' || g.away.slug === 'saint-francis').length;
+      return { said: r.stdout, games, status: file.teams.find((t) => t.slug === 'saint-francis')!.maxpreps.status };
+    };
+    const first = await run(feed.data);
+    expect(first).toMatchObject({ games: 3, status: 'ok' });
+    expect(first.said).toContain(`WARN jv-corrections: ${copy} is listed, though its entry calls it a second row of another game`);
+    expect(await run([])).toMatchObject({ games: 3, status: 'carried-forward' });
+    const deleted = await run(feed.data.map((r) => ({ ...r, calculatedFields: { ...r.calculatedFields, contestState: 1 } })));
+    expect(deleted).toMatchObject({ games: 0, status: 'ok' });
+    expect(deleted.said).not.toContain('WARN jv-corrections');
   });
 
   // The one spawned run of the freshman flag: the script as the workflow starts it, with its exit code.

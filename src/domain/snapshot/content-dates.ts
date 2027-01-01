@@ -13,6 +13,7 @@
 import { contentKey } from '../../core/stable-json';
 import type { ContentRemoval } from '../../model/run-report';
 import type { Game } from '../../model/game';
+import { sideKey } from '../games/side-key';
 
 /*
  * The fallback, for a game unchanged since `contentChangedAt` was introduced: MaxPreps' `modifiedOn` for the contest
@@ -163,13 +164,11 @@ function sideSlugs(game: Game): string[] {
 export function gamePageInputs(game: Game, all: readonly Game[]): Game[] {
   const sides = sideSlugs(game);
   const recordsToDate = game.status === 'postponed' || (game.countsFor === null && game.postseason === null);
-  // src/site/features/game/season-series.ts seriesGames' key: the slug, else the name, trimmed and lower-cased.
-  const key = (side: Game['home']) => side.slug ?? `name:${side.name.trim().toLowerCase()}`;
-  const pair = [key(game.home), key(game.away)];
+  const pair = [sideKey(game.home), sideKey(game.away)];
   return all.filter((g) => {
     if (g === game) return true;
     if ((recordsToDate || g.dateLocal <= game.dateLocal) && involvesAny(g, sides)) return true;
-    const keys = [key(g.home), key(g.away)];
+    const keys = [sideKey(g.home), sideKey(g.away)];
     return pair.every((k) => keys.includes(k));
   });
 }

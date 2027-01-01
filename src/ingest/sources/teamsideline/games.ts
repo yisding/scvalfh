@@ -24,12 +24,14 @@ import type { TeamsidelineGame as Row, TeamsidelinePage, TeamsidelineSide } from
  *  - A row with both scores is final, the higher score the winner. Level scores are a tie, unless the page bolds one
  *    side, which it does only for a winner: then that side won the game's tiebreak (a playoff game's penalty kicks,
  *    VAL Soccer Rules 19), recorded as decider 'SO' with no tally, since the page prints none.
+ *  - A row with one side's score is not finished being entered: it has none yet, and the run warns.
  *  - A row with no score whose comment says it was postponed or cancelled is postponed. Any other is scheduled until its
  *    day has passed and score-pending after it: the page has no word for a game played and not reported.
  *  - A regular-season row between two registry teams is a league game of their division (`leagueDivision`); a
  *    playoff row is not (src/domain/games/classify.ts tags it from the league's postseason window). The page carries no contest
  *    type, so `contestTypes` is null on both sides.
- *  - The field is the venue's name; its address is the page's map link's, when the link is an address query.
+ *  - The field is the venue's name, whole where the page cuts it (WHOLE_FIELD_NAMES); its address is the page's map
+ *    link's, when the link is an address query.
  */
 
 /** A game as read from the page: a Game with no slug, classification, official stamp or result yet. */
@@ -53,9 +55,14 @@ export interface TeamsidelineGamesResult {
   games: TeamsidelineGameRead[];
   /** Team names no registry alias holds, once each. */
   unknownNames: string[];
+  /** The games with one side's score and not the other's, by contest id. */
+  halfScored: string[];
   /** Playoff rows not yet between two teams (a seat or an earlier game's winner), by their game label. */
   pendingPlayoffs: string[];
 }
+
+/** The field names the page cuts short. */
+const WHOLE_FIELD_NAMES: Readonly<Record<string, string>> = { 'Critt.. Field': 'Crittenden Field' };
 
 const POSTPONED = /\b(postpon\w*|cancel\w*|reschedul\w*)\b/i;
 
@@ -79,13 +86,15 @@ export function addressOfMapLink(url: string | null): StreetAddress | null {
   return { street: m[1], city: m[2], region: m[3], postalCode: m[4] };
 }
 
-function sideOf(side: TeamsidelineSide, team: Team | undefined): GameSide {
+const isScored = (row: Row): boolean => row.home.score !== null && row.away.score !== null;
+
+function sideOf(side: TeamsidelineSide, team: Team | undefined, scored: boolean): GameSide {
   return {
     teamId: team?.id ?? null,
     slug: team?.slug ?? null,
     name: team?.name ?? side.name,
     ...(team ? { city: team.city } : {}),
-    score: side.score,
+    score: scored ? side.score : null,
     result: null,
   };
 }
@@ -101,9 +110,9 @@ function gameOf(
 ): TeamsidelineGameRead {
   const dateKey = seasonDate(row.monthDay, input.fallYear);
   const dates = datesAtLocal(dateKey, row.time);
-  const h = sideOf(row.home, home);
-  const a = sideOf(row.away, away);
-  const scored = row.home.score !== null && row.away.score !== null;
+  const scored = isScored(row);
+  const h = sideOf(row.home, home, scored);
+  const a = sideOf(row.away, away, scored);
   let decider: Game['decider'] = null;
   if (scored) {
     const hs = row.home.score as number;
@@ -142,7 +151,7 @@ function gameOf(
     forfeitBy: null,
     decider,
     shootout: null,
-    venue: { text: null, ...(unset ? {} : { name: row.location as string }), ...(address ? { address } : {}) },
+    venue: { text: null, ...(unset ? {} : { name: WHOLE_FIELD_NAMES[row.location as string] ?? (row.location as string) }), ...(address ? { address } : {}) },
     urls: { maxpreps: null, nfhsStream: null, goFan: null },
     provenance: { scores: 'teamsideline', schedule: 'teamsideline', fetchedAt: input.fetchedAt },
   };
@@ -157,6 +166,11 @@ export function teamsidelineGames(input: TeamsidelineGamesInput): TeamsidelineGa
     return team;
   };
   const games: TeamsidelineGameRead[] = [];
+  const halfScored: string[] = [];
+  const add = (row: Row, game: TeamsidelineGameRead): void => {
+    games.push(game);
+    if (!isScored(row) && (row.home.score !== null || row.away.score !== null)) halfScored.push(game.contestId);
+  };
   const ids = new Set<string>();
   for (const row of input.page.games) {
     const home = resolve(row.home.name);
@@ -166,7 +180,7 @@ export function teamsidelineGames(input: TeamsidelineGamesInput): TeamsidelineGa
     let id = base;
     for (let n = 2; ids.has(id); n += 1) id = `${base}-${n}`;
     ids.add(id);
-    games.push(gameOf(row, input, id, home, away, false));
+    add(row, gameOf(row, input, id, home, away, false));
   }
   const pending: string[] = [];
   for (const row of input.page.playoffs) {
@@ -177,9 +191,9 @@ export function teamsidelineGames(input: TeamsidelineGamesInput): TeamsidelineGa
       pending.push(row.gameLabel ?? '(no label)');
       continue;
     }
-    games.push(gameOf(row, input, teamsidelinePlayoffContestId(input.scheduleId, Number(n)), home, away, true));
+    add(row, gameOf(row, input, teamsidelinePlayoffContestId(input.scheduleId, Number(n)), home, away, true));
   }
-  return { games, unknownNames: [...unknown].sort(), pendingPlayoffs: pending };
+  return { games, unknownNames: [...unknown].sort(), halfScored, pendingPlayoffs: pending };
 }
 
 /** '26-27' → 2026. */

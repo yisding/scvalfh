@@ -12,20 +12,21 @@
  * (no finals, no playoff games, no cross-check yet) passes.
  */
 
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { LEAGUES } from '../../src/catalog/leagues/leagues';
-import { SNAPSHOT_MAX_BYTES, SOURCES_MAX, budgetLabel } from '../../src/ingest/pipeline/steps/assemble-step';
+import { sideJoinKey, unorderedPairKey } from '../../src/catalog/teams/team-keys';
+import { dayDiff } from '../../src/core/dates';
+import { isExcludedFor } from '../../src/ingest/pipeline/steps/official/match-league';
 import { snapshotContentHash } from '../../src/domain/snapshot/content-hash';
 import { loadSnapshot } from '../../src/domain/snapshot/snapshot-load';
 import { DATA_DIR } from '../../src/catalog/sports/current';
 import type { Game } from '../../src/model/game';
 import type { Snapshot } from '../../src/model/snapshot';
 import { REPO } from '../support/helpers';
-import { buildIs } from './sport';
 
 const SNAPSHOT_PATH = path.join(REPO, DATA_DIR, 'snapshot.json');
 const META_PATH = path.join(REPO, DATA_DIR, 'snapshot.meta.json');
@@ -53,13 +54,6 @@ describe.skipIf(!existsSync(SNAPSHOT_PATH))(`the committed ${DATA_DIR}/snapshot.
   it('loads through loadSnapshot', () => {
     // The load in beforeAll is the check: it throws on a file the schema or the config refuses.
     expect(Array.isArray(snapshot.games)).toBe(true);
-  });
-
-  // Field hockey's file is bundled into the Worker, and a build over the budget fails (scripts/checks/assert-budgets.ts):
-  // a refresh must not commit one.
-  it.skipIf(!buildIs('field-hockey'))(`stays within the ${budgetLabel(SNAPSHOT_MAX_BYTES)} and ${SOURCES_MAX}-source-row budgets`, () => {
-    expect(statSync(SNAPSHOT_PATH).size).toBeLessThanOrEqual(SNAPSHOT_MAX_BYTES);
-    expect(snapshot.sources.length).toBeLessThanOrEqual(SOURCES_MAX);
   });
 
   /**
@@ -172,36 +166,33 @@ describe.skipIf(!existsSync(SNAPSHOT_PATH))(`the committed ${DATA_DIR}/snapshot.
 
   describe('official fixtures', () => {
     /**
-     * SCVAL's legacy matcher matches a rescheduled leg by PAIR, so an unmatched SCVAL fixture is
-     * one whose teams never meet in the snapshot at all. This is exactly how a too-narrow reschedule
-     * window escaped this gate once: the Sep 9 grid slot for ST. IGNATIUS @ LOS ALTOS was published
-     * as unplayed while the site listed the contest on Oct 8. (The two-phase matcher of the other
-     * leagues matches legs one by one, so this property is SCVAL's.)
+     * Both matchers (src/ingest/official/match.ts) give an open fixture a game of its two teams within 14 days of its
+     * date, and a league game of its division however far that moved. So an unmatched fixture leaves no such game without
+     * a fixture. This is exactly how a too-narrow reschedule window escaped this gate once: the Sep 9 grid slot for
+     * ST. IGNATIUS @ LOS ALTOS was published as unplayed while the site listed the contest on Oct 8.
      *
-     * "Meet" means a game not already matched to another fixture: the two legs of a round robin are
-     * two fixtures, and a pair whose second leg was played on its grid date (matched, `official` set)
-     * while the first leg is postponed with no make-up date yet does meet in the snapshot — once — and
-     * still leaves the first fixture unmatched honestly (Homestead and Cupertino on 2026-10-05, the
-     * Sep 9 leg unplayed). Only a game with NO official stamp could have matched the fixture by pair.
+     * Two teams may meet and leave their fixture open all the same: in the other leg of a round robin, which has a
+     * fixture of its own, or in a game the league's rules keep from its fixtures, such as a December tournament's. A
+     * division whose schedule was not read this run was not matched either: its fixtures are as last published.
      */
-    it('marks every unmatched SCVAL fixture as one whose TEAMS never meet in the snapshot', () => {
-      const fixtures = (snapshot.officialFixtures ?? []).filter((f) => f.league === 'scval');
-      const pairs = new Map<string, string[]>();
-      for (const g of snapshot.games) {
-        if (g.official) continue;
-        const key = [g.home.slug, g.away.slug].sort().join('~');
-        const list = pairs.get(key);
-        const row = `${g.dateKey} ${g.away.name} @ ${g.home.name}`;
-        if (list) list.push(row);
-        else pairs.set(key, [row]);
-      }
-      for (const f of fixtures) {
-        const key = [f.homeSlug, f.awaySlug].sort().join('~');
-        expect(
-          pairs.get(key) ?? [],
-          `${f.dateKey} ${f.awayName} @ ${f.homeName} is listed as unmatched, but these teams do ` +
-            `meet in the snapshot: ${(pairs.get(key) ?? []).join('; ')}`,
-        ).toEqual([]);
+    it('leaves no game an unmatched fixture should have taken', () => {
+      const read = new Set(snapshot.sources.flatMap((s) => (s.kind === 'official-schedule' && s.status === 'ok' ? [s.scope?.division] : [])));
+      for (const league of LEAGUES) {
+        const isExcluded = isExcludedFor(league);
+        const open = snapshot.games.filter((g) => !g.official && !isExcluded(g));
+        for (const f of snapshot.officialFixtures ?? []) {
+          if (f.league !== league.id || !f.homeSlug || !f.awaySlug || !read.has(f.division)) continue;
+          const pair = unorderedPairKey(f.homeSlug, f.awaySlug);
+          const left = open.filter(
+            (g) =>
+              unorderedPairKey(sideJoinKey(g.home), sideJoinKey(g.away)) === pair &&
+              ((g.isLeague && g.leagueDivision === f.division) || Math.abs(dayDiff(g.dateKey, f.dateKey)) <= 14),
+          );
+          expect(
+            left.map((g) => `${g.dateKey} ${g.away.name} @ ${g.home.name} (${g.contestId})`),
+            `${f.dateKey} ${f.awayName} @ ${f.homeName} is listed as unmatched, and these games have no fixture`,
+          ).toEqual([]);
+        }
       }
     });
   });

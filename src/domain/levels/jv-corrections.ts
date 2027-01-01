@@ -20,7 +20,7 @@
 
 import { NON_JV_OPPONENT_ID, crossLevelOpponentOf } from '../games/cross-level';
 import { byDateThenId } from '../games/game-order';
-import { toLocalTimestamp } from '../../core/dates';
+import { pacificToUtc } from '../../core/dates';
 import { jvSlotTeamFor, type JvSlotTeam } from './jv-teams';
 import { FRESHMAN_HOST_FIXES, JV_HOST_FIXES } from './level-host-fixes';
 import { applyLevelHosts, type LevelHostFixes } from './level-hosts';
@@ -87,12 +87,14 @@ export interface JvScoreFix {
 }
 
 export interface JvCorrections {
-  /**
-   * Rows that are not a game of their own. Most are a second copy of a JV game, entered by the other school's coach
-   * against the wrong MaxPreps team: the registry copy of the same pair on the same day is in the file too, so the
-   * stray row only adds a phantom unscored non-league game. The others are cancelled, or left over from a reschedule.
-   */
+  /** Rows that are no JV game: scrimmages, games cancelled or never played, a school with no JV team. */
   excludedContestIds: Readonly<Record<ContestId, string>>;
+  /**
+   * A second row of a game that the file has under another contest id (`of`): entered by the other school's coach against
+   * the wrong MaxPreps team, or left over from a reschedule. It is left out only while the row it repeats is listed, so
+   * the last row of a game always stays, whatever MaxPreps deletes.
+   */
+  copies?: Readonly<Record<ContestId, { of: ContestId; reason: string }>>;
   /**
    * si.com rows that are not the JV game they are listed as, by si.com game id: src/domain/levels/jv-merge.ts neither
    * fills a score from one nor lists it.
@@ -131,19 +133,6 @@ const SANTA_CLARA_JV_URL = 'https://www.schsathletics.com/lower/field-hockey-jun
 
 const fieldHockeyJv = (): JvCorrections => ({
   excludedContestIds: {
-    // Convent & Stuart Hall's JV, entered by the opponent against MaxPreps' boys' Stuart Hall team
-    // (4d85fca8): every one has Convent's own row of the same pair on the same day, which stays.
-    '647163f2-9fe6-4239-9d71-76a2b8dc06c7': 'Marin Academy at “Stuart Hall”, Aug 24: a second copy of Marin Academy at Convent & Stuart Hall that day (63e5ee3e, 1-1), entered against the boys’ Stuart Hall team',
-    '1a9b868b-b8f2-4606-9d80-c349934e0f2f': '“Stuart Hall” at Berkeley, Sep 9: a second copy of Berkeley v Convent & Stuart Hall that day (798e3d74, Convent 3-0), entered against the boys’ Stuart Hall team',
-    '551da750-57f9-466b-9b14-9608c3e8a81f': '“Stuart Hall” at Archie Williams, Sep 14: a second copy of Convent & Stuart Hall at Archie Williams that day (7ee19051, 0-0), entered against the boys’ Stuart Hall team',
-    'dc6206b9-c935-4cdb-af73-54633c34c878': '“Stuart Hall” at Tamalpais, Sep 23: a second copy of Convent & Stuart Hall at Tamalpais that day (c29f9119, Tamalpais 1-0), entered against the boys’ Stuart Hall team',
-    '598822d1-9ba5-4df5-96e0-ef40098d9245': '“Stuart Hall” at Marin Academy, Sep 29: a second copy of Convent & Stuart Hall at Marin Academy that day (7e8b6b08, Marin Academy 3-1), entered against the boys’ Stuart Hall team',
-    'b2256c36-abb2-4994-8b4d-b4fc2342672f': '“Stuart Hall” at Berkeley, Oct 1: a second copy of Berkeley v Convent & Stuart Hall that day (3b256672, Convent 3-0), entered against the boys’ Stuart Hall team',
-    // Other schools' namesakes picked from MaxPreps' team search.
-    'c236b211-4ff4-4782-b68b-71a7c5b7adca': '“Santa Clara” at Cupertino, Sep 1: a second copy of Santa Clara at Cupertino that day (ebf1cb35, Cupertino 2-0), entered against another school called Santa Clara (ae4e911b)',
-    '05823e20-c65d-4641-90b0-3a2ad5b19d11': '“Stevenson” at Salinas, Sep 11: a second copy of Stevenson at Salinas that day (1e475f88, cancelled below), entered against another school called Stevenson (1f032863)',
-    'faf9e155-16d8-4504-8719-8a9d1c49b8a1': '“St. Francis” at Cupertino, Oct 7: a second copy of Saint Francis at Cupertino that day (5ade0829), entered against another school called St. Francis (6d65925e)',
-    '163945db-f867-417b-b52e-788663c6f503': '“St. Francis” at Palo Alto, Oct 13: a second copy of that day’s game there with Saint Francis’ freshman team (cf790ab8), entered against another school called St. Francis (6d65925e)',
     // Cancelled: si.com's game pages for these Salinas JV fixtures (read 2026-11-03) say "Cancelled"; MaxPreps
     // still lists each as unscored, so they read as played games with no score. The site stores no cancelled
     // status (MaxPreps' deleted rows are dropped), so they are left out the same way.
@@ -155,16 +144,71 @@ const fieldHockeyJv = (): JvCorrections => ({
     '1a63b95b-63df-4165-bdcf-c79abaab75a1': 'Salinas at Hollister, Oct 27: cancelled (si.com 6544900)',
     // The same on Monterey's si.com JV page (read 2026-12-24).
     '1c794d46-1a31-4a3a-b4d3-763e14c42765': 'Carmel at Monterey, Oct 19: cancelled (si.com 6545163)',
-    // Left over from a reschedule.
-    'e47e9888-9787-4c2b-b51b-96cd4613ba49': 'Homestead at Los Altos, Oct 28 with no score: the game was played Oct 26 (34e1ddf8, 0-0, the same pair, host and time; si.com 6877492 has it on Oct 26, 0-0 too)',
+    // Left over from a schedule since redrawn.
     '3abba0e0-65ab-4730-9758-f497ad0c8c8b': 'Fallbrook at Poway, Oct 9 with no time, unchanged on MaxPreps since July: a third JV row for the pair, which played its two Palomar meetings on Sep 15 and Oct 13; the varsity row of the same date and shape (c7dbdbcc) is excluded for the same reason',
-    'a963c36c-4627-4d51-bf49-6ca2f61f9ab7': 'Great Oak at Edison, Sep 25 with no score: the game was played Sep 24 at Great Oak (3433225c, Edison 7-0; si.com 6729056), the day the varsities met there',
-    '9ffa8a3f-5b75-4898-b836-7e6ff658be6a': 'Stevenson at Hollister, Oct 9 with no score: a second MaxPreps row for the pair’s one October JV game (acc68335), which si.com (6499000) has on Oct 7, 1-0',
     // Saratoga fields varsity only: MaxPreps has deleted its other JV rows, and its JV roster is empty.
     '3df97807-354e-4317-b458-c3b05a768eb3': 'Saratoga at Lynbrook, Sep 17 with no score: Saratoga has no JV team',
     '57d5bcfd-5721-43c0-b359-d34126d4a86d': 'Saratoga at Palo Alto, Sep 22 with no score: Saratoga has no JV team',
     // The opponent is outside the registry, so with Saint Francis' JV off it (opponentFixes) no list would have it.
     '4da18e40-eeb0-4527-a780-f1627cfd235b': 'University Prep at Saint Francis, Sep 25 with no score: Saint Francis’ own JV schedule does not list this game, which its freshman team had',
+  },
+  copies: {
+    // Convent & Stuart Hall's JV, entered by the opponent against MaxPreps' boys' Stuart Hall team (4d85fca8).
+    // Convent's own row of each game stays.
+    '647163f2-9fe6-4239-9d71-76a2b8dc06c7': {
+      of: '63e5ee3e-91eb-4af1-87c2-daec3bf7452f',
+      reason: 'Marin Academy at “Stuart Hall”, Aug 24: a second copy of Marin Academy at Convent & Stuart Hall that day (63e5ee3e, 1-1), entered against the boys’ Stuart Hall team',
+    },
+    '1a9b868b-b8f2-4606-9d80-c349934e0f2f': {
+      of: '798e3d74-4c64-466a-99b3-3287a43b59c0',
+      reason: '“Stuart Hall” at Berkeley, Sep 9: a second copy of Berkeley v Convent & Stuart Hall that day (798e3d74, Convent 3-0), entered against the boys’ Stuart Hall team',
+    },
+    '551da750-57f9-466b-9b14-9608c3e8a81f': {
+      of: '7ee19051-9006-4b4f-a81f-2d4631600c1b',
+      reason: '“Stuart Hall” at Archie Williams, Sep 14: a second copy of Convent & Stuart Hall at Archie Williams that day (7ee19051, 0-0), entered against the boys’ Stuart Hall team',
+    },
+    'dc6206b9-c935-4cdb-af73-54633c34c878': {
+      of: 'c29f9119-e6eb-4f66-8495-e72328f87986',
+      reason: '“Stuart Hall” at Tamalpais, Sep 23: a second copy of Convent & Stuart Hall at Tamalpais that day (c29f9119, Tamalpais 1-0), entered against the boys’ Stuart Hall team',
+    },
+    '598822d1-9ba5-4df5-96e0-ef40098d9245': {
+      of: '7e8b6b08-a049-4f52-8ea5-82da37d67519',
+      reason: '“Stuart Hall” at Marin Academy, Sep 29: a second copy of Convent & Stuart Hall at Marin Academy that day (7e8b6b08, Marin Academy 3-1), entered against the boys’ Stuart Hall team',
+    },
+    'b2256c36-abb2-4994-8b4d-b4fc2342672f': {
+      of: '3b256672-fce2-44bf-9cfc-6edffc55e925',
+      reason: '“Stuart Hall” at Berkeley, Oct 1: a second copy of Berkeley v Convent & Stuart Hall that day (3b256672, Convent 3-0), entered against the boys’ Stuart Hall team',
+    },
+    // Other schools' namesakes picked from MaxPreps' team search.
+    'c236b211-4ff4-4782-b68b-71a7c5b7adca': {
+      of: 'ebf1cb35-a9a9-49e4-8348-e21920a0216f',
+      reason: '“Santa Clara” at Cupertino, Sep 1: a second copy of Santa Clara at Cupertino that day (ebf1cb35, Cupertino 2-0), entered against another school called Santa Clara (ae4e911b)',
+    },
+    '05823e20-c65d-4641-90b0-3a2ad5b19d11': {
+      of: '1e475f88-d3bd-41f0-95eb-67136cd7c7d5',
+      reason: '“Stevenson” at Salinas, Sep 11: a second copy of Stevenson at Salinas that day (1e475f88, cancelled), entered against another school called Stevenson (1f032863)',
+    },
+    'faf9e155-16d8-4504-8719-8a9d1c49b8a1': {
+      of: '5ade0829-8bd9-4329-8c3d-284c39129879',
+      reason: '“St. Francis” at Cupertino, Oct 7: a second copy of Saint Francis at Cupertino that day (5ade0829), entered against another school called St. Francis (6d65925e)',
+    },
+    '163945db-f867-417b-b52e-788663c6f503': {
+      of: 'cf790ab8-6e33-4d3d-b4f0-e874cd7e503d',
+      reason: '“St. Francis” at Palo Alto, Oct 13: a second copy of that day’s game there with Saint Francis’ freshman team (cf790ab8), entered against another school called St. Francis (6d65925e)',
+    },
+    // Left over from a reschedule.
+    'e47e9888-9787-4c2b-b51b-96cd4613ba49': {
+      of: '34e1ddf8-ea20-4adc-b6c4-0e9f4a0d998e',
+      reason: 'Homestead at Los Altos, Oct 28 with no score: the game was played Oct 26 (34e1ddf8, 0-0, the same pair, host and time; si.com 6877492 has it on Oct 26, 0-0 too)',
+    },
+    'a963c36c-4627-4d51-bf49-6ca2f61f9ab7': {
+      of: '3433225c-8e88-43e5-ac31-b21a3c4f42f8',
+      reason: 'Great Oak at Edison, Sep 25 with no score: the game was played Sep 24 at Great Oak (3433225c, Edison 7-0; si.com 6729056), the day the varsities met there',
+    },
+    '9ffa8a3f-5b75-4898-b836-7e6ff658be6a': {
+      of: 'acc68335-c5c9-480a-b5b9-53e017af41d0',
+      reason: 'Stevenson at Hollister, Oct 9 with no score: a second MaxPreps row for the pair’s one October JV game (acc68335), which si.com (6499000) has on Oct 7, 1-0',
+    },
   },
   excludedSbliveGameIds: {
     '6545431': '“Saratoga” at Mitty, Sep 10, 3-0: St. Ignatius at Mitty at that hour, which St. Ignatius’ own JV schedule has it winning 3-0, entered against Saratoga, which has no JV team',
@@ -272,15 +316,37 @@ const soccerJv = (): JvCorrections => ({
     // neither school lists a varsity game that day. A scrimmage is not a game.
     '25928dc0-6d17-4dc5-a075-ad3f7a0d9ad0': `Piedmont Hills v “Non JV Opponent”, Nov 17, 0-0: the JV half of Piedmont Hills’ scrimmage with Milpitas (${PIEDMONT_HILLS_SCHEDULE}: “Milpitas (Scrimmage) 5pm/7pm”), not a game`,
     '338d97e1-dc0e-4bfa-a365-be26d84fa197': 'Overfelt at Evergreen Valley, Nov 23, 5-0: a scrimmage (MaxPreps’ own note on the row, “Pre-season scrimmage game”), not a game',
-    // Second copies of a game, entered against another team.
-    'b988705d-4b5d-47e4-996e-41724faa08b9': 'Mitty at “Non JV Opponent”, Dec 8 at Saint Francis’ field: a second copy of Mitty at Saint Francis that day (565598af, Mitty 1-0)',
-    '2647e719-6a1f-4e0b-896d-b7642ab4810b': '“Fremont” at Andrew Hill, Dec 1: a second copy of Fremont at Andrew Hill that day (0916315a, Fremont 5-0), entered against another school called Fremont (03ae181a)',
-    'ba4ad504-632d-4d5e-b0b0-c14122699d72': 'Fremont at Harbor, Dec 19 with no score: a second row for the game Harbor scored (45e54ee0, below)',
-    '5157cc5a-3f0c-4557-b098-834732f3ee9d': 'Sacred Heart Prep at Aptos, Dec 12: Sacred Heart Cathedral at Aptos (dba3e14a, 5-0) entered against Sacred Heart Prep, whose JV hosted Scotts Valley at that hour (33b870cf)',
-    // Left over from a reschedule, or never played.
+    // Never played.
     '3c048fed-1bbf-481d-8239-92b5c95f9739': 'Pajaro Valley at Watsonville, Dec 11 with no score: Watsonville’s JV played San Lorenzo Valley at that hour (dab383f7), and the pair’s varsities met on Dec 9',
     '2798c442-4bbb-4eb6-9c28-d23551a68c69': 'Scotts Valley at Seaside, Dec 4 with no score: Seaside’s JV was at Santa Catalina at that hour (afa8ebe8)',
-    '831d9ac3-603c-4838-90dd-5810166a85f4': 'Evergreen Valley at Live Oak, Jan 30: the game is now on Feb 1 at both levels (JV 9e4841e2, varsity 1f2cdb2e)',
+  },
+  copies: {
+    // Entered against another team.
+    'b988705d-4b5d-47e4-996e-41724faa08b9': {
+      of: '565598af-2e27-48c7-a6e6-fc96630922a8',
+      reason: 'Mitty at “Non JV Opponent”, Dec 8 at Saint Francis’ field: a second copy of Mitty at Saint Francis that day (565598af, Mitty 1-0)',
+    },
+    '2647e719-6a1f-4e0b-896d-b7642ab4810b': {
+      of: '0916315a-8e2e-4bff-9c57-f8c5e0d8bf61',
+      reason: '“Fremont” at Andrew Hill, Dec 1: a second copy of Fremont at Andrew Hill that day (0916315a, Fremont 5-0), entered against another school called Fremont (03ae181a)',
+    },
+    'ba4ad504-632d-4d5e-b0b0-c14122699d72': {
+      of: '45e54ee0-7a5b-44e2-a6af-a2ebd0aaf10c',
+      reason: 'Fremont at Harbor, Dec 19 with no score: a second row for the game Harbor scored (45e54ee0, below)',
+    },
+    '5157cc5a-3f0c-4557-b098-834732f3ee9d': {
+      of: 'dba3e14a-ca11-41e9-a655-939fd7c3c459',
+      reason: 'Sacred Heart Prep at Aptos, Dec 12: Sacred Heart Cathedral at Aptos (dba3e14a, 5-0) entered against Sacred Heart Prep, whose JV hosted Scotts Valley at that hour (33b870cf)',
+    },
+    // Left over from a reschedule.
+    '831d9ac3-603c-4838-90dd-5810166a85f4': {
+      of: '9e4841e2-8514-4da4-b1ba-8c210c3063dd',
+      reason: 'Evergreen Valley at Live Oak, Jan 30: the game is now on Feb 1 at both levels (JV 9e4841e2, varsity 1f2cdb2e)',
+    },
+    '2007c599-b109-4bf2-b688-92540e8d6091': {
+      of: '024961ab-0632-4e78-9721-6f7e601098cc',
+      reason: 'Alisal at Soledad, Feb 11: a second row for the Feb 10 game (024961ab), the day the varsities meet there; both rows carry the same ticket and NFHS event',
+    },
   },
   excludedSbliveGameIds: {
     '5950857': 'Sacred Heart Prep at Aptos, Dec 12, 5-0: Sacred Heart Cathedral at Aptos (dba3e14a), entered against Sacred Heart Prep as MaxPreps’ row 5157cc5a is',
@@ -340,26 +406,59 @@ const basketballJv = (): JvCorrections => ({
     'b0181e30-adc6-403a-b2cb-2c9c5eefe8cf': scrimmage('Sacred Heart Cathedral at Sacred Heart Prep, Nov 21', 'Sacred Heart Prep’s'),
     '650840b4-333e-45d9-b141-cadca10ec508': scrimmage('Soledad at Everett Alvarez, Nov 20, 36-48', 'Everett Alvarez’s'),
     '9a391106-394f-425d-87e8-37490d1b6858': scrimmage('Everett Alvarez at North Salinas, Nov 21', 'Everett Alvarez’s'),
-    // Second copies of a game, or a game entered against another school of a like name.
-    'b5948603-fbfa-41c1-8742-ed51f3cc81a1': 'Serra at Bellarmine, Feb 5: a second copy of the same game at the same start (36b3e05e)',
-    'de872f3d-2b18-4bf0-aac8-d0438ec0aae0': '“Live Oak” at Westmont, Dec 10 with no score: a second copy of Westmont v Live Oak at that hour (ffb7e654, Westmont 51-45), entered against another school called Live Oak (a983a09b)',
-    '559f6660-1bd7-41c3-abbe-22e223a3fd73': 'North Salinas at Monta Vista, Feb 10: North Salinas’ game at Monte Vista Christian that day (76886d58, on the PCAL’s schedule) entered against Monta Vista of Cupertino, whose JV hosts Cupertino at that hour (fd6e0ca4)',
-    // Left over from a reschedule, or never played.
-    '62f4dd7b-7a15-487d-9c2c-76b486fbfacc': 'St. Francis (Watsonville) at Monte Vista Christian, Jan 13: the pair’s first league meeting, now on Jan 12 (8fa2adfb)',
-    'ee68daed-e325-45bd-90a0-7dddd509a133': 'Monte Vista Christian at St. Francis (Watsonville), Feb 4: the pair’s second league meeting, now on Feb 3 (aa11b7eb)',
-    'fe0f7146-4dc9-44df-a7d7-054e28f421bb': 'St. Francis (Watsonville) at Alisal, Feb 11: a second row for the Feb 10 game (434db523), the PCAL’s day for both levels, made with the varsity’s second row (0713580b in the fixture ledger)',
-    '78d4edb0-2dfe-4f59-b2e8-11e56d07dca5': 'Saint Francis at Mitty, Feb 5: the game is now on Feb 2 (fb413384), and both JV teams play other schools on Feb 5 (635e95b6, e6c93f62)',
+    // Never played.
     '06f45a04-03c5-4df4-a709-102e4bb9ec18': 'Christopher at Pioneer, Feb 5: both schools’ JV teams play other league games at that hour (e590daa1, 1fce5a59), and the pair’s two are on Jan 13 and Feb 3',
-    '905ee520-9004-4b73-8b6a-603a40842813': 'Sacred Heart Prep at Menlo, Feb 16: the game is now on Feb 12 (e57ffaba)',
     '0aed5d8e-71cf-40bb-99af-1f31e8d513f1': 'Gonzales at Soledad, Dec 17 with no score: Soledad’s JV played Alisal that evening (5c80cba5), and the pair met at Gonzales on Dec 18 (489e3e8d)',
   },
-  opponentFixes: {},
+  copies: {
+    // A game entered twice, or against another school of a like name.
+    'b5948603-fbfa-41c1-8742-ed51f3cc81a1': {
+      of: '36b3e05e-e1f3-4606-bc5c-01970c7aa6e3',
+      reason: 'Serra at Bellarmine, Feb 5: a second copy of the same game at the same start (36b3e05e)',
+    },
+    'de872f3d-2b18-4bf0-aac8-d0438ec0aae0': {
+      of: 'ffb7e654-4689-475d-8f03-b4917193d1e3',
+      reason: '“Live Oak” at Westmont, Dec 10 with no score: a second copy of Westmont v Live Oak at that hour (ffb7e654, Westmont 51-45), entered against another school called Live Oak (a983a09b)',
+    },
+    '559f6660-1bd7-41c3-abbe-22e223a3fd73': {
+      of: '76886d58-2d78-4cec-a3da-6cffe61fa451',
+      reason: 'North Salinas at Monta Vista, Feb 10: North Salinas’ game at Monte Vista Christian that day (76886d58, on the PCAL’s schedule) entered against Monta Vista of Cupertino, whose JV hosts Cupertino at that hour (fd6e0ca4)',
+    },
+    // Left over from a reschedule.
+    'fe0f7146-4dc9-44df-a7d7-054e28f421bb': {
+      of: '434db523-4e78-4497-834b-0b0294d4f593',
+      reason: 'St. Francis (Watsonville) at Alisal, Feb 11: a second row for the Feb 10 game (434db523), the PCAL’s day for it; both rows carry the same ticket and NFHS event',
+    },
+    '78d4edb0-2dfe-4f59-b2e8-11e56d07dca5': {
+      of: 'fb413384-3b0a-409e-9680-a91ff2d77194',
+      reason: 'Saint Francis at Mitty, Feb 5: the game is now on Feb 2 (fb413384), and both JV teams play other schools on Feb 5 (635e95b6, e6c93f62)',
+    },
+    '905ee520-9004-4b73-8b6a-603a40842813': {
+      of: 'e57ffaba-8234-4cb2-a207-58d29fbe100a',
+      reason: 'Sacred Heart Prep at Menlo, Feb 16: the game is now on Feb 12 (e57ffaba)',
+    },
+  },
+  opponentFixes: {
+    'd09ac81f-6373-4874-87df-565a560e9e19': {
+      side: 'away',
+      wrongTeamId: '2bb2a607-2243-4066-90b5-5fdd3239e8f5',
+      slug: 'los-altos',
+      source: 'Cupertino entered its Jan 2 game against Los Altos of Hacienda Heights; the SCVAL’s schedule has the JV of Los Altos at Cupertino that day, before the varsity game there (b1d6c71b)',
+    },
+  },
   leagueGames: {
     '7cfb5a08-3417-455d-9bc9-fe362c87ddae': WCAL_BASKETBALL_JV_LEG,
     '5ab134a5-4f69-4658-8cf5-d0094694b493': WCAL_BASKETBALL_JV_LEG,
     '4e81a9bd-3215-48af-aef8-a5e89191a67f': {
       division: 'cypress',
       source: 'PCAL Cypress basketball schedule: Everett Alvarez at King City, Mon Feb 8, JV 5:30; MaxPreps has no varsity game for it',
+    },
+  },
+  timeFixes: {
+    '847ee3a2-9e22-4352-b014-0535f15f40e8': {
+      fromTime: '23:30',
+      time: '17:30',
+      source: 'Gunn’s own schedule (gunnathletics.com, read 2026-12-25) has the JV game with Leland on Dec 23 at 5:30; MaxPreps has it at 11:30 PM',
     },
   },
   dateMoves: {
@@ -475,7 +574,27 @@ export const FRESHMAN_CORRECTIONS: JvCorrections = {
       '0e4431f2-0871-47d2-bbf0-06082442046a': scrimmage('Palo Alto at Saint Francis, Nov 23', 'Saint Francis’'),
       'cb2d7262-0251-4160-8123-893a7bb21fbd': scrimmage('Soledad at Everett Alvarez, Nov 20', 'Everett Alvarez’s'),
       '386c43a8-e879-498c-a03c-4d890c2b84c4': scrimmage('Everett Alvarez at North Salinas, Nov 21', 'Everett Alvarez’s'),
-      '3752a404-1c5f-4b35-8deb-60834baeb7e9': 'Burlingame at San Mateo, Jan 22: a second copy of the Jan 23 game at Capuchino (2f3aa4a9); both rows carry the same NFHS event, dated 01/23/2027',
+    },
+    volleyball: {},
+    'val-soccer': {},
+  }),
+  copies: bySport<JvCorrections['copies']>({
+    'field-hockey': {},
+    soccer: {},
+    basketball: {
+      '3752a404-1c5f-4b35-8deb-60834baeb7e9': {
+        of: '2f3aa4a9-51b9-45c4-bb76-64478d49d32e',
+        reason: 'Burlingame at San Mateo, Jan 22: a second copy of the Jan 23 game at Capuchino (2f3aa4a9); both rows carry the same NFHS event, dated 01/23/2027',
+      },
+      // Left over from a tournament's schedule.
+      '98cb5cdd-57c1-4fe7-a711-fe05d2f8e32b': {
+        of: '4c2b8662-9307-4bd1-bb47-c275735e86e7',
+        reason: 'Milpitas v Leland, Dec 29 with no time: an August row for a day of the tournament where the pair’s game is the Dec 28 row (4c2b8662, Milpitas 39-33); that day Milpitas played Gunn (a77dac8e) and Leland had a game at Santa Clara (0eaecef7)',
+      },
+      '153f6350-7917-4fd2-a4bd-a1f419801d0d': {
+        of: '4c2b8662-9307-4bd1-bb47-c275735e86e7',
+        reason: 'Milpitas v Leland, Dec 30 with no time: an August row for a day of the tournament where the pair’s game is the Dec 28 row (4c2b8662, Milpitas 39-33); that day Leland played Westmoor (909da675)',
+      },
     },
     volleyball: {},
     'val-soccer': {},
@@ -499,6 +618,8 @@ export interface JvCorrectionResult {
   games: Game[];
   /** Rows left out, with why. */
   excluded: Array<{ game: Game; reason: string }>;
+  /** Rows entered as copies whose other row MaxPreps no longer lists: games like any other now, until the entry is seen to. */
+  loneCopies: ContestId[];
   /** Games given the host MaxPreps lists as the visitor. */
   hosted: Array<{ game: Game; source: string }>;
   /** Rows whose side was re-pointed to a registry school. */
@@ -513,15 +634,6 @@ export interface JvCorrectionResult {
   withheld: Array<{ game: Game; source: string }>;
   /** Entries that matched no row (or a row MaxPreps has since fixed). */
   unused: ContestId[];
-}
-
-/** The UTC instant of a Pacific wall-clock timestamp (YYYY-MM-DDTHH:MM:SS). */
-function pacificToUtc(dateLocal: string): string {
-  for (const hours of [7, 8]) {
-    const iso = new Date(Date.parse(`${dateLocal}Z`) + hours * 3_600_000).toISOString().replace('.000Z', 'Z');
-    if (toLocalTimestamp(iso) === dateLocal) return iso;
-  }
-  throw new Error(`jv-corrections: no Pacific instant for ${dateLocal}`);
 }
 
 function outcome(mine: number, theirs: number): 'W' | 'L' | 'T' {
@@ -566,6 +678,7 @@ function moved(g: Game, move: JvDateMove): Game {
 
 export function applyJvCorrections(games: readonly Game[], config: JvCorrections = JV_CORRECTIONS): JvCorrectionResult {
   const excluded: JvCorrectionResult['excluded'] = [];
+  const loneCopies: JvCorrectionResult['loneCopies'] = [];
   const fixed: JvCorrectionResult['fixed'] = [];
   const movedRows: JvCorrectionResult['moved'] = [];
   const rescoredRows: JvCorrectionResult['rescored'] = [];
@@ -573,10 +686,17 @@ export function applyJvCorrections(games: readonly Game[], config: JvCorrections
   const withheld: JvCorrectionResult['withheld'] = [];
   const seen = new Set<ContestId>();
   const out: Game[] = [];
+  const inFile = new Set(games.map((g) => g.contestId));
   // Before the rest, since each branch below ends the row: a game can be at the other school and on another day.
   const hosts = applyLevelHosts(games, config.hostFixes ?? {});
   for (const g of hosts.games) {
-    const why = config.excludedContestIds[g.contestId];
+    const copy = config.copies?.[g.contestId];
+    const lone = copy !== undefined && !inFile.has(copy.of);
+    if (lone) {
+      seen.add(g.contestId);
+      loneCopies.push(g.contestId);
+    }
+    const why = lone ? undefined : (copy?.reason ?? config.excludedContestIds[g.contestId]);
     if (why !== undefined) {
       seen.add(g.contestId);
       excluded.push({ game: g, reason: why });
@@ -653,6 +773,7 @@ export function applyJvCorrections(games: readonly Game[], config: JvCorrections
   }
   const unused = [
     ...Object.keys(config.excludedContestIds),
+    ...Object.keys(config.copies ?? {}),
     ...Object.keys(config.opponentFixes).filter((id) => config.opponentFixes[id].slug !== null),
     ...Object.keys(config.dateMoves ?? {}),
     ...Object.keys(config.scoreFixes ?? {}),
@@ -661,7 +782,7 @@ export function applyJvCorrections(games: readonly Game[], config: JvCorrections
   ]
     .filter((id) => !seen.has(id))
     .concat(hosts.unused);
-  return { games: out.sort(byDateThenId), excluded, hosted: hosts.hosted, fixed, moved: movedRows, rescored: rescoredRows, retimed, withheld, unused };
+  return { games: out.sort(byDateThenId), excluded, loneCopies, hosted: hosts.hosted, fixed, moved: movedRows, rescored: rescoredRows, retimed, withheld, unused };
 }
 
 export interface JvNotJvResult {

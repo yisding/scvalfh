@@ -205,6 +205,18 @@ describe('gameUrlsOf: each game’s slug and aliases, against the previous snaps
     });
   });
 
+  it('a schedule-only game listed again has its old official- URL back from the feed game that had taken it', () => {
+    const fixture = pcalFixture('2026-11-24', 'greenfield', 'santa-catalina');
+    const contest = game({ home: 'santa-catalina', away: 'greenfield', date: '2026-11-25', official: { fixtureId: fixture.id, scheduledDate: '2026-11-24', pass: 'rescheduled' } });
+    const superseded = supersededGamesOf([contest], loaded([], [fixture]));
+    const first = previousWith(gameUrlsOf([contest], loaded([], [fixture]), [], superseded, AT), superseded);
+    // The feed's game is not matched to the fixture any more (MaxPreps typed it a tournament game).
+    const typed = { ...contest, official: undefined };
+    expect(urls(gameUrlsOf([typed], first, [fixture], supersededGamesOf([typed], first), AT))).toEqual({
+      [contest.contestId]: ['2026-11-25-greenfield-at-santa-catalina'],
+    });
+  });
+
   it('an si.com fill MaxPreps supersedes hands over its slug and every alias', () => {
     const fill = game({ home: 'santa-catalina', away: 'greenfield', date: '2026-09-04', hs: 1, as: 0, contestId: 'sblive:6541425' });
     const previous = loaded([fill]);

@@ -30,7 +30,8 @@ export const TEAMSIDELINE_JV_FILE = 'jv-teamsideline-second.html';
 /**
  * The second level of a build whose primary source is the league's TeamSideline site (the VAL's 6th/7th grade): one
  * page, read whole, instead of a MaxPreps feed and a si.com page per school. The page must be the configured program
- * and level (teamsidelinePageMismatch); one that cannot be read, or is another, keeps the previous file's games.
+ * and level (teamsidelinePageMismatch); one that cannot be read, is another, or lists no game where the previous file
+ * has some, keeps the previous file's games.
  */
 export async function fetchJvFromTeamsideline(
   args: { fixtures: string | null; capture: string | null; out: string; dryRun: boolean },
@@ -63,6 +64,8 @@ export async function fetchJvFromTeamsideline(
     if (mismatch !== null) throw new Error(`not the configured page: ${mismatch}`);
     const read = teamsidelineGames({ page, scheduleId: level.scheduleId, fallYear: fallYearOf(SEASON_YEAR), fetchedAt });
     for (const name of read.unknownNames) console.log(`  WARN "${name}" is no registry team's name; its games keep a side that is not ours`);
+    for (const id of read.halfScored) console.log(`  WARN ${id} has one side's score and not the other's; it is listed with none`);
+    if (read.games.length === 0 && previous && previous.games.length > 0) throw new Error(`the page lists no game but the previous file has ${previous.games.length}`);
     games = read.games.map((g) => ({ ...g }) as Game);
     league = { url, status: 'ok', rowCount: page.games.length + page.playoffs.length, fetchedAt, error: null };
     console.log(`fetch-jv: ${page.title} · ${page.subtitle} · ${games.length} games (${games.filter((g) => g.status === 'final').length} final)`);

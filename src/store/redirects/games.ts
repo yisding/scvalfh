@@ -13,8 +13,8 @@
  * For the proxy the snapshot is IMPORTED (src/store/bundled/snapshot.ts), as src/store/season/snapshot.ts imports it, so the Worker and the proxy's own bundle
  * carry it without a filesystem; `SCVAL_SNAPSHOT` swaps the file where there is one. It is read as stored, with
  * only the slug upgrade a file from before slugs needs (src/domain/games/game-urls.ts addGameUrls, the same call
- * src/domain/snapshot/snapshot-load.ts makes first) and the ledger's duplicate rows dropped, their addresses the kept
- * games' (withDuplicateUrls, as the load does it), and none of src/store/season/snapshot.ts's validation, which takes about a second: this
+ * src/domain/snapshot/snapshot-load.ts makes first) and the ledger's duplicate rows dropped beside the games kept, their
+ * addresses those games' (withDuplicateUrls, as the load does it), and none of src/store/season/snapshot.ts's validation, which takes about a second: this
  * runs on a request. What src/store/season/snapshot.ts adds to the file on reading it is therefore not in the table: a schedule-only
  * game, or an added game the file predates. Both were published at `official-<date>-<away>-at-<home>`, which
  * `legacyGameTarget` sends to that segment without its prefix: the game's slug, or (for one at a neutral site, whose
@@ -50,7 +50,8 @@ function storedGames(): UrlGame[] {
   if (file?.schemaVersion !== 2 || !Array.isArray(file.games)) return [];
   const games = file.games as UrlGame[];
   const duplicates = duplicateContests(LEDGER);
-  const second = (g: UrlGame) => g.contestId in duplicates;
+  const listed = new Set(games.map((g) => g.contestId));
+  const second = (g: UrlGame) => listed.has(duplicates[g.contestId]);
   return withDuplicateUrls(games.filter((g) => !second(g)), games.filter(second), duplicates);
 }
 

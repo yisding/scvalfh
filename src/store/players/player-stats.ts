@@ -12,6 +12,7 @@
  */
 
 import { validateData } from '../../core/schema-primitives';
+import { LEDGER_VIEW } from '../../domain/corrections/ledger';
 import { withBoxScoreFixes } from '../../domain/players/box-score-fixes';
 import { withMissedGame, withoutDuplicateGames, withoutUncountedContests } from '../../domain/players/duplicate-games';
 import type { NoteCredit, NoteSources, NotedTeamPlayerStats } from '../../domain/players/note-stats';
@@ -41,8 +42,11 @@ function load(): PlayerStatsFile {
     PlayerStatsFileSchema,
     readOverride('src/store/players/player-stats.ts', 'SCVAL_PLAYER_STATS', bundledPlayerStats),
   );
+  // A duplicate row is the game itself once the contest it repeats is gone (src/domain/corrections/ledger.ts rejectionOf).
+  const listed = new Set(getSnapshot().games.map((g) => g.contestId));
+  const duplicates = Object.fromEntries(Object.entries(LEDGER_VIEW.duplicates).filter(([, kept]) => listed.has(kept)));
   const teams = file.teams.map((t) => {
-    const { team, misfiled } = withBoxScoreFixes(withoutUncountedContests(withoutDuplicateGames(withMissedGame(t))));
+    const { team, misfiled } = withBoxScoreFixes(withoutUncountedContests(withoutDuplicateGames(withMissedGame(t), duplicates)));
     for (const contestId of misfiled) MISFILED.add(`${t.slug}|${contestId}`);
     return team;
   });
