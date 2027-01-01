@@ -2,12 +2,12 @@
   "cifssCrossCheck": {
     "agreements": 58,
     "cifssOnlyScored": 0,
-    "compared": 58,
-    "conflicts": 0,
+    "compared": 59,
+    "conflicts": 1,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "cfa6e64225294adc1faaf7b1bbb95c2a805925b130367c428d11f912ead77569",
+  "contentHash": "8f561f17f0453603ca2dccc1ae33c06c77bdf2588309c78b7047962f63c7e359",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -33,7 +33,7 @@
       },
       "pal": {
         "backfilled": 0,
-        "finals": 67,
+        "finals": 68,
         "games": 170,
         "leagueGames": 111,
         "teams": 16
@@ -41,8 +41,8 @@
       "pcal": {
         "backfilled": 0,
         "finals": 106,
-        "games": 250,
-        "leagueGames": 133,
+        "games": 256,
+        "leagueGames": 138,
         "teams": 27
       },
       "psal": {
@@ -61,7 +61,7 @@
       },
       "scval": {
         "backfilled": 0,
-        "finals": 75,
+        "finals": 76,
         "games": 178,
         "leagueGames": 96,
         "teams": 15
@@ -81,21 +81,21 @@
         "teams": 6
       }
     },
-    "finals": 364,
-    "games": 1123,
-    "leagueGames": 760,
+    "finals": 365,
+    "games": 1129,
+    "leagueGames": 765,
     "mismatches": 10,
     "pending": 11,
     "teams": 138
   },
   "crossCheck": {
-    "agreements": 19,
+    "agreements": 20,
     "backfilled": 3,
     "compared": 60,
     "conflicts": 1,
     "sbliveOnlyScored": 1
   },
-  "fetchedAt": "2026-12-31T14:37:40.846Z",
+  "fetchedAt": "2027-01-01T05:36:34.389Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -188,7 +188,7 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 32,
+  "officialFixturesUnmatched": 27,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 175,
@@ -883,12 +883,12 @@
     },
     {
       "label": "greenfield schedule",
-      "rowCount": 15,
+      "rowCount": 16,
       "status": "ok"
     },
     {
       "label": "king-city schedule",
-      "rowCount": 13,
+      "rowCount": 15,
       "status": "ok"
     },
     {
@@ -898,17 +898,17 @@
     },
     {
       "label": "north-salinas schedule",
-      "rowCount": 16,
-      "status": "ok"
-    },
-    {
-      "label": "palma schedule",
       "rowCount": 22,
       "status": "ok"
     },
     {
+      "label": "palma schedule",
+      "rowCount": 23,
+      "status": "ok"
+    },
+    {
       "label": "seaside schedule",
-      "rowCount": 18,
+      "rowCount": 20,
       "status": "ok"
     },
     {
@@ -1403,7 +1403,7 @@
     }
   ],
   "today": "2026-12-31",
-  "warnings": 60,
+  "warnings": 58,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:00:00",

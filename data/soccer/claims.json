@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31T14:37:40.846Z",
+  "fetchedAt": "2027-01-01T05:36:34.389Z",
   "fixtures": [
     {
       "claims": {
@@ -21507,7 +21507,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-16T15:58:56",
+              "maxprepsModifiedOn": "2027-01-01T00:29:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -22596,7 +22596,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T04:00:17",
+              "maxprepsModifiedOn": "2026-12-31T21:28:38",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -23703,12 +23703,12 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-19T06:46:55",
+              "maxprepsModifiedOn": "2026-12-31T21:28:42",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
-            "site": "neutral",
+            "site": "home",
             "status": "final",
             "urls": {
               "goFan": null,
@@ -25749,7 +25749,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T15:50:07",
+              "maxprepsModifiedOn": "2026-12-31T18:18:04",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -26041,13 +26041,26 @@
     },
     {
       "claims": {
+        "cifss": [
+          {
+            "conflict": {
+              "cifss": {
+                "away": 4,
+                "home": 2
+              },
+              "cifssUrl": "https://www.cifsshome.org/widget/schedule-score?section_id=4&year=2026&sport_id=25&date_from=12%2F31%2F2026&date_to=12%2F31%2F2026",
+              "contestId": "38d59cfd-ad64-43a7-b8a6-5740c4249dca"
+            },
+            "ref": "contest:38d59cfd-ad64-43a7-b8a6-5740c4249dca"
+          }
+        ],
         "maxpreps": {
           "game": {
             "away": {
               "city": "Mountain View",
               "name": "Mountain View",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 4,
               "slug": "mountain-view",
               "teamId": "09beba1b-240a-45b8-aa6e-281decefa275"
             },
@@ -26060,13 +26073,13 @@
             "dateKey": "2026-12-31",
             "dateLocal": "2026-12-31T11:00:00",
             "dateUtc": "2026-12-31T19:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Redwood City",
               "name": "Sequoia",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "sequoia",
               "teamId": "2f946069-e32d-4680-8027-3a77cdb0f2a1"
             },
@@ -26079,17 +26092,17 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-10-07T08:34:03",
+              "maxprepsModifiedOn": "2027-01-01T05:32:26",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/mountain-view-vs-sequoia-redwood-city/12-31-2026/?c=38d59cfd-ad64-43a7-b8a6-5740c4249dca",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/sequoia-high-school-redwood-city-ca/gam5472c1ca4b?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/sequoia-high-school-redwood-city-ca/gam5472c1ca4b?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": null
@@ -30225,7 +30238,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-26T17:58:38",
+              "maxprepsModifiedOn": "2027-01-01T00:29:56",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -33904,7 +33917,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-18T09:59:28",
+              "maxprepsModifiedOn": "2027-01-01T00:29:22",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -35192,7 +35205,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-27T20:29:03",
+              "maxprepsModifiedOn": "2027-01-01T03:58:16",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -38290,6 +38303,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Salinas",
+              "name": "North Salinas",
+              "result": null,
+              "score": null,
+              "slug": "north-salinas",
+              "teamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34"
+            },
+            "contestId": "11e181b6-8958-4b86-951a-ecec976cb671",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-12",
+            "dateLocal": "2027-01-12T17:45:00",
+            "dateUtc": "2027-01-13T01:45:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Seaside",
+              "name": "Seaside",
+              "result": null,
+              "score": null,
+              "slug": "seaside",
+              "teamId": "c8520624-627b-4936-a892-fdc7ccdefea7"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "cypress",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2027-01-01T00:29:52",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": "https://gofan.co/event/6878141?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/north-salinas-vs-seaside/1-12-2027/?c=11e181b6-8958-4b86-951a-ecec976cb671",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/seaside-high-school-seaside-ca/gamfcb0b8b03b?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": "Seaside High School"
+            }
+          },
+          "ref": "11e181b6-8958-4b86-951a-ecec976cb671"
+        },
         "official": {
           "fixture": {
             "awayName": "North Salinas",
@@ -38307,10 +38376,29 @@
             "source": "pcal-pdf",
             "time": "17:45"
           },
+          "lastMatch": {
+            "contestId": "11e181b6-8958-4b86-951a-ecec976cb671",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-12:north-salinas@seaside",
+              "jv": {
+                "dateKey": "2027-01-12",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-12",
+              "source": "pcal-pdf"
+            }
+          },
           "ref": "cypress:2027-01-12:north-salinas@seaside"
         }
       },
-      "id": "2027-01-12-north-salinas-at-seaside"
+      "id": "2027-01-12-north-salinas-at-seaside~2",
+      "published": [
+        {
+          "contestId": "11e181b6-8958-4b86-951a-ecec976cb671"
+        }
+      ]
     },
     {
       "claims": {
@@ -45818,7 +45906,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-10-06T08:11:20",
+              "maxprepsModifiedOn": "2027-01-01T00:29:47",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -45831,43 +45919,10 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "North Salinas High School"
             }
           },
           "ref": "38183271-3368-486e-b4b0-4de5d58eec28"
-        },
-        "official": {
-          "fixture": {
-            "awayName": "Palma",
-            "awaySlug": "palma",
-            "dateKey": "2027-02-09",
-            "division": "cypress",
-            "homeName": "North Salinas",
-            "homeSlug": "north-salinas",
-            "id": "cypress:2027-02-09:palma@north-salinas",
-            "jv": {
-              "dateKey": "2027-02-09",
-              "time": "16:00"
-            },
-            "league": "pcal",
-            "source": "pcal-pdf",
-            "time": "17:45"
-          },
-          "lastMatch": {
-            "contestId": "38183271-3368-486e-b4b0-4de5d58eec28",
-            "stamp": {
-              "division": "cypress",
-              "fixtureId": "cypress:2027-02-09:palma@north-salinas",
-              "jv": {
-                "dateKey": "2027-02-09",
-                "time": "16:00"
-              },
-              "pass": "rescheduled",
-              "scheduledDate": "2027-02-09",
-              "source": "pcal-pdf"
-            }
-          },
-          "ref": "cypress:2027-02-09:palma@north-salinas"
         }
       },
       "id": "2027-01-16-palma-at-north-salinas",
@@ -49362,7 +49417,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T21:09:33",
+              "maxprepsModifiedOn": "2026-12-31T19:29:19",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -50418,7 +50473,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-07-17T08:03:51",
+              "maxprepsModifiedOn": "2027-01-01T00:29:49",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -50431,7 +50486,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Palma HS"
             }
           },
           "ref": "5fe55bbe-3034-4afc-af9a-c2a45af470e2"
@@ -54077,6 +54132,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "King City",
+              "name": "King City",
+              "result": null,
+              "score": null,
+              "slug": "king-city",
+              "teamId": "0539f031-d94b-48f4-bd7f-7f9374edacb8"
+            },
+            "contestId": "472a68cb-b275-49c6-9557-745db0452fba",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-22",
+            "dateLocal": "2027-01-22T17:45:00",
+            "dateUtc": "2027-01-23T01:45:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Salinas",
+              "name": "North Salinas",
+              "result": null,
+              "score": null,
+              "slug": "north-salinas",
+              "teamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "cypress",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-31T16:29:52",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": "https://gofan.co/event/7010161?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/king-city-vs-north-salinas/1-22-2027/?c=472a68cb-b275-49c6-9557-745db0452fba",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "North Salinas High School"
+            }
+          },
+          "ref": "472a68cb-b275-49c6-9557-745db0452fba"
+        },
         "official": {
           "fixture": {
             "awayName": "King City",
@@ -54094,10 +54205,29 @@
             "source": "pcal-pdf",
             "time": "17:45"
           },
+          "lastMatch": {
+            "contestId": "472a68cb-b275-49c6-9557-745db0452fba",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-01-22:king-city@north-salinas",
+              "jv": {
+                "dateKey": "2027-01-22",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-22",
+              "source": "pcal-pdf"
+            }
+          },
           "ref": "cypress:2027-01-22:king-city@north-salinas"
         }
       },
-      "id": "2027-01-22-king-city-at-north-salinas"
+      "id": "2027-01-22-king-city-at-north-salinas~2",
+      "published": [
+        {
+          "contestId": "472a68cb-b275-49c6-9557-745db0452fba"
+        }
+      ]
     },
     {
       "claims": {
@@ -62567,7 +62697,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-07T15:12:07",
+              "maxprepsModifiedOn": "2027-01-01T00:29:28",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -62580,7 +62710,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "North Salinas High School"
             }
           },
           "ref": "2e19665d-71ed-4b7a-863e-4766563f1454"
@@ -66685,6 +66815,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Salinas",
+              "name": "North Salinas",
+              "result": null,
+              "score": null,
+              "slug": "north-salinas",
+              "teamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34"
+            },
+            "contestId": "99b1b18f-34f0-47da-b7d9-920a9dd808fb",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-01",
+            "dateLocal": "2027-02-01T17:45:00",
+            "dateUtc": "2027-02-02T01:45:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Greenfield",
+              "name": "Greenfield",
+              "result": null,
+              "score": null,
+              "slug": "greenfield",
+              "teamId": "0bb5dbd8-6792-415b-8118-196ee0132b56"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "cypress",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-31T16:29:54",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/greenfield-vs-north-salinas/2-1-2027/?c=99b1b18f-34f0-47da-b7d9-920a9dd808fb",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Greenfield HS"
+            }
+          },
+          "ref": "99b1b18f-34f0-47da-b7d9-920a9dd808fb"
+        },
         "official": {
           "fixture": {
             "awayName": "North Salinas",
@@ -66702,10 +66888,29 @@
             "source": "pcal-pdf",
             "time": "17:45"
           },
+          "lastMatch": {
+            "contestId": "99b1b18f-34f0-47da-b7d9-920a9dd808fb",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-02-01:north-salinas@greenfield",
+              "jv": {
+                "dateKey": "2027-02-01",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-01",
+              "source": "pcal-pdf"
+            }
+          },
           "ref": "cypress:2027-02-01:north-salinas@greenfield"
         }
       },
-      "id": "2027-02-01-north-salinas-at-greenfield"
+      "id": "2027-02-01-north-salinas-at-greenfield~2",
+      "published": [
+        {
+          "contestId": "99b1b18f-34f0-47da-b7d9-920a9dd808fb"
+        }
+      ]
     },
     {
       "claims": {
@@ -71315,6 +71520,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Seaside",
+              "name": "Seaside",
+              "result": null,
+              "score": null,
+              "slug": "seaside",
+              "teamId": "c8520624-627b-4936-a892-fdc7ccdefea7"
+            },
+            "contestId": "36a6a367-3b4e-4043-915d-3024d22d4b59",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-03",
+            "dateLocal": "2027-02-03T17:45:00",
+            "dateUtc": "2027-02-04T01:45:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Salinas",
+              "name": "North Salinas",
+              "result": null,
+              "score": null,
+              "slug": "north-salinas",
+              "teamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "cypress",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-31T16:29:53",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": "https://gofan.co/event/7010163?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/north-salinas-vs-seaside/2-3-2027/?c=36a6a367-3b4e-4043-915d-3024d22d4b59",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "North Salinas High School"
+            }
+          },
+          "ref": "36a6a367-3b4e-4043-915d-3024d22d4b59"
+        },
         "official": {
           "fixture": {
             "awayName": "Seaside",
@@ -71332,10 +71593,29 @@
             "source": "pcal-pdf",
             "time": "17:45"
           },
+          "lastMatch": {
+            "contestId": "36a6a367-3b4e-4043-915d-3024d22d4b59",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-02-03:seaside@north-salinas",
+              "jv": {
+                "dateKey": "2027-02-03",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-03",
+              "source": "pcal-pdf"
+            }
+          },
           "ref": "cypress:2027-02-03:seaside@north-salinas"
         }
       },
-      "id": "2027-02-03-seaside-at-north-salinas"
+      "id": "2027-02-03-seaside-at-north-salinas~2",
+      "published": [
+        {
+          "contestId": "36a6a367-3b4e-4043-915d-3024d22d4b59"
+        }
+      ]
     },
     {
       "claims": {
@@ -78743,6 +79023,105 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "Salinas",
+              "name": "Palma",
+              "result": null,
+              "score": null,
+              "slug": "palma",
+              "teamId": "84efa0b6-81c1-4c6b-9546-f538cc132645"
+            },
+            "contestId": "c703d237-9f03-473c-a681-71ff6b22b12e",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-09",
+            "dateLocal": "2027-02-09T17:45:00",
+            "dateUtc": "2027-02-10T01:45:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Salinas",
+              "name": "North Salinas",
+              "result": null,
+              "score": null,
+              "slug": "north-salinas",
+              "teamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "cypress",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-31T16:29:50",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": "https://gofan.co/event/7010164?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/north-salinas-vs-palma-salinas/2-9-2027/?c=c703d237-9f03-473c-a681-71ff6b22b12e",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "North Salinas High School"
+            }
+          },
+          "ref": "c703d237-9f03-473c-a681-71ff6b22b12e"
+        },
+        "official": {
+          "fixture": {
+            "awayName": "Palma",
+            "awaySlug": "palma",
+            "dateKey": "2027-02-09",
+            "division": "cypress",
+            "homeName": "North Salinas",
+            "homeSlug": "north-salinas",
+            "id": "cypress:2027-02-09:palma@north-salinas",
+            "jv": {
+              "dateKey": "2027-02-09",
+              "time": "16:00"
+            },
+            "league": "pcal",
+            "source": "pcal-pdf",
+            "time": "17:45"
+          },
+          "lastMatch": {
+            "contestId": "c703d237-9f03-473c-a681-71ff6b22b12e",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-02-09:palma@north-salinas",
+              "jv": {
+                "dateKey": "2027-02-09",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-09",
+              "source": "pcal-pdf"
+            }
+          },
+          "ref": "cypress:2027-02-09:palma@north-salinas"
+        }
+      },
+      "id": "2027-02-09-palma-at-north-salinas",
+      "published": [
+        {
+          "contestId": "c703d237-9f03-473c-a681-71ff6b22b12e"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "San Jose",
               "name": "Piedmont Hills",
               "result": null,
@@ -79735,7 +80114,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-31T03:59:15",
+              "maxprepsModifiedOn": "2026-12-31T22:59:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -83246,6 +83625,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Salinas",
+              "name": "North Salinas",
+              "result": null,
+              "score": null,
+              "slug": "north-salinas",
+              "teamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34"
+            },
+            "contestId": "0dfcd6ab-984e-472f-a14c-f4fc4687f85a",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-11",
+            "dateLocal": "2027-02-11T17:45:00",
+            "dateUtc": "2027-02-12T01:45:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "King City",
+              "name": "King City",
+              "result": null,
+              "score": null,
+              "slug": "king-city",
+              "teamId": "0539f031-d94b-48f4-bd7f-7f9374edacb8"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "cypress",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-31T16:29:29",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/king-city-vs-north-salinas/2-11-2027/?c=0dfcd6ab-984e-472f-a14c-f4fc4687f85a",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/king-city-high-school-king-city-ca/gamad702055f0?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": "King City HS"
+            }
+          },
+          "ref": "0dfcd6ab-984e-472f-a14c-f4fc4687f85a"
+        },
         "official": {
           "fixture": {
             "awayName": "North Salinas",
@@ -83263,10 +83698,29 @@
             "source": "pcal-pdf",
             "time": "17:45"
           },
+          "lastMatch": {
+            "contestId": "0dfcd6ab-984e-472f-a14c-f4fc4687f85a",
+            "stamp": {
+              "division": "cypress",
+              "fixtureId": "cypress:2027-02-11:north-salinas@king-city",
+              "jv": {
+                "dateKey": "2027-02-11",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-11",
+              "source": "pcal-pdf"
+            }
+          },
           "ref": "cypress:2027-02-11:north-salinas@king-city"
         }
       },
-      "id": "2027-02-11-north-salinas-at-king-city"
+      "id": "2027-02-11-north-salinas-at-king-city~2",
+      "published": [
+        {
+          "contestId": "0dfcd6ab-984e-472f-a14c-f4fc4687f85a"
+        }
+      ]
     },
     {
       "claims": {
@@ -83308,7 +83762,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-31T03:59:47",
+              "maxprepsModifiedOn": "2027-01-01T04:58:21",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
