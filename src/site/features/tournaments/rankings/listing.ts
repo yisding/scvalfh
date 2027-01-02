@@ -63,6 +63,8 @@ export interface RankingOrder {
   ranked: number[];
   rest: number[];
   waiting: number[];
+  /** What Enter in the search opens: the nearest of them all (`nearness`), and of those as near the best placed. */
+  best?: number;
 }
 
 /** What narrows a list: a state's postal code, what is typed in the search, and the open entry. */
@@ -111,8 +113,17 @@ export function clubAt(clubs: readonly Entry<string>[], slug: string | null): nu
   return own < 0 && slug !== null ? clubs.findIndex((c) => c.members?.includes(slug)) : own;
 }
 
+/** Words of a full name that the list leaves out: 'University of Maryland'. */
+const LEFT_OUT = /\b(uni\w*|college|of|the|and|at)\b/g;
+
+/** How near a search comes to an entry: 0 is its name or another of them, 1 a part of its name, 2 its town, state or conference. */
+export function nearness({ name, short, find }: Pick<Entry<string>, 'name' | 'short' | 'find'>, q: string): number {
+  return [name, short, ...find].some((n) => clubWords(n) === clubWords(q)) ? 0 : findsClub(clubWords(name), q) ? 1 : 2;
+}
+
 /**
- * A view's list. `state` and `q` each narrow its three parts; '' leaves them whole. `waits` is where a waiting entry goes
+ * A view's list. `state` and `q` each narrow its three parts; '' leaves them whole. A search has the nearest first, and where
+ * nothing has every word of it, it goes without those a list of short names leaves out. `waits` is where a waiting entry goes
  * among the others of its kind, and below `shown` a view has it unasked: a search looks through all of them, and a state has
  * all of its own, or one with no other club would list nothing.
  */
@@ -123,16 +134,24 @@ export function orderOf<V extends string, E extends Entry<V>>(
   waits: (entry: E) => number = () => 0,
   shown = Infinity,
 ): RankingOrder {
-  const kept = clubs.flatMap((c, i) => {
-    if ((state && c.state !== state) || !(q || listedIn(c, view))) return [];
-    return q && !findsClub(clubWords([c.name, ...c.find, c.place, c.state ? states[c.state]!.name : ''].join(' ')), q) ? [] : [i];
-  });
-  const rank = (i: number) => clubs[i]!.views[view]?.rank ?? 0;
-  const before = (i: number) => waits(clubs[i]!);
+  const having = (words: string) =>
+    clubs.flatMap((c, i) => {
+      if ((state && c.state !== state) || !(q || listedIn(c, view))) return [];
+      return words && !findsClub(clubWords([c.name, ...c.find, c.place, c.state ? states[c.state]!.name : ''].join(' ')), words) ? [] : [i];
+    });
+  let kept = having(q);
+  const less = clubWords(q).replace(LEFT_OUT, '').trim();
+  if (less && !kept.length) kept = having((q = less));
+  const near = clubs.map((c) => (q ? nearness(c, q) : 0));
+  const rank = (i: number) => clubs[i]!.views[view]?.rank ?? Infinity;
+  const before = (i: number) => (clubs[i]!.was ? waits(clubs[i]!) : -1);
+  // Two without a place have no difference in rank (NaN), and the next of these decides.
+  kept.sort((a, b) => near[a]! - near[b]! || rank(a) - rank(b) || before(a) - before(b) || compareNames(clubs[a]!.name, clubs[b]!.name));
   return {
-    ranked: kept.filter(rank).sort((a, b) => rank(a) - rank(b)),
-    rest: kept.filter((i) => !rank(i) && !clubs[i]!.was).sort((a, b) => compareNames(clubs[a]!.name, clubs[b]!.name)),
-    waiting: kept.filter((i) => clubs[i]!.was && (q || state || i === sel || before(i) < shown)).sort((a, b) => before(a) - before(b)),
+    ranked: kept.filter((i) => rank(i) < Infinity),
+    rest: kept.filter((i) => rank(i) === Infinity && before(i) < 0),
+    waiting: kept.filter((i) => before(i) >= 0 && (q || state || i === sel || before(i) < shown)),
+    best: kept[0],
   };
 }
 

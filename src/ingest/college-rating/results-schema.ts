@@ -16,7 +16,7 @@ const text = z.string().min(1);
 /** [id at ncaa.com, name on its scoreboard, division that season, conference's id at ncaa.com or null]. */
 const SchoolSchema = z.tuple([slugId, text, z.enum(DIVISIONS), slugId.nullable()]);
 
-/** [day, home school, visiting school, home goals, visitors' goals, 1 for a national semifinal or final, which no one hosts]. */
+/** [day, home school, visiting school, home goals, visitors' goals, 1 for a national semifinal or final, at a site chosen beforehand]. */
 const GameSchema = z.tuple([calendarDateKey, slugId, slugId, z.number().int().min(0), z.number().int().min(0), z.union([z.literal(0), z.literal(1)])]);
 
 export type ResultSchool = z.infer<typeof SchoolSchema>;

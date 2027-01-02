@@ -44,6 +44,8 @@ const read = (page) => page.evaluate(() => {
     name: shown.find((e) => e.querySelector('details').open)?.querySelector('.sx-rk-nm').textContent,
     headline: part('big').textContent,
     none: !part('none').hidden,
+    /** What stands in an empty list's place. */
+    empty: part('none').hidden ? part('nowhere')?.textContent : part('none').textContent,
     said: part('live').textContent,
     focus: document.activeElement?.closest('[data-rk], summary')?.getAttribute('data-rk') ?? document.activeElement?.tagName,
   };
@@ -366,6 +368,20 @@ export async function probeCollegeRankings() {
     await after('a search for the first team overall', (p) => [p.rows === 0 && 'it is not found from D-III’s list']);
     await page.keyboard.press('Enter');
     await after('Enter on it', (p) => [p.name !== champion && 'its row is not open', p.view !== 'overall' && 'the list is not Overall']);
+
+    // The champion is open, and D-III does not list it.
+    await page.focus('[data-rk="tabs"] [data-v="d3"]');
+    await page.keyboard.press('Enter');
+    await after('D-III while a team of another division is open', (p) => [p.open.length !== 0 && 'it is still open', p.address !== '?division=d3' && 'the address is not D-III’s alone']);
+    await page.selectOption('[data-rk="state"]', 'CA');
+    await after('a state without a D-III team', (p) => [p.rows !== 0 && `${p.rows} rows`, !/^California has no team in D-III, but \d+ overall\.$/.test(p.empty) && `it says “${p.empty}”`]);
+    await page.focus('[data-rk="find"]');
+    await page.keyboard.type('Penn');
+    await page.keyboard.press('Enter');
+    await after('Enter on a whole name that others begin with', (p) => [p.name !== 'Penn' && `it opens ${p.name}`]);
+    await page.focus('[data-rk="find"]');
+    await page.keyboard.type('no such college');
+    await after('a search that finds nothing', (p) => [p.rows !== 0 && `${p.rows} rows`, !p.empty.startsWith('No team here matches “no such college”.') && `it says “${p.empty}”`]);
     if (wrong === 0) console.log(`${label}: a division, a state, a team and a search each change the address, the list and the map alike`);
   }
   await ctx.close();

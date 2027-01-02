@@ -66,6 +66,7 @@ export function StandingsTable<V extends string>({
   label,
   standings,
   last,
+  lastHead = 'Last season',
 }: {
   /** Over the views' names: 'Ages'. */
   head: string;
@@ -74,6 +75,7 @@ export function StandingsTable<V extends string>({
   label: Readonly<Record<V, string>>;
   standings: { readonly [K in V]?: PageStanding };
   last: { readonly [K in V]?: number };
+  lastHead?: string;
 }) {
   return (
     <table>
@@ -83,7 +85,7 @@ export function StandingsTable<V extends string>({
           <th scope="col">Rank</th>
           <th scope="col">Likely</th>
           <th scope="col">{GOALS}</th>
-          <th scope="col">Last season</th>
+          <th scope="col">{lastHead}</th>
         </tr>
       </thead>
       <tbody>

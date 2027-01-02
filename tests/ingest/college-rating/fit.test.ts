@@ -63,12 +63,37 @@ describe('the college fit', () => {
     expect(gap(played)).toBeLessThan(-4);
   });
 
-  it('leaves a school its strength when it changes divisions', () => {
+  it('leaves a school its strength when it moves up a division', () => {
     const d = { a: 'd1', b: 'd1', c: 'd1', x: 'd2', y: 'd2', z: 'd2' } as const;
     const last = season(2025, d, rounds(2025, { a: 7, b: 6, c: 5, x: 2, y: 0, z: -2 }, 0, 20));
     const fit = fitCollege([last, season(2026, { ...d, x: 'd1' }, [])], { ...P, carryover: 1 });
     expect(of(fit).x).toBeCloseTo(of(fitCollege([last], P)).x!, 5);
     expect(fit.teams.find((t) => t.slug === 'x')!.division).toBe('d1');
+  });
+
+  it('starts a school that moves down a division as a new team, and lets it tie no levels', () => {
+    const d = { a: 'd1', b: 'd1', c: 'd1', x: 'd2', y: 'd2', z: 'd2' } as const;
+    const last = season(2025, d, rounds(2025, { a: 7, b: 6, c: 5, x: 2, y: 0, z: -2 }, 0, 20));
+    const [idle, before] = [fitCollege([last, season(2026, { ...d, a: 'd2' }, [])], P), fitCollege([last], P)];
+    expect(of(idle).a).toBeCloseTo(idle.level.d2, 6);
+    expect(idle.level.d1 - idle.level.d2).toBeCloseTo(before.level.d1 - before.level.d2, 6);
+  });
+
+  it('carries a strength over a season a school sat out', () => {
+    const d = { a: 'd1', b: 'd1', c: 'd1' } as const;
+    const first = season(2024, d, rounds(2024, { a: 3, b: 0, c: -3 }, 0, 20));
+    const without = season(2025, { b: 'd1', c: 'd1' }, []);
+    expect(of(fitCollege([first, without, season(2026, d, [])], P)).a).toBeCloseTo(of(fitCollege([first], P)).a!, 6);
+  });
+
+  it('knows how far a score may be from what it expects, and its draws are as wide as that', () => {
+    // Two teams that have met once, a new team's pull on each: by hand, the gap has variance 3 / (1 + 1/8) beside a game's own 3.
+    const game: ResultGame = [day(2026, 0), 'a', 'b', 2, 0, 1];
+    const fit = fitCollege([season(2026, { a: 'd1', b: 'd1' }, [game])], P);
+    expect(fit.spread(game)).toBeCloseTo(3 + 3 / 1.125, 6);
+    const gaps = [...fit.draws(4000, 5)].map(({ teams }) => teams[0]!.strength - teams[1]!.strength);
+    const mean = gaps.reduce((x, y) => x + y, 0) / gaps.length;
+    expect(gaps.reduce((x, y) => x + (y - mean) ** 2, 0) / gaps.length / (3 / 1.125)).toBeCloseTo(1, 1);
   });
 
   it('draws what the games leave open: around the fit, wider for a team with fewer of them, and the same for the same seed', () => {

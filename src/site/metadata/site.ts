@@ -51,6 +51,8 @@ const PROGRAM_TITLE = programName(SPORT_ID);
 const HIGH_SCHOOL_HEAD = { name: 'NorCal High School', wordmark: 'NorCal HS', short: 'NorCal' } as const;
 const HIGH_SCHOOL_SOURCE_LINE =
   'Scores come from MaxPreps and SI.com. This is an unofficial site, not affiliated with any school, league or CIF section.';
+/** Field hockey has other scores too: the clubs' and the colleges'. */
+const FIELD_HOCKEY_SOURCE_LINE = HIGH_SCHOOL_SOURCE_LINE.replace('Scores', 'High school scores');
 const SITE_HEAD = bySport<{ readonly name: string; readonly wordmark: string; readonly short: string }>({
   'field-hockey': HIGH_SCHOOL_HEAD,
   soccer: HIGH_SCHOOL_HEAD,
@@ -116,7 +118,7 @@ const CLUB_SEASON_SCOPE: string | null = HAS_CLUB_LEAGUE
  * source and the bodies behind it (CLUB_SEASON_BODIES, DESIGN §42.4).
  */
 export const SOURCE_LINE = bySport<string>({
-  'field-hockey': HIGH_SCHOOL_SOURCE_LINE,
+  'field-hockey': FIELD_HOCKEY_SOURCE_LINE,
   soccer: HIGH_SCHOOL_SOURCE_LINE,
   basketball: HIGH_SCHOOL_SOURCE_LINE,
   volleyball:

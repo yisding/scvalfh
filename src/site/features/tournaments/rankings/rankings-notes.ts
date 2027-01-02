@@ -99,8 +99,8 @@ export function howToRead(season: Season, waiting: number, clubs: readonly Place
   ];
 }
 
-/** The last of them, about the count beside a state on the map, by one state's own: a third of its clubs stand for "some". */
-export function howToCount(name: string, ranked: number): string {
+/** The last of them, about the count beside a state on the map, by one state's own: a third of its entries stand for "some". */
+export function howToCount(name: string, ranked: number, one = 'club'): string {
   const some = Math.max(1, Math.round(ranked / 3));
-  return `“${some}/${ranked}” beside ${name} means the map shows ${some} of its ${ranked} ranked clubs solid or numbered.`;
+  return `“${some}/${ranked}” beside ${name} means the map shows ${some} of its ${ranked} ranked ${one}s solid or numbered.`;
 }

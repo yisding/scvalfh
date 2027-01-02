@@ -42,23 +42,24 @@ function StateOptions<V extends string, E extends Entry<V>, P extends Page<V, E>
 }
 
 interface HeadWords {
+  /** On the search, and on the phone's button for it: 'Find a club'. */
+  findLabel: string;
   /** Over the names: 'Club'. */
   nameHead: string;
   /** The state select's name: 'State or province'. */
   stateLabel: string;
 }
 
-function ListHead<V extends string, E extends Entry<V>, P extends Page<V, E>>({ page, kind, nameHead, stateLabel }: Listed<V, E, P> & HeadWords) {
-  const find = `Find a ${kind.one}`;
+function ListHead<V extends string, E extends Entry<V>, P extends Page<V, E>>({ page, kind, findLabel, nameHead, stateLabel }: Listed<V, E, P> & HeadWords) {
   return (
     <div className="sx-rk-head" data-rk="head">
       <div className="sx-rk-tools sx-js-only" data-rk="tools">
         <label>
-          <span className="sr-only">{find}</span>
+          <span className="sr-only">{findLabel}</span>
           <input
             type="search"
             data-rk="find"
-            placeholder={find}
+            placeholder={findLabel}
             autoComplete="off"
             spellCheck={false}
             enterKeyHint="search"
@@ -80,7 +81,7 @@ function ListHead<V extends string, E extends Entry<V>, P extends Page<V, E>>({ 
           {nameHead}
         </span>{' '}
         <button type="button" className="sx-rk-findbtn sx-js-only" data-rk="findbtn" aria-expanded="false">
-          {find}
+          {findLabel}
           <svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true">
             <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" />
           </svg>
@@ -119,6 +120,7 @@ export function RankingsFrame<V extends string, E extends Entry<V>, P extends Pa
   meta,
   label,
   spelledOut = {},
+  findLabel,
   nameHead,
   stateLabel,
   row,
@@ -159,7 +161,7 @@ export function RankingsFrame<V extends string, E extends Entry<V>, P extends Pa
         </div>
       </div>
       <section className="sx-rk-list" data-rk="list" aria-label="Rankings">
-        <ListHead page={page} kind={kind} nameHead={nameHead} stateLabel={stateLabel} />
+        <ListHead page={page} kind={kind} findLabel={findLabel} nameHead={nameHead} stateLabel={stateLabel} />
         <ol data-rk="rows">{ranked.map(row)}</ol>
         <h2 className="sx-rk-resthead" data-rk="resthead" hidden={rest.length === 0}>
           {kind.restHeading(first, rest.length)}
@@ -172,6 +174,7 @@ export function RankingsFrame<V extends string, E extends Entry<V>, P extends Pa
         <p className="sx-rk-note" data-rk="none" hidden>
           No {kind.one} here matches “<span data-rk="noneq" />”. {notFound}
         </p>
+        <p className="sx-rk-note empty:hidden" data-rk="nowhere" />
         <section className="sx-rk-about" aria-labelledby="how-to-read">
           <h2 id="how-to-read">How to read it</h2>
           {children}

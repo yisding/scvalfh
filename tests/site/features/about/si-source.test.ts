@@ -63,7 +63,8 @@ describe('si.com on /about and in the footer', () => {
       for (const words of SAID) expect(text, words).toContain(words);
       expect(html).toContain('id="backfills"');
       expect(jumps).toContain('backfills');
-      expect(footer).toMatch(/^Scores come from MaxPreps and SI\.com\./);
+      // Field hockey's build has the clubs' and the colleges' scores too, from elsewhere.
+      expect(footer.startsWith(`${sport === 'field-hockey' ? 'High school scores' : 'Scores'} come from MaxPreps and SI.com.`)).toBe(true);
     }, 60_000);
   }
 });

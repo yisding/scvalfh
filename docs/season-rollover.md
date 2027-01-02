@@ -69,7 +69,11 @@ from the build's object, and `src/catalog/sports/all-seasons.ts` computes what i
    placeholder, and the script writes nothing in that build. `/rankings` has a season of its own (field hockey):
    `pnpm build-club-rating` writes `data/field-hockey/club-rankings.json` for the new one once 40 clubs have an overall
    place in it, and says until then that the file stays at the finished season (DESIGN §78.11). Until then a correction to the
-   finished season, or to `club-places.json`, is built with `--season`.
+   finished season, or to `club-places.json`, is built with `--season`. `/college-rankings` (field hockey) is a fall's too, and no job reads it: in late
+   September `pnpm fetch-college-results --season <year> --boards <folder>`, then `pnpm build-college-rating`, which keeps the finished season until half of each
+   division's teams have a place, and names each school that `data/field-hockey/college-schools.json` does not have and each conference without a name. Again after the
+   title games in December, with the games it prints without a score looked up
+   ([The college rankings' files](operations/curated-files.md#the-college-rankings-files)).
 9. **The snapshot** needs no step. `data/<sport>/snapshot.json` holds one season. The first refresh after step 1 finds
    the finished season's file there, sees that its `season.year` is another season's, and starts from nothing
    (`src/ingest/pipeline/run-files.ts` `readPrevious`); the bootstrap step still aborts rather than write a season whose

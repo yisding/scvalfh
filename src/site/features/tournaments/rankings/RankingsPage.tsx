@@ -110,6 +110,7 @@ export function RankingsPage() {
       }
       label={LABEL}
       spelledOut={{ hs: 'HS ages: high school ages, U-16 and U-19' }}
+      findLabel="Find a club"
       nameHead="Club"
       stateLabel="State or province"
       row={row}

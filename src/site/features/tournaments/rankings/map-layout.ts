@@ -251,11 +251,12 @@ export const outside = ([left, top, right, bottom]: Box, x: number, y: number): 
 
 /**
  * How a club's dot is drawn: solid, faint, hollow (''), or not at all. `state`: one is chosen. `has`: the club has a place in
- * the view. `stays`: without one, it still shows on the whole map: ranked last season, on the screen now, or a squad's
- * other town. `covered`: it lies under the headline, where only a chosen state's own shows (§79).
+ * the view. `stays`: without one, it still shows outside a chosen state's list: ranked last season, on the screen now, or a
+ * squad's other town. `covered`: it lies under the headline, where only a chosen state's own shows (§79).
  */
 export function dotFace({ state, listed, has, stays, solid, covered }: Record<'state' | 'listed' | 'has' | 'stays' | 'solid' | 'covered', boolean>): 'none' | 'on' | 'dim' | '' {
-  if (covered ? !(state && listed) : !(state || has || stays)) return 'none';
+  const own = state && listed;
+  if (!own && (covered || !(has || stays))) return 'none';
   if (solid) return 'on';
   return !listed && (state || has) ? 'dim' : '';
 }

@@ -49,7 +49,7 @@ describe('the list', () => {
 
 describe('the browser’s contract', () => {
   it('has every part the list and the map look for, and a button a view', () => {
-    for (const name of ['root', 'live', 'land', 'tabs', 'map', 'geo', 'dots', 'head', 'tools', 'find', 'state', 'cols', 'findbtn', 'list', 'rows', 'resthead', 'rest', 'waithead', 'waiting', 'none', 'noneq']) {
+    for (const name of ['root', 'live', 'land', 'tabs', 'map', 'geo', 'dots', 'head', 'tools', 'find', 'state', 'cols', 'findbtn', 'list', 'rows', 'resthead', 'rest', 'waithead', 'waiting', 'none', 'noneq', 'nowhere']) {
       expect(html, name).toContain(`data-rk="${name}"`);
     }
     expect([...html.matchAll(/<button type="button" data-v="(\w+)"/g)].map((m) => m[1])).toEqual([...COLLEGES.views]);

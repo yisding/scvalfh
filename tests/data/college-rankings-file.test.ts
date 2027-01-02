@@ -10,14 +10,16 @@ import { describe, expect, it } from 'vitest';
 
 import { project } from '../../src/domain/club-rating/us-projection';
 import { CONFERENCES } from '../../src/ingest/college-rating/conferences';
-import { buildCollegeRankings, rankingsText } from '../../src/ingest/college-rating/build';
-import { COLLEGE_RANKINGS_FILE, COLLEGE_RESULTS_DIR, readCollegeResults, readCollegeSchools } from '../../src/ingest/college-rating/files';
+import { buildCollegeRankings, rankable, rankingsText } from '../../src/ingest/college-rating/build';
+import { COLLEGE_RANKINGS_FILE, COLLEGE_RESULTS_DIR, readCollegeCorrections, readCollegeResults, readCollegeSchools } from '../../src/ingest/college-rating/files';
 import { resultsText } from '../../src/ingest/college-rating/results-schema';
 import { US_STATES } from '../../src/site/features/tournaments/rankings/us-states';
 import { COLLEGE_RANKINGS_FILE as READ, readCollegeRankings } from '../../src/store/college/rankings';
 import { REPO } from '../support/helpers';
 
-const seasons = readCollegeResults(REPO);
+const results = readCollegeResults(REPO);
+/** Without one that has just begun: the page stays at the finished season. */
+const seasons = rankable(results);
 const { schools } = readCollegeSchools(REPO);
 const rankings = readCollegeRankings(REPO);
 const now = seasons.at(-1)!;
@@ -25,13 +27,26 @@ const read = (file: string) => readFileSync(path.join(REPO, file), 'utf8');
 
 describe('the seasons of results', () => {
   it('are every fall since 2021, each file as it is written', () => {
-    expect(seasons[0]!.season).toBe(2021);
-    expect(readdirSync(path.join(REPO, COLLEGE_RESULTS_DIR)).sort()).toEqual(seasons.map((s) => `${s.season}.json`));
-    for (const s of seasons) expect(read(`${COLLEGE_RESULTS_DIR}/${s.season}.json`) === resultsText(s), String(s.season)).toBe(true);
+    expect(results[0]!.season).toBe(2021);
+    expect(readdirSync(path.join(REPO, COLLEGE_RESULTS_DIR)).sort()).toEqual(results.map((s) => `${s.season}.json`));
+    for (const s of results) expect(read(`${COLLEGE_RESULTS_DIR}/${s.season}.json`) === resultsText(s), String(s.season)).toBe(true);
   });
 
   it('name a conference the page has a name for, this season', () => {
     for (const [slug, , , conference] of now.schools) expect(conference === null || conference in CONFERENCES, `${slug}: ${conference}`).toBe(true);
+  });
+});
+
+describe('the games put right by hand', () => {
+  it('are each in its season’s results as the correction has it', () => {
+    const games = readCollegeCorrections(REPO);
+    expect(games.length).toBeGreaterThan(0);
+    for (const { date, home, away, score, source } of games) {
+      const season = results.find((s) => s.season === Number(date.slice(0, 4)));
+      // Once: not beside the board's own row.
+      const there = season?.games.filter((g) => g[0] === date && g[1] === home && g[2] === away) ?? [];
+      expect(there.map((g) => [g[3], g[4]]), `${date} ${away} at ${home}, ${source}`).toEqual([score]);
+    }
   });
 });
 

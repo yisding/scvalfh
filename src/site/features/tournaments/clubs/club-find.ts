@@ -3,11 +3,11 @@
  * list on the server and its search box in the browser (FindClub.tsx).
  */
 
-/** Lower case, accents off, anything but a letter or digit a space. */
+/** Lower case, accents and apostrophes off, anything else but a letter or digit a space. */
 export function clubWords(s: string): string {
   return s
     .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u0300-\u036f'’]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();

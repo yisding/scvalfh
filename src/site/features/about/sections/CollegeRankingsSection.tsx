@@ -30,9 +30,11 @@ export function CollegeRankingsSection() {
         <p>
           All {games.all.toLocaleString('en-US')} games between NCAA teams since the fall of {since} are fitted at once. Each is
           read for its margin, for how strong the other team is and for who was at home: playing at home has been worth about{' '}
-          {homeEdge.toFixed(1)} goals. A margin over seven goals counts as seven, and a game settled in a shootout as a win by
+          {homeEdge.toFixed(1)} goals. National semifinals and finals count as played at neither team&rsquo;s home, and so do all{' '}
+          <span className="whitespace-nowrap">D-I</span> games from November on, when conferences play their tournaments at one
+          school&rsquo;s field. A margin over seven goals counts as seven, and a game settled in a shootout as a win by
           one. Elo is the same rating on the scale the high school ratings use, {eloPerGoal} points to a goal, with 1500 the
-          average of the ranked teams.
+          average of them all.
         </p>
         <h3>From season to season</h3>
         <p>
@@ -45,16 +47,18 @@ export function CollegeRankingsSection() {
         <p>
           Each division has a level of its own, the same in every season, and a team is rated by how far it is above or below it.
           How far apart the levels are comes from the {crossovers.all} games between divisions since {since}, and from the schools
-          that changed divisions. The average <span className="whitespace-nowrap">D-I</span> team comes out{' '}
-          {gaps.d1d2.toFixed(1)} goals a game better than the average <span className="whitespace-nowrap">D-II</span> team, and
-          that one {gaps.d2d3.toFixed(1)} better than the average <span className="whitespace-nowrap">D-III</span> team.
+          that moved up a division, which kept their strength. A school that moves down starts as a new team. The average{' '}
+          <span className="whitespace-nowrap">D-I</span> team comes out about {plural(Math.round(gaps.d1d2), 'goal')} a game better
+          than the average <span className="whitespace-nowrap">D-II</span> team, and that one about {Math.round(gaps.d2d3)} better
+          than the average <span className="whitespace-nowrap">D-III</span> team. With so few games between them, this is the least
+          sure part of the list.
         </p>
         <h3>How sure a rank is</h3>
         <p>
           The likely places come from working the rankings out a thousand times, each time with every team a little stronger or
           weaker than its rating, by as much as its games leave open. They are the middle 80 percent of the places it came to. In the
-          five seasons from 2022 to 2026 a range given in the middle of October held a team&rsquo;s place, as the whole season&rsquo;s
-          games later told it, about four times in five. A team is ranked once it has played {plural(minGames, 'game')} in the season.
+          seasons tried, games strayed from the forecasts by just as much as that supposes, and in games between divisions by a
+          little more. A team is ranked once it has played {plural(minGames, 'game')} in the season.
         </p>
       </div>
     </section>

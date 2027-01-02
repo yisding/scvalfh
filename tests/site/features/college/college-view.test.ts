@@ -4,11 +4,13 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import { numberWord } from '../../../../src/core/words';
+import { COLLEGE_PARAMS } from '../../../../src/ingest/college-rating/params';
 import { CollegeRankingsSchema, type CollegeRankings, type CollegeTeam, type CollegeView } from '../../../../src/domain/college-rating/rankings-schema';
-import { collegeDescription, howToRead, metaLine, recordLine } from '../../../../src/site/features/college/college-notes';
+import { collegeDescription, collegeTitle, howToRead, metaLine, recordLine } from '../../../../src/site/features/college/college-notes';
 import { COLLEGES, VIEWS, pack, unpack } from '../../../../src/site/features/college/college-view';
 import { mapWords } from '../../../../src/site/features/tournaments/rankings/map-headline';
-import { stateOption } from '../../../../src/site/features/tournaments/rankings/listing';
+import { nearness, stateOption } from '../../../../src/site/features/tournaments/rankings/listing';
 import { readAddress, writeAddress } from '../../../../src/site/features/tournaments/rankings/rankings-list';
 import { US_STATES } from '../../../../src/site/features/tournaments/rankings/us-states';
 
@@ -83,6 +85,21 @@ describe('the lists', () => {
     expect(names(COLLEGES.order(page, 'overall', { q: 'patriot' }).ranked)).toEqual(['birch', 'oak']);
     expect(names(COLLEGES.order(page, 'overall', { q: 'north carolina' }).ranked)).toEqual(['ash']);
   });
+
+  it('are searched without the words a short name leaves out, when nothing has them all', () => {
+    for (const q of ['University of Birch', 'birch college', 'The Birch Uni']) expect(names(COLLEGES.order(page, 'overall', { q }).ranked), q).toEqual(['birch']);
+    // Those words alone are no search for everything.
+    expect(COLLEGES.order(page, 'overall', { q: 'university' })).toMatchObject({ ranked: [], rest: [], best: undefined });
+  });
+
+  it('have the nearest first in a search: the name, a part of it, then a town or a state', () => {
+    const clubs = [['Reading Oaks', 1], ['Birch', 2], ['Oak', 3], ['Ash', 0]].map(([name, rank], i) => ({ ...of(i), name: String(name), short: String(name), find: [], place: 'Oak Hill, Pa.', views: rank ? { overall: { rank: Number(rank), range: [1, 3] as const } } : {} }));
+    const list = (q: string) => COLLEGES.order({ ...page, clubs }, 'overall', { q });
+    expect(list('oak')).toMatchObject({ ranked: [2, 0, 1], rest: [3], best: 2 });
+    // One without a place is opened by its own name all the same.
+    expect(list('ash')).toMatchObject({ ranked: [], best: 3 });
+    expect([nearness(clubs[0]!, 'READING  oaks'), nearness(clubs[0]!, 'read'), nearness(clubs[0]!, 'hill')]).toEqual([0, 1, 2]);
+  });
 });
 
 describe('a row', () => {
@@ -106,6 +123,9 @@ describe('a row', () => {
     expect(COLLEGES.sentence(of(ASH), 'overall')).toBe('Likely 1st to 2nd. D-I, Elo 2100.');
     expect(COLLEGES.sentence(of(BIRCH), 'd1')).toBe('Likely 1st to 2nd. minus 1.5 goals, Elo 1800.');
     expect(COLLEGES.sentence(of(ELM), 'd3')).toBe('D-III, not ranked.');
+    // A few are below zero.
+    expect(COLLEGES.sentence({ ...of(BIRCH), elo: -40 }, 'd1')).toBe('Likely 1st to 2nd. minus 1.5 goals, Elo minus 40.');
+    expect(COLLEGES.cells({ ...of(BIRCH), elo: -40 }, 'd1')).toEqual(['−1.5', '−40']);
   });
 
   it('opens on where the team stands, or why it has no place', () => {
@@ -116,10 +136,10 @@ describe('a row', () => {
   });
 
   it('says its record and rating', () => {
-    expect(recordLine(FILE.teams[ASH]!, true)).toBe('Won 10, lost 8 this season. Elo 2100, 1.5 goals a game better than the average D-I team.');
-    expect(recordLine({ ...FILE.teams[BIRCH]!, record: [1, 2, 3] }, false)).toBe('Won 1, lost 2, tied 3 so far. Elo 1800, 1.5 goals a game worse than the average D-I team.');
-    expect(recordLine(FILE.teams[OAK]!, true)).toContain('Elo 1400, level with the average D-II team.');
-    expect(recordLine(FILE.teams[ELM]!, true)).toBe('Won 0, lost 1 this season.');
+    expect(recordLine(FILE.teams[ASH]!, FILE)).toBe('Won 10, lost 8 in 2026. Elo 2100, 1.5 goals a game better than the average D-I team.');
+    expect(recordLine({ ...FILE.teams[BIRCH]!, record: [1, 2, 3] }, { season: 2026, complete: false })).toBe('Won 1, lost 2, tied 3 so far in 2026. Elo 1800, 1.5 goals a game worse than the average D-I team.');
+    expect(recordLine(FILE.teams[OAK]!, FILE)).toContain('Elo 1400, level with the average D-II team.');
+    expect(recordLine(FILE.teams[ELM]!, FILE)).toBe('Won 0, lost 1 in 2026.');
   });
 });
 
@@ -146,16 +166,19 @@ describe('the words', () => {
     const country = { view: 'd3' as const, seen: [], provinces: new Set<string>(), all: 164, moved: false, wide: true, rest: 1 };
     expect(nationalWords(country)).toEqual(['164 teams are ranked in D-III', '1 more has no rank there']);
     expect(stateLine('overall', 2, 0, 1)).toBe('2 teams ranked overall, best 1st');
+    expect(stateLine('d3', 0, 0, 0)).toBe('No team in D-III');
   });
 
-  it('under the title say when the season is not over', () => {
-    expect(metaLine(FILE)[2]).toBe('');
-    expect(metaLine({ ...FILE, complete: false }).join(' ')).toBe('NCAA field hockey, every division, games through Dec 6. The season is not over.');
+  it('under the title say the season, whether it is over, and whose ratings these are', () => {
+    expect(metaLine(FILE).join(' ')).toBe('The 2026 season, through Dec 6. This site’s own ratings, not the NCAA’s or the coaches’.');
+    expect(metaLine({ ...FILE, complete: false })[0]).toBe('The 2026 season so far, through');
+    expect(collegeTitle(FILE)).toBe('College field hockey rankings 2026');
     expect(collegeDescription(FILE)).toContain('Where 5 NCAA field hockey teams stand in 2026, D-I, D-II and D-III on one list');
   });
 
   it('on how to read it have the file’s own numbers', () => {
     const words = howToRead(FILE).join('\n');
+    expect(words).toContain(`as much as ${numberWord(COLLEGE_PARAMS.carryWeight)} games`);
     for (const said of ['180 points are one goal', '20 games between divisions since 2021, 3 of them in 2026', 'played 5 games', 'The one that did not is at the end']) expect(words).toContain(said);
   });
 });

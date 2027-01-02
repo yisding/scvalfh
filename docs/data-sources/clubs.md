@@ -820,15 +820,19 @@ Read 2027-01-02 for `/college-rankings` (DESIGN §83): every NCAA field hockey g
   (`GetContests_web`, `sportCode` `WFH`), one division and one day at a time. `src/ingest/sources/ncaa.ts` has the address and how it answers. ncaa.com's
   `robots.txt` has one rule set, for every agent, and keeps nothing out that is read here ([legal.md](../legal.md#6-legal--robots-posture-and-attribution)).
 - **To add a season, or the rest of one**: `pnpm fetch-college-results --season 2027 --boards <folder>`, then `pnpm build-college-rating`. It asks for
-  August 22 to December 12 in each division, 339 answers, and keeps each in the folder, so that a run that stopped goes on where it was. In season, delete
-  the latest days from the folder first.
+  August 22 to December 12 in each division, 339 answers, and keeps each in the folder, so that a run that stopped goes on where it was. The last week's are
+  not kept, and are asked for anew each time.
 - **What a row has**: the schools' ids, short names and conferences, which is home, the score, and for a championship game its round. **What it has not**: a
-  neutral site, a forfeit, or that a game went to a shootout, which is stored as a win by one goal. Semifinals and finals of the championships are taken as
-  neutral; any other game has the home side the NCAA lists.
+  neutral site, a forfeit, or that a game went to a shootout, which is stored as a win by one goal (a message on the row says "OT" for some of them, not all). Semifinals
+  and finals of the championships are taken as neutral, though a host has played in 4 of those 54; any other game has the home side the NCAA lists. Of 217 games
+  checked against schools' schedules, 9 stored as home games were at a third school's field and 1 had its sides swapped.
 - **The boards list a school under the division and the conference it is in today**, whatever the season asked for (New Haven, in D-II until 2024, is on the
   D-I board for 2021). So its division is taken from its opponents, most of whom have not moved ([DESIGN §83.4](../design/college-rankings.md#834-what-the-scoreboard-got-wrong-and-how-it-showed)),
   and its conference is right for the latest season alone. A game between two divisions is on both boards and counts once.
-- **Left out**, and printed by the reader: games with no score (postponed, cancelled), and a playoff game's second listing, under another id and with its
+- **Put right by hand** (`data/field-hockey/college-corrections.json`, 59 games, each with the page that says so, nearly always a school's schedule): 57 that were played and have no score
+  on the boards, one on another day, one with its sides swapped. The reader puts each in place of the board's row, and stops on one that fits no row. Four more were played and are not in: no page of theirs could
+  be read by a program (Longwood and Miami of Ohio, Harvard and Yale, and Saint Joseph and Regis on 2022-10-07, Bridgewater State and Anna Maria on 2024-09-25).
+- **Left out**, and printed by the reader: games with no score (postponed, cancelled, or not yet put right), and a playoff game's second listing, under another id and with its
   sides swapped. Games against schools outside the three divisions are not on the boards.
 - **The NCAA's statistics site** (`stats.ncaa.org`) answers 403 to a program, and is not read.
 - **Names and places** (`data/field-hockey/college-schools.json`, 280 schools): the town and the coordinates are the Department of Education's (IPEDS, the

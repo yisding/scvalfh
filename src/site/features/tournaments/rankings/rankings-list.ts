@@ -201,8 +201,10 @@ export function startRankings<V extends string, E extends Entry<V>, P extends Pa
     part('resthead').hidden = !shown.rest.length || q !== '';
     part('resthead').textContent = kind.restHeading(view, shown.rest.length);
     part('waithead').hidden = !shown.waiting.length || q !== '';
-    part('none').hidden = on.size > 0;
+    part('none').hidden = on.size > 0 || !q;
     part('noneq').textContent = q;
+    // Without a search an empty list is a state's whose own are all in other views' lists.
+    part('nowhere').textContent = on.size || q ? '' : `${states[state]!.name} has no ${one} ${kind.at(view)}, but ${clubs.filter((c) => c.state === state).length} ${kind.at(kind.views[0])}.`;
     const range = clubs[sel]?.views[view]?.range;
     li.forEach((e, i) => {
       e.hidden = !on.has(i);
@@ -267,7 +269,7 @@ export function startRankings<V extends string, E extends Entry<V>, P extends Pa
     root.toggleAttribute('data-instate', state !== '');
     root.toggleAttribute('data-finding', finding);
     findbtn.setAttribute('aria-expanded', String(finding));
-    findbtn.firstChild!.textContent = states[state]?.name ?? `Find a ${one}`;
+    findbtn.firstChild!.textContent = states[state]?.name ?? find.placeholder;
     back.hidden = !state;
     select.value = state;
     if (!q) find.value = '';
@@ -414,11 +416,10 @@ export function startRankings<V extends string, E extends Entry<V>, P extends Pa
     apply({ enter, scroll: 'top', say: told });
   });
   listen<KeyboardEvent>(find, 'keydown', (e) => {
-    const [first] = listed();
-    if (e.key !== 'Enter' || !q || first === undefined) return;
+    if (e.key !== 'Enter' || !q || shown.best === undefined) return;
     // Or the key goes on to close the row it has just given the focus to.
     e.preventDefault();
-    pick(first, 'link');
+    pick(shown.best, 'link');
   });
   listen<KeyboardEvent>(select, 'keydown', (e) => (typed = e.key !== 'Tab'));
   // Whoever has left the select has come to the state they meant: the next one is another place.

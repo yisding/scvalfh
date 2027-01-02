@@ -3,8 +3,9 @@
  * finished game once, and the division and conference each school played in.
  */
 
-import type { Division } from '../../domain/college-rating/divisions';
+import { DIVISIONS, type Division } from '../../domain/college-rating/divisions';
 import type { NcaaContest } from '../sources/ncaa';
+import type { CollegeCorrection } from './corrections-schema';
 import type { CollegeResults, ResultGame } from './results-schema';
 
 /** The days a season is played on: from before the first weekend to after Division II's title game in December. */
@@ -14,7 +15,7 @@ export function seasonDays(season: number): string[] {
   return out;
 }
 
-/** Rounds of a national championship that are played at a site chosen beforehand. */
+/** Rounds of a national championship that are played at a site chosen beforehand: one of the sides' own now and then, by chance. */
 const NEUTRAL = new Set(['Semifinals', 'Championship']);
 
 type Counts<T extends string> = Map<string, Map<T, number>>;
@@ -39,13 +40,15 @@ export interface SeasonRead {
  * - A game between two divisions is on both boards under one id, and counts once.
  * - A championship game can be listed again under another id, with the two sides swapped: of two games of one pairing on
  *   one day, the championship's own row is kept.
- * - A school's division is that of most of its opponents. The boards alone do not say it: whatever the season, they list a
- *   school under the division it is in on the day they are read, so one that has moved since is on the wrong board of every
- *   season before. Few of its opponents have, and a school plays nearly all of its games within its division. An opponent's is
- *   the board most of its own games are on.
+ * - The boards list a school under the division it is in on the day they are read, whatever the season. Read in the season
+ *   itself, or before the next July, that is its division: the board most of its games are on.
+ * - Read later, a school that has moved since is on the wrong board. Few of its opponents have, and a school plays nearly all of
+ *   its games within its division, so it is that of most of its opponents, by their boards.
  * - A school's conference, likewise, is the one it is in on the day the boards are read.
+ * - `corrections` are the games the boards have wrong or without a score, by hand (corrections-schema.ts). Throws on one
+ *   that is not on the boards, or is there between two other schools.
  */
-export function seasonResults(season: number, boards: Iterable<readonly [Division, readonly NcaaContest[]]>, capturedOn: string): SeasonRead {
+export function seasonResults(season: number, boards: Iterable<readonly [Division, readonly NcaaContest[]]>, capturedOn: string, corrections: readonly CollegeCorrection[] = []): SeasonRead {
   const contests = new Map<number, NcaaContest>();
   const listed: Counts<Division> = new Map();
   for (const [division, board] of boards) {
@@ -55,6 +58,16 @@ export function seasonResults(season: number, boards: Iterable<readonly [Divisio
     }
   }
 
+  for (const { contestId, date, home, away, score } of corrections) {
+    if (!date.startsWith(String(season))) continue;
+    const contest = contests.get(contestId);
+    const sides = [home, away].map((slug) => contest?.teams.find((t) => t.seoname === slug));
+    if (!contest || !sides[0] || !sides[1]) throw new Error(`college results: no game ${contestId} between ${home} and ${away} on the boards of ${season}`);
+    const [year, month, day] = date.split('-');
+    contests.set(contestId, { ...contest, gameState: 'F', startDate: `${month}/${day}/${year}`, teams: sides.map((t, i) => ({ ...t!, isHome: i === 0, score: score[i]! })) });
+  }
+
+  const current = capturedOn < `${season + 1}-07-01`;
   const skipped: string[] = [];
   const names: Counts<string> = new Map();
   const conferences: Counts<string> = new Map();
@@ -91,10 +104,26 @@ export function seasonResults(season: number, boards: Iterable<readonly [Divisio
       season,
       source: 'https://www.ncaa.com/scoreboard/fieldhockey',
       capturedOn,
-      schools: [...names.keys()].sort().map((slug) => [slug, most(names, slug), most(divisions, slug, most(listed, slug)), conferences.has(slug) ? most(conferences, slug) : null]),
+      schools: [...names.keys()].sort().map((slug) => [slug, most(names, slug), current ? most(listed, slug) : most(divisions, slug, most(listed, slug)), conferences.has(slug) ? most(conferences, slug) : null]),
       games: [...games.values()].sort((a, b) => (`${a[0]} ${a[1]} ${a[2]}` < `${b[0]} ${b[1]} ${b[2]}` ? -1 : 1)),
     },
   };
+}
+
+/** Division I's conference tournaments begin in the first days of November. */
+const TOURNAMENTS = '11-01';
+
+/**
+ * Whether the home side of a game is at home. A national semifinal or final has no host, and from November on neither has a
+ * game of Division I: each conference plays its tournament at one school's field, and so does each group of the national
+ * championship, whichever two sides meet there. The boards call one of them the home side all the same (DESIGN §83.2).
+ */
+export const hasHost = ([date, , , , , neutral]: ResultGame, home: Division): boolean => !neutral && !(home === 'd1' && date.slice(5) >= TOURNAMENTS);
+
+/** Whether every division has had its championship's two semifinals and its final. */
+export function isComplete({ schools, games }: Pick<CollegeResults, 'schools' | 'games'>): boolean {
+  const division = new Map(schools.map(([slug, , d]) => [slug, d]));
+  return DIVISIONS.every((d) => games.filter(([, home, , , , neutral]) => neutral && division.get(home) === d).length === 3);
 }
 
 /** A season's games between two divisions. */
