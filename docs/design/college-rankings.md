@@ -20,7 +20,7 @@ The rating is the high schools' ([ratings.md](../ratings.md)), home side less vi
 - **A level a division.** A division has a level, the same in every season, and a team a distance from it. Divisions hardly meet: 75 games in six seasons, 2 in 2021 and 12 to 19 a season since. A level a season would rest on a dozen games.
   Five schools moved up a division, and each brought its strength along, which ties the levels as well.
 - **A school that moves down starts as a new team.** One has: Saint Francis (Pa.), 14-5 in D-I in 2025 and 3-9 in D-III in 2026. Tied to its past it was forecast far too strong all season (a log loss of 1.98 over its 12 games, where a coin has 0.69; 0.22 as a new team),
-  and it pulled all of D-III up: with the tie, D-I is 7.6 goals above D-III, and without it 8.4, near the 8.1 to 8.3 of the three seasons before. The other five are better forecast with the tie than without it (0.16 against 0.38 on average). That
+  and it pulled all of D-III up: with the tie, D-I is 7.6 goals above D-III, and without it 8.3, where the three seasons before have 8.1 to 8.3. The other five are better forecast with the tie than without it (0.15 against 0.38 on average). That
   the rule rests on one school is why it goes by the direction of the move alone.
 - **Likely places.** As the club rankings have (§65): the fit is a distribution over every strength at once, and the middle 80% of 1,000 exact draws of it is the likely range. The divisions' levels are in the draws,
   so a place overall is as unsure as they are.
@@ -31,7 +31,8 @@ an average of the ranked alone would swing by hundreds of points in September, w
 ### 83.2 The constants
 
 Chosen on the seasons 2022 to 2025, with 2021 as the start, by forecasting each week's games from the games before it: 10,297 games with a winner. The measure is log loss at the scale that suits each setting best; ± is one
-standard error, by week. Four numbers were chosen, one at a time, and a round one where its neighbors do as well. 2026 was left out (§83.3).
+standard error, by week. Four numbers were chosen, one at a time, and a round one where its neighbors do as well. 2026 was left out (§83.3). They were chosen with a shootout as a win by one goal. With it level, and on the 10,106 games
+won in play, no difference below moves by more than 0.0002.
 
 | Constant | High schools | College | What the forecasts say |
 |---|---|---|---|
@@ -42,40 +43,44 @@ standard error, by week. Four numbers were chosen, one at a time, and a round on
 | Elo points a goal | 175 | **175** | 170 is best, by 0.0002: kept at the high schools', so that a goal is worth the same on both |
 | One game's variance about the fit | | **3** goals squared | 2.8 to 3.0, by season, from what the fit leaves |
 
-**The home edge is fitted, not chosen: 0.34 goals ± 0.01**, 60 Elo points, a 59% chance between equals. It is one number, because it is the same in every season and division:
+**The home edge is fitted, not chosen: 0.33 goals ± 0.01**, 59 Elo points, a 58% chance between equals. It is one number, because it is the same in every season and division:
 
 | 2021 | 2022 | 2023 | 2024 | 2025 | D-I | D-II | D-III |
 |---|---|---|---|---|---|---|---|
-| 0.32 | 0.35 | 0.33 | 0.34 | 0.37 | 0.31 | 0.37 | 0.35 |
+| 0.33 | 0.34 | 0.32 | 0.34 | 0.37 | 0.31 | 0.38 | 0.35 |
 
 A season's has a standard error of 0.03, a division's 0.02 to 0.04.
 
 **No edge in D-I from November 1 on** (`hasHost` in `src/ingest/college-rating/results.ts`). Its conferences play their tournaments at one school's field, and the first rounds of the national championship are played four teams to a field, so the side the boards
-call home is mostly not at home. The scores say the same: an edge of −0.05 ± 0.09 goals in those 391 games, against 0.31 before November. Without it the winners picked in them go from 73.7% to 77.6%, and the forecasts are better in four of the five seasons. D-II and D-III
+call home is mostly not at home. The scores say the same: an edge of −0.05 ± 0.09 goals in those 391 games, against 0.31 before November. Without it the winners picked in them go from 74.3% to 79.8%, and the forecasts are better in each of the five seasons. D-II and D-III
 keep theirs, and the scores have it: 0.18 ± 0.12 and 0.29 ± 0.07 in their 222 and 704 games of November on. This was found by looking through the results of all six seasons, 2026's among them, so 2027 is its first test.
+
+**A shootout counts as level** (`marginOf` in `src/ingest/college-rating/results.ts`), as it does for the high schools and the clubs, and as a win in a team's record. The boards store it as a win by one goal, and 314 games are marked (DATA-SOURCES §1.22). The reason is what
+a shootout is: the two sides were level when play ended, and the one rated higher won 152 of 279 (54%), against 68% of the games won by one goal in play. It makes the forecasts of other games neither better nor worse (0.0001 ± 0.0001 a game). A team moves
+0.6 places on average and five at most.
 
 **Tried, and left out**: overtime wins as half a goal (no better: 0.0002 ± 0.0002 worse), and goals past the fifth at half their worth in place of the cap (better by 0.0008 ± 0.0003, nearly all of it in two of the five seasons, and a team moves one place).
 **Not tried, so as not to fit noise**: a level a conference, more weight on late games, a home edge a team.
 
 ### 83.3 How well it predicts
 
-`pnpm build-college-rating --check` plays each season again, day by day. 2022 to 2025 are the seasons the constants were chosen on; **2026 is the test**, run with them fixed.
+`pnpm build-college-rating --check` plays each season again, day by day. 2022 to 2025 are the seasons the constants were chosen on; **2026 is the test**, run with them fixed. A game that went to a shootout has no winner to pick here.
 
-| Season | Games with a winner | Winners picked | Log loss | Games between divisions | Misses, of what the fit allows for |
+| Season | Games won in play | Winners picked | Log loss | Games between divisions | Misses, of what the fit allows for |
 |---|---|---|---|---|---|
-| 2022 | 2,589 | 82.5% | 0.378 | 12 of 13 | 1.04 |
-| 2023 | 2,538 | 81.8% | 0.383 | 10 of 12 | 0.95 |
-| 2024 | 2,604 | 81.7% | 0.391 | 13 of 16 | 0.99 |
-| 2025 | 2,566 | 82.4% | 0.364 | 12 of 13 | 0.98 |
-| **2026** | **2,522** | **82.2%** | **0.387** | **16 of 19** | **1.01** |
+| 2022 | 2,532 | 82.7% | 0.370 | 12 of 13 | 1.04 |
+| 2023 | 2,489 | 82.4% | 0.373 | 10 of 12 | 0.94 |
+| 2024 | 2,574 | 82.1% | 0.387 | 13 of 16 | 0.99 |
+| 2025 | 2,511 | 83.3% | 0.352 | 12 of 13 | 0.97 |
+| **2026** | **2,434** | **82.9%** | **0.374** | **15 of 18** | **1.00** |
 
-- In 2026 these constants beat the high schools' by 0.0095 ± 0.0040 a game in log loss (fitted anew each week, each at the scale that suits it best), and pick a few more winners (82.2% against 81.4%).
-- A chance can be believed, if a little less than it says: over the five seasons favorites given 55% won 54%, 65% 65%, 75% 73%, 85% 83% and 96% 97%.
+- In 2026 these constants beat the high schools' by 0.0096 ± 0.0042 a game in log loss (fitted anew each week, each at the scale that suits it best), and pick as many winners.
+- A chance can be believed, if a little less than it says: over the five seasons favorites given 55% won 53%, 65% 66%, 75% 74%, 85% 84% and 96% 97%.
 - **2026 was not unseen in every way**: while it was asked whether a combined list could be made at all, other forms of the rating were tried on it. None of these constants was chosen there, but the two rules for a school that moves down and for D-I's November games were. The clean test is 2027.
-- **Between divisions** the test is thin: 73 games in five seasons, 63 picked right, and the misses are 1.27 of what the fit allows for, where 1 ± 0.17 is honest. A place overall is less sure than its bar says, which `/about` says too.
-- **How sure a place is** rests on the last column: the squared misses over what the fit allows for, the luck of a game and its own doubt about the two teams. It is 0.99 over all five seasons, and 0.95, 0.97 and 1.02 within D-I, D-II and D-III. With half the luck
+- **Between divisions** the test is thin: 73 games in five seasons, 62 of the 72 won in play picked right, and the misses are 1.27 of what the fit allows for, where 1 ± 0.17 is honest. A place overall is less sure than its bar says, which `/about` says too.
+- **How sure a place is** rests on the last column: the squared misses over what the fit allows for, the luck of a game and its own doubt about the two teams. It is 0.99 over all five seasons, and 0.94, 0.96 and 1.02 within D-I, D-II and D-III. With half the luck
   in the fit it would be 2. So the page can say there are about four chances in five that a team belongs within its bar.
-- `--check` prints another figure, which looks like that and is not: how often a mid-October range held the places the whole season's fit gives, drawn with their own doubt (82 to 83% overall). It compares the fit with itself, and with the luck of a game halved or doubled it still says 77 to 84%.
+- `--check` prints another figure, which looks like that and is not: how often a mid-October range held the places the whole season's fit gives, drawn with their own doubt (82 to 83% overall). It compares the fit with itself, and with the luck of a game halved or doubled it still says 76 to 85%.
   It can find a fault in the draws, and none in the model.
 
 ### 83.4 What the scoreboard got wrong, and how it showed

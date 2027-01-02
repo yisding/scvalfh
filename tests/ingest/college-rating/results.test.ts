@@ -3,15 +3,15 @@ import { describe, expect, it } from 'vitest';
 
 import type { Division } from '../../../src/domain/college-rating/divisions';
 import type { CollegeCorrection } from '../../../src/ingest/college-rating/corrections-schema';
-import { crossovers, hasHost, isComplete, seasonDays, seasonResults } from '../../../src/ingest/college-rating/results';
+import { crossovers, hasHost, isComplete, marginOf, seasonDays, seasonResults } from '../../../src/ingest/college-rating/results';
 import { CollegeResultsSchema, resultsText } from '../../../src/ingest/college-rating/results-schema';
-import type { NcaaContest } from '../../../src/ingest/sources/ncaa';
+import { SHOOTOUT, type NcaaContest } from '../../../src/ingest/sources/ncaa';
 
 let id = 0;
 function contest(home: string, away: string, score: [number | null, number | null], over: Partial<NcaaContest> & { conferences?: [string | null, string | null] } = {}): NcaaContest {
   const { conferences = [null, null], ...rest } = over;
   const side = (slug: string, i: 0 | 1) => ({ isHome: i === 0, seoname: slug, nameShort: slug.toUpperCase(), score: score[i], conferenceSeo: conferences[i] });
-  return { contestId: ++id, gameState: 'F', startDate: '09/05/2026', isChampionship: false, roundDescription: null, teams: [side(home, 0), side(away, 1)], ...rest };
+  return { contestId: ++id, gameState: 'F', currentPeriod: 'FINAL', startDate: '09/05/2026', isChampionship: false, roundDescription: null, teams: [side(home, 0), side(away, 1)], ...rest };
 }
 const season = (...boards: Array<readonly [Division, NcaaContest[]]>) => seasonResults(2026, boards, '2027-01-02');
 
@@ -59,6 +59,22 @@ describe('a season of college results', () => {
     expect(() => read(right(unscored, { away: 'cedar' }))).toThrow('between ash and cedar');
     // Boards read until an earlier day do not have it yet.
     expect(seasonResults(2026, [['d1', []]], '2026-09-03', [right(unscored, {})]).results.games).toEqual([]);
+  });
+
+  it('marks a game that a shootout settled, from the board or by hand, and has it level in play', () => {
+    const unscored = contest('birch', 'cedar', [null, null], { gameState: 'P', currentPeriod: '' });
+    const board = [contest('ash', 'birch', [2, 1], { currentPeriod: SHOOTOUT }), contest('ash', 'cedar', [1, 2], { currentPeriod: 'FINAL (OT)' }), unscored];
+    const right: CollegeCorrection = { contestId: unscored.contestId, date: '2026-09-05', home: 'birch', away: 'cedar', score: [0, 1], shootout: true, why: 'no score', source: 'https://example.org/schedule' };
+    const { results } = seasonResults(2026, [['d1', board]], '2027-01-02', [right]);
+    expect(results.games).toEqual([
+      ['2026-09-05', 'ash', 'birch', 2, 1, 0, 1],
+      ['2026-09-05', 'ash', 'cedar', 1, 2, 0],
+      ['2026-09-05', 'birch', 'cedar', 0, 1, 0, 1],
+    ]);
+    expect(results.games.map(marginOf)).toEqual([0, -1, 0]);
+    expect(CollegeResultsSchema.parse(JSON.parse(resultsText(results)))).toEqual(results);
+    const level = { ...results, games: [['2026-09-05', 'ash', 'birch', 1, 1, 0, 1]] };
+    expect(CollegeResultsSchema.safeParse(level).error?.issues.map((i) => i.message)).toEqual(['a shootout has a winner']);
   });
 
   it('puts a school in the division of its board when that is read in its own season, whoever it has played so far', () => {

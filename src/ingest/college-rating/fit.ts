@@ -4,7 +4,7 @@
  *
  *     strength(home) − strength(visitor) + home edge ≈ goal margin
  *
- * holds best, each margin capped, and the edge only where the home side is at home (`hasHost`). A team's strength in a season is its division's level and its own distance from that.
+ * holds best, each margin capped and a shootout's none (`marginOf`), and the edge only where the home side is at home (`hasHost`). A team's strength in a season is its division's level and its own distance from that.
  *
  * - The three levels are the same in every season, because few games are between divisions, some of them only a dozen or
  *   so a season: what joins the divisions is all of those games, and the schools that have moved from one to another.
@@ -21,7 +21,7 @@ import { DIVISIONS, type Division } from '../../domain/college-rating/divisions'
 import { normalDraws, seededRandom } from '../club-rating/rank-draws';
 import { Envelope } from './envelope';
 import type { CollegeParams } from './params';
-import { hasHost } from './results';
+import { hasHost, marginOf } from './results';
 import type { CollegeResults, ResultGame } from './results-schema';
 
 /** Holds the three levels in place, since only their differences are in the games: too little to move one. */
@@ -104,7 +104,7 @@ export function fitCollege(seasons: readonly CollegeResults[], p: CollegeParams)
       const moved = from === division ? [] : ([[level[division], p.carryover], [level[from], -p.carryover]] as const);
       lines.push({ terms: [[own, 1], [numbers[before]!.get(slug)!, -p.carryover], ...moved], value: 0, weight: p.carryWeight });
     }
-    for (const game of games) lines.push({ terms: sides(s, game), value: capped(game[3] - game[4], p.marginCap), weight: 1 });
+    for (const game of games) lines.push({ terms: sides(s, game), value: capped(marginOf(game), p.marginCap), weight: 1 });
   });
 
   const first = Array.from({ length: size }, (_, i) => i);

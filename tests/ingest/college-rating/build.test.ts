@@ -68,6 +68,20 @@ describe('the ranked list', () => {
     expect(before.teams.every((t) => t.last === null)).toBe(true);
   });
 
+  it('has a shootout as a win in the record, and as level in the rating', () => {
+    const [last, now] = SEASONS as [CollegeResults, CollegeResults];
+    const at = now.games.findIndex((g) => g[1] === 'd1-0');
+    const after = (home: number, away: number, shootout?: 1) => {
+      const game: ResultGame = [now.games[at]![0], 'd1-0', now.games[at]![2], home, away, 0];
+      if (shootout) game[6] = shootout;
+      return buildCollegeRankings([last, { ...now, games: now.games.with(at, game) }], SCHOOLS, { ...OPTIONS, draws: 1 }).teams.find((t) => t.slug === 'd1-0')!;
+    };
+    const [won, lost, level] = [after(2, 1, 1), after(1, 2, 1), after(1, 1)];
+    expect([won.elo, lost.elo]).toEqual([level.elo, level.elo]);
+    expect([won.record[0] - level.record[0], lost.record[1] - level.record[1], level.record[2] - won.record[2]]).toEqual([1, 1, 1]);
+    expect(after(2, 1).elo).toBeGreaterThan(level.elo);
+  });
+
   it('gives a team with too few games no place, and the others theirs without it', () => {
     const now = SEASONS[1]!;
     const few = { ...now, games: now.games.filter((g, i) => ![g[1], g[2]].includes('d2-3') || i === now.games.findIndex((x) => [x[1], x[2]].includes('d2-3'))) };
@@ -158,6 +172,14 @@ describe('its test', () => {
     const neutral = forecast([...alone.slice(0, -1), [day, home, away, h, a, 1]]);
     const { homeEdge } = fitCollege([last, { ...now, games: now.games.filter((g) => g[0] < day) }], OPTIONS.params);
     expect(forecast(alone).expected - neutral.expected).toBeCloseTo(homeEdge, 9);
+  });
+
+  it('has no winner to pick in a game that went to a shootout', () => {
+    const [last, now] = SEASONS as [CollegeResults, CollegeResults];
+    const games = now.games.slice(0, 2).map((g): ResultGame => [g[0], g[1], g[2], 2, 1, 0, 1]);
+    const both = forecastSeason([last, { ...now, games }], 2026, OPTIONS.params);
+    expect(both.map((f) => f.margin)).toEqual([0, 0]);
+    expect(scoreForecasts(both, OPTIONS.params).games).toBe(0);
   });
 
   it('beats a coin, and the bands add up to every game with a winner', () => {

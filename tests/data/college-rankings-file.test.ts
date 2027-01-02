@@ -12,6 +12,7 @@ import { project } from '../../src/domain/club-rating/us-projection';
 import { CONFERENCES } from '../../src/ingest/college-rating/conferences';
 import { buildCollegeRankings, rankable, rankingsText } from '../../src/ingest/college-rating/build';
 import { COLLEGE_RANKINGS_FILE, COLLEGE_RESULTS_DIR, readCollegeCorrections, readCollegeResults, readCollegeSchools } from '../../src/ingest/college-rating/files';
+import { isComplete } from '../../src/ingest/college-rating/results';
 import { resultsText } from '../../src/ingest/college-rating/results-schema';
 import { US_STATES } from '../../src/site/features/tournaments/rankings/us-states';
 import { COLLEGE_RANKINGS_FILE as READ, readCollegeRankings } from '../../src/store/college/rankings';
@@ -32,6 +33,12 @@ describe('the seasons of results', () => {
     for (const s of results) expect(read(`${COLLEGE_RESULTS_DIR}/${s.season}.json`) === resultsText(s), String(s.season)).toBe(true);
   });
 
+  it('have their shootouts marked, each a win by one goal', () => {
+    // A finished season has some: without one, the boards have changed how they say so (src/ingest/sources/ncaa.ts).
+    for (const s of results.filter(isComplete)) expect(s.games.some((g) => g[6]), String(s.season)).toBe(true);
+    for (const g of results.flatMap((s) => s.games)) if (g[6]) expect(Math.abs(g[3] - g[4]), g.join(' ')).toBe(1);
+  });
+
   it('name a conference the page has a name for, this season', () => {
     for (const [slug, , , conference] of now.schools) expect(conference === null || conference in CONFERENCES, `${slug}: ${conference}`).toBe(true);
   });
@@ -41,11 +48,11 @@ describe('the games put right by hand', () => {
   it('are each in its season’s results as the correction has it', () => {
     const games = readCollegeCorrections(REPO);
     expect(games.length).toBeGreaterThan(0);
-    for (const { date, home, away, score, source } of games) {
+    for (const { date, home, away, score, shootout, source } of games) {
       const season = results.find((s) => s.season === Number(date.slice(0, 4)));
       // Once: not beside the board's own row.
       const there = season?.games.filter((g) => g[0] === date && g[1] === home && g[2] === away) ?? [];
-      expect(there.map((g) => [g[3], g[4]]), `${date} ${away} at ${home}, ${source}`).toEqual([score]);
+      expect(there.map((g) => [[g[3], g[4]], g[6] === 1]), `${date} ${away} at ${home}, ${source}`).toEqual([[score, shootout === true]]);
     }
   });
 });

@@ -822,10 +822,12 @@ Read 2027-01-02 for `/college-rankings` (DESIGN §83): every NCAA field hockey g
 - **To add a season, or the rest of one**: `pnpm fetch-college-results --season 2027 --boards <folder>`, then `pnpm build-college-rating`. It asks for
   August 22 to December 12 in each division, 339 answers, and keeps each in the folder, so that a run that stopped goes on where it was. The last week's are
   not kept, and are asked for anew each time.
-- **What a row has**: the schools' ids, short names and conferences, which is home, the score, and for a championship game its round. **What it has not**: a
-  neutral site, a forfeit, or that a game went to a shootout, which is stored as a win by one goal (a message on the row says "OT" for some of them, not all). Semifinals
+- **What a row has**: the schools' ids, short names and conferences, which is home, the score, how it ended, and for a championship game its round. **What it has not**: a
+  neutral site, or a forfeit. Semifinals
   and finals of the championships are taken as neutral, though a host has played in 4 of those 54; any other game has the home side the NCAA lists. Of 217 games
   checked against schools' schedules, 9 stored as home games were at a third school's field and 1 had its sides swapped.
+- **A shootout** is stored as a win by one goal, and marked in `currentPeriod` ("FINAL/SO") alone: `finalMessage` says "FINAL". 314 games have the mark here, two of them by hand. On the schedules of schools that say so themselves, all 11 of 2021 to 2023 looked at
+  have it. **2024's begin on October 6**: until then a shootout is among the games said to have ended in double overtime, and nothing tells them apart. Other Septembers have 7 to 32.
 - **The boards list a school under the division and the conference it is in today**, whatever the season asked for (New Haven, in D-II until 2024, is on the
   D-I board for 2021). So its division is taken from its opponents, most of whom have not moved ([DESIGN §83.4](../design/college-rankings.md#834-what-the-scoreboard-got-wrong-and-how-it-showed)),
   and its conference is right for the latest season alone. A game between two divisions is on both boards and counts once.

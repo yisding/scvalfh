@@ -7,7 +7,7 @@ import type { CollegeStanding } from '../../domain/college-rating/rankings-schem
 import { DEFAULT_BUILD, likelyStandings, placesIn, type BuildOptions } from './build';
 import { fitCollege, type CollegeFit } from './fit';
 import type { CollegeParams } from './params';
-import { hasHost } from './results';
+import { hasHost, marginOf } from './results';
 import type { CollegeResults } from './results-schema';
 
 export interface Forecast {
@@ -19,7 +19,7 @@ export interface Forecast {
   cross: boolean;
   /** The home side's goals more than the visitors', as the fit before that day expects, the home edge in it. */
   expected: number;
-  /** As it was played, uncapped. */
+  /** As it was played, uncapped: 0 if it went to a shootout. */
   margin: number;
   /** The mean square miss the fit allows for (`CollegeFit.spread`). */
   spread: number;
@@ -36,7 +36,7 @@ export function forecastSeason(seasons: readonly CollegeResults[], season: numbe
   let fit: CollegeFit;
   let strength = new Map<string, number>();
   for (const game of now.games) {
-    const [date, home, away, hs, as] = game;
+    const [date, home, away] = game;
     if (date >= until) {
       fit = fitCollege([...earlier, { ...now, games: now.games.filter((g) => g[0] < date) }], p);
       strength = new Map(fit.teams.map((t) => [t.slug, t.strength]));
@@ -49,7 +49,7 @@ export function forecastSeason(seasons: readonly CollegeResults[], season: numbe
       away,
       cross: division.get(home) !== division.get(away),
       expected: strength.get(home)! - strength.get(away)! + (hasHost(game, division.get(home)!) ? fit!.homeEdge : 0),
-      margin: hs - as,
+      margin: marginOf(game),
       spread: fit!.spread(game),
     });
   }
@@ -60,7 +60,7 @@ export function forecastSeason(seasons: readonly CollegeResults[], season: numbe
 export const chance = (goals: number, { eloPerGoal }: Pick<CollegeParams, 'eloPerGoal'>): number => 1 / (1 + 10 ** ((-goals * eloPerGoal) / 400));
 
 export interface Score {
-  /** Games with a winner. */
+  /** Games with a winner in play. */
   games: number;
   /** The share of them whose winner was the side the fit expected. */
   winners: number;

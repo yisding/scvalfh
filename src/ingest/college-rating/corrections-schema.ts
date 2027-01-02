@@ -22,6 +22,8 @@ export const CollegeCorrectionsSchema = z.strictObject({
         home: slugId,
         away: slugId,
         score: z.tuple([goals, goals]),
+        /** A shootout settled it. The score has one goal for that, as the boards do. */
+        shootout: z.literal(true).optional(),
         /** What the board has wrong. */
         why: z.enum(['no score', 'day', 'sides']),
         /** The page that says so. */

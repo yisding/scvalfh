@@ -32,9 +32,9 @@ export function CollegeRankingsSection() {
           read for its margin, for how strong the other team is and for who was at home: playing at home has been worth about{' '}
           {homeEdge.toFixed(1)} goals. National semifinals and finals count as played at neither team&rsquo;s home, and so do all{' '}
           <span className="whitespace-nowrap">D-I</span> games from November on, when conferences play their tournaments at one
-          school&rsquo;s field. A margin over seven goals counts as seven, and a game settled in a shootout as a win by
-          one. Elo is the same rating on the scale the high school ratings use, {eloPerGoal} points to a goal, with 1500 the
-          average of them all.
+          school&rsquo;s field. A margin over seven goals counts as seven. A game that went to a shootout counts as
+          level, though it is a win in the winner&rsquo;s record. Elo is the same rating on the scale the high school ratings
+          use, {eloPerGoal} points to a goal, with 1500 the average of them all.
         </p>
         <h3>From season to season</h3>
         <p>

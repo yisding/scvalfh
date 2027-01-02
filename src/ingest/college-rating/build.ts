@@ -32,7 +32,7 @@ const ELO_BASE = 1500;
 const mean = (xs: readonly number[]): number => xs.reduce((a, b) => a + b, 0) / xs.length;
 const round = (x: number, digits: number): number => Number(x.toFixed(digits)) + 0;
 
-/** Won, lost and tied, by school. */
+/** Won, lost and tied, by school: a shootout is won or lost here, as it is in the NCAA's records. */
 function records({ schools, games }: CollegeResults): Map<string, [won: number, lost: number, tied: number]> {
   const out = new Map(schools.map(([slug]): [string, [number, number, number]] => [slug, [0, 0, 0]]));
   for (const [, home, away, h, a] of games) {
