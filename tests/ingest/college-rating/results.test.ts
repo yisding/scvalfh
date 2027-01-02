@@ -1,0 +1,80 @@
+/** A season's file made of the NCAA's boards (src/ingest/college-rating/results.ts), on made-up schools. */
+import { describe, expect, it } from 'vitest';
+
+import type { Division } from '../../../src/domain/college-rating/divisions';
+import { crossovers, seasonDays, seasonResults } from '../../../src/ingest/college-rating/results';
+import { CollegeResultsSchema, resultsText } from '../../../src/ingest/college-rating/results-schema';
+import type { NcaaContest } from '../../../src/ingest/sources/ncaa';
+
+let id = 0;
+function contest(home: string, away: string, score: [number | null, number | null], over: Partial<NcaaContest> & { conferences?: [string | null, string | null] } = {}): NcaaContest {
+  const { conferences = [null, null], ...rest } = over;
+  const side = (slug: string, i: 0 | 1) => ({ isHome: i === 0, seoname: slug, nameShort: slug.toUpperCase(), score: score[i], conferenceSeo: conferences[i] });
+  return { contestId: ++id, gameState: 'F', startDate: '09/05/2026', isChampionship: false, roundDescription: null, teams: [side(home, 0), side(away, 1)], ...rest };
+}
+const season = (...boards: Array<readonly [Division, NcaaContest[]]>) => seasonResults(2026, boards, '2027-01-02');
+
+describe('a season of college results', () => {
+  it('has each finished game once, home side first, and keeps to its schema', () => {
+    const { results, skipped } = season(['d1', [contest('ash', 'birch', [3, 1]), contest('birch', 'cedar', [0, 0], { startDate: '09/01/2026' })]]);
+    expect(results.games).toEqual([
+      ['2026-09-01', 'birch', 'cedar', 0, 0, 0],
+      ['2026-09-05', 'ash', 'birch', 3, 1, 0],
+    ]);
+    expect(results.schools).toEqual([['ash', 'ASH', 'd1', null], ['birch', 'BIRCH', 'd1', null], ['cedar', 'CEDAR', 'd1', null]]);
+    expect(skipped).toEqual([]);
+    expect(CollegeResultsSchema.parse(JSON.parse(resultsText(results)))).toEqual(results);
+  });
+
+  it('leaves out a game that was not finished or has no score, and says so', () => {
+    const { results, skipped } = season(['d1', [contest('ash', 'birch', [3, 1]), contest('ash', 'cedar', [null, null], { gameState: 'P' }), contest('birch', 'cedar', [2, null])]]);
+    expect(results.games).toHaveLength(1);
+    expect(skipped).toHaveLength(2);
+    // Cedar played no game that counts, so the season has no such school.
+    expect(results.schools.map(([slug]) => slug)).toEqual(['ash', 'birch']);
+  });
+
+  it('counts a game between two divisions once', () => {
+    const between = contest('ash', 'oak', [4, 0]);
+    const { results } = season(['d1', [between, contest('ash', 'birch', [3, 1])]], ['d3', [between, contest('oak', 'pine', [2, 1], { startDate: '09/06/2026' })]]);
+    expect(results.games).toHaveLength(3);
+    expect(Object.fromEntries(results.schools.map(([slug, , division]) => [slug, division]))).toEqual({ ash: 'd1', birch: 'd1', oak: 'd3', pine: 'd3' });
+    expect(crossovers(results).map(([, home, away]) => [home, away])).toEqual([['ash', 'oak']]);
+  });
+
+  it('puts a school that has moved since in the division it played in, whatever board its games are on', () => {
+    // The ash has left Division II for Division I, and is on that board for a season it played in Division II.
+    const [first, second, other] = [contest('ash', 'oak', [4, 0]), contest('pine', 'ash', [1, 2], { startDate: '09/06/2026' }), contest('ash', 'birch', [0, 3], { startDate: '09/07/2026' })];
+    const among = contest('oak', 'pine', [2, 1], { startDate: '09/08/2026' });
+    const { results } = season(['d1', [first, second, other, contest('birch', 'cedar', [1, 0])]], ['d2', [first, second, among]]);
+    expect(Object.fromEntries(results.schools.map(([slug, , division]) => [slug, division]))).toEqual({ ash: 'd2', birch: 'd1', cedar: 'd1', oak: 'd2', pine: 'd2' });
+  });
+
+  it('keeps the championship’s own row of a playoff game listed twice, and knows which rounds have no host', () => {
+    const day = { startDate: '11/20/2026' };
+    const { results, skipped } = season([
+      'd1',
+      [
+        contest('birch', 'ash', [0, 1], day),
+        contest('ash', 'birch', [1, 0], { ...day, isChampionship: true, roundDescription: 'Semifinals' }),
+        contest('ash', 'cedar', [1, 0], { startDate: '11/13/2026', isChampionship: true, roundDescription: 'First Round' }),
+      ],
+    ]);
+    expect(results.games).toEqual([
+      ['2026-11-13', 'ash', 'cedar', 1, 0, 0],
+      ['2026-11-20', 'ash', 'birch', 1, 0, 1],
+    ]);
+    expect(skipped).toHaveLength(1);
+    expect(skipped[0]).toContain('listed twice');
+  });
+
+  it('gives a school the conference it played in most, as an id without a space', () => {
+    const { results } = season(['d3', [contest('oak', 'pine', [1, 0], { conferences: ['division-iii independents', 'sunyac'] })]]);
+    expect(results.schools.map(([, , , conference]) => conference)).toEqual(['division-iii-independents', 'sunyac']);
+  });
+
+  it('asks for every day from late August to the middle of December', () => {
+    const days = seasonDays(2026);
+    expect([days[0], days.at(-1), days.length]).toEqual(['2026-08-22', '2026-12-12', 113]);
+  });
+});

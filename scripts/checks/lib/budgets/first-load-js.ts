@@ -10,7 +10,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RANKINGS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../src/catalog/sports/features';
+import { HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RANKINGS, HAS_COLLEGE_RANKINGS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../src/catalog/sports/features';
 import { HOME_IS_SCORES } from '../../../../src/catalog/sports/home';
 import { BUILD_COMMAND, PAGES_DIR, VINEXT } from '../built-pages';
 import { clientAssetsDir, firstLoadMeter, routePages, type PrerenderedRoute } from '../vinext-first-load';
@@ -54,6 +54,7 @@ const ROUTES: readonly (readonly [route: string, base: BaselineName])[] = [
   ...standingsSized(HAS_NATIONAL_CLUBS, ['/clubs', '/clubs/[slug]', '/national-clubs', '/national-clubs/[club]']),
   // The rankings' list is one client module (DESIGN §78); the map's code comes after the page has painted (./late-js.ts).
   ...standingsSized(HAS_CLUB_RANKINGS, ['/rankings']),
+  ...standingsSized(HAS_COLLEGE_RANKINGS, ['/college-rankings']),
   // A server page with no client module of its own (DESIGN §40). Where home is the club season, `/` is the same page.
   ...standingsSized(HAS_CLUB_HUB, ['/club-season']),
   // Server pages; the followed teams' page and the team page hold one small client module each (DESIGN §41.8).

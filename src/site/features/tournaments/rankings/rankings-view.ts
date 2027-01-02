@@ -1,60 +1,29 @@
-import { compareNames } from '../../../../core/name-order';
 import { MINUS, ordinal, plural } from '../../../../core/words';
-import type { RankingView, RankingsClub, WaitingClub } from '../../../../domain/club-rating/rankings-schema';
-import { clubWords, findsClub } from '../clubs/club-find';
-import { LABEL, at, places } from './map-words';
+import type { RankingView, RankingsClub } from '../../../../domain/club-rating/rankings-schema';
+import { GOALS, goals, orderOf, type Entry, type Narrowed, type Page, type PageStanding, type RankingOrder, type RankingsKind } from './listing';
+import { EVERYWHERE, LABEL, at, isAge, places, type RankingAge } from './map-words';
 
 /**
- * The rows of /rankings (DESIGN §78): their order, their figures and the words in them, for each of the page's five views.
- * Pure. The server writes the Overall list with it (RankingsPage.tsx, RankingRow.tsx) and the browser rewrites the same
- * rows for the other views, so nothing here may import what a client module may not
+ * The clubs of /rankings (DESIGN §78) as a ranked list (listing.ts): their order, their figures and the words in them, for
+ * each of the page's five views. Pure. The server writes the Overall list with it (RankingsPage.tsx, RankingRow.tsx) and the
+ * browser rewrites the same rows for the other views, so nothing here may import what a client module may not
  * (tests/architecture/client-boundary.test.ts).
  */
 
-export type RankingAge = Extract<RankingView, 'u14' | 'u16' | 'u19'>;
-
 /** The switch's views, in its order. */
-export const VIEWS: readonly RankingView[] = ['overall', 'hs', 'u14', 'u16', 'u19'];
+export const VIEWS: readonly [RankingView, ...RankingView[]] = ['overall', 'hs', 'u14', 'u16', 'u19'];
 export const AGES: readonly RankingAge[] = ['u14', 'u16', 'u19'];
-
-/** A club's place in a view, as the rows and the map need it. `goals` is an age group's alone. */
-export interface PageStanding {
-  rank: number;
-  range: readonly [number, number];
-  goals?: number;
-}
 
 /**
  * A club as the browser has it: the data file's club without what only an open row says, which the server writes. One that
- * is waiting (ranked last season, at no age group yet in this one) has `was` and no place in any view.
+ * is waiting (ranked last season, at no age group yet in this one) has `was` and no place in any view. `also` are a joint
+ * squad's other towns, and `members` the clubs ranked as one line with their squad.
  */
-export interface PageClub extends Pick<RankingsClub, 'slug' | 'name' | 'short' | 'state' | 'place' | 'kinds' | 'absent'> {
-  find: readonly string[];
-  at: readonly [number, number] | null;
-  views: { readonly [V in RankingView]?: PageStanding };
-  /** A joint squad's other spots: a member's name, and where. */
-  also?: ReadonlyArray<{ name: string; at: readonly [number, number] }>;
-  /** The members of a joint squad ranked as one line with them, by slug: each one's address opens the squad. */
-  members?: readonly string[];
-  /** A waiting club's places last season. No other club has it, though the data file has every club's `last`. */
-  was?: WaitingClub['last'];
-}
+export type PageClub = Entry<RankingView> & Pick<RankingsClub, 'kinds' | 'absent'>;
 
-/** A state on the map: its box (left, top, right, bottom) and where its name goes, in map units (us-states.ts). */
-export interface PageState {
-  name: string;
-  /** Of a province alone. */
-  country?: string;
-  box: readonly [number, number, number, number];
-  label: readonly [number, number];
-}
-
-/** What a page of rankings is made of: RankingsPage.tsx makes it of the data file and us-states.ts, and `unpack` gives it back. */
-export interface PageRankings {
-  clubs: readonly PageClub[];
-  counts: Readonly<Record<RankingView, number>>;
+/** What the page is made of: RankingsPage.tsx makes it of the data file and us-states.ts, and `unpack` gives it back. */
+export interface PageRankings extends Page<RankingView, PageClub> {
   championships: boolean;
-  states: Readonly<Record<string, PageState>>;
 }
 
 /** Rank, the likely range's two ends, goals; 0 where the club has no place. */
@@ -112,32 +81,11 @@ export function unpack(data: RankingsData): PageRankings {
   };
 }
 
-/** The club an address names, by its own slug or that of a member ranked with its joint squad; -1 for none. */
-export function clubAt(clubs: readonly PageClub[], slug: string | null): number {
-  const own = clubs.findIndex((c) => c.slug === slug);
-  return own < 0 && slug !== null ? clubs.findIndex((c) => c.members?.includes(slug)) : own;
-}
-
-/** Whether a view is one age group: the other two place a club from several. */
-export const isAge = (view: RankingView): view is RankingAge => view !== 'overall' && view !== 'hs';
-
-/** Whether a club stands within another's likely places: what the list marks when that one is open, and the map draws solid. */
-export const inRange = (s: PageStanding | undefined, range: PageStanding['range'] | undefined): boolean => !!s && !!range && s.rank >= range[0] && s.rank <= range[1];
-
 /** The age groups a view is made of. */
 const agesOf = (view: RankingView): readonly RankingAge[] => (isAge(view) ? [view] : view === 'hs' ? ['u16', 'u19'] : AGES);
 
-/** An age group's figure, named so that it is not read as goals scored. */
-export const GOALS = 'Goals vs. average';
-
 /** The heads of the columns at the right of a row: its ranks by age group, or an age group's goals. */
 export const columns = (view: RankingView): string[] => (isAge(view) ? [GOALS] : agesOf(view).map((age) => LABEL[age]));
-
-/** '+3.5', '−0.4', '0.0': a rating in goals. Rounded first, so there is no '−0.0'. */
-export function goals(rating: number): string {
-  const figure = Math.abs(rating).toFixed(1);
-  return figure === '0.0' ? figure : `${rating < 0 ? MINUS : '+'}${figure}`;
-}
 
 /** Where a waiting club stood last season: in the view, else at the view's age group it was best at, else nowhere in it. */
 function lastPlace(last: NonNullable<PageClub['was']>, view: RankingView): [rank: number, view: RankingView] | null {
@@ -166,46 +114,16 @@ export function cells(c: PageClub, view: RankingView): Array<string | null> {
   });
 }
 
-/** A likely range as the rows print it: '33–72', or '1' when both ends are the same. */
-export const span = ([low, high]: readonly [number, number]): string => (low === high ? `${low}` : `${low}–${high}`);
-
-/** Where a range's two ends and the place itself are on a line from first (0) to last (100), in percent. */
-export function track({ rank, range }: PageStanding, count: number): [low: number, high: number, place: number] {
-  const on = (place: number) => (count < 2 ? 0 : Number((((place - 1) / (count - 1)) * 100).toFixed(1)));
-  return [on(range[0]), on(range[1]), on(rank)];
-}
-
 /**
- * The clubs of a view as indexes into `clubs`: those with a place, best first; the other clubs of this season, by name; and
- * those waiting, by last season's place.
+ * The clubs of a view. It has the waiting clubs ranked last season at one of its age groups, and the open one: below every
+ * place in the view come the clubs with a place only at one of its age groups.
  */
-export interface RankingOrder {
-  ranked: number[];
-  rest: number[];
-  waiting: number[];
-}
-
-/**
- * `state` (a postal code) and `q` (what is typed in "Find a club") each narrow the three lists; '' leaves them whole. A view
- * has the waiting clubs ranked last season at one of its age groups, and the open one (`sel`); a search looks through all of
- * them, and a state has all of its own, or one with no other club would list nothing.
- */
-export function order({ clubs, states }: PageRankings, view: RankingView, { state = '', q = '', sel = -1 } = {}): RankingOrder {
-  const kept = clubs.flatMap((c, i) => {
-    if (state && c.state !== state) return [];
-    return q && !findsClub(clubWords([c.name, ...c.find, c.place, c.state ? states[c.state]!.name : ''].join(' ')), q) ? [] : [i];
-  });
-  const rank = (i: number) => clubs[i]!.views[view]?.rank ?? 0;
-  /** Below every place in the view, the clubs with a place only at one of its age groups. */
-  const before = (i: number): number => {
-    const place = lastPlace(clubs[i]!.was!, view);
+export function order(page: Pick<PageRankings, 'clubs' | 'states'>, view: RankingView, narrowed?: Narrowed): RankingOrder {
+  const waits = (c: PageClub): number => {
+    const place = lastPlace(c.was!, view);
     return place ? place[0] + (place[1] === view ? 0 : 1000) : 2000;
   };
-  return {
-    ranked: kept.filter(rank).sort((a, b) => rank(a) - rank(b)),
-    rest: kept.filter((i) => !rank(i) && !clubs[i]!.was).sort((a, b) => compareNames(clubs[a]!.name, clubs[b]!.name)),
-    waiting: kept.filter((i) => clubs[i]!.was && (q || state || i === sel || before(i) < 2000)).sort((a, b) => before(a) - before(b)),
-  };
+  return orderOf(page, view, narrowed, waits, 2000);
 }
 
 /** The labels beside a club's town, two at most: what sets its games apart, then the ages it has no rank at. */
@@ -259,5 +177,18 @@ export function restHeading(view: RankingView, n: number): string {
 /** The heading over the waiting clubs, in every view. */
 export const WAITING_HEADING = 'Ranked last season, not yet this season';
 
-/** The rank a row prints; '' for a club without a place, which the stylesheet makes the no-value dash. */
-export const rankText = (c: PageClub, view: RankingView): string => String(c.views[view]?.rank ?? '');
+/** The clubs as the list, the map and the frame take them. */
+export const CLUBS: RankingsKind<RankingView, PageClub, PageRankings> = {
+  views: VIEWS,
+  param: 'age',
+  one: 'club',
+  everywhere: EVERYWHERE,
+  at,
+  order,
+  columns,
+  cells,
+  tags,
+  sentence,
+  standing,
+  restHeading,
+};

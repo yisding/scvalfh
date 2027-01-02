@@ -8,27 +8,26 @@
 import { describe, expect, it } from 'vitest';
 
 import type { RankingView, RankingsClub } from '../../../../src/domain/club-rating/rankings-schema';
-import { bestWaiting, tallyWords } from '../../../../src/site/features/tournaments/rankings/map-headline';
+import { clubAt, goals, rankText, span, track } from '../../../../src/site/features/tournaments/rankings/listing';
+import { mapWords, tallyWords } from '../../../../src/site/features/tournaments/rankings/map-headline';
 import { howToCount, howToRead, listedOnce, metaLine, notes, rankingsDescription, waitingStand } from '../../../../src/site/features/tournaments/rankings/rankings-notes';
 import {
+  CLUBS as KIND,
   cells,
-  clubAt,
   columns,
-  goals,
   order,
   pack,
-  rankText,
   restHeading,
   sentence,
-  span,
   standing,
   tags,
-  track,
   unpack,
   VIEWS,
   type PageClub,
   type PageRankings,
 } from '../../../../src/site/features/tournaments/rankings/rankings-view';
+
+const { bestWaiting } = mapWords(KIND);
 
 type Range = [number, number];
 const place = (rank: number, range: Range = [rank, rank]) => ({ rank, range });
@@ -335,7 +334,7 @@ describe('the words around the list', () => {
       '39 clubs with no rank at U-19',
     ]);
     expect(restHeading('overall', 1)).toBe('1 club with no overall place yet');
-    expect([0, 1, 19].map(tallyWords)).toEqual([', no club ranked', ', 1 club ranked', ', 19 clubs ranked']);
+    expect([0, 1, 19].map((n) => tallyWords(n, 'club'))).toEqual([', no club ranked', ', 1 club ranked', ', 19 clubs ranked']);
   });
 
   it('is provisional until a championship has been played', () => {

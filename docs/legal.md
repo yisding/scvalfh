@@ -55,6 +55,9 @@ SI or any other source named here.
 | usafieldhockey.com | names ClaudeBot and anthropic-ai under `Disallow: /` | field hockey's championships and rankings (above) |
 | maxfh.longstreth.com (MAX Field Hockey's club directory) | allows it, with 10 seconds between requests (read 2026-12-25) | the towns of some national clubs; read once |
 | usafieldhockey.sport80.com (USA Field Hockey's club finder) | names ClaudeBot, anthropic-ai and Claude-Web under `Disallow: /`, and allows every other agent (read 2026-12-28) | clubs' websites, Instagram handles and logos; read by hand |
+| ncaa.com | one rule set, for every agent: site administration, search and sign-in pages (read 2027-01-02). Its scoreboard, and the service at `sdataprod.ncaa.com` that fills it, are not under them | college results, read by hand, one request a second (DATA-SOURCES §1.22) |
+| stats.ncaa.org | answers 403 to a program, its `robots.txt` included | not read |
+| nces.ed.gov (the Department of Education's IPEDS) | not verified; public data files of the U.S. government | the colleges' towns and coordinates |
 | nfhca.sportsrecruits.com | disallows `/cms` and `/krumo` only | three clubs' logos |
 | instagram.com | names ClaudeBot, and disallows every agent it does not list (read 2026-12-28) | profiles opened by hand, on the owner's word (above) |
 | gofan.co | `Disallow: /` | not read by any refresh or script; the ticket links' events read once, on 2026-12-24, at the site owner's request |
@@ -64,7 +67,7 @@ SI or any other source named here.
 republishing. The position taken is the list under "What we do". The bundled official fixtures are our own transcription
 of public schedules (dates, pairings and times), not copies of the documents.
 
-**The map on /rankings** is drawn from the U.S. Census Bureau's public files: its state outlines, as the npm package `us-atlas` publishes them under the
+**The map on /rankings and /college-rankings** is drawn from the U.S. Census Bureau's public files: its state outlines, as the npm package `us-atlas` publishes them under the
 ISC licence, and its Gazetteer's coordinates (DATA-SOURCES §1.16p). The About page names the Bureau.
 Canada's provinces on it are Natural Earth's, in the public domain. The points of Canadian towns are from Natural Resources Canada's Canadian Geographical
 Names, under the Open Government Licence – Canada, which asks for its attribution statement and a link: both are on the About page, and

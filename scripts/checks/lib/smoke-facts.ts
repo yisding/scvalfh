@@ -11,7 +11,7 @@
 import { readFileSync } from 'node:fs';
 
 import { DATA_DIR } from '../../../src/catalog/sports/current';
-import { HAS_CLUB_HUB, HAS_CLUB_RANKINGS, HAS_RECRUITING } from '../../../src/catalog/sports/features';
+import { HAS_CLUB_HUB, HAS_CLUB_RANKINGS, HAS_COLLEGE_RANKINGS, HAS_RECRUITING } from '../../../src/catalog/sports/features';
 import { HOME_PAGE_PATH } from '../../../src/catalog/sports/home';
 import { gameIdToParam } from '../../../src/domain/games/game-id';
 import { getSnapshot } from '../../../src/store/season/snapshot';
@@ -36,6 +36,7 @@ export const COUNT_FIELDS = [
   'has_hub',
   'n_national',
   'has_rankings',
+  'has_college',
   'has_recruiting',
 ] as const;
 
@@ -75,6 +76,7 @@ function counts(): Counts {
     // One page per registry club with a tied team that has no page at /clubs (DESIGN §59, §75.1).
     n_national: nationalClubFamily().length,
     has_rankings: HAS_CLUB_RANKINGS ? 1 : 0,
+    has_college: HAS_COLLEGE_RANKINGS ? 1 : 0,
     has_recruiting: HAS_RECRUITING ? 1 : 0,
   };
 }

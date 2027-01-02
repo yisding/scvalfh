@@ -6,6 +6,11 @@ import type { RankingView } from '../../../../domain/club-rating/rankings-schema
  * The map's own sentences are map-headline.ts's, which the browser loads with the map.
  */
 
+export type RankingAge = Extract<RankingView, 'u14' | 'u16' | 'u19'>;
+
+/** Whether a view is one group of its own, an age or a division: the other two place a club from several. */
+export const isAge = <V extends string>(view: V): view is V & RankingAge => view !== 'overall' && view !== 'hs';
+
 /** A view's name on its button and in a table. */
 export const LABEL: Record<RankingView, string> = { overall: 'Overall', hs: 'HS ages', u14: 'U-14', u16: 'U-16', u19: 'U-19' };
 

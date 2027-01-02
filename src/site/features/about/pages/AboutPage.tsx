@@ -11,6 +11,7 @@ import AboutJumpList from '../AboutJumpList';
 import LeagueSiteAbout from '../LeagueSiteAbout';
 import BackfillsSection from '../sections/BackfillsSection';
 import ClubRankingsSection from '../sections/ClubRankingsSection';
+import CollegeRankingsSection from '../sections/CollegeRankingsSection';
 import ContactSection from '../sections/ContactSection';
 import ConventionsSection from '../sections/ConventionsSection';
 import CrossCheckSection from '../sections/CrossCheckSection';
@@ -44,9 +45,9 @@ export function aboutMetadata(): Metadata {
  * cross-checks, the update cadence, privacy and the not-affiliated disclaimer.
  *
  * It is the one home of method text (DESIGN §33): the other pages link its anchors and say none of it themselves. The
- * anchors are stable: `#standings`, `#rules-<league>` (the standings footnotes'), `#ratings`, `#club-rankings` (field
- * hockey), `#playoffs`, `#updates`, `#corrections`, `#sources`, `#jv`, and `#recruiting` with its `#clubs-coverage`,
- * `#clubs-matched`, `#commits-coverage` and `#commits-matched`.
+ * anchors are stable: `#standings`, `#rules-<league>` (the standings footnotes'), `#ratings`, `#club-rankings` and
+ * `#college-rankings` (field hockey), `#playoffs`, `#updates`, `#corrections`, `#sources`, `#jv`, and `#recruiting` with its
+ * `#clubs-coverage`, `#clubs-matched`, `#commits-coverage` and `#commits-matched`.
  *
  * The page is a composition: ../about-view.ts reads the data once and works out the sentences more than one section
  * shares; each `<section>` is a server component under ../sections/, in page order, taking its slice of the view.
@@ -87,6 +88,7 @@ export function AboutPage() {
           <StandingsSection standings={view.standings} />
           <RatingsSection />
           <ClubRankingsSection />
+          <CollegeRankingsSection />
           <HealthSection leagues={view.health} />
           <ConventionsSection shootoutSections={view.shootoutSections} />
           <CrossCheckSection crossCheck={view.crossCheck} />

@@ -1411,6 +1411,7 @@
   .sx-rk-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .sx-rk-tally [data-t] { float: right; }
   .sx-rk-land .sx-rk-tally i { --w: 2px; display: block; clear: both; width: calc(var(--n, 0) * var(--w)); height: 3px; margin-top: 1px; background: linear-gradient(var(--sx-band-text) 0 0) 0 / calc(var(--k, 0) * var(--w)) 100% no-repeat, var(--sx-band-line); }
+  .sx-rk[data-kind="team"] .sx-rk-tally i { --w: 0.9px; }   /* Pennsylvania has 59 college teams: as wide as the button */
   .sx-rk-tally > [data-s="CA"] { width: auto; }
   .sx-rk-tally > [data-s="CA"] > [data-t] { float: none; margin-left: 0.25rem; }
   @container sx-rk (min-width: 760px) {
@@ -1419,6 +1420,8 @@
     .sx-rk-full { position: static; clip-path: none; }
     .sx-rk-tally [data-t] { font-family: var(--font-num), var(--font-sans), sans-serif; font-size: 0.9375rem; font-weight: 600; }
     .sx-rk-land .sx-rk-tally i { --w: 3px; }
+    .sx-rk[data-kind="team"] .sx-rk-tally i { --w: 2px; }
+    .sx-rk[data-kind="team"] .sx-rk-tally > button { padding-right: 0.4375rem; }   /* "New Hampshire 10/10" on one line */
   }
   /* California's is over Nevada, where a map as low as a phone's on its side has no room for the name. */
   @media (max-width: 63.99rem) {
@@ -1441,7 +1444,7 @@
   .sx-rk-findbtn { display: none; }
   .sx-rk-co { display: flex; }
   .sx-rk-co > span { width: 2.4375rem; text-align: right; }
-  .sx-rk[data-view^="u"] .sx-rk-co > span { width: 3.75rem; }
+  .sx-rk:is([data-view^="u"], [data-kind="team"]) .sx-rk-co > span { width: 3.75rem; }   /* /college-rankings has two such columns */
   .sx-rk-list li[data-c] { position: relative; border-bottom: 1px solid var(--sx-border); background: var(--sx-bg); }
   .sx-rk-row { min-height: 3.625rem; padding: 0.375rem 0.375rem 0.4375rem 0; list-style: none; cursor: pointer; }
   .sx-rk-row::-webkit-details-marker { display: none; }
@@ -1454,6 +1457,7 @@
   .sx-rk-tg > span { margin: 0.125rem 0; padding: 0 0.3125rem; border: 1px solid var(--sx-border-strong); border-radius: var(--sx-r-chip); font-size: 0.75rem; line-height: 0.9375rem; white-space: nowrap; }
   .sx-rk-row > .sx-rk-co { font-family: var(--font-num), var(--font-sans), sans-serif; font-size: 1.0625rem; font-weight: 500; color: var(--sx-text-2); }
   .sx-rk[data-view^="u"] .sx-rk-row > .sx-rk-co { font-weight: 700; color: var(--sx-text); }
+  .sx-rk[data-kind="team"] .sx-rk-row > .sx-rk-co > :last-child { font-weight: 700; color: var(--sx-text); }
   /* No value: the dash to the eye. In a row its sentence says the rest; in an open row's table a word does. */
   .sx-rk-row :is(.sx-rk-no, .sx-rk-co) > span:empty::before { content: "—"; content: "—" / ""; font-weight: 500; color: var(--sx-text-3); }
   .sx-rk-more td:empty::before { content: "—"; content: "—" / "not ranked"; color: var(--sx-text-3); }

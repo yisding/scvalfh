@@ -53,6 +53,6 @@ describe('smoke-facts', () => {
     const values = first!.split(' ');
     const at = (name: (typeof COUNT_FIELDS)[number]) => values[COUNT_FIELDS.indexOf(name)];
     expect(values).toHaveLength(COUNT_FIELDS.length);
-    expect([at('n_tournament_pages'), at('live_edition'), at('nitq_edition'), at('has_hub'), at('n_national'), at('has_rankings')]).toEqual(['0', 'none', 'none', '0', '0', '0']);
+    expect([at('n_tournament_pages'), at('live_edition'), at('nitq_edition'), at('has_hub'), at('n_national'), at('has_rankings'), at('has_college')]).toEqual(['0', 'none', 'none', '0', '0', '0', '0']);
   }, 60_000);
 });

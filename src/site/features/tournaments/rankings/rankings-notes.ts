@@ -2,8 +2,9 @@ import { monthDay } from '../../../../core/dates';
 import { listWords, ordinal, plural } from '../../../../core/words';
 import type { ClubRankings, RankingsClub, WaitingClub } from '../../../../domain/club-rating/rankings-schema';
 import { PROVINCE_NAMES } from '../../../../core/us-states';
-import { LABEL, at } from './map-words';
-import { AGES, GOALS, type PageClub, type RankingAge } from './rankings-view';
+import { GOALS } from './listing';
+import { LABEL, at, type RankingAge } from './map-words';
+import { AGES, type PageClub } from './rankings-view';
 
 /**
  * The words of /rankings that no press changes (DESIGN §78): the line under the title, what an open row says of a club's

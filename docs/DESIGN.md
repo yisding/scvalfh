@@ -90,6 +90,7 @@ says where that matters most. §33 is the look of the site today.
 | 80 | [The clubs' logos (2026-12-28)](design/tournaments.md#80-the-clubs-logos-2026-12-28) | design/tournaments.md | wins over §33 on the squares, for clubs |
 | 81 | [The national club rating: events taken in by a rule, and indoor days show no depth (2026-12-28)](design/club-rating.md#81-the-national-club-rating-events-taken-in-by-a-rule-and-indoor-days-show-no-depth-2026-12-28) | design/club-rating.md | wins over §60.2, §64.2 and §66.2 on which events show depth, and over §68.4 on which are taken in; §81.8 adds a lower flight's team to what §70.3 holds back |
 | 82 | [Youth clubs with no team at a tournament here (2027-01-01)](design/tournaments.md#82-youth-clubs-with-no-team-at-a-tournament-here-2027-01-01) | design/tournaments.md | wins over §59 and §75.3 on which clubs `/national-clubs` lists |
+| 83 | [Every NCAA field hockey team on one list: /college-rankings (2027-01-02)](design/college-rankings.md#83-every-ncaa-field-hockey-team-on-one-list-college-rankings-2027-01-02) | design/college-rankings.md |  |
 
 `§n.m` is a heading inside section n. Where section 10 or 11 has no such heading, `§10.9`, `§10.11` and `§11.6` are
 items of its numbered list.

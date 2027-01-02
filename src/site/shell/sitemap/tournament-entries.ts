@@ -3,12 +3,14 @@ import { UPCOMING_EVENTS, type UpcomingEventId } from '../../../domain/tournamen
 import { isArchiveEdition } from '../../../domain/tournaments/archive-editions';
 import { type FestivalKey } from '../../../domain/tournaments/event-keys';
 import { RANKINGS_PATH } from '../../../domain/club-rating/rankings-path';
+import { COLLEGE_RANKINGS_PATH } from '../../../domain/college-rating/rankings-path';
 import {
   NATIONAL_CLUBS_PATH,
   nationalClubPath,
   type NationalClubPage,
   type NationalTeam,
 } from '../../../domain/club-rating/national-club-teams';
+import { getCollegeRankings } from '../../../store/college/rankings';
 import {
   festivalDivisionSlugs,
   festivalTeamSlugs,
@@ -24,8 +26,8 @@ import { builtEditions, builtSeries } from '../../../store/tournaments/tournamen
 import { entry, latestOf, type SitemapEntry } from './entry';
 
 /**
- * The tournaments', the national clubs' and the club rankings' URLs (field hockey's, DESIGN §57 to §59, §78); none in a
- * build without them.
+ * The tournaments', the national clubs' and the rankings' URLs (field hockey's, DESIGN §57 to §59, §78); none in a build
+ * without them.
  *
  * A live event's pages take its file's `fetchedAt`, which a refresh moves only when the results change
  * (festivalContentKey); its club index is built from the curated clubs file too, so it takes the later of it and that
@@ -102,8 +104,12 @@ export function nationalClubEntries(): SitemapEntry[] {
   ];
 }
 
-/** The club rankings: they move with the last day of play they count. */
+/** The club and the college rankings: each page moves with the last day of play it counts. */
 export function rankingEntries(): SitemapEntry[] {
-  const rankings = getClubRankings();
-  return rankings ? [entry(RANKINGS_PATH, new Date(rankings.asOf), 'weekly', 0.5)] : [];
+  const clubs = getClubRankings();
+  const colleges = getCollegeRankings();
+  return [
+    ...(clubs ? [entry(RANKINGS_PATH, new Date(clubs.asOf), 'weekly', 0.5)] : []),
+    ...(colleges ? [entry(COLLEGE_RANKINGS_PATH, new Date(colleges.through), 'weekly', 0.5)] : []),
+  ];
 }

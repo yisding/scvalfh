@@ -1,11 +1,9 @@
-import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
-import { EVERYWHERE, at } from './map-words';
+import { clubAt, inRange, listedIn, rankText, span, stateOption, track, type Entry, type Page, type RankingsKind } from './listing';
 import type { MapEvents, RankingsMap } from './rankings-map';
-import { VIEWS, cells, clubAt, columns, inRange, order, rankText, restHeading, sentence, span, standing, tags, track, type PageRankings } from './rankings-view';
 
 /**
- * The list of /rankings as the reader works it (DESIGN §78): the switch of age groups, a state, one open club and the
- * search. The rows are the server's; this rewrites, reorders and hides them, keeps the address and tells the map. All of
+ * A ranked list as the reader works it (DESIGN §78), /rankings' clubs or the college teams (listing.ts): the switch of age
+ * groups or divisions, a state, one open club and the search. The rows are the server's; this rewrites, reorders and hides them, keeps the address and tells the map. All of
  * the page's state is `view`, `state`, `sel` and `q` below, and every change of it ends in `apply`.
  *
  * Back (DESIGN §78.13): a press that takes the reader somewhere else makes a history entry, and one that changes what is in
@@ -13,32 +11,39 @@ import { VIEWS, cells, clubAt, columns, inRange, order, rankText, restHeading, s
  */
 
 /** What the address says: a view, a state's postal code or '', a club's index or -1. */
-export interface Choice {
-  view: RankingView;
+export interface Choice<V extends string> {
+  view: V;
   state: string;
   sel: number;
 }
 
-/** `?age=`, `?state=` and `?club=`, or `#c-<slug>` for the club. What the page does not know is ignored, and a club outside the state drops the state. */
-export function readAddress({ search, hash }: { search: string; hash: string }, clubs: PageRankings['clubs']): Choice {
+/** What the address needs to know of the list. */
+type Addressed<V extends string> = Pick<RankingsKind<V, Entry<V>>, 'views' | 'param' | 'one'>;
+
+/**
+ * `?age=`, `?state=` and `?club=`, or `#c-<slug>` for the club. What the page does not know is ignored, a club outside the
+ * state drops the state, and a view that does not list the club gives way to the first.
+ */
+export function readAddress<V extends string>({ search, hash }: { search: string; hash: string }, clubs: readonly Entry<V>[], { views, param, one }: Addressed<V>): Choice<V> {
   const p = new URLSearchParams(search);
   const linked = hash.startsWith('#c-') ? clubAt(clubs, hash.slice(3)) : -1;
-  const sel = linked < 0 ? clubAt(clubs, p.get('club')) : linked;
+  const sel = linked < 0 ? clubAt(clubs, p.get(one)) : linked;
   const state = (p.get('state') ?? '').toUpperCase();
   const known = sel < 0 ? clubs.some((c) => c.state === state) : clubs[sel]!.state === state;
-  return { view: VIEWS.find((v) => v === p.get('age')) ?? 'overall', state: known ? state : '', sel };
+  const view = views.find((v) => v === p.get(param) && (sel < 0 || listedIn(clubs[sel]!, v)));
+  return { view: view ?? views[0], state: known ? state : '', sel };
 }
 
 /**
  * The query and fragment that say `choice`; every parameter that is not the page's own stays as it came. A fragment of the
  * page's own is spent once it has been followed.
  */
-export function writeAddress({ search, hash }: { search: string; hash: string }, { view, state, sel }: Choice, clubs: PageRankings['clubs']): string {
+export function writeAddress<V extends string>({ search, hash }: { search: string; hash: string }, { view, state, sel }: Choice<V>, clubs: readonly Entry<V>[], { views, param, one }: Addressed<V>): string {
   const query = [
-    view !== 'overall' && `age=${view}`,
+    view !== views[0] && `${param}=${view}`,
     state && `state=${state.toLowerCase()}`,
-    sel >= 0 && `club=${clubs[sel]!.slug}`,
-    ...search.slice(1).split('&').filter((p) => !/^(age|state|club)(=|$)/.test(p)),
+    sel >= 0 && `${one}=${clubs[sel]!.slug}`,
+    ...search.slice(1).split('&').filter((p) => p && ![param, 'state', one].includes(p.split('=')[0]!)),
   ].filter(Boolean);
   return (query.length ? `?${query.join('&')}` : '') + (/^#(c-|how)/.test(hash) ? '' : hash);
 }
@@ -97,9 +102,9 @@ function spans(into: Element, words: ReadonlyArray<string | null>): void {
   );
 }
 
-export interface RankingsList {
+export interface RankingsList<V extends string> {
   /** Takes the map once its code has come. The page does not move for it. */
-  attach: (create: (on: MapEvents) => RankingsMap) => void;
+  attach: (create: (on: MapEvents) => RankingsMap<V>) => void;
   stop: () => void;
 }
 
@@ -112,8 +117,9 @@ function foot(): number {
   return innerHeight - tall('.sx-tabbar');
 }
 
-export function startRankings(root: HTMLElement, page: PageRankings): RankingsList {
+export function startRankings<V extends string, E extends Entry<V>, P extends Page<V, E>>(root: HTMLElement, page: P, kind: RankingsKind<V, E, P>): RankingsList<V> {
   const { clubs, counts, states } = page;
+  const { order, one, everywhere } = kind;
   const part = <T extends HTMLElement>(name: string): T => root.querySelector<T>(`[data-rk="${name}"]`)!;
   const [list, head, tabs] = [part('list'), part('head'), part('tabs')];
   /** Clubs with a place, without one, and ranked last season alone. */
@@ -132,7 +138,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   const path = location.pathname;
 
   const kept = (): Kept => history.state ?? {};
-  let { view, state, sel } = readAddress(location, clubs);
+  let { view, state, sel } = readAddress(location, clubs, kind);
   let q = (find.value = kept().q ?? '');
   /** The phone's search is open. */
   let finding = q !== '';
@@ -141,10 +147,10 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   /** The state on show was come to by such a key: the next one goes on from it, in the same history entry. */
   let passing = false;
   /** What the rows are now: at first the server's list. */
-  let shown = order(page, 'overall');
+  let shown = order(page, kind.views[0]);
   const lists = () => [shown.ranked, shown.rest, shown.waiting];
   const listed = (): number[] => lists().flat();
-  let map: RankingsMap | null = null;
+  let map: RankingsMap<V> | null = null;
   /** Where this code last left the page: any other place is the reader's scrolling. */
   let left = scrollY;
 
@@ -163,20 +169,21 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   /** The words and figures of every row for the view. */
   function paint(): void {
     root.dataset.view = view;
-    spans(part('cols'), columns(view));
+    spans(part('cols'), kind.columns(view));
     clubs.forEach((c, i) => {
       const e = li[i]!;
       const s = c.views[view];
       const no = e.querySelector('.sx-rk-no')!;
       no.firstElementChild!.textContent = rankText(c, view);
       no.lastElementChild!.textContent = s ? span(s.range) : '';
-      spans(e.querySelector('.sx-rk-tg')!, tags(c, view));
-      e.querySelector('[data-say]')!.textContent = sentence(c, view);
-      spans(e.querySelector('.sx-rk-co')!, cells(c, view));
+      spans(e.querySelector('.sx-rk-tg')!, kind.tags(c, view));
+      e.querySelector('[data-say]')!.textContent = kind.sentence(c, view);
+      spans(e.querySelector('.sx-rk-co')!, kind.cells(c, view));
       e.toggleAttribute('data-un', !s);
       if (s) track(s, counts[view]).forEach((v, n) => e.style.setProperty(['--a', '--b', '--p'][n]!, String(v)));
     });
     for (const b of tabs.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.v === view));
+    for (const o of select.options) if (o.value) o.textContent = stateOption(page, view, o.value);
   }
 
   /** Which clubs the list has now, in which order, and what is said around them. */
@@ -192,7 +199,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
       if (had !== document.activeElement) had?.focus(STILL);
     }
     part('resthead').hidden = !shown.rest.length || q !== '';
-    part('resthead').textContent = restHeading(view, shown.rest.length);
+    part('resthead').textContent = kind.restHeading(view, shown.rest.length);
     part('waithead').hidden = !shown.waiting.length || q !== '';
     part('none').hidden = on.size > 0;
     part('noneq').textContent = q;
@@ -203,7 +210,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
       detailsOf(i).open = i === sel;
     });
     if (sel < 0) return;
-    if (!clubs[sel]!.was) standing(clubs[sel]!, view, page).forEach((text, n) => (li[sel]!.querySelector('.sx-rk-st')!.children[n]!.textContent = text));
+    if (!clubs[sel]!.was) kind.standing(clubs[sel]!, view, page).forEach((text, n) => (li[sel]!.querySelector('.sx-rk-st')!.children[n]!.textContent = text));
     for (const line of li[sel]!.querySelectorAll<HTMLElement>('tr[data-v]')) line.toggleAttribute('data-on', line.dataset.v === view);
   }
 
@@ -228,7 +235,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
 
   /** The address that says what is shown, or would with `next` for the state. */
   function address(next = state): string {
-    return writeAddress(location, { view, state: next, sel }, clubs);
+    return writeAddress(location, { view, state: next, sel }, clubs, kind);
   }
 
   /** Writes what is shown into the history entry, or into a new one when the address changes and the reader `enter`s it. */
@@ -260,7 +267,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     root.toggleAttribute('data-instate', state !== '');
     root.toggleAttribute('data-finding', finding);
     findbtn.setAttribute('aria-expanded', String(finding));
-    findbtn.firstChild!.textContent = states[state]?.name ?? 'Find a club';
+    findbtn.firstChild!.textContent = states[state]?.name ?? `Find a ${one}`;
     back.hidden = !state;
     select.value = state;
     if (!q) find.value = '';
@@ -285,11 +292,12 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
   }
   const tell = (): void => map?.update({ view, state, sel, ...shown, searching: q !== '' });
   /** What the status line says of the list. */
-  const told = (): string => (q ? `${listed().length} found` : `${states[state]?.name ?? EVERYWHERE}: ${shown.ranked.length} ranked ${at(view)}`);
+  const told = (): string => (q ? `${listed().length} found` : `${states[state]?.name ?? everywhere}: ${shown.ranked.length} ranked ${kind.at(view)}`);
 
-  function setView(next: RankingView): void {
+  function setView(next: V): void {
     if (next === view) return;
     view = next;
+    if (sel >= 0 && !listedIn(clubs[sel]!, view)) sel = -1;
     apply({ enter: true, slide: true, scroll: sel >= 0 ? 'hold' : state ? undefined : 'top', say: told });
   }
 
@@ -325,6 +333,8 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
     const enter = far || y < pinned() || y > foot();
     sel = closes ? -1 : i;
     if (q || (state && clubs[i]!.state !== state)) state = q = '';
+    // A search finds what the view does not list.
+    if (!listedIn(clubs[i]!, view)) view = kind.views[0];
     finding &&= !far;
     if (closes) apply();
     else if (far) apply({ enter, scroll: 'bring', focus: [summaryOf(i)], always: true });
@@ -340,7 +350,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
    * browser's to restore, after this.
    */
   function follow(where: { search: string; hash: string }, move: Move): void {
-    const next = readAddress(where, clubs);
+    const next = readAddress(where, clubs, kind);
     const same = next.view === view && next.state === state && next.sel === sel;
     const search = move.quiet || (state && back.hidden) ? '' : (kept().q ?? (same && where.hash ? q : ''));
     passing = false;
@@ -372,7 +382,7 @@ export function startRankings(root: HTMLElement, page: PageRankings): RankingsLi
 
   listen(tabs, 'click', (e) => {
     const b = target(e).closest('button');
-    if (b) setView(b.dataset.v as RankingView);
+    if (b) setView(b.dataset.v as V);
   });
   listen<MouseEvent>(list, 'click', (e) => {
     const near = target(e).closest<HTMLElement>('[data-near]');

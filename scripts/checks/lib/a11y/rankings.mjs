@@ -3,10 +3,14 @@
  * step the address, the list, the select, the map's headline and the focus must say the same. Then Back and Forward
  * (DESIGN §78.13): which presses make a history entry, and that each gives the page back as it was left. The page's rules
  * are held by tests on its modules; only a browser runs its two scripts together, with the router's hold on the history.
+ *
+ * /college-rankings (DESIGN §83) has the same scripts with words of its own, so its probe goes once through what differs: a
+ * division, a state, a team, and a search that finds a team of another division.
  */
 import { failRun, newContext, open } from './checker.mjs';
 
 const ROUTE = '/rankings';
+const COLLEGE_ROUTE = '/college-rankings';
 const SIZES = [
   ['desktop', 1280, 800],
   ['phone', 390, 844],
@@ -313,6 +317,56 @@ async function returns([name, width, height]) {
     for (let i = last.entry - 1; i >= start.entry; i--) await goes(`Back to entry ${i - start.entry + 1}`, i, back);
     for (let i = start.entry + 1; i <= last.entry; i++) await goes(`Forward to entry ${i - start.entry + 1}`, i, forward);
     if (wrong === 0) console.log(`${label}: ${last.entry - start.entry} entries, each as it was left, on the way back and forward`);
+  }
+  await ctx.close();
+}
+
+/** /college-rankings: its switch, its addresses, and a team found from another division's list. */
+export async function probeCollegeRankings() {
+  const label = 'college rankings: by keyboard';
+  const ctx = await newContext({ width: 1280, height: 800 });
+  const page = await drawn(ctx, label, COLLEGE_ROUTE);
+  if (page) {
+    let wrong = 0;
+    const after = async (step, want) => {
+      await page.waitForTimeout(100);
+      const now = await read(page);
+      const why = want(now).filter(Boolean);
+      wrong += why.length;
+      if (why.length > 0) failRun(`${label}, ${step}`, `${why.join('; ')} (${JSON.stringify(now)})`);
+      return now;
+    };
+    const first = await read(page);
+    const champion = await page.evaluate(() => document.querySelector('li[data-c] .sx-rk-nm').textContent);
+
+    await page.focus('[data-rk="tabs"] [data-v="d3"]');
+    await page.keyboard.press('Enter');
+    const d3 = await after('Enter on D-III', (p) => [
+      p.address !== '?division=d3' && 'the address does not say D-III',
+      p.view !== 'd3' && 'the D-III button is not pressed',
+      (p.rows === 0 || p.rows >= first.rows) && `${p.rows} rows, ${first.rows} overall`,
+    ]);
+    await page.selectOption('[data-rk="state"]', 'PA');
+    await after('Pennsylvania', (p) => [
+      p.address !== '?division=d3&state=pa' && 'the address does not say Pennsylvania',
+      p.rows !== p.count && `the select counts ${p.count} teams`,
+    ]);
+    await page.focus('[data-rk="rows"] > li:not([hidden]) > details > summary');
+    await page.keyboard.press('Enter');
+    await after('Enter on the first team', (p) => [
+      p.open.length !== 1 && `${p.open.length} rows are open`,
+      p.address !== `?division=d3&state=pa&team=${p.open[0]}` && 'the address does not name it',
+    ]);
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape');
+    await after('Escape twice', (p) => [p.address !== '?division=d3' && 'the address is not D-III’s', p.rows !== d3.rows && `${p.rows} rows, ${d3.rows} before`]);
+
+    await page.focus('[data-rk="find"]');
+    await page.keyboard.type(champion);
+    await after('a search for the first team overall', (p) => [p.rows === 0 && 'it is not found from D-III’s list']);
+    await page.keyboard.press('Enter');
+    await after('Enter on it', (p) => [p.name !== champion && 'its row is not open', p.view !== 'overall' && 'the list is not Overall']);
+    if (wrong === 0) console.log(`${label}: a division, a state, a team and a search each change the address, the list and the map alike`);
   }
   await ctx.close();
 }

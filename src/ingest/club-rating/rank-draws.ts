@@ -29,7 +29,7 @@ export function seededRandom(seed: number): () => number {
 }
 
 /** Two independent standard normal draws a call (Box-Muller), one at a time. */
-function normalDraws(random: () => number): () => number {
+export function normalDraws(random: () => number): () => number {
   let spare: number | undefined;
   return () => {
     if (spare !== undefined) {

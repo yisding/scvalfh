@@ -1,4 +1,4 @@
-# Data sources: the club calendar, club rosters, club league play, club volleyball's results and the clubs' logos (§1.9, §1.17-§1.18, §1.20, §1.21)
+# Data sources: the club calendar, club rosters, club league play, club volleyball's results, the clubs' logos and college results (§1.9, §1.17-§1.18, §1.20-§1.22)
 
 ### 1.9 CLUB CALENDAR — organizers' and clubs' own pages
 
@@ -810,3 +810,30 @@ on each visit, Instagram's addresses expire, and the rest are in the file's note
 
 **Whose they are.** A logo is its club's, and may be a trademark. It is shown small, beside the club's name, to say which club is meant, and is changed or
 taken down when the club asks ([legal.md](../legal.md)).
+
+### 1.22 COLLEGE RESULTS — the NCAA's scoreboard, and where each school is
+
+Read 2027-01-02 for `/college-rankings` (DESIGN §83): every NCAA field hockey game of the six falls from 2021 to 2026, in all three divisions. Kept in
+`data/field-hockey/college-results/<season>.json`, a line a school and a line a game. Run by hand, one request at a time, a second apart; no job reads it.
+
+- **The scoreboard**: https://www.ncaa.com/scoreboard/fieldhockey fills itself from `https://sdataprod.ncaa.com`, a query registered under a hash
+  (`GetContests_web`, `sportCode` `WFH`), one division and one day at a time. `src/ingest/sources/ncaa.ts` has the address and how it answers. ncaa.com's
+  `robots.txt` has one rule set, for every agent, and keeps nothing out that is read here ([legal.md](../legal.md#6-legal--robots-posture-and-attribution)).
+- **To add a season, or the rest of one**: `pnpm fetch-college-results --season 2027 --boards <folder>`, then `pnpm build-college-rating`. It asks for
+  August 22 to December 12 in each division, 339 answers, and keeps each in the folder, so that a run that stopped goes on where it was. In season, delete
+  the latest days from the folder first.
+- **What a row has**: the schools' ids, short names and conferences, which is home, the score, and for a championship game its round. **What it has not**: a
+  neutral site, a forfeit, or that a game went to a shootout, which is stored as a win by one goal. Semifinals and finals of the championships are taken as
+  neutral; any other game has the home side the NCAA lists.
+- **The boards list a school under the division and the conference it is in today**, whatever the season asked for (New Haven, in D-II until 2024, is on the
+  D-I board for 2021). So its division is taken from its opponents, most of whom have not moved ([DESIGN §83.4](../design/college-rankings.md#834-what-the-scoreboard-got-wrong-and-how-it-showed)),
+  and its conference is right for the latest season alone. A game between two divisions is on both boards and counts once.
+- **Left out**, and printed by the reader: games with no score (postponed, cancelled), and a playoff game's second listing, under another id and with its
+  sides swapped. Games against schools outside the three divisions are not on the boards.
+- **The NCAA's statistics site** (`stats.ncaa.org`) answers 403 to a program, and is not read.
+- **Names and places** (`data/field-hockey/college-schools.json`, 280 schools): the town and the coordinates are the Department of Education's (IPEDS, the
+  directory `HD2024`, https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip). Bloomsburg, Lock Haven, Mansfield and Castleton are parts of larger
+  universities in it now, and are from `HD2021`. Two teams play away from the address their university gives, Pace's in Pleasantville, N.Y., and Southern
+  Maine's in Gorham, and take the town's point from the Census Bureau's Gazetteer (§1.16p). Matched by name, then each one checked by eye. Nothing refreshes it: when a new season has a school
+  the file does not, the build stops and names it. `tests/data/college-rankings-file.test.ts` holds the rest.
+
