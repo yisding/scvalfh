@@ -2,7 +2,7 @@
  * scripts/by-hand/fetch-college-results.ts, driven through its seams on made-up boards: no test opens a connection. What a
  * season's file is made of is tests/ingest/college-rating/results.test.ts's.
  */
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -52,9 +52,16 @@ describe('reading a season of college results', () => {
     expect(readdirSync(path.join(dir, 'boards')).sort()).toEqual(['d1-2026-08-22.json', 'd2-2026-08-22.json', 'd3-2026-08-22.json']);
 
     const after = boards([{ date: '2026-08-28', score: [2, 1] }]);
+    // What is kept of a day inside the week, whoever put it there, is not read.
+    writeFileSync(path.join(dir, 'boards/d1-2026-08-28.json'), JSON.stringify({ data: { contests: [] } }));
     await run('2026-08-30', after);
     expect(written().games).toHaveLength(3);
     expect(after).toHaveBeenCalledTimes(during.mock.calls.length);
+  });
+
+  it('refuses a season that is over and has no game at all', async () => {
+    await expect(run('2026-12-20', boards([]))).rejects.toThrow('do not name two semifinals and a final');
+    expect(existsSync(path.join(dir, 'out/2026.json'))).toBe(false);
   });
 
   it('refuses a season that is over and whose finals it does not know by their names', async () => {

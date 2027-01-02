@@ -62,7 +62,7 @@ export async function main(argv: readonly string[], seams: { fetchImpl?: typeof 
   for (const division of DIVISIONS) {
     for (const date of seasonDays(season).filter((d) => d <= capturedOn)) {
       const file = path.join(args.boards, `${division}-${date}.json`);
-      const kept = existsSync(file);
+      const kept = date <= settled && existsSync(file);
       if (!kept) asked += 1;
       const answer: unknown = JSON.parse(kept ? readFileSync(file, 'utf8') : (await http.text(boardUrl(division, date), 'application/json')).body);
       // Read first: an answer that is not a board is not kept.
@@ -73,12 +73,12 @@ export async function main(argv: readonly string[], seams: { fetchImpl?: typeof 
 
   const { results, skipped } = seasonResults(season, boards, capturedOn, seams.corrections ?? readCollegeCorrections());
   for (const line of skipped) console.log(line);
+  // The rounds without a host go by their names on the boards (results.ts): under another name they would be read as home games.
+  if (capturedOn > seasonDays(season).at(-1)! && !isComplete(results)) throw new Error(`${season} is over, and the boards do not name two semifinals and a final in each division`);
   if (results.games.length === 0) {
     console.log(`${season}: no game is over yet; nothing to write`);
     return 0;
   }
-  // The rounds without a host go by their names on the boards (results.ts): under another name they would be read as home games.
-  if (capturedOn > seasonDays(season).at(-1)! && !isComplete(results)) throw new Error(`${season} is over, and the boards do not name two semifinals and a final in each division`);
   const teams = DIVISIONS.map((d) => `${d} ${results.schools.filter(([, , division]) => division === d).length}`).join(', ');
   console.log(
     `${season}: ${results.schools.length} schools (${teams}), ${results.games.length} games, ${crossovers(results).length} between divisions, through ${results.games.at(-1)![0]}; ${asked} requests`,

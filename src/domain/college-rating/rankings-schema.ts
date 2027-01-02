@@ -40,9 +40,9 @@ const TeamSchema = z.strictObject({
   conference: text.nullable(),
   /** Won, lost and tied this season, games against schools outside the NCAA's three divisions left out. */
   record: z.tuple([count, count, count]),
-  /** 1500 is the average ranked team. */
+  /** 1500 is the average of every team of the season, with a place or without. */
   elo: z.number().int(),
-  /** Goals a game better than the average ranked team of its division. */
+  /** Goals a game better than the average of its division's teams, with a place or without. */
   goals: z.number(),
   /** Its places: none before `minGames` games this season. */
   views: z.strictObject({ overall: StandingSchema.optional(), d1: StandingSchema.optional(), d2: StandingSchema.optional(), d3: StandingSchema.optional() }),
