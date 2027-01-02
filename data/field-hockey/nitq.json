@@ -9612,7 +9612,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2027-01-02T15:32:00.950Z",
+      "fetchedAt": "2027-01-02T15:40:01.789Z",
       "fields": [
         {
           "id": "field-1",
@@ -10335,12 +10335,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool A 4th Place",
+              "label": "AGH U16 Black",
               "source": {
                 "place": 4,
                 "poolId": "h20261222220110927a4f3d6806bf348-a"
               },
-              "teamId": null
+              "teamId": "h202612231918384481178d25c6a7446"
             },
             {
               "label": "Pool F 4th Place",
@@ -10370,12 +10370,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool A 1st Place",
+              "label": "U16 Liberty",
               "source": {
                 "place": 1,
                 "poolId": "h20261222220110927a4f3d6806bf348-a"
               },
-              "teamId": null
+              "teamId": "h202612231918384489a00b3884bf341"
             },
             {
               "label": "Pool F 1st Place",
@@ -10475,12 +10475,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool A 2nd Place",
+              "label": "AIM Athletes",
               "source": {
                 "place": 2,
                 "poolId": "h20261222220110927a4f3d6806bf348-a"
               },
-              "teamId": null
+              "teamId": "h20261223191838448f51174d368cc45"
             },
             {
               "label": "Pool F 3rd Place",
@@ -10518,12 +10518,12 @@
               "teamId": null
             },
             {
-              "label": "Pool A 3rd Place",
+              "label": "CT Elite U16 Green",
               "source": {
                 "place": 3,
                 "poolId": "h20261222220110927a4f3d6806bf348-a"
               },
-              "teamId": null
+              "teamId": "h20261223191838447418e20fa53b142"
             }
           ],
           "start": "2027-01-02T11:30:00",
@@ -15121,7 +15121,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_1/2/2027 3:31:46 PM",
+      "sourceVersion": "v6_1/2/2027 3:38:23 PM",
       "teams": [
         {
           "divisionKey": 1,
