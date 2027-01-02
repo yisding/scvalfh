@@ -9612,7 +9612,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2027-01-02T19:31:52.560Z",
+      "fetchedAt": "2027-01-02T19:33:21.482Z",
       "fields": [
         {
           "id": "field-1",
@@ -11109,7 +11109,10 @@
           "layout": null,
           "number": "P31",
           "poolId": "h20261222220110927a4f3d6806bf348-b",
-          "score": null,
+          "score": [
+            1,
+            4
+          ],
           "sides": [
             {
               "label": "Rye FHA U16",
@@ -11124,7 +11127,7 @@
           ],
           "start": "2027-01-02T14:00:00",
           "startUtc": "2027-01-02T19:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -11135,7 +11138,10 @@
           "layout": null,
           "number": "P32",
           "poolId": "h20261222220110927a4f3d6806bf348-b",
-          "score": null,
+          "score": [
+            2,
+            4
+          ],
           "sides": [
             {
               "label": "U16 Cape Cod White",
@@ -11150,7 +11156,7 @@
           ],
           "start": "2027-01-02T14:00:00",
           "startUtc": "2027-01-02T19:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -11161,7 +11167,10 @@
           "layout": null,
           "number": "P20",
           "poolId": "h20261222220110927a4f3d6806bf348-bb",
-          "score": null,
+          "score": [
+            5,
+            1
+          ],
           "sides": [
             {
               "label": "HTC 1",
@@ -11176,7 +11185,7 @@
           ],
           "start": "2027-01-02T14:00:00",
           "startUtc": "2027-01-02T19:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -11187,7 +11196,10 @@
           "layout": null,
           "number": "P19",
           "poolId": "h20261222220110927a4f3d6806bf348-bb",
-          "score": null,
+          "score": [
+            4,
+            1
+          ],
           "sides": [
             {
               "label": "AGH U16 Red",
@@ -11202,7 +11214,7 @@
           ],
           "start": "2027-01-02T14:00:00",
           "startUtc": "2027-01-02T19:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -15205,7 +15217,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_1/2/2027 7:31:22 PM",
+      "sourceVersion": "v6_1/2/2027 7:33:07 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -15293,13 +15305,13 @@
           "name": "AGH U16 Red",
           "poolId": "h20261222220110927a4f3d6806bf348-bb",
           "record": {
-            "ga": 11,
-            "gd": -10,
-            "gf": 1,
+            "ga": 12,
+            "gd": -7,
+            "gf": 5,
             "l": 1,
-            "pts": 1,
+            "pts": 4,
             "t": 1,
-            "w": 0
+            "w": 1
           },
           "slug": "u16-agh-red"
         },
@@ -15453,10 +15465,10 @@
           "name": "U16 Cape Cod White",
           "poolId": "h20261222220110927a4f3d6806bf348-b",
           "record": {
-            "ga": 6,
-            "gd": -6,
-            "gf": 0,
-            "l": 2,
+            "ga": 10,
+            "gd": -8,
+            "gf": 2,
+            "l": 3,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -15613,13 +15625,13 @@
           "name": "HTC 1",
           "poolId": "h20261222220110927a4f3d6806bf348-bb",
           "record": {
-            "ga": 1,
-            "gd": 16,
-            "gf": 17,
+            "ga": 2,
+            "gd": 20,
+            "gf": 22,
             "l": 0,
-            "pts": 6,
+            "pts": 9,
             "t": 0,
-            "w": 2
+            "w": 3
           },
           "slug": "u16-htc-1"
         },
@@ -15629,13 +15641,13 @@
           "name": "HTC 3",
           "poolId": "h20261222220110927a4f3d6806bf348-b",
           "record": {
-            "ga": 3,
-            "gd": 0,
-            "gf": 3,
+            "ga": 5,
+            "gd": 2,
+            "gf": 7,
             "l": 1,
-            "pts": 3,
+            "pts": 6,
             "t": 0,
-            "w": 1
+            "w": 2
           },
           "slug": "u16-htc-3"
         },
@@ -15709,10 +15721,10 @@
           "name": "U16 Monroe",
           "poolId": "h20261222220110927a4f3d6806bf348-bb",
           "record": {
-            "ga": 8,
-            "gd": -6,
-            "gf": 2,
-            "l": 1,
+            "ga": 12,
+            "gd": -9,
+            "gf": 3,
+            "l": 2,
             "pts": 1,
             "t": 1,
             "w": 0
@@ -15789,13 +15801,13 @@
           "name": "Patriot U16-2",
           "poolId": "h20261222220110927a4f3d6806bf348-b",
           "record": {
-            "ga": 2,
-            "gd": 6,
-            "gf": 8,
+            "ga": 3,
+            "gd": 9,
+            "gf": 12,
             "l": 0,
-            "pts": 6,
+            "pts": 9,
             "t": 0,
-            "w": 2
+            "w": 3
           },
           "slug": "u16-patriot-2"
         },
@@ -15885,10 +15897,10 @@
           "name": "Rye FHA U16",
           "poolId": "h20261222220110927a4f3d6806bf348-b",
           "record": {
-            "ga": 1,
-            "gd": 0,
-            "gf": 1,
-            "l": 1,
+            "ga": 5,
+            "gd": -3,
+            "gf": 2,
+            "l": 2,
             "pts": 3,
             "t": 0,
             "w": 1
@@ -15949,10 +15961,10 @@
           "name": "Strikers U16#3",
           "poolId": "h20261222220110927a4f3d6806bf348-bb",
           "record": {
-            "ga": 2,
-            "gd": 0,
-            "gf": 2,
-            "l": 0,
+            "ga": 7,
+            "gd": -4,
+            "gf": 3,
+            "l": 1,
             "pts": 2,
             "t": 2,
             "w": 0
