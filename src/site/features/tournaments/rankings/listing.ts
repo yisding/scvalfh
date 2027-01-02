@@ -101,6 +101,10 @@ export interface RankingsKind<V extends string, E extends Entry<V>, P extends Pa
 /** Whether a view lists an entry. */
 export const listedIn = <V extends string>({ only }: Pick<Entry<V>, 'only'>, view: V): boolean => !only || only.includes(view);
 
+/** A state in the select, with how many entries the view lists there: 'Pennsylvania (38)'. */
+export const stateOption = <V extends string>({ clubs, states }: Pick<Page<V, Entry<V>>, 'clubs' | 'states'>, view: V, code: string): string =>
+  `${states[code]!.name} (${clubs.filter((c) => c.state === code && listedIn(c, view)).length})`;
+
 /** The entry an address names, by its own slug or that of a member ranked with its joint squad; -1 for none. */
 export function clubAt(clubs: readonly Entry<string>[], slug: string | null): number {
   const own = clubs.findIndex((c) => c.slug === slug);

@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 
 import { compareNames } from '../../../../core/name-order';
 import RankingsMap from './RankingsMap';
-import type { Entry, Page, RankingsKind } from './listing';
+import { stateOption, type Entry, type Page, type RankingsKind } from './listing';
 
 /**
  * What a page of rankings is laid out as (DESIGN §78), for whichever kind of list (listing.ts): the band with the title, the
@@ -18,16 +18,16 @@ const HOME = 'CA';
 
 type Listed<V extends string, E extends Entry<V>, P extends Page<V, E>> = { page: P; kind: RankingsKind<V, E, P> };
 
-/** The states with an entry of the page, and how many it lists of each: California, the others A to Z, then the provinces. */
-function StateOptions<V extends string, E extends Entry<V>, P extends Page<V, E>>({ page: { clubs, states }, kind }: Listed<V, E, P>) {
-  const count = new Map<string, number>();
-  for (const { state } of clubs) if (state) count.set(state, (count.get(state) ?? 0) + 1);
+/** The states with an entry of the page, and how many its first view lists of each: California, the others A to Z, then the provinces. */
+function StateOptions<V extends string, E extends Entry<V>, P extends Page<V, E>>({ page, kind }: Listed<V, E, P>) {
+  const { clubs, states } = page;
+  const there = new Set(clubs.flatMap(({ state }) => (state ? [state] : [])));
   const option = (code: string) => (
     <option key={code} value={code}>
-      {`${states[code]!.name} (${count.get(code) ?? 0})`}
+      {stateOption(page, kind.views[0], code)}
     </option>
   );
-  const others = [...count.keys()].filter((code) => code !== HOME).sort((a, b) => compareNames(states[a]!.name, states[b]!.name));
+  const others = [...there].filter((code) => code !== HOME).sort((a, b) => compareNames(states[a]!.name, states[b]!.name));
   const provinces = others.filter((code) => states[code]!.country);
   return (
     <>

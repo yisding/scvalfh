@@ -1411,6 +1411,7 @@
   .sx-rk-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .sx-rk-tally [data-t] { float: right; }
   .sx-rk-land .sx-rk-tally i { --w: 2px; display: block; clear: both; width: calc(var(--n, 0) * var(--w)); height: 3px; margin-top: 1px; background: linear-gradient(var(--sx-band-text) 0 0) 0 / calc(var(--k, 0) * var(--w)) 100% no-repeat, var(--sx-band-line); }
+  .sx-rk[data-kind="team"] .sx-rk-tally i { --w: 0.9px; }   /* Pennsylvania has 59 college teams: as wide as the button */
   .sx-rk-tally > [data-s="CA"] { width: auto; }
   .sx-rk-tally > [data-s="CA"] > [data-t] { float: none; margin-left: 0.25rem; }
   @container sx-rk (min-width: 760px) {
@@ -1419,6 +1420,8 @@
     .sx-rk-full { position: static; clip-path: none; }
     .sx-rk-tally [data-t] { font-family: var(--font-num), var(--font-sans), sans-serif; font-size: 0.9375rem; font-weight: 600; }
     .sx-rk-land .sx-rk-tally i { --w: 3px; }
+    .sx-rk[data-kind="team"] .sx-rk-tally i { --w: 2px; }
+    .sx-rk[data-kind="team"] .sx-rk-tally > button { padding-right: 0.4375rem; }   /* "New Hampshire 10/10" on one line */
   }
   /* California's is over Nevada, where a map as low as a phone's on its side has no room for the name. */
   @media (max-width: 63.99rem) {

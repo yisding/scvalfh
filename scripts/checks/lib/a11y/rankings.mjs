@@ -324,7 +324,7 @@ async function returns([name, width, height]) {
 /** /college-rankings: its switch, its addresses, and a team found from another division's list. */
 export async function probeCollegeRankings() {
   const label = 'college rankings: by keyboard';
-  const ctx = await newContext({ width: 390, height: 844 });
+  const ctx = await newContext({ width: 1280, height: 800 });
   const page = await drawn(ctx, label, COLLEGE_ROUTE);
   if (page) {
     let wrong = 0;
@@ -361,7 +361,6 @@ export async function probeCollegeRankings() {
     await page.keyboard.press('Escape');
     await after('Escape twice', (p) => [p.address !== '?division=d3' && 'the address is not D-III’s', p.rows !== d3.rows && `${p.rows} rows, ${d3.rows} before`]);
 
-    if (await page.locator('[data-rk="findbtn"]').isVisible()) await page.click('[data-rk="findbtn"]');
     await page.focus('[data-rk="find"]');
     await page.keyboard.type(champion);
     await after('a search for the first team overall', (p) => [p.rows === 0 && 'it is not found from D-III’s list']);

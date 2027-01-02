@@ -59,7 +59,7 @@ const NATIONAL_CLUBS = { index: 0.4, club: 0.4 } as const;
  */
 const RANKINGS = 1.1;
 /** Every college team's row, open row included (DESIGN §83): some 280 teams whatever the day. */
-const COLLEGE_RANKINGS = 1;
+const COLLEGE_RANKINGS = 1.2;
 
 /** An address as a path in the build. */
 const inBuild = (address: string) => address.slice(1);

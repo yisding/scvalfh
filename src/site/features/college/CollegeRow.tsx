@@ -4,6 +4,9 @@ import { RowFrame, StandingsTable } from '../tournaments/rankings/RowFrame';
 import { COLLEGES, LABEL, VIEWS, type PageColleges } from './college-view';
 import { recordLine } from './college-notes';
 
+/** A sentence whose divisions' names stay on one line each: a line may end after the hyphen of 'D-II'. */
+const whole = (text: string) => text.split(/(D-I+)/).map((part, i) => (i % 2 === 1 ? <span key={i} className="whitespace-nowrap">{part}</span> : part));
+
 /**
  * One team of /college-rankings (DESIGN §83), as the server writes it: its Overall row, which opens on
  * where it stands among all teams and in its division, its record and its rating. It links to nothing: this site has no
@@ -27,8 +30,7 @@ export function CollegeRow({ team, index, page }: { team: CollegeTeam; index: nu
         last={last ? { overall: last.overall, ...(last.division === division && { [division]: last.rank }) } : {}}
       />
       <p>
-        {recordLine(team, page.complete)}
-        {last && last.division !== division ? ` It was in ${DIVISION_LABEL[last.division]} last season.` : ''}
+        {whole(`${recordLine(team, page.complete)}${last && last.division !== division ? ` It was in ${DIVISION_LABEL[last.division]} last season.` : ''}`)}
       </p>
     </RowFrame>
   );

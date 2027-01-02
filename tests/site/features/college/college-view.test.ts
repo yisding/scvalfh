@@ -8,6 +8,7 @@ import { CollegeRankingsSchema, type CollegeRankings, type CollegeTeam, type Col
 import { collegeDescription, howToRead, metaLine, recordLine } from '../../../../src/site/features/college/college-notes';
 import { COLLEGES, VIEWS, pack, unpack } from '../../../../src/site/features/college/college-view';
 import { mapWords } from '../../../../src/site/features/tournaments/rankings/map-headline';
+import { stateOption } from '../../../../src/site/features/tournaments/rankings/listing';
 import { readAddress, writeAddress } from '../../../../src/site/features/tournaments/rankings/rankings-list';
 import { US_STATES } from '../../../../src/site/features/tournaments/rankings/us-states';
 
@@ -66,6 +67,14 @@ describe('the lists', () => {
     const d3 = COLLEGES.order(page, 'd3');
     expect([names(d3.ranked), names(d3.rest)]).toEqual([['pine'], ['elm']]);
     expect(names(COLLEGES.order(page, 'd1', { state: 'NC' }).ranked)).toEqual(['ash']);
+  });
+
+  it('are as long for a state as the select says, in every view', () => {
+    expect([stateOption(page, 'overall', 'PA'), stateOption(page, 'd3', 'PA')]).toEqual(['Pennsylvania (4)', 'Pennsylvania (2)']);
+    for (const view of VIEWS) {
+      const { ranked, rest } = COLLEGES.order(page, view, { state: 'PA' });
+      expect(stateOption(page, view, 'PA'), view).toBe(`Pennsylvania (${ranked.length + rest.length})`);
+    }
   });
 
   it('are searched through every division, by another name, a conference or a state', () => {

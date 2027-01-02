@@ -52,14 +52,14 @@ same change: the drawn brackets add about 8 KB.
 | `/tournaments`; largest archived edition, past division, ranking-only division (DESIGN §44, §58, §74) | 0.3; 0.3, 0.8, 0.7 × `schedule` |
 | `/national-clubs`; largest club page (DESIGN §59, §74) | 0.4, 0.4 × `schedule` |
 | `/clubs`; largest `/clubs/<club>` (field hockey, DESIGN §75) | 0.3, 0.4 × `schedule` |
-| `/rankings` (field hockey, DESIGN §78) | 1.1 × `schedule` |
+| `/rankings`; `/college-rankings` (field hockey, DESIGN §78, §83) | 1.1, 1.2 × `schedule` |
 | largest age group, round, day of play (volleyball, DESIGN §41) | 0.4, 0.7, 1.1 × `schedule` |
 | `/club-season/your-teams`; largest club team season | 0.7, 0.3 × `schedule` |
 | `/clubs`; largest `/clubs/<club>`; `/recruiting` (volleyball, DESIGN §17) | 0.3, 0.4, 3.2 × `schedule` |
 | first-load JS of `/`; of `/schedule/<league>`; of `/teams` and `/teams/<slug>` | `index`, `schedule`, `teams` + 25 KB |
-| first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, field hockey's `/clubs` routes, `/rankings`, `/club-season` and the club season's | `standings` + 25 KB |
+| first-load JS of `/standings/<league>`, `/leaders`, the `/tournaments` and `/national-clubs` routes, field hockey's `/clubs` routes, `/rankings`, `/college-rankings`, `/club-season` and the club season's | `standings` + 25 KB |
 | first-load JS of `/schedule` (DESIGN §40) | `standings` + 25 KB where home is Scores, `index` + 25 KB where it is the club season |
-| the script of the map on `/rankings`, fetched after the page is drawn, uncompressed | 16 KB |
+| the script of the map on `/rankings` and `/college-rankings`, fetched after the page is drawn, uncompressed | 16 KB |
 | Worker gzip: field hockey, soccer, basketball, volleyball, the VAL | baseline + 1300, + 1100, + 1500, + 1900, − 100 KB |
 | JS the Worker loads at start, uncompressed | 1600 KB |
 
@@ -333,6 +333,10 @@ their line or within 5 % of it. A square's markup is some 15 B of gzip a club, a
 
 The logos themselves are not in these lines: a list's square is 0.6 KB, or 1.6 KB on a 2x screen, fetched as it comes near.
 
+`/college-rankings` (DESIGN §83), 2027-01-02 (`SCVAL_BUILD_AT=2027-01-02T06:00:00Z`), on the Worker: 120,585 B, 280 teams
+with their open parts, 1.00 × `schedule`, so 1.2. It changes once a year, with the season built. `/rankings`, the same
+build: 123,308 B, 93 % of its line.
+
 ### The club season (volleyball)
 
 The NCVA league's pages (DESIGN §41), volleyball's build only. No baseline on `main`, so each line is a multiple of
@@ -422,6 +426,10 @@ that line is 16 KB (96 % used): less than the 1.12 × of the rule above, since n
 
 Drawing the map less often in a fast scroll (DESIGN §78.14, 2026-12-30) is all in that script: 16,065 B on Next, 98 % of its
 line. The first load does not change.
+
+With the list and the map shared by `/college-rankings` (DESIGN §83, 2027-01-02), the first load is 483.4 KB on Next, of
+483.9, and 534.5 on vinext, of 535.9; `/college-rankings` has about 1 KB less. The map's script is one file for both pages:
+15.9 KB and 15.8 of 16.
 
 The shell's client modules (the nav links, the More sheet, the theme button) are in that first load as in every page's, so
 a line added to one of them counts here first. On 2026-12-28 it is 494,426 B on Next, 37 B under the line.

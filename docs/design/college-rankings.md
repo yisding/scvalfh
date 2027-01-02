@@ -80,6 +80,7 @@ Conferences have the same fault, and only the latest season's are shown.
 - **The list, the map and the frame are `/rankings`' own** (§78). `src/site/features/tournaments/rankings/listing.ts` says what they need to know of a list: its views, what it calls an entry, its columns and its sentences. The clubs are one such list
   (`rankings-view.ts`), the teams the other (`src/site/features/college/college-view.ts`). What §78 and §80 decided holds for both.
 - **The switch is Overall, D-I, D-II, D-III.** Overall a row has the division and Elo; in a division, goals against its average and Elo. Beside the town is the conference.
+- **The select counts a state's teams in the division on show**, so "Pennsylvania (38)" is as long as its list.
 - **`?division=`, `?state=` and `?team=`** open the page as it was left.
 - **A search looks through every division.** A team found from another division's list shows its division, and pressing it goes to Overall.
 - **An open row** has its places overall and in its division, last season's, its record and its rating. It links to nothing: there are no pages of college teams, by the owner's word.

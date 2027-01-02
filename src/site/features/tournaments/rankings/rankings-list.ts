@@ -1,4 +1,4 @@
-import { clubAt, inRange, listedIn, rankText, span, track, type Entry, type Page, type RankingsKind } from './listing';
+import { clubAt, inRange, listedIn, rankText, span, stateOption, track, type Entry, type Page, type RankingsKind } from './listing';
 import type { MapEvents, RankingsMap } from './rankings-map';
 
 /**
@@ -183,6 +183,7 @@ export function startRankings<V extends string, E extends Entry<V>, P extends Pa
       if (s) track(s, counts[view]).forEach((v, n) => e.style.setProperty(['--a', '--b', '--p'][n]!, String(v)));
     });
     for (const b of tabs.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.v === view));
+    for (const o of select.options) if (o.value) o.textContent = stateOption(page, view, o.value);
   }
 
   /** Which clubs the list has now, in which order, and what is said around them. */

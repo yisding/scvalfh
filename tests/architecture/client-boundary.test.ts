@@ -48,6 +48,7 @@ const CLIENT_SAFE = new Set(mustExist([
   'src/core/words',
   'src/catalog/leagues/shootout-phrases',
   'src/catalog/sports/deciders',
+  'src/domain/college-rating/divisions',
   'src/domain/games/game-order',
   'src/domain/games/record-words',
   'src/domain/games/score',

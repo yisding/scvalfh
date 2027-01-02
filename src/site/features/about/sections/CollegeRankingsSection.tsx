@@ -45,8 +45,9 @@ export function CollegeRankingsSection() {
         <p>
           Each division has a level of its own, the same in every season, and a team is rated by how far it is above or below it.
           How far apart the levels are comes from the {crossovers.all} games between divisions since {since}, and from the schools
-          that changed divisions. The average D-I team comes out {gaps.d1d2.toFixed(1)} goals a game better than the average D-II
-          team, and that one {gaps.d2d3.toFixed(1)} better than the average D-III team.
+          that changed divisions. The average <span className="whitespace-nowrap">D-I</span> team comes out{' '}
+          {gaps.d1d2.toFixed(1)} goals a game better than the average <span className="whitespace-nowrap">D-II</span> team, and
+          that one {gaps.d2d3.toFixed(1)} better than the average <span className="whitespace-nowrap">D-III</span> team.
         </p>
         <h3>How sure a rank is</h3>
         <p>
