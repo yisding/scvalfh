@@ -5,8 +5,9 @@
 
 import type { CollegeStanding } from '../../domain/college-rating/rankings-schema';
 import { DEFAULT_BUILD, likelyStandings, placesIn, type BuildOptions } from './build';
-import { fitCollege } from './fit';
+import { fitCollege, type CollegeFit } from './fit';
 import type { CollegeParams } from './params';
+import { hasHost } from './results';
 import type { CollegeResults } from './results-schema';
 
 export interface Forecast {
@@ -20,6 +21,8 @@ export interface Forecast {
   expected: number;
   /** As it was played, uncapped. */
   margin: number;
+  /** The mean square miss the fit allows for (`CollegeFit.spread`). */
+  spread: number;
 }
 
 /** The games of `season` forecast, each from the fit of everything before it; `days` is how often the fit is made anew. */
@@ -30,13 +33,13 @@ export function forecastSeason(seasons: readonly CollegeResults[], season: numbe
   const division = new Map(now.schools.map(([slug, , d]) => [slug, d]));
   const out: Forecast[] = [];
   let until = '';
+  let fit: CollegeFit;
   let strength = new Map<string, number>();
-  let homeEdge = 0;
-  for (const [date, home, away, hs, as, neutral] of now.games) {
+  for (const game of now.games) {
+    const [date, home, away, hs, as] = game;
     if (date >= until) {
-      const fit = fitCollege([...earlier, { ...now, games: now.games.filter((g) => g[0] < date) }], p);
+      fit = fitCollege([...earlier, { ...now, games: now.games.filter((g) => g[0] < date) }], p);
       strength = new Map(fit.teams.map((t) => [t.slug, t.strength]));
-      homeEdge = fit.homeEdge;
       until = new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
     }
     out.push({
@@ -45,8 +48,9 @@ export function forecastSeason(seasons: readonly CollegeResults[], season: numbe
       home,
       away,
       cross: division.get(home) !== division.get(away),
-      expected: strength.get(home)! - strength.get(away)! + (neutral ? 0 : homeEdge),
+      expected: strength.get(home)! - strength.get(away)! + (hasHost(game, division.get(home)!) ? fit!.homeEdge : 0),
       margin: hs - as,
+      spread: fit!.spread(game),
     });
   }
   return out;
@@ -64,18 +68,27 @@ export interface Score {
   logLoss: number;
   /** The root mean square miss in goals, margins capped. */
   miss: number;
+  /**
+   * The misses squared, as a share of what the fit allows for. 1 is a fit that knows how sure it is. Likely places are made
+   * of that sureness, and `checkRanges` alone would pass a fit that has it wrong: its hindsight is the same fit's.
+   */
+  strayed: number;
 }
 
 export function scoreForecasts(forecasts: readonly Forecast[], p: Pick<CollegeParams, 'eloPerGoal' | 'marginCap'>): Score {
   const decided = forecasts.filter((f) => f.margin !== 0);
-  let [right, loss, square] = [0, 0, 0];
+  let [right, loss, square, strayed] = [0, 0, 0, 0];
   for (const { expected, margin } of decided) {
     const won = Math.sign(margin) * expected;
     if (won > 0) right += 1;
     loss -= Math.log(chance(won, p));
-    square += (Math.max(-p.marginCap, Math.min(p.marginCap, margin)) - expected) ** 2;
   }
-  return { games: decided.length, winners: right / decided.length, logLoss: loss / decided.length, miss: Math.sqrt(square / decided.length) };
+  for (const { expected, margin, spread } of forecasts) {
+    const missed = (Math.max(-p.marginCap, Math.min(p.marginCap, margin)) - expected) ** 2;
+    square += missed;
+    strayed += missed / spread;
+  }
+  return { games: decided.length, winners: right / decided.length, logLoss: loss / decided.length, miss: Math.sqrt(square / forecasts.length), strayed: strayed / forecasts.length };
 }
 
 /** Favorites by the chance they were given, in tenths from 50% up: how many there were, what was said, and how many won. */
@@ -99,7 +112,7 @@ export interface RangeCheck {
 }
 
 /**
- * Whether likely places are honest: those given from the games before `until`, against where the teams stood that day as
+ * Whether likely places hold: those given from the games before `until`, against where the teams stood that day as
  * the whole season tells it. Hindsight is unsure too, so it is drawn the same way, and the share of it inside an honest 80%
  * range is about 80%, or a little more, as a range includes both its ends (DESIGN §65.2).
  */

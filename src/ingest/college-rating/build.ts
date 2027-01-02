@@ -5,13 +5,13 @@
 
 import { compareNames } from '../../core/name-order';
 import { project } from '../../domain/club-rating/us-projection';
-import { DIVISIONS, type Division } from '../../domain/college-rating/divisions';
+import { DIVISIONS, DIVISION_LABEL, type Division } from '../../domain/college-rating/divisions';
 import type { CollegeRankings, CollegeStanding, CollegeTeam, CollegeView } from '../../domain/college-rating/rankings-schema';
 import { likelyPlaces, placesOf } from '../club-rating/rank-draws';
-import { CONFERENCES } from './conferences';
+import { CONFERENCES, CONFERENCE_ALSO } from './conferences';
 import { fitCollege, type Solution, type Strength } from './fit';
 import { COLLEGE_PARAMS, type CollegeParams } from './params';
-import { crossovers } from './results';
+import { crossovers, isComplete } from './results';
 import type { CollegeResults } from './results-schema';
 import type { CollegeSchool } from './schools-schema';
 
@@ -26,7 +26,7 @@ export interface BuildOptions {
 
 export const DEFAULT_BUILD: BuildOptions = { minGames: 5, draws: 1000, seed: 2026, params: COLLEGE_PARAMS };
 
-/** What 1500 stands for is the average of the teams with a place. */
+/** What 1500 stands for: the average of every team of the season, with a place or without, so that it holds still while the first games are played. */
 const ELO_BASE = 1500;
 
 const mean = (xs: readonly number[]): number => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -42,6 +42,8 @@ function records({ schools, games }: CollegeResults): Map<string, [won: number, 
   return out;
 }
 
+const played = ([won, lost, tied]: readonly [number, number, number]): number => won + lost + tied;
+
 /** The places of a solution's teams, overall and in each division: school → place. */
 export function placesIn({ teams }: Solution, ranked: ReadonlySet<string>): Record<CollegeView, Map<string, number>> {
   const of = (these: readonly Strength[]) => placesOf(new Map(these.map((t) => [t.slug, t.strength])));
@@ -55,7 +57,7 @@ export function placesIn({ teams }: Solution, ranked: ReadonlySet<string>): Reco
 /** The teams with enough games in the last of the seasons, and the fit of them all. */
 function rankedFit(seasons: readonly CollegeResults[], { minGames, params }: BuildOptions) {
   const record = records(seasons.at(-1)!);
-  const ranked = new Set([...record].filter(([, r]) => r[0] + r[1] + r[2] >= minGames).map(([slug]) => slug));
+  const ranked = new Set([...record].filter(([, r]) => played(r) >= minGames).map(([slug]) => slug));
   const fit = fitCollege(seasons, params);
   return { record, ranked, fit, at: placesIn(fit, ranked) };
 }
@@ -81,6 +83,30 @@ export function likelyStandings(seasons: readonly CollegeResults[], options: Bui
   );
 }
 
+/** The share of each division's teams that need a place before a season's list is shown. */
+const ENOUGH = 0.5;
+
+/**
+ * The seasons to rank: all of them, or without the last while fewer than half of a division's teams have a place in it. Until
+ * then the finished season is the list to show: the new one is of a few teams, and a division may have none.
+ */
+export function rankable(seasons: readonly CollegeResults[], { minGames }: Pick<BuildOptions, 'minGames'> = DEFAULT_BUILD): readonly CollegeResults[] {
+  const now = seasons.at(-1)!;
+  const record = records(now);
+  const enough = DIVISIONS.every((d) => {
+    const own = now.schools.filter(([, , division]) => division === d);
+    return own.length > 0 && own.filter(([slug]) => played(record.get(slug)!) >= minGames).length >= own.length * ENOUGH;
+  });
+  return enough ? seasons : seasons.slice(0, -1);
+}
+
+/** What a search finds a team by beside its name: its other names and spellings, its conference's, and its division. */
+export function otherNames({ name, also = [] }: Pick<CollegeSchool, 'name' | 'also'>, division: Division, conference: string | null): string[] {
+  const spelled = [name.replace(/^Saint\b/, 'St.'), name.replace(/^St\./, 'Saint'), name.replace(/^Mount\b/, 'Mt.'), name.replaceAll('&', 'and')].filter((n) => n !== name);
+  const [number, label] = [division.slice(1), DIVISION_LABEL[division].slice(2)];
+  return [...also, ...spelled, ...(conference && CONFERENCE_ALSO[conference] ? [CONFERENCE_ALSO[conference]] : []), `D${number}`, `Division ${number}`, `Division ${label}`];
+}
+
 const counts = (at: Record<CollegeView, Map<string, number>>): CollegeRankings['counts'] => ({ overall: at.overall.size, d1: at.d1.size, d2: at.d2.size, d3: at.d3.size });
 
 /**
@@ -89,14 +115,13 @@ const counts = (at: Record<CollegeView, Map<string, number>>): CollegeRankings['
  */
 export function buildCollegeRankings(seasons: readonly CollegeResults[], schools: readonly CollegeSchool[], options: BuildOptions = DEFAULT_BUILD): CollegeRankings {
   const now = seasons.at(-1)!;
-  const { record, ranked, fit, at } = rankedFit(seasons, options);
+  const { record, fit, at } = rankedFit(seasons, options);
   const before = seasons.length > 1 ? rankedFit(seasons.slice(0, -1), options) : null;
   const lastDivision = new Map(before?.fit.teams.map((t) => [t.slug, t.division]));
   const standings = likelyStandings(seasons, options);
   const { eloPerGoal } = options.params;
-  const inIt = fit.teams.filter((t) => ranked.has(t.slug));
-  const average = mean(inIt.map((t) => t.strength));
-  const ownAverage = Object.fromEntries(DIVISIONS.map((d) => [d, mean(inIt.filter((t) => t.division === d).map((t) => t.strength))])) as Record<Division, number>;
+  const average = mean(fit.teams.map((t) => t.strength));
+  const ownAverage = Object.fromEntries(DIVISIONS.map((d) => [d, mean(fit.teams.filter((t) => t.division === d).map((t) => t.strength))])) as Record<Division, number>;
   const bySlug = new Map(schools.map((s) => [s.slug, s]));
   const conferenceOf = new Map(now.schools.map(([slug, , , conference]) => [slug, conference]));
 
@@ -113,7 +138,7 @@ export function buildCollegeRankings(seasons: readonly CollegeResults[], schools
       slug,
       name: school.name,
       short: school.short,
-      find: school.also ?? [],
+      find: otherNames(school, division, id),
       state: school.state,
       place: school.place,
       at: [round(x, 1), round(y, 1)],
@@ -129,14 +154,12 @@ export function buildCollegeRankings(seasons: readonly CollegeResults[], schools
   const placeOf = (t: CollegeTeam) => t.views.overall?.rank ?? Infinity;
   teams.sort((a, b) => (placeOf(a) === placeOf(b) ? compareNames(a.name, b.name) : placeOf(a) - placeOf(b)));
 
-  const division = new Map(now.schools.map(([slug, , d]) => [slug, d]));
   const size = (of: readonly CollegeResults[]) => of.reduce((n, s) => n + s.games.length, 0);
   const cross = (of: readonly CollegeResults[]) => of.reduce((n, s) => n + crossovers(s).length, 0);
   return {
     season: now.season,
     through: now.games.at(-1)![0],
-    // Two semifinals and a final in each.
-    complete: DIVISIONS.every((d) => now.games.filter(([, home, , , , neutral]) => neutral && division.get(home) === d).length === 3),
+    complete: isComplete(now),
     since: seasons[0]!.season,
     games: { season: now.games.length, all: size(seasons) },
     crossovers: { season: cross([now]), all: cross(seasons) },

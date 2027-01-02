@@ -431,6 +431,11 @@ With the list and the map shared by `/college-rankings` (DESIGN §83, 2027-01-02
 483.9, and 534.5 on vinext, of 535.9; `/college-rankings` has about 1 KB less. The map's script is one file for both pages:
 15.9 KB and 15.8 of 16.
 
+With the nearest name first in a search and a state that has no team in a division (DESIGN §83.5), the same day, the first load is
+495,472 B on Next, 15 B under the line, and 482.8 KB on `/college-rankings`. Most of what they needed was made up for: one sort of the list
+in place of three, and the search's label read off the page. The map's script is 16.0 KB on Next, at its line: the next line of code
+in either has to take another's place.
+
 The shell's client modules (the nav links, the More sheet, the theme button) are in that first load as in every page's, so
 a line added to one of them counts here first. On 2026-12-28 it is 494,426 B on Next, 37 B under the line.
 

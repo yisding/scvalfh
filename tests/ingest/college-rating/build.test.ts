@@ -7,8 +7,9 @@ import { describe, expect, it } from 'vitest';
 import { DIVISIONS, type Division } from '../../../src/domain/college-rating/divisions';
 import { CollegeRankingsSchema } from '../../../src/domain/college-rating/rankings-schema';
 import { seededRandom } from '../../../src/ingest/club-rating/rank-draws';
-import { DEFAULT_BUILD, buildCollegeRankings, likelyStandings } from '../../../src/ingest/college-rating/build';
+import { DEFAULT_BUILD, buildCollegeRankings, likelyStandings, otherNames, rankable } from '../../../src/ingest/college-rating/build';
 import { calibration, chance, checkRanges, forecastSeason, scoreForecasts, type Forecast } from '../../../src/ingest/college-rating/forecast';
+import { fitCollege } from '../../../src/ingest/college-rating/fit';
 import type { CollegeResults, ResultGame } from '../../../src/ingest/college-rating/results-schema';
 import type { CollegeSchool } from '../../../src/ingest/college-rating/schools-schema';
 
@@ -56,7 +57,11 @@ describe('the ranked list', () => {
     const own = SEASONS[1]!.games.filter((g) => g[1] === 'd1-0' || g[2] === 'd1-0').length;
     expect(best.record.reduce((a, b) => a + b, 0)).toBe(own);
     expect(best.conference).toBe('ACC');
-    expect(best.find).toEqual([]);
+    const [won, lost] = [best.record[0], best.record[1]];
+    const away = SEASONS[1]!.games.filter((g) => g[2] === 'd1-0');
+    const home = SEASONS[1]!.games.filter((g) => g[1] === 'd1-0');
+    expect([won, lost]).toEqual([home.filter((g) => g[3] > g[4]).length + away.filter((g) => g[4] > g[3]).length, home.filter((g) => g[3] < g[4]).length + away.filter((g) => g[4] < g[3]).length]);
+    expect(built.through).toBe(SEASONS[1]!.games.at(-1)![0]);
     expect(byslug.get('d3-0')!.conference).toBeNull();
     const before = buildCollegeRankings(SEASONS.slice(0, 1), SCHOOLS, OPTIONS);
     for (const t of before.teams) expect(byslug.get(t.slug)!.last).toEqual({ overall: t.views.overall!.rank, division: t.division, rank: t.views[t.division]!.rank });
@@ -70,6 +75,39 @@ describe('the ranked list', () => {
     expect(CollegeRankingsSchema.parse(list).counts).toMatchObject({ overall: 17, d2: 5 });
     expect(list.teams.at(-1)).toMatchObject({ slug: 'd2-3', views: {} });
     expect(list.teams.at(-1)!.last).not.toBeNull();
+  });
+
+  it('measures against every team of the season, so that the scale stays while the first places are given', () => {
+    const now = SEASONS[1]!;
+    // One team alone has its five games.
+    const few = { ...now, games: now.games.filter((g) => g[1] === 'd1-0' || g[2] === 'd1-0') };
+    const list = buildCollegeRankings([SEASONS[0]!, few], SCHOOLS, { ...OPTIONS, minGames: 6 });
+    expect(list.counts.overall).toBe(1);
+    expect(list.teams.reduce((n, t) => n + t.elo, 0) / list.teams.length).toBeCloseTo(1500, 0);
+    expect(Math.abs(list.gaps.d1d2 - built.gaps.d1d2)).toBeLessThan(1);
+  });
+
+  it('gives a team its place with the last game it takes', () => {
+    const now = SEASONS[1]!;
+    const own = now.games.filter((g) => g[1] === 'd2-3' || g[2] === 'd2-3');
+    const after = (n: number) => buildCollegeRankings([SEASONS[0]!, { ...now, games: now.games.filter((g) => !own.slice(n).includes(g)) }], SCHOOLS, OPTIONS).teams.find((t) => t.slug === 'd2-3')!;
+    expect([after(4).views.overall, after(4).record.reduce((a, b) => a + b, 0)]).toEqual([undefined, 4]);
+    expect(after(5).views.overall).toBeDefined();
+  });
+
+  it('leaves out a season of which too little is played', () => {
+    const now = SEASONS[1]!;
+    const until = (day: string) => rankable([SEASONS[0]!, { ...now, games: now.games.filter((g) => g[0] < day) }]).at(-1)!.season;
+    expect([until('2026-08-31'), until('2026-12-31')]).toEqual([2025, 2026]);
+    // Every division has to have enough, not the three together.
+    const without = { ...now, games: now.games.filter((g) => !g[1].startsWith('d2') && !g[2].startsWith('d2')) };
+    expect(rankable([SEASONS[0]!, without]).at(-1)!.season).toBe(2025);
+  });
+
+  it('has the other names a team may be looked for by', () => {
+    expect(otherNames({ name: 'Saint Oak & Ash', also: ['SOA'] }, 'd3', 'acc')).toEqual(['SOA', 'St. Oak & Ash', 'Saint Oak and Ash', 'Atlantic Coast', 'D3', 'Division 3', 'Division III']);
+    expect(otherNames({ name: 'St. Oak' }, 'd1', null)).toEqual(['Saint Oak', 'D1', 'Division 1', 'Division I']);
+    expect(otherNames({ name: 'Mount Oak' }, 'd2', 'nobody-knows')).toEqual(['Mt. Oak', 'D2', 'Division 2', 'Division II']);
   });
 
   it('refuses a school or a conference it has no name for', () => {
@@ -107,6 +145,21 @@ describe('its test', () => {
     expect(forecastSeason([SEASONS[0]!, shorter], 2026, OPTIONS.params, 7)[0]).toEqual(forecasts[0]);
   });
 
+  it('knows nothing of a day’s other games, and gives a game without a host no edge', () => {
+    const [last, now] = SEASONS as [CollegeResults, CollegeResults];
+    const day = now.games[40]![0];
+    const upTo = now.games.filter((g) => g[0] <= day);
+    const at = upTo.length - 1;
+    const forecast = (games: ResultGame[]) => forecastSeason([last, { ...now, games }], 2026, OPTIONS.params).at(-1)!;
+    const [, home, away, h, a] = upTo[at]!;
+    const routed = upTo.map((g, i): ResultGame => (i === at || g[0] !== day ? g : [g[0], g[1], g[2], 9, 0, 0]));
+    const alone = [...upTo.filter((g) => g[0] < day), upTo[at]!];
+    expect(forecast(alone).expected).toBeCloseTo(forecast([...routed.slice(0, at), upTo[at]!]).expected, 9);
+    const neutral = forecast([...alone.slice(0, -1), [day, home, away, h, a, 1]]);
+    const { homeEdge } = fitCollege([last, { ...now, games: now.games.filter((g) => g[0] < day) }], OPTIONS.params);
+    expect(forecast(alone).expected - neutral.expected).toBeCloseTo(homeEdge, 9);
+  });
+
   it('beats a coin, and the bands add up to every game with a winner', () => {
     const s = scoreForecasts(forecasts, OPTIONS.params);
     expect(s.winners).toBeGreaterThan(0.7);
@@ -117,8 +170,10 @@ describe('its test', () => {
   it('reads a chance off the Elo scale', () => {
     expect(chance(0, { eloPerGoal: 175 })).toBe(0.5);
     expect(chance(400 / 175, { eloPerGoal: 175 })).toBeCloseTo(10 / 11, 9);
-    const even: Forecast = { season: 2026, date: '2026-09-01', home: 'a', away: 'b', cross: false, expected: 0, margin: 1 };
+    const even: Forecast = { season: 2026, date: '2026-09-01', home: 'a', away: 'b', cross: false, expected: 0, margin: 1, spread: 2 };
     expect(scoreForecasts([even, { ...even, margin: 0 }], OPTIONS.params)).toMatchObject({ games: 1, logLoss: Math.log(2) });
+    // A miss of one goal and one of none, where the fit allows for two goals squared each.
+    expect(scoreForecasts([even, { ...even, margin: 0 }], OPTIONS.params).strayed).toBeCloseTo(0.25, 9);
   });
 
   it('checks the likely places of a day against the whole season', () => {
@@ -128,5 +183,14 @@ describe('its test', () => {
       expect(r.held).toBeLessThanOrEqual(1);
     }
     expect(overall.width).toBeGreaterThan(own.width);
+    // They are from the games before that day alone.
+    const then = { ...SEASONS[1]!, games: SEASONS[1]!.games.filter((g) => g[0] < '2026-10-15') };
+    expect(checkRanges([SEASONS[0]!, then], 2026, '2026-10-15', OPTIONS).overall.width).toBe(overall.width);
+  });
+
+  it('strays from its forecasts by about what it allows for', () => {
+    const { strayed } = scoreForecasts(forecasts, { ...OPTIONS.params });
+    expect(strayed).toBeGreaterThan(0.2);
+    expect(strayed).toBeLessThan(2);
   });
 });

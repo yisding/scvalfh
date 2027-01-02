@@ -4,12 +4,13 @@
  * what the college ranking is built from (DESIGN §83; DATA-SOURCES §1.22). Run by hand: no workflow.
  *
  *   pnpm fetch-college-results --season 2026 --boards <folder>
- *     --boards <folder>          where every answer is kept (d1-2026-08-28.json): a day that is there is not asked for again.
- *                                Take the last few days out of the folder to read them anew.
+ *     --boards <folder>          where the answers are kept (d1-2026-08-28.json): a day that is there is not asked for again.
+ *                                The last week's are not kept, as their scores may still be coming in.
  *     --captured-on YYYY-MM-DD   stamp the file with this day (default: today, UTC)
  *     --dry-run                  read and report, write no results file
  *
- * One request at a time, a second apart: about 340 for a whole season. Then `pnpm build-college-rating`.
+ * One request at a time, a second apart: about 340 for a whole season. The games of college-corrections.json replace the
+ * boards' own, and what is left without a score is printed. Then `pnpm build-college-rating`.
  *
  * Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
  */
@@ -20,14 +21,18 @@ import { parseArgs } from 'node:util';
 
 import { isCalendarDate } from '../../src/core/schema-primitives';
 import { DIVISIONS, type Division } from '../../src/domain/college-rating/divisions';
-import { COLLEGE_RESULTS_DIR, REPO_ROOT } from '../../src/ingest/college-rating/files';
-import { crossovers, seasonDays, seasonResults } from '../../src/ingest/college-rating/results';
+import type { CollegeCorrection } from '../../src/ingest/college-rating/corrections-schema';
+import { COLLEGE_RESULTS_DIR, REPO_ROOT, readCollegeCorrections } from '../../src/ingest/college-rating/files';
+import { crossovers, isComplete, seasonDays, seasonResults } from '../../src/ingest/college-rating/results';
 import { resultsText } from '../../src/ingest/college-rating/results-schema';
 import { HttpClient } from '../../src/ingest/sources/http';
 import { NCAA_USER_AGENT, boardUrl, parseBoard, type NcaaContest } from '../../src/ingest/sources/ncaa';
 import { runCliIfMain } from '../lib/cli';
 
-export async function main(argv: readonly string[], seams: { fetchImpl?: typeof fetch; outDir?: string; spacingMs?: number } = {}): Promise<number> {
+/** How long after a day its scores may still change. */
+const SETTLES_MS = 7 * 86_400_000;
+
+export async function main(argv: readonly string[], seams: { fetchImpl?: typeof fetch; outDir?: string; spacingMs?: number; corrections?: readonly CollegeCorrection[] } = {}): Promise<number> {
   const { values: args } = parseArgs({
     args: [...argv],
     options: {
@@ -51,24 +56,29 @@ export async function main(argv: readonly string[], seams: { fetchImpl?: typeof 
     onLog: (line) => console.log(line),
     fetchImpl: seams.fetchImpl,
   });
+  const settled = new Date(Date.parse(capturedOn) - SETTLES_MS).toISOString().slice(0, 10);
   let asked = 0;
   const boards: [Division, NcaaContest[]][] = [];
   for (const division of DIVISIONS) {
     for (const date of seasonDays(season).filter((d) => d <= capturedOn)) {
       const file = path.join(args.boards, `${division}-${date}.json`);
-      if (!existsSync(file)) {
-        asked += 1;
-        const answer: unknown = JSON.parse((await http.text(boardUrl(division, date), 'application/json')).body);
-        // Read first: an answer that is not a board is not kept.
-        parseBoard(answer);
-        writeFileSync(file, JSON.stringify(answer));
-      }
-      boards.push([division, parseBoard(JSON.parse(readFileSync(file, 'utf8')))]);
+      const kept = date <= settled && existsSync(file);
+      if (!kept) asked += 1;
+      const answer: unknown = JSON.parse(kept ? readFileSync(file, 'utf8') : (await http.text(boardUrl(division, date), 'application/json')).body);
+      // Read first: an answer that is not a board is not kept.
+      boards.push([division, parseBoard(answer)]);
+      if (!kept && date <= settled) writeFileSync(file, JSON.stringify(answer));
     }
   }
 
-  const { results, skipped } = seasonResults(season, boards, capturedOn);
+  const { results, skipped } = seasonResults(season, boards, capturedOn, seams.corrections ?? readCollegeCorrections());
   for (const line of skipped) console.log(line);
+  // The rounds without a host go by their names on the boards (results.ts): under another name they would be read as home games.
+  if (capturedOn > seasonDays(season).at(-1)! && !isComplete(results)) throw new Error(`${season} is over, and the boards do not name two semifinals and a final in each division`);
+  if (results.games.length === 0) {
+    console.log(`${season}: no game is over yet; nothing to write`);
+    return 0;
+  }
   const teams = DIVISIONS.map((d) => `${d} ${results.schools.filter(([, , division]) => division === d).length}`).join(', ');
   console.log(
     `${season}: ${results.schools.length} schools (${teams}), ${results.games.length} games, ${crossovers(results).length} between divisions, through ${results.games.at(-1)![0]}; ${asked} requests`,

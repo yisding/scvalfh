@@ -9,10 +9,11 @@ import { getCollegeRankings } from '../../../store/college/rankings';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../metadata/site';
 import { NAV_LABELS } from '../../words/nav-labels';
 import RankingsFrame from '../tournaments/rankings/RankingsFrame';
+import { howToCount } from '../tournaments/rankings/rankings-notes';
 import { US_STATES } from '../tournaments/rankings/us-states';
 import CollegeControls from './CollegeControls';
 import CollegeRow from './CollegeRow';
-import { collegeDescription, howToRead, metaLine } from './college-notes';
+import { collegeDescription, collegeTitle, howToRead, metaLine } from './college-notes';
 import { COLLEGES, LABEL, pack, unpack } from './college-view';
 
 /**
@@ -28,12 +29,12 @@ const TITLE = NAV_LABELS.collegeRankings;
 export function collegeRankingsMetadata(): Metadata {
   const file = HAS_COLLEGE_RANKINGS ? getCollegeRankings() : null;
   if (!file) return { title: 'Page not found' };
-  const description = collegeDescription(file);
+  const [title, description] = [collegeTitle(file), collegeDescription(file)];
   return {
-    title: TITLE,
+    title,
     description,
     alternates: { canonical: COLLEGE_RANKINGS_PATH },
-    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title: TITLE, description, url: COLLEGE_RANKINGS_PATH },
+    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title, description, url: COLLEGE_RANKINGS_PATH },
   };
 }
 
@@ -42,7 +43,8 @@ export function CollegeRankingsPage() {
   if (!file) notFound();
   const data = pack(file, US_STATES);
   const page = unpack(data);
-  const [counted, until, provisional] = metaLine(file);
+  const [counted, until, whose] = metaLine(file);
+  const inPennsylvania = file.teams.filter((t) => t.state === 'PA' && t.views.overall).length;
   return (
     <RankingsFrame
       page={page}
@@ -50,20 +52,25 @@ export function CollegeRankingsPage() {
       title={TITLE}
       meta={
         <>
-          {counted} <span className="whitespace-nowrap">{until}</span> {provisional}
+          {counted} <span className="whitespace-nowrap">{until}</span> {whose}
         </>
       }
       label={LABEL}
+      findLabel="Find a college"
       nameHead="Team"
       stateLabel="State"
-      row={(i) => <CollegeRow key={file.teams[i]!.slug} team={file.teams[i]!} index={i} page={page} />}
+      row={(i) => <CollegeRow key={file.teams[i]!.slug} team={file.teams[i]!} index={i} page={page} season={file.season} />}
       waitingHeading=""
-      notFound="The list has every NCAA varsity team of the season."
+      notFound="Try a shorter name, the town or the conference."
       controls={<CollegeControls data={data} />}
     >
       <div className="sx-prose">
-        {howToRead(file).map((p) => (
-          <p key={p}>{p}</p>
+        {howToRead(file).map((p, i, all) => (
+          <p key={p}>
+            {p}
+            {/* The count beside a state is on the map only where the browser's code draws it. */}
+            {i === all.length - 1 ? <span className="sx-js-only"> {howToCount(US_STATES.PA!.name, inPennsylvania, COLLEGES.one)}</span> : null}
+          </p>
         ))}
         <p>
           <Link href="/about#college-rankings" prefetch={false} className="sx-action">

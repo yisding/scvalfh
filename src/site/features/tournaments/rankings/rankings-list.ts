@@ -148,7 +148,7 @@ export function startRankings<V extends string, E extends Entry<V>, P extends Pa
   let passing = false;
   /** What the rows are now: at first the server's list. */
   let shown = order(page, kind.views[0]);
-  const lists = () => [shown.ranked, shown.rest, shown.waiting];
+  const lists = () => (q ? [shown.found, [], []] : [shown.ranked, shown.rest, shown.waiting]);
   const listed = (): number[] => lists().flat();
   let map: RankingsMap<V> | null = null;
   /** Where this code last left the page: any other place is the reader's scrolling. */
@@ -201,8 +201,10 @@ export function startRankings<V extends string, E extends Entry<V>, P extends Pa
     part('resthead').hidden = !shown.rest.length || q !== '';
     part('resthead').textContent = kind.restHeading(view, shown.rest.length);
     part('waithead').hidden = !shown.waiting.length || q !== '';
-    part('none').hidden = on.size > 0;
+    part('none').hidden = on.size > 0 || !q;
     part('noneq').textContent = q;
+    // Without a search an empty list is a state's whose own are all in other views' lists.
+    part('nowhere').textContent = on.size || q ? '' : `${states[state]!.name} has no ${one} ${kind.at(view)}, but ${clubs.filter((c) => c.state === state).length} ${kind.at(kind.views[0])}.`;
     const range = clubs[sel]?.views[view]?.range;
     li.forEach((e, i) => {
       e.hidden = !on.has(i);
@@ -267,7 +269,7 @@ export function startRankings<V extends string, E extends Entry<V>, P extends Pa
     root.toggleAttribute('data-instate', state !== '');
     root.toggleAttribute('data-finding', finding);
     findbtn.setAttribute('aria-expanded', String(finding));
-    findbtn.firstChild!.textContent = states[state]?.name ?? `Find a ${one}`;
+    findbtn.firstChild!.textContent = states[state]?.name ?? find.placeholder;
     back.hidden = !state;
     select.value = state;
     if (!q) find.value = '';

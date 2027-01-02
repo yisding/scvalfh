@@ -2,7 +2,8 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Division } from '../../../src/domain/college-rating/divisions';
-import { crossovers, seasonDays, seasonResults } from '../../../src/ingest/college-rating/results';
+import type { CollegeCorrection } from '../../../src/ingest/college-rating/corrections-schema';
+import { crossovers, hasHost, isComplete, seasonDays, seasonResults } from '../../../src/ingest/college-rating/results';
 import { CollegeResultsSchema, resultsText } from '../../../src/ingest/college-rating/results-schema';
 import type { NcaaContest } from '../../../src/ingest/sources/ncaa';
 
@@ -42,11 +43,36 @@ describe('a season of college results', () => {
     expect(crossovers(results).map(([, home, away]) => [home, away])).toEqual([['ash', 'oak']]);
   });
 
+  it('puts right what the boards have wrong, by hand: a score, the day, the sides', () => {
+    const [unscored, swapped] = [contest('ash', 'birch', [null, null], { gameState: 'P' }), contest('birch', 'cedar', [0, 7])];
+    const right = (c: NcaaContest, over: Partial<CollegeCorrection>): CollegeCorrection => ({ contestId: c.contestId, date: '2026-09-04', home: 'ash', away: 'birch', score: [3, 0], why: 'no score', source: 'https://example.org/schedule', ...over });
+    const read = (...corrections: CollegeCorrection[]) => seasonResults(2026, [['d1', [unscored, swapped]]], '2027-01-02', corrections);
+    const { results, skipped } = read(right(unscored, {}), right(swapped, { home: 'cedar', away: 'birch', score: [7, 0], why: 'sides', date: '2026-09-05' }));
+    expect(results.games).toEqual([
+      ['2026-09-04', 'ash', 'birch', 3, 0, 0],
+      ['2026-09-05', 'cedar', 'birch', 7, 0, 0],
+    ]);
+    expect(skipped).toEqual([]);
+    // Another season's are not this one's business; one of this season's that fits no game is a mistake.
+    expect(read(right(unscored, { date: '2025-09-04', contestId: 1e6 })).results.games).toHaveLength(1);
+    expect(() => read(right(unscored, { contestId: 1e6 }))).toThrow('no game 1000000 between ash and birch');
+    expect(() => read(right(unscored, { away: 'cedar' }))).toThrow('between ash and cedar');
+    // Boards read until an earlier day do not have it yet.
+    expect(seasonResults(2026, [['d1', []]], '2026-09-03', [right(unscored, {})]).results.games).toEqual([]);
+  });
+
+  it('puts a school in the division of its board when that is read in its own season, whoever it has played so far', () => {
+    const early = [contest('oak', 'ash', [0, 4]), contest('oak', 'birch', [0, 5], { startDate: '09/06/2026' })];
+    const boards = [['d1', [...early, contest('ash', 'birch', [1, 0])]], ['d2', [...early, contest('oak', 'pine', [1, 0], { startDate: '09/07/2026' })]]] as const;
+    const divisionOf = (readOn: string) => seasonResults(2026, boards, readOn).results.schools.find(([slug]) => slug === 'oak')![2];
+    expect([divisionOf('2026-09-08'), divisionOf('2027-06-30'), divisionOf('2027-07-01')]).toEqual(['d2', 'd2', 'd1']);
+  });
+
   it('puts a school that has moved since in the division it played in, whatever board its games are on', () => {
     // The ash has left Division II for Division I, and is on that board for a season it played in Division II.
     const [first, second, other] = [contest('ash', 'oak', [4, 0]), contest('pine', 'ash', [1, 2], { startDate: '09/06/2026' }), contest('ash', 'birch', [0, 3], { startDate: '09/07/2026' })];
     const among = contest('oak', 'pine', [2, 1], { startDate: '09/08/2026' });
-    const { results } = season(['d1', [first, second, other, contest('birch', 'cedar', [1, 0])]], ['d2', [first, second, among]]);
+    const { results } = seasonResults(2026, [['d1', [first, second, other, contest('birch', 'cedar', [1, 0])]], ['d2', [first, second, among]]], '2028-01-02');
     expect(Object.fromEntries(results.schools.map(([slug, , division]) => [slug, division]))).toEqual({ ash: 'd2', birch: 'd1', cedar: 'd1', oak: 'd2', pine: 'd2' });
   });
 
@@ -71,6 +97,18 @@ describe('a season of college results', () => {
   it('gives a school the conference it played in most, as an id without a space', () => {
     const { results } = season(['d3', [contest('oak', 'pine', [1, 0], { conferences: ['division-iii independents', 'sunyac'] })]]);
     expect(results.schools.map(([, , , conference]) => conference)).toEqual(['division-iii-independents', 'sunyac']);
+  });
+
+  it('is complete once each division has had both semifinals and the final, no one’s of them short', () => {
+    const schools = (['d1', 'd2', 'd3'] as const).flatMap((d) => ['a', 'b'].map((n): [string, string, Division, null] => [`${d}-${n}`, n, d, null]));
+    const rounds = schools.flatMap(([slug, , d], i) => (i % 2 ? [] : [1, 2, 3].map((n): [string, string, string, number, number, 1] => [`2026-11-2${n}`, slug, `${d}-b`, 1, 0, 1])));
+    expect(isComplete({ schools, games: rounds })).toBe(true);
+    for (let i = 0; i < rounds.length; i++) expect(isComplete({ schools, games: rounds.filter((_, j) => j !== i) }), String(i)).toBe(false);
+  });
+
+  it('takes no one to be at home in a national semifinal or final, nor in Division I’s tournaments in November', () => {
+    const host = (date: string, neutral: 0 | 1, division: Division) => hasHost([date, 'ash', 'birch', 1, 0, neutral], division);
+    expect([host('2026-10-31', 0, 'd1'), host('2026-11-01', 0, 'd1'), host('2026-11-01', 0, 'd2'), host('2026-11-20', 0, 'd3'), host('2026-11-20', 1, 'd3')]).toEqual([true, false, true, true, false]);
   });
 
   it('asks for every day from late August to the middle of December', () => {

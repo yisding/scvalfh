@@ -134,7 +134,8 @@ describe('a club’s dot', () => {
 
   it('is faint in a state that is not its own, and there without a place in its own', () => {
     expect(face({ state: true, listed: false })).toBe('dim');
-    expect(face({ state: true, listed: false, has: false })).toBe('dim');
+    // Nor of this view at all: a college of another division, while a division's list is on show.
+    expect(face({ state: true, listed: false, has: false })).toBe('none');
     expect(face({ state: true, has: false })).toBe('');
   });
 

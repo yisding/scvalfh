@@ -85,6 +85,9 @@ export function unpack({ teams, ...data }: CollegeData): PageColleges {
   };
 }
 
+/** A rating as the page prints it: a few are below zero. */
+export const eloText = (elo: number): string => String(elo).replace('-', MINUS);
+
 /** 'overall', 'in D-I'. */
 export const at = (view: CollegeView): string => (view === 'overall' ? 'overall' : `in ${LABEL[view]}`);
 
@@ -93,7 +96,7 @@ const order: RankingsKind<CollegeView, PageTeam, PageColleges>['order'] = (page,
 /** The figures at the right of a row; none for a team without a place in the view. */
 function cells(t: PageTeam, view: CollegeView): Array<string | null> {
   const s = t.views[view];
-  return [view === 'overall' ? LABEL[t.division] : s ? goals(s.goals!) : null, s ? String(t.elo) : null];
+  return [view === 'overall' ? LABEL[t.division] : s ? goals(s.goals!) : null, s ? eloText(t.elo) : null];
 }
 
 /** The label beside a team's town: its conference, and its division where a search found it from another's list. */
@@ -115,8 +118,8 @@ function standing(t: PageTeam, view: CollegeView, page: PageColleges): [stand: s
 function sentence(t: PageTeam, view: CollegeView): string {
   const s = t.views[view];
   if (!s) return `${LABEL[t.division]}, not ranked.`;
-  const figure = view === 'overall' ? LABEL[t.division] : `${goals(s.goals!).replace('+', 'plus ').replace(MINUS, 'minus ')} goals`;
-  return `Likely ${places(s.range)}. ${figure}, Elo ${t.elo}.`;
+  const figure = view === 'overall' ? LABEL[t.division] : `${goals(s.goals!)} goals`;
+  return `Likely ${places(s.range)}. ${figure}, Elo ${eloText(t.elo)}.`.replace('+', 'plus ').replaceAll(MINUS, 'minus ');
 }
 
 /** The teams as the list, the map and the frame take them. */
@@ -124,6 +127,7 @@ export const COLLEGES: RankingsKind<CollegeView, PageTeam, PageColleges> = {
   views: VIEWS,
   param: 'division',
   one: 'team',
+  // The header's own search is for high school teams.
   everywhere: 'All states',
   at,
   order,

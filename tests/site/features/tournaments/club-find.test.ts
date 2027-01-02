@@ -43,9 +43,9 @@ const found = (query: string) => [
 ];
 
 describe('the rule', () => {
-  it('reads words: lower case, accents off, anything but a letter or digit a space', () => {
+  it('reads words: lower case, accents and apostrophes off, anything else but a letter or digit a space', () => {
     expect(clubWords('  Fer-de-Lance (FDL) ')).toBe('fer de lance fdl');
-    expect(clubWords('Élan’s U16')).toBe('elan s u16');
+    expect(clubWords('Élan’s U16')).toBe('elans u16');
     expect(clubWords('—')).toBe('');
   });
 

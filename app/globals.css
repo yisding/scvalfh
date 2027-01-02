@@ -1445,6 +1445,7 @@
   .sx-rk-co { display: flex; }
   .sx-rk-co > span { width: 2.4375rem; text-align: right; }
   .sx-rk:is([data-view^="u"], [data-kind="team"]) .sx-rk-co > span { width: 3.75rem; }   /* /college-rankings has two such columns */
+  @media (max-width: 21.99rem) { .sx-rk[data-kind="team"] .sx-rk-co > span { width: 3.125rem; } }   /* "Northwestern" on one line */
   .sx-rk-list li[data-c] { position: relative; border-bottom: 1px solid var(--sx-border); background: var(--sx-bg); }
   .sx-rk-row { min-height: 3.625rem; padding: 0.375rem 0.375rem 0.4375rem 0; list-style: none; cursor: pointer; }
   .sx-rk-row::-webkit-details-marker { display: none; }

@@ -12,7 +12,7 @@ const whole = (text: string) => text.split(/(D-I+)/).map((part, i) => (i % 2 ===
  * where it stands among all teams and in its division, its record and its rating. It links to nothing: this site has no
  * pages of college teams.
  */
-export function CollegeRow({ team, index, page }: { team: CollegeTeam; index: number; page: PageColleges }) {
+export function CollegeRow({ team, index, page, season }: { team: CollegeTeam; index: number; page: PageColleges; season: number }) {
   const entry = page.clubs[index]!;
   const [stand, more] = COLLEGES.standing(entry, VIEWS[0], page);
   const { last, division } = team;
@@ -27,10 +27,11 @@ export function CollegeRow({ team, index, page }: { team: CollegeTeam; index: nu
         label={LABEL}
         standings={entry.views}
         // A place in another division last season is not one in this.
+        lastHead={String(season - 1)}
         last={last ? { overall: last.overall, ...(last.division === division && { [division]: last.rank }) } : {}}
       />
       <p>
-        {whole(`${recordLine(team, page.complete)}${last && last.division !== division ? ` It was in ${DIVISION_LABEL[last.division]} last season.` : ''}`)}
+        {whole(`${recordLine(team, { season, complete: page.complete })}${last && last.division !== division ? ` It was in ${DIVISION_LABEL[last.division]} in ${season - 1}.` : ''}`)}
       </p>
     </RowFrame>
   );

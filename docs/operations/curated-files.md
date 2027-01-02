@@ -88,6 +88,16 @@ them, a name and a shirt number each, and only in a division whose `age` is U14 
 U14). The file check refuses a roster in a U12 or younger division, or in one with no age given; never add a grade,
 school, position or contact.
 
+## The college rankings' files
+
+`/college-rankings` (DESIGN §83) is made of four kinds of file in `data/field-hockey/`. The steps are in DATA-SOURCES §1.22.
+
+- `college-results/<year>.json`, a season's games, and `college-rankings.json`, the list: written by `pnpm fetch-college-results` and `pnpm build-college-rating`, never by hand. Commit them together
+  (`tests/data/college-rankings-file.test.ts` holds one to the other).
+- `college-schools.json`, by hand: what each school of the latest season is called, the other names a search finds it by, its town and its point on the map. The build names a school that is missing, and the test one that is no longer needed.
+- `college-corrections.json`, by hand: games the NCAA's boards have without a score, on another day or with the sides swapped, each with the page that says so. Read the season again after a change.
+- The conferences' names are in `src/ingest/college-rating/conferences.ts`; the build stops at an id that has none.
+
 ## Corpus and capture
 
 `tests/fixtures/corpus/all-2026-10-02/` is a recorded copy of one real run: every MaxPreps

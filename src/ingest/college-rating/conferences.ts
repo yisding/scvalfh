@@ -30,10 +30,27 @@ export const CONFERENCES: Readonly<Record<string, string | null>> = {
   nescac: 'NESCAC',
   newmac: 'NEWMAC',
   njac: 'NJAC',
-  odac: 'Old Dominion',
+  // The Old Dominion Athletic Conference, which Old Dominion is not in.
+  odac: 'ODAC',
   patriot: 'Patriot League',
   psac: 'PSAC',
   sac: 'South Atlantic',
   sunyac: 'SUNYAC',
   'united-east': 'United East',
+};
+
+/** Other names a reader may look for a conference by. */
+export const CONFERENCE_ALSO: Readonly<Record<string, string>> = {
+  acc: 'Atlantic Coast',
+  'atlantic-10': 'A10',
+  'big-ten': 'Big 10',
+  caa: 'Coastal Athletic',
+  ecc: 'ECC',
+  'great-northeast': 'GNAC',
+  mac: 'MAC',
+  mpsfmwp: 'MPSF',
+  nescac: 'New England Small College',
+  odac: 'Old Dominion Athletic',
+  psac: 'Pennsylvania State Athletic',
+  sac: 'SAC',
 };

@@ -57,7 +57,7 @@ const ContestSchema = z.object({
 });
 export type NcaaContest = z.infer<typeof ContestSchema>;
 
-/** The games of one answer. Throws on one that is not a board: a refusal of the query has `errors` in place of `data`. */
+/** The games of one answer. Throws on one that is not a board: a refusal of the query has `errors`, whatever `data` is beside them. */
 export function parseBoard(answer: unknown): NcaaContest[] {
-  return z.object({ data: z.object({ contests: z.array(ContestSchema) }) }).parse(answer).data.contests;
+  return z.object({ data: z.object({ contests: z.array(ContestSchema) }), errors: z.undefined().optional() }).parse(answer).data.contests;
 }

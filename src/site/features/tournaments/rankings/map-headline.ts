@@ -60,10 +60,10 @@ export function mapWords<V extends string, E extends Entry<V>>({ one, at, views 
 
   /**
    * A state's clubs in the view: '20 clubs ranked at U-19, best 6th'. `best` is the first one's rank, `rest` how many others
-   * the list has of it, those ranked last season alone too: it has one club at the least (`noClub` is for a state with none).
+   * the list has of it, those ranked last season alone too. `noneIn` is for a state with none in any view.
    */
   function stateLine(view: V, ranked: number, rest: number, best: number): string {
-    if (ranked === 0) return `${plural(rest, one)}, ${rest === 1 ? 'not' : 'none'} ranked ${at(view)}`;
+    if (ranked === 0) return rest ? `${plural(rest, one)}, ${rest === 1 ? 'not' : 'none'} ranked ${at(view)}` : `No ${one} ${at(view)}`;
     return `${plural(ranked, one)} ranked ${at(view)}, ${ranked === 1 ? '' : 'best '}${ordinal(best)}`;
   }
 
