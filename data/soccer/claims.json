@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T14:36:53.680Z",
+  "fetchedAt": "2027-01-02T05:36:52.653Z",
   "fixtures": [
     {
       "claims": {
@@ -9081,7 +9081,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T01:53:51",
+              "maxprepsModifiedOn": "2027-01-02T05:17:34",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -21342,8 +21342,8 @@
             "away": {
               "city": "Soquel",
               "name": "Soquel",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "soquel",
               "teamId": "a8cc3305-2fa6-4e76-91ea-5bea8583505a"
             },
@@ -21356,13 +21356,13 @@
             "dateKey": "2026-12-15",
             "dateLocal": "2026-12-15T16:00:00",
             "dateUtc": "2026-12-16T00:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Sunnyvale",
               "name": "The King’s Academy",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 2,
               "slug": "kings-academy",
               "teamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9"
             },
@@ -21375,13 +21375,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-27T20:28:23",
+              "maxprepsModifiedOn": "2027-01-01T18:43:39",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/kings-academy-sunnyvale-vs-soquel/12-15-2026/?c=b23eb252-0b36-4a44-8843-2f02917a6f94",
@@ -24429,7 +24429,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-21T01:05:56",
+              "maxprepsModifiedOn": "2027-01-01T18:44:55",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -26211,7 +26211,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T21:44:07",
+              "maxprepsModifiedOn": "2027-01-02T01:29:33",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -34960,7 +34960,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-21T11:16:59",
+              "maxprepsModifiedOn": "2027-01-02T01:29:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -43605,8 +43605,8 @@
             },
             "contestId": "b5ece93d-bf38-497f-a1f0-f4d3572cf0fd",
             "contestTypes": {
-              "away": 0,
-              "home": 0
+              "away": 1,
+              "home": 1
             },
             "countsFor": null,
             "dateKey": "2027-01-14",
@@ -43624,14 +43624,14 @@
             },
             "isDateTba": false,
             "isForfeit": false,
-            "isLeague": true,
+            "isLeague": false,
             "isOt": false,
             "isTimeTba": false,
             "leagueDivision": "santa-lucia",
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T09:25:14",
+              "maxprepsModifiedOn": "2027-01-02T01:29:21",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -43644,7 +43644,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Anzar High School"
             }
           },
           "ref": "b5ece93d-bf38-497f-a1f0-f4d3572cf0fd"
@@ -43680,6 +43680,7 @@
               "source": "pcal-pdf"
             }
           },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-01-14; MaxPreps flags it non-league",
           "ref": "santa-lucia:2027-01-14:santa-catalina@anzar"
         }
       },
@@ -44007,8 +44008,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-01-14",
-            "dateLocal": "2027-01-14T19:00:00",
-            "dateUtc": "2027-01-15T03:00:00Z",
+            "dateLocal": "2027-01-14T17:00:00",
+            "dateUtc": "2027-01-15T01:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -44028,7 +44029,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-23T20:59:04",
+              "maxprepsModifiedOn": "2027-01-01T19:23:59",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -48883,7 +48884,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-28T16:41:46",
+              "maxprepsModifiedOn": "2027-01-01T20:00:25",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -50266,6 +50267,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Marina",
+              "name": "Marina",
+              "result": null,
+              "score": null,
+              "slug": "marina-mariners",
+              "teamId": "a474e593-af4b-4140-92d5-ec9221920834"
+            },
+            "contestId": "5fcceb3c-7531-4afc-b806-bb1a03cacaac",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-20",
+            "dateLocal": "2027-01-20T15:30:00",
+            "dateUtc": "2027-01-20T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Juan Bautista",
+              "name": "Anzar",
+              "result": null,
+              "score": null,
+              "slug": "anzar",
+              "teamId": "340cc25b-8dce-4532-a929-4b8358283933"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "santa-lucia",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2027-01-01T17:29:14",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": "https://gofan.co/event/7092811?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/anzar-san-juan-bautista-vs-marina/1-20-2027/?c=5fcceb3c-7531-4afc-b806-bb1a03cacaac",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Anzar High School"
+            }
+          },
+          "ref": "5fcceb3c-7531-4afc-b806-bb1a03cacaac"
+        },
         "official": {
           "fixture": {
             "awayName": "Marina",
@@ -50283,10 +50340,29 @@
             "source": "pcal-pdf",
             "time": "17:45"
           },
+          "lastMatch": {
+            "contestId": "5fcceb3c-7531-4afc-b806-bb1a03cacaac",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-20:marina-mariners@anzar",
+              "jv": {
+                "dateKey": "2027-01-20",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-20",
+              "source": "pcal-pdf"
+            }
+          },
           "ref": "santa-lucia:2027-01-20:marina-mariners@anzar"
         }
       },
-      "id": "2027-01-20-marina-mariners-at-anzar"
+      "id": "2027-01-20-marina-mariners-at-anzar~2",
+      "published": [
+        {
+          "contestId": "5fcceb3c-7531-4afc-b806-bb1a03cacaac"
+        }
+      ]
     },
     {
       "claims": {
@@ -51639,12 +51715,12 @@
         "maxpreps": {
           "game": {
             "away": {
-              "city": "San Jose",
-              "name": "Piedmont Hills",
+              "city": "Gilroy",
+              "name": "Gilroy",
               "result": null,
               "score": null,
-              "slug": "piedmont-hills",
-              "teamId": "2bbd7758-7073-4238-9aaf-8d4d7360b6b1"
+              "slug": "gilroy",
+              "teamId": "fa72c6cc-34dc-4bb4-a184-9c4efaa643d3"
             },
             "contestId": "48f6fd22-a7af-4a40-a953-885e63c6d03e",
             "contestTypes": {
@@ -51658,12 +51734,12 @@
             "decider": null,
             "forfeitBy": null,
             "home": {
-              "city": "Gilroy",
-              "name": "Gilroy",
+              "city": "San Jose",
+              "name": "Piedmont Hills",
               "result": null,
               "score": null,
-              "slug": "gilroy",
-              "teamId": "fa72c6cc-34dc-4bb4-a184-9c4efaa643d3"
+              "slug": "piedmont-hills",
+              "teamId": "2bbd7758-7073-4238-9aaf-8d4d7360b6b1"
             },
             "isDateTba": false,
             "isForfeit": false,
@@ -51674,7 +51750,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-29T00:59:19",
+              "maxprepsModifiedOn": "2027-01-02T00:05:53",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -51709,6 +51785,7 @@
             "source": "bval-docx",
             "time": "19:00"
           },
+          "hostNote": "the official BVAL schedule has Gilroy hosting; MaxPreps has Piedmont Hills, and this site follows MaxPreps.",
           "lastMatch": {
             "contestId": "48f6fd22-a7af-4a40-a953-885e63c6d03e",
             "stamp": {
@@ -51718,7 +51795,7 @@
                 "dateKey": "2027-01-21",
                 "time": "17:00"
               },
-              "pass": "same-date",
+              "pass": "same-date-swapped",
               "scheduledDate": "2027-01-21",
               "source": "bval-docx"
             }
@@ -51839,7 +51916,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-28T16:41:01",
+              "maxprepsModifiedOn": "2027-01-01T20:00:07",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -53839,6 +53916,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Juan Bautista",
+              "name": "Anzar",
+              "result": null,
+              "score": null,
+              "slug": "anzar",
+              "teamId": "340cc25b-8dce-4532-a929-4b8358283933"
+            },
+            "contestId": "950ddc3d-b2f6-4282-bbae-54c64f2e4b8d",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-22",
+            "dateLocal": "2027-01-22T15:30:00",
+            "dateUtc": "2027-01-22T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Monterey",
+              "name": "York",
+              "result": null,
+              "score": null,
+              "slug": "york",
+              "teamId": "e9a91bc8-5999-4321-9e21-d6cdc8aafcb2"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "santa-lucia",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2027-01-01T17:29:31",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/anzar-san-juan-bautista-vs-york-monterey/1-22-2027/?c=950ddc3d-b2f6-4282-bbae-54c64f2e4b8d",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "York School"
+            }
+          },
+          "ref": "950ddc3d-b2f6-4282-bbae-54c64f2e4b8d"
+        },
         "official": {
           "fixture": {
             "awayName": "Anzar",
@@ -53856,10 +53989,30 @@
             "source": "pcal-pdf",
             "time": "17:45"
           },
+          "lastMatch": {
+            "contestId": "950ddc3d-b2f6-4282-bbae-54c64f2e4b8d",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-01-22:anzar@york",
+              "jv": {
+                "dateKey": "2027-01-22",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-01-22",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-01-22; MaxPreps flags it non-league",
           "ref": "santa-lucia:2027-01-22:anzar@york"
         }
       },
-      "id": "2027-01-22-anzar-at-york"
+      "id": "2027-01-22-anzar-at-york~2",
+      "published": [
+        {
+          "contestId": "950ddc3d-b2f6-4282-bbae-54c64f2e4b8d"
+        }
+      ]
     },
     {
       "claims": {
@@ -65497,8 +65650,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-01-30",
-            "dateLocal": "2027-01-30T12:00:00",
-            "dateUtc": "2027-01-30T20:00:00Z",
+            "dateLocal": "2027-01-30T17:00:00",
+            "dateUtc": "2027-01-31T01:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -65518,7 +65671,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-22T08:30:34",
+              "maxprepsModifiedOn": "2027-01-01T19:26:51",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -66542,7 +66695,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-21T11:20:12",
+              "maxprepsModifiedOn": "2027-01-02T01:29:36",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -67272,8 +67425,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-02-02",
-            "dateLocal": "2027-02-02T19:00:00",
-            "dateUtc": "2027-02-03T03:00:00Z",
+            "dateLocal": "2027-02-02T17:00:00",
+            "dateUtc": "2027-02-03T01:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -67293,7 +67446,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-25T06:16:23",
+              "maxprepsModifiedOn": "2027-01-01T19:27:30",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -68261,7 +68414,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-31T00:04:30",
+              "maxprepsModifiedOn": "2027-01-02T02:59:22",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -68657,7 +68810,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T21:04:26",
+              "maxprepsModifiedOn": "2027-01-02T03:29:29",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -75246,13 +75399,13 @@
             },
             "contestId": "d3d0ca55-758d-45a9-8234-898855097056",
             "contestTypes": {
-              "away": 0,
-              "home": 0
+              "away": 1,
+              "home": 1
             },
             "countsFor": null,
             "dateKey": "2027-02-05",
-            "dateLocal": "2027-02-05T15:30:00",
-            "dateUtc": "2027-02-05T23:30:00Z",
+            "dateLocal": "2027-02-05T15:00:00",
+            "dateUtc": "2027-02-05T23:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -75265,14 +75418,14 @@
             },
             "isDateTba": false,
             "isForfeit": false,
-            "isLeague": true,
+            "isLeague": false,
             "isOt": false,
             "isTimeTba": false,
             "leagueDivision": "santa-lucia",
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-08T09:28:01",
+              "maxprepsModifiedOn": "2027-01-02T01:29:28",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -75285,7 +75438,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Santa Catalina High School"
             }
           },
           "ref": "d3d0ca55-758d-45a9-8234-898855097056"
@@ -75321,6 +75474,7 @@
               "source": "pcal-pdf"
             }
           },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-02-05; MaxPreps flags it non-league",
           "ref": "santa-lucia:2027-02-05:anzar@santa-catalina"
         }
       },
@@ -77727,6 +77881,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Juan Bautista",
+              "name": "Anzar",
+              "result": null,
+              "score": null,
+              "slug": "anzar",
+              "teamId": "340cc25b-8dce-4532-a929-4b8358283933"
+            },
+            "contestId": "26560c4b-fa49-47b3-aa9a-551464e04a2e",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-09",
+            "dateLocal": "2027-02-09T15:30:00",
+            "dateUtc": "2027-02-09T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Marina",
+              "name": "Marina",
+              "result": null,
+              "score": null,
+              "slug": "marina-mariners",
+              "teamId": "a474e593-af4b-4140-92d5-ec9221920834"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "santa-lucia",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2027-01-01T17:29:19",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/anzar-san-juan-bautista-vs-marina/2-9-2027/?c=26560c4b-fa49-47b3-aa9a-551464e04a2e",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Marina High School"
+            }
+          },
+          "ref": "26560c4b-fa49-47b3-aa9a-551464e04a2e"
+        },
         "official": {
           "fixture": {
             "awayName": "Anzar",
@@ -77744,10 +77954,29 @@
             "source": "pcal-pdf",
             "time": "17:45"
           },
+          "lastMatch": {
+            "contestId": "26560c4b-fa49-47b3-aa9a-551464e04a2e",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-02-09:anzar@marina-mariners",
+              "jv": {
+                "dateKey": "2027-02-09",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-09",
+              "source": "pcal-pdf"
+            }
+          },
           "ref": "santa-lucia:2027-02-09:anzar@marina-mariners"
         }
       },
-      "id": "2027-02-09-anzar-at-marina-mariners"
+      "id": "2027-02-09-anzar-at-marina-mariners~2",
+      "published": [
+        {
+          "contestId": "26560c4b-fa49-47b3-aa9a-551464e04a2e"
+        }
+      ]
     },
     {
       "claims": {
@@ -79057,8 +79286,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-02-09",
-            "dateLocal": "2027-02-09T19:00:00",
-            "dateUtc": "2027-02-10T03:00:00Z",
+            "dateLocal": "2027-02-09T17:00:00",
+            "dateUtc": "2027-02-10T01:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -79078,7 +79307,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-01T02:32:50",
+              "maxprepsModifiedOn": "2027-01-01T19:28:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -82972,7 +83201,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-30T21:47:10",
+              "maxprepsModifiedOn": "2027-01-01T19:00:35",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -82985,7 +83214,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/branham-high-school-san-jose-ca/gamcc0232aebd?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": "Branham  High School"
+              "text": "Branham  High School - Senior Night"
             }
           },
           "ref": "ca2437d8-8925-4faf-aa2e-f88f152c980a"
@@ -84925,6 +85154,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Monterey",
+              "name": "York",
+              "result": null,
+              "score": null,
+              "slug": "york",
+              "teamId": "e9a91bc8-5999-4321-9e21-d6cdc8aafcb2"
+            },
+            "contestId": "15a5500b-2b05-4c85-96fa-e4800d9616a4",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-11",
+            "dateLocal": "2027-02-11T15:30:00",
+            "dateUtc": "2027-02-11T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Juan Bautista",
+              "name": "Anzar",
+              "result": null,
+              "score": null,
+              "slug": "anzar",
+              "teamId": "340cc25b-8dce-4532-a929-4b8358283933"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "santa-lucia",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2027-01-01T17:29:20",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": "https://gofan.co/event/7092814?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/anzar-san-juan-bautista-vs-york-monterey/2-11-2027/?c=15a5500b-2b05-4c85-96fa-e4800d9616a4",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Anzar High School"
+            }
+          },
+          "ref": "15a5500b-2b05-4c85-96fa-e4800d9616a4"
+        },
         "official": {
           "fixture": {
             "awayName": "York",
@@ -84942,10 +85227,30 @@
             "source": "pcal-pdf",
             "time": "17:45"
           },
+          "lastMatch": {
+            "contestId": "15a5500b-2b05-4c85-96fa-e4800d9616a4",
+            "stamp": {
+              "division": "santa-lucia",
+              "fixtureId": "santa-lucia:2027-02-11:york@anzar",
+              "jv": {
+                "dateKey": "2027-02-11",
+                "time": "16:00"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-11",
+              "source": "pcal-pdf"
+            }
+          },
+          "leagueFlagNote": "the official PCAL schedule has this as a league game on 2027-02-11; MaxPreps flags it non-league",
           "ref": "santa-lucia:2027-02-11:york@anzar"
         }
       },
-      "id": "2027-02-11-york-at-anzar"
+      "id": "2027-02-11-york-at-anzar~2",
+      "published": [
+        {
+          "contestId": "15a5500b-2b05-4c85-96fa-e4800d9616a4"
+        }
+      ]
     },
     {
       "claims": {
@@ -85606,7 +85911,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2027-01-01T08:30:05",
+              "maxprepsModifiedOn": "2027-01-01T14:59:18",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -87180,8 +87485,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-02-16",
-            "dateLocal": "2027-02-16T19:00:00",
-            "dateUtc": "2027-02-17T03:00:00Z",
+            "dateLocal": "2027-02-16T17:00:00",
+            "dateUtc": "2027-02-17T01:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -87201,7 +87506,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T06:18:06",
+              "maxprepsModifiedOn": "2027-01-01T19:29:29",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },

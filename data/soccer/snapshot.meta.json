@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "7f7f4b2f5540c705063d06083ddb4c5edfbc8a83a6f54e8779cf3181dfe12f58",
+  "contentHash": "987371980fe8d313ae8d545c4c789c324c3017c4c5785759533b4e2bef94a35d",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -41,8 +41,8 @@
       "pcal": {
         "backfilled": 0,
         "finals": 106,
-        "games": 255,
-        "leagueGames": 138,
+        "games": 259,
+        "leagueGames": 142,
         "teams": 27
       },
       "psal": {
@@ -54,7 +54,7 @@
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 40,
+        "finals": 41,
         "games": 75,
         "leagueGames": 30,
         "teams": 6
@@ -68,7 +68,7 @@
       },
       "wbal": {
         "backfilled": 2,
-        "finals": 73,
+        "finals": 74,
         "games": 148,
         "leagueGames": 64,
         "teams": 13
@@ -81,21 +81,21 @@
         "teams": 6
       }
     },
-    "finals": 365,
-    "games": 1128,
-    "leagueGames": 765,
+    "finals": 366,
+    "games": 1132,
+    "leagueGames": 769,
     "mismatches": 10,
-    "pending": 11,
+    "pending": 10,
     "teams": 138
   },
   "crossCheck": {
-    "agreements": 19,
+    "agreements": 18,
     "backfilled": 3,
-    "compared": 59,
+    "compared": 58,
     "conflicts": 1,
     "sbliveOnlyScored": 1
   },
-  "fetchedAt": "2027-01-01T14:36:53.680Z",
+  "fetchedAt": "2027-01-02T05:36:52.653Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -188,12 +188,12 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 27,
+  "officialFixturesUnmatched": 23,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 175,
     "official": 11,
-    "sblive": 43
+    "sblive": 42
   },
   "sources": [
     {
@@ -913,12 +913,12 @@
     },
     {
       "label": "anzar schedule",
-      "rowCount": 9,
+      "rowCount": 13,
       "status": "ok"
     },
     {
       "label": "marina-mariners schedule",
-      "rowCount": 11,
+      "rowCount": 13,
       "status": "ok"
     },
     {
@@ -943,7 +943,7 @@
     },
     {
       "label": "york schedule",
-      "rowCount": 6,
+      "rowCount": 8,
       "status": "ok"
     },
     {
@@ -1362,11 +1362,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive kings-academy games",
-      "rowCount": 1,
-      "status": "ok"
-    },
-    {
       "label": "sblive notre-dame-belmont games",
       "rowCount": 13,
       "status": "ok"
@@ -1398,7 +1393,7 @@
     }
   ],
   "today": "2027-01-01",
-  "warnings": 58,
+  "warnings": 63,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:00:00",
