@@ -102,7 +102,7 @@ export function rankable(seasons: readonly CollegeResults[], { minGames }: Pick<
 
 /** What a search finds a team by beside its name: its other names and spellings, its conference's, and its division. */
 export function otherNames({ name, also = [] }: Pick<CollegeSchool, 'name' | 'also'>, division: Division, conference: string | null): string[] {
-  const spelled = [name.replace(/^Saint\b/, 'St.'), name.replace(/^St\./, 'Saint'), name.replace(/^Mount\b/, 'Mt.'), name.replace('&', 'and')].filter((n) => n !== name);
+  const spelled = [name.replace(/^Saint\b/, 'St.'), name.replace(/^St\./, 'Saint'), name.replace(/^Mount\b/, 'Mt.'), name.replaceAll('&', 'and')].filter((n) => n !== name);
   const [number, label] = [division.slice(1), DIVISION_LABEL[division].slice(2)];
   return [...also, ...spelled, ...(conference && CONFERENCE_ALSO[conference] ? [CONFERENCE_ALSO[conference]] : []), `D${number}`, `Division ${number}`, `Division ${label}`];
 }
