@@ -1487,7 +1487,6 @@ After each: read its divisions' format, then add it to `src/domain/club-rating/c
 
 | Event | When | Id |
 |---|---|---|
-| Shooting Star Nor'easter, Manheim, Pa. | Dec 28-29, 2026 | `h20261208202602877c5486f0e852a46` |
 | H2O B'more Bash | Feb 6, 2027 | `h20260803123335974a2a3418f026049` |
 | Premier Sticks Winter Series, Downingtown, Pa. | Saturdays to Feb 27, 2027, each day a tournament of its own | December's three are captured (§72.1, §81.3); the others' ids are found in the search each week |
 | Nook Sports Winter Series, Manheim, Pa.; HTC Winter Hardcourt II to V, Tolland, Conn. | to March 2027, each day or weekend a tournament of its own | December's are captured (§81.3); the others' ids are found in the search each week |
@@ -1854,7 +1853,7 @@ The routine, for an event in `src/ingest/club-rating/forecast-events.ts`:
 3. `pnpm club-forecasts --score`. It names the frozen teams it cannot find in the results: one the event has renamed since goes in `RENAMED_TEAMS`
    (`src/ingest/club-rating/forecast-log.ts`), and its log is left as it was.
 
-Frozen on 2026-12-23: 185 games of the Downingtown qualifier, the Resolution Rumble (both scored in §76.11), the Nor'easter and the Arctic Bash. **Still
+Frozen on 2026-12-23: 185 games of the Downingtown qualifier, the Resolution Rumble (both scored in §76.11), the Nor'easter (§81.9) and the Arctic Bash. **Still
 to freeze: Junior Premier's league before January 9, 16 and 30 and February 13, the Winter Escape before January 15**, the
 Sunshine Showcase, the National Indoor Tournament, and above all the 2027 championships. Judge a change to the model by these
 games first. Santa Jam (Hampton, N.H., Dec 27) was not forecast: most of the teams listed that day were towns', schools' or no club's.
@@ -2096,7 +2095,7 @@ The two whose forecasts were frozen (§72.3) are captured, and the Santa Jam, wh
 | Resolution Rumble | 35 | 73.5% of 34 | 3.097 | .725 (.803) |
 | *Both* | 104 | 67.0% of 97 | 3.121 | .793 (.893) |
 
-Too few to judge the model by; the Nor'easter and the Arctic Bash are the next. **Three Downingtown teams were
+Too few to judge the model by; the Nor'easter (scored in §81.9) and the Arctic Bash are the next. **Three Downingtown teams were
 renamed on TourneyMachine after the freeze** (Delaware Sharks U!6 to U16, PPA Fire to PPA 2, PPA Heat to PPA 1; each kept its team id). A frozen game is found
 by its teams' names, so their nine games are scored through `RENAMED_TEAMS` (§72.3).
 
@@ -2694,3 +2693,25 @@ event and age group**, in the forecast and in the fit, as a 7v7 side beside an e
 - **A division is no part of a team's name.** Where two squads share a name, the rating writes the division after it, and what a club calls its team (§76.2) was then read with "ucl competitive" or, at Nook's indoor
   days, a "B" or an "F" in it. The division now comes off exactly as it was put on. It moves Pa Power four places at this season's U-19 (68th to 72nd), and nobody else by more than one.
 - **Only flights the organizer names.** Pools called by a letter, a colour or a drink are not known to be ranked, and a tier that teams played their way into is a result, not an entry.
+
+### 81.9 The Nor'easter, and two games that became forfeits (2027-01-02)
+
+Owner ask, 2027-01-02: "Are there any results that should be added to the club rankings?" One event, and one correction. The rating now reads
+22,476 games of 191 events.
+
+- **The Shooting Star Indoor Nor'easter** (Manheim, Pa., Dec 28-29): 40 games, all scored, at U-14, U-16 and U-19. The registry ties all 16 teams, so §81.1's rule takes
+  it in. Its organizer's page says six a side and indoor rules, so it is an indoor event a company runs and shows no depth (§81.2). Its U-12 division is left out.
+- **Ithaca's qualifier, read again.** TourneyMachine changed it on December 28, four days after it was captured: two U-19 games it had scored, PPA Fury and New Heights U19 Black
+  (1-1) and New Heights U19 Black and NJ GRIT U19 Sapphire (0-4), are now noted as forfeits. A forfeit is not rated (§76.1), so the two come out. Of the 32 TourneyMachine
+  events of this season captured by hand, it is the only one changed since its capture (`TournamentResultsLastUpdated.aspx`, read 2027-01-02).
+
+**What moved.** No club enters or leaves the overall top ten, and its first five stay. PA United, who won all ten of their games at U-16 and U-19, go from 41st to 33rd
+overall and from 55th to 32nd at U-19. PA Revolution, who won three of their 20, go from 6th to 7th overall and from 3rd to 5th at U-19. SYR have an overall place for the first time this season, 97th. NJ GRIT go
+from 27th to 30th overall, by the forfeit alone.
+
+**The forecasts frozen for it** did worse than a coin flip: 51.7% of 29 winners, margin error 3.825, log loss 1.078 (.978). With §76.11's two, 137 games: 63.5% of 126 winners, 3.304, .861
+(.917). One event is too few to change anything for (§81.1).
+
+**Looked at, and left out** by the same rule, among the finished events TourneyMachine lists from October 4: the Pink Jamboree (Epping, N.H., Oct 18; 8 of its 23 U-14 teams tied, and none of the 5 in its high school
+division), the NE Stars Fall Tournament (Attleboro, Mass., Oct 18; none of 10), the Halloween Havoc (Columbia, Md., Oct 24; none of 14), a play day in Houston (Nov 14-15; 3 of 10, every age in one division) and the
+winter house leagues at United Sports and Spooky Nook (none).

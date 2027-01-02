@@ -1,0 +1,1371 @@
+{
+  "calendarId": null,
+  "capturedOn": "2027-01-02",
+  "clubNote": null,
+  "divisions": [
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U14",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Black",
+              "seed": null,
+              "team": "mayhem-black"
+            },
+            {
+              "label": "PA Revs Black",
+              "seed": null,
+              "team": "pa-revs-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U14",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "PA Revs Green",
+              "seed": null,
+              "team": "pa-revs-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U14",
+          "score": [
+            1,
+            11
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Black",
+              "seed": null,
+              "team": "pa-revs-black"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U14",
+          "score": [
+            4,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Black",
+              "seed": null,
+              "team": "mayhem-black"
+            },
+            {
+              "label": "PA Revs Green",
+              "seed": null,
+              "team": "pa-revs-green"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U14",
+          "score": [
+            11,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Green",
+              "seed": null,
+              "team": "pa-revs-green"
+            },
+            {
+              "label": "PA Revs Black",
+              "seed": null,
+              "team": "pa-revs-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U14",
+          "score": [
+            2,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Black",
+              "seed": null,
+              "team": "mayhem-black"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "B1",
+          "pool": null,
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "PA Revs Black",
+              "seed": null,
+              "team": "pa-revs-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "B2",
+          "pool": null,
+          "score": [
+            4,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Mayhem Black",
+              "seed": null,
+              "team": "mayhem-black"
+            },
+            {
+              "label": "PA Revs Green",
+              "seed": null,
+              "team": "pa-revs-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "09:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "B3",
+          "pool": null,
+          "score": [
+            5,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "Mayhem Black",
+              "seed": null,
+              "team": "mayhem-black"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "B4",
+          "pool": null,
+          "score": [
+            0,
+            10
+          ],
+          "sides": [
+            {
+              "label": "PA Revs Black",
+              "seed": null,
+              "team": "pa-revs-black"
+            },
+            {
+              "label": "PA Revs Green",
+              "seed": null,
+              "team": "pa-revs-green"
+            }
+          ],
+          "stage": "bracket",
+          "time": "11:45",
+          "winner": 1
+        }
+      ],
+      "name": "U14 Team Division",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U14",
+          "rows": [
+            {
+              "ga": 3,
+              "gd": 17,
+              "gf": 20,
+              "l": 0,
+              "pts": 9,
+              "t": 0,
+              "team": "pa-united",
+              "w": 3
+            },
+            {
+              "ga": 9,
+              "gd": 7,
+              "gf": 16,
+              "l": 1,
+              "pts": 6,
+              "t": 0,
+              "team": "mayhem-black",
+              "w": 2
+            },
+            {
+              "ga": 8,
+              "gd": 6,
+              "gf": 14,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
+              "team": "pa-revs-green",
+              "w": 1
+            },
+            {
+              "ga": 32,
+              "gd": -30,
+              "gf": 2,
+              "l": 3,
+              "pts": 0,
+              "t": 0,
+              "team": "pa-revs-black",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u14-team-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "mayhem-black",
+          "name": "Mayhem Black"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-black",
+          "name": "PA Revs Black"
+        },
+        {
+          "club": null,
+          "key": "pa-revs-green",
+          "name": "PA Revs Green"
+        },
+        {
+          "club": null,
+          "key": "pa-united",
+          "name": "PA United"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P1",
+          "pool": "U16",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Navy",
+              "seed": null,
+              "team": "steel-fhc-navy"
+            },
+            {
+              "label": "PA Revs",
+              "seed": null,
+              "team": "pa-revs"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:45",
+          "winner": null
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P2",
+          "pool": "U16",
+          "score": [
+            6,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA Power",
+              "seed": null,
+              "team": "pa-power"
+            },
+            {
+              "label": "SYR White",
+              "seed": null,
+              "team": "syr-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P3",
+          "pool": "U16",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "SYR Black",
+              "seed": null,
+              "team": "syr-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P4",
+          "pool": "U16",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA Revs",
+              "seed": null,
+              "team": "pa-revs"
+            },
+            {
+              "label": "PA Power",
+              "seed": null,
+              "team": "pa-power"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P5",
+          "pool": "U16",
+          "score": [
+            1,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Navy",
+              "seed": null,
+              "team": "steel-fhc-navy"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P6",
+          "pool": "U16",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "SYR White",
+              "seed": null,
+              "team": "syr-white"
+            },
+            {
+              "label": "SYR Black",
+              "seed": null,
+              "team": "syr-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U16",
+          "score": [
+            5,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "PA Revs",
+              "seed": null,
+              "team": "pa-revs"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U16",
+          "score": [
+            4,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SYR Black",
+              "seed": null,
+              "team": "syr-black"
+            },
+            {
+              "label": "PA Power",
+              "seed": null,
+              "team": "pa-power"
+            }
+          ],
+          "stage": "pool",
+          "time": "19:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P9",
+          "pool": "U16",
+          "score": [
+            3,
+            8
+          ],
+          "sides": [
+            {
+              "label": "SYR White",
+              "seed": null,
+              "team": "syr-white"
+            },
+            {
+              "label": "Steel FHC Navy",
+              "seed": null,
+              "team": "steel-fhc-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P10",
+          "pool": "U16",
+          "score": [
+            2,
+            4
+          ],
+          "sides": [
+            {
+              "label": "PA Revs",
+              "seed": null,
+              "team": "pa-revs"
+            },
+            {
+              "label": "SYR Black",
+              "seed": null,
+              "team": "syr-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U16",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA Power",
+              "seed": null,
+              "team": "pa-power"
+            },
+            {
+              "label": "Steel FHC Navy",
+              "seed": null,
+              "team": "steel-fhc-navy"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:30",
+          "winner": null
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U16",
+          "score": [
+            10,
+            0
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "SYR White",
+              "seed": null,
+              "team": "syr-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "U16",
+          "score": [
+            1,
+            8
+          ],
+          "sides": [
+            {
+              "label": "SYR White",
+              "seed": null,
+              "team": "syr-white"
+            },
+            {
+              "label": "PA Revs",
+              "seed": null,
+              "team": "pa-revs"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "U16",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Steel FHC Navy",
+              "seed": null,
+              "team": "steel-fhc-navy"
+            },
+            {
+              "label": "SYR Black",
+              "seed": null,
+              "team": "syr-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P15",
+          "pool": "U16",
+          "score": [
+            0,
+            7
+          ],
+          "sides": [
+            {
+              "label": "PA Power",
+              "seed": null,
+              "team": "pa-power"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        }
+      ],
+      "name": "U16 Team Division",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U16",
+          "rows": [
+            {
+              "ga": 5,
+              "gd": 23,
+              "gf": 28,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "pa-united",
+              "w": 5
+            },
+            {
+              "ga": 10,
+              "gd": 6,
+              "gf": 16,
+              "l": 1,
+              "pts": 12,
+              "t": 0,
+              "team": "syr-black",
+              "w": 4
+            },
+            {
+              "ga": 16,
+              "gd": -3,
+              "gf": 13,
+              "l": 2,
+              "pts": 7,
+              "t": 1,
+              "team": "pa-power",
+              "w": 2
+            },
+            {
+              "ga": 13,
+              "gd": 1,
+              "gf": 14,
+              "l": 2,
+              "pts": 5,
+              "t": 2,
+              "team": "steel-fhc-navy",
+              "w": 1
+            },
+            {
+              "ga": 15,
+              "gd": 0,
+              "gf": 15,
+              "l": 3,
+              "pts": 4,
+              "t": 1,
+              "team": "pa-revs",
+              "w": 1
+            },
+            {
+              "ga": 37,
+              "gd": -27,
+              "gf": 10,
+              "l": 5,
+              "pts": 0,
+              "t": 0,
+              "team": "syr-white",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u16-team-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "pa-power",
+          "name": "PA Power"
+        },
+        {
+          "club": null,
+          "key": "pa-revs",
+          "name": "PA Revs"
+        },
+        {
+          "club": null,
+          "key": "pa-united",
+          "name": "PA United"
+        },
+        {
+          "club": null,
+          "key": "steel-fhc-navy",
+          "name": "Steel FHC Navy"
+        },
+        {
+          "club": null,
+          "key": "syr-black",
+          "name": "SYR Black"
+        },
+        {
+          "club": null,
+          "key": "syr-white",
+          "name": "SYR White"
+        }
+      ]
+    },
+    {
+      "format": "indoor",
+      "games": [
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P1",
+          "pool": "U19",
+          "score": [
+            3,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SYR Black",
+              "seed": null,
+              "team": "syr-black"
+            },
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P2",
+          "pool": "U19",
+          "score": [
+            2,
+            12
+          ],
+          "sides": [
+            {
+              "label": "SYR White",
+              "seed": null,
+              "team": "syr-white"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P3",
+          "pool": "U19",
+          "score": [
+            3,
+            5
+          ],
+          "sides": [
+            {
+              "label": "PA Revs",
+              "seed": null,
+              "team": "pa-revs"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:15",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P4",
+          "pool": "U19",
+          "score": [
+            3,
+            4
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            },
+            {
+              "label": "SYR White",
+              "seed": null,
+              "team": "syr-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "17:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P5",
+          "pool": "U19",
+          "score": [
+            4,
+            1
+          ],
+          "sides": [
+            {
+              "label": "SYR Black",
+              "seed": null,
+              "team": "syr-black"
+            },
+            {
+              "label": "PA Revs",
+              "seed": null,
+              "team": "pa-revs"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P6",
+          "pool": "U19",
+          "score": [
+            9,
+            2
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "18:30",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P8",
+          "pool": "U19",
+          "score": [
+            3,
+            7
+          ],
+          "sides": [
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            },
+            {
+              "label": "SYR White",
+              "seed": null,
+              "team": "syr-white"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P7",
+          "pool": "U19",
+          "score": [
+            1,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PA Revs",
+              "seed": null,
+              "team": "pa-revs"
+            },
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:45",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-28",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P9",
+          "pool": "U19",
+          "score": [
+            6,
+            3
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "SYR Black",
+              "seed": null,
+              "team": "syr-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "20:45",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P10",
+          "pool": "U19",
+          "score": [
+            6,
+            6
+          ],
+          "sides": [
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "13:15",
+          "winner": null
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P11",
+          "pool": "U19",
+          "score": [
+            0,
+            6
+          ],
+          "sides": [
+            {
+              "label": "PA Revs",
+              "seed": null,
+              "team": "pa-revs"
+            },
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P12",
+          "pool": "U19",
+          "score": [
+            3,
+            2
+          ],
+          "sides": [
+            {
+              "label": "SYR White",
+              "seed": null,
+              "team": "syr-white"
+            },
+            {
+              "label": "SYR Black",
+              "seed": null,
+              "team": "syr-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "14:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P14",
+          "pool": "U19",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "SYR Black",
+              "seed": null,
+              "team": "syr-black"
+            },
+            {
+              "label": "Electric Surge",
+              "seed": null,
+              "team": "electric-surge"
+            }
+          ],
+          "stage": "pool",
+          "time": "15:30",
+          "winner": 1
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 1",
+          "label": null,
+          "number": "P13",
+          "pool": "U19",
+          "score": [
+            7,
+            1
+          ],
+          "sides": [
+            {
+              "label": "PA United",
+              "seed": null,
+              "team": "pa-united"
+            },
+            {
+              "label": "Blue Lions FHC",
+              "seed": null,
+              "team": "blue-lions-fhc"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:15",
+          "winner": 0
+        },
+        {
+          "date": "2026-12-29",
+          "field": "Spooky Nook - Court 2",
+          "label": null,
+          "number": "P15",
+          "pool": "U19",
+          "score": [
+            4,
+            4
+          ],
+          "sides": [
+            {
+              "label": "SYR White",
+              "seed": null,
+              "team": "syr-white"
+            },
+            {
+              "label": "PA Revs",
+              "seed": null,
+              "team": "pa-revs"
+            }
+          ],
+          "stage": "pool",
+          "time": "16:15",
+          "winner": null
+        }
+      ],
+      "name": "U19 Team Division",
+      "note": null,
+      "placements": [],
+      "pools": [
+        {
+          "name": "U19",
+          "rows": [
+            {
+              "ga": 8,
+              "gd": 32,
+              "gf": 40,
+              "l": 0,
+              "pts": 15,
+              "t": 0,
+              "team": "pa-united",
+              "w": 5
+            },
+            {
+              "ga": 24,
+              "gd": -4,
+              "gf": 20,
+              "l": 1,
+              "pts": 10,
+              "t": 1,
+              "team": "syr-white",
+              "w": 3
+            },
+            {
+              "ga": 25,
+              "gd": -6,
+              "gf": 19,
+              "l": 2,
+              "pts": 7,
+              "t": 1,
+              "team": "electric-surge",
+              "w": 2
+            },
+            {
+              "ga": 14,
+              "gd": -2,
+              "gf": 12,
+              "l": 3,
+              "pts": 6,
+              "t": 0,
+              "team": "syr-black",
+              "w": 2
+            },
+            {
+              "ga": 21,
+              "gd": -4,
+              "gf": 17,
+              "l": 3,
+              "pts": 4,
+              "t": 1,
+              "team": "blue-lions-fhc",
+              "w": 1
+            },
+            {
+              "ga": 25,
+              "gd": -16,
+              "gf": 9,
+              "l": 4,
+              "pts": 1,
+              "t": 1,
+              "team": "pa-revs",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-team-division",
+      "teams": [
+        {
+          "club": null,
+          "key": "blue-lions-fhc",
+          "name": "Blue Lions FHC"
+        },
+        {
+          "club": null,
+          "key": "electric-surge",
+          "name": "Electric Surge"
+        },
+        {
+          "club": null,
+          "key": "pa-revs",
+          "name": "PA Revs"
+        },
+        {
+          "club": null,
+          "key": "pa-united",
+          "name": "PA United"
+        },
+        {
+          "club": null,
+          "key": "syr-black",
+          "name": "SYR Black"
+        },
+        {
+          "club": null,
+          "key": "syr-white",
+          "name": "SYR White"
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-29",
+  "id": "shootingstar-noreaster-2026",
+  "kind": "indoor-tournament",
+  "name": "2026 Shooting Star Indoor Nor’easter",
+  "next": {
+    "calendarId": null,
+    "href": null
+  },
+  "notes": [
+    "Its U-12 division is not kept."
+  ],
+  "organizer": "Performance Sport Events",
+  "place": "Manheim, Pa.",
+  "region": "national",
+  "resultsUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261208202602877c5486f0e852a46",
+  "series": "shootingstar-noreaster",
+  "sources": [
+    {
+      "quote": "Shooting Star Nor'easter 2026 Dec 28 - 29, 2026 Manheim, PA",
+      "url": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20261208202602877c5486f0e852a46",
+      "what": "TourneyMachine’s results for the Shooting Star Nor'easter 2026"
+    },
+    {
+      "quote": "4 Divisions: U19, U16, U14, U12 … Format: 6v6 (Indoor rules!)",
+      "url": "https://performancesportevents.com/tournament/shooting-star-indoor-noreaster-2026/",
+      "what": "Performance Sport Events’ page for the tournament (its dates, venue and ages, and that it is indoor)"
+    }
+  ],
+  "start": "2026-12-28",
+  "venue": "Spooky Nook Sports"
+}

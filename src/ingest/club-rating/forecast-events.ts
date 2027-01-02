@@ -22,12 +22,9 @@ const indoor = (id: string, tournamentId: string, divisions: RatedEvent['divisio
   tournamentId,
 });
 
-const TEAM_DIVISIONS = { 'U14 Team Division': 'u14', 'U16 Team Division': 'u16', 'U19 Team Division': 'u19' } as const;
 const PLAIN_DIVISIONS = { U14: 'u14', U16: 'u16', U19: 'u19' } as const;
 
 export const UPCOMING_EVENTS: readonly UpcomingEvent[] = [
-  // December 28-29, Manheim, Pa.
-  indoor('shootingstar-noreaster-2026', 'h20261208202602877c5486f0e852a46', TEAM_DIVISIONS),
   // January 2-3, Hampton, N.H.: New England's clubs, which meet few others (§68.4).
   indoor('arctic-bash-2027', 'h20261222153341402e646898c429545', PLAIN_DIVISIONS),
   // January 15-17: its file refreshes itself (§54), and joins RATED_EVENTS only once it is over (§68.2).

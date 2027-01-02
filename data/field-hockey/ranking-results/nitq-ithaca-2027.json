@@ -1,6 +1,6 @@
 {
   "calendarId": null,
-  "capturedOn": "2026-12-24",
+  "capturedOn": "2027-01-02",
   "clubNote": null,
   "divisions": [
     {
@@ -2480,13 +2480,10 @@
         {
           "date": "2026-12-20",
           "field": "Ithaca College - Court 2",
-          "label": null,
+          "label": "Forfeit",
           "number": "P9",
           "pool": "Pool C",
-          "score": [
-            1,
-            1
-          ],
+          "score": null,
           "sides": [
             {
               "label": "PPA Fury",
@@ -2501,7 +2498,7 @@
           ],
           "stage": "pool",
           "time": "16:00",
-          "winner": null
+          "winner": 0
         },
         {
           "date": "2026-12-20",
@@ -2584,13 +2581,10 @@
         {
           "date": "2026-12-20",
           "field": "Ithaca College - Court 2",
-          "label": null,
+          "label": "Forfeit",
           "number": "P33",
           "pool": "Pool C",
-          "score": [
-            0,
-            4
-          ],
+          "score": null,
           "sides": [
             {
               "label": "New Heights U19 Black",
@@ -2993,8 +2987,8 @@
           "rows": [
             {
               "ga": null,
-              "gd": 11,
-              "gf": 12,
+              "gd": 10,
+              "gf": 11,
               "l": 0,
               "pts": 9,
               "t": 0,
@@ -3003,23 +2997,23 @@
             },
             {
               "ga": null,
-              "gd": 0,
-              "gf": 6,
-              "l": 1,
-              "pts": 4,
-              "t": 1,
+              "gd": -2,
+              "gf": 5,
+              "l": 2,
+              "pts": 3,
+              "t": 0,
               "team": "new-heights-u19-black",
               "w": 1
             },
             {
               "ga": null,
-              "gd": -2,
-              "gf": 4,
+              "gd": 1,
+              "gf": 6,
               "l": 1,
-              "pts": 4,
-              "t": 1,
+              "pts": 6,
+              "t": 0,
               "team": "ppa-fury",
-              "w": 1
+              "w": 2
             },
             {
               "ga": null,

@@ -868,6 +868,10 @@ Read 2026-12-22 for DESIGN §68.
   register teams. TourneyMachine never scored seven of their games: Howard County's finals and placing games (five) and two of Nook's on December 12.
 - **The spring United Club League of 2026**, read 2026-12-28 for DESIGN §81.7 (`h20250819195558956a31baf3fffd147`, Downingtown and West Chester, Pa., and six other fields, Mar 21-May 10, 2026):
   Premier Sticks' page for the league had moved on to the next season, and the owner found the link in the Internet Archive.
+- **The 2026 Shooting Star Indoor Nor'easter**, read 2027-01-02 for DESIGN §81.9 (`h20261208202602877c5486f0e852a46`, Manheim, Pa., Dec 28-29, 2026). Its page at
+  performancesportevents.com (`/tournament/shooting-star-indoor-noreaster-2026/`) says what TourneyMachine does not: "6v6 (Indoor rules!)".
+- **A captured event can still change.** Ithaca's qualifier of Dec 19-20, 2026 did on Dec 28, when two scored games became forfeits. `TournamentResultsLastUpdated.aspx` (§1.16) says when an event
+  last changed: one later than the file's `capturedOn` is a reason to capture it again.
 - **TourneyMachine's robots.txt** (read 2026-12-28) turns AI companies' crawlers away by name, Anthropic's among them, and allows others.
 - **A short link leads to a tournament**: `tourneymachine.com/R<number>`, numbered in the order tournaments are made. It is how an event no page
   links any more is found, by reading the numbers of the weeks it was probably made in, one a second.
