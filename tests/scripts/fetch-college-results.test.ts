@@ -33,7 +33,7 @@ function boards(played: readonly Played[]) {
       const [year, month, day] = date.split('-');
       if (contestDate !== `${month}/${day}/${year}`) return [];
       const side = (n: 0 | 1) => ({ isHome: n === 0, seoname: `d${division}-${n}`, nameShort: `D${division} ${n}`, score: score?.[n] ?? null, conferenceSeo: null });
-      return [{ contestId: division * 1000 + i, gameState: score ? 'F' : 'P', startDate: contestDate, isChampionship: round !== undefined, roundDescription: round ?? null, teams: [side(0), side(1)] }];
+      return [{ contestId: division * 1000 + i, gameState: score ? 'F' : 'P', currentPeriod: score ? 'FINAL' : '', startDate: contestDate, isChampionship: round !== undefined, roundDescription: round ?? null, teams: [side(0), side(1)] }];
     });
     return new Response(JSON.stringify({ data: { contests } }), { headers: { 'content-type': 'application/json' } });
   });

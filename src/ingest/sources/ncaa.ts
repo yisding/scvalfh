@@ -6,7 +6,9 @@
  *   - Each division has its own board. A game between two divisions is on both, under one `contestId`.
  *   - A school is on the board of the division it is in today, with today's conference, whatever the day asked for.
  *   - A day without games answers an empty list.
- *   - A win in a shootout is stored as a win by one goal. Nothing says a game was at a neutral site, or was forfeited.
+ *   - A win in a shootout is stored as a win by one goal, and `currentPeriod` alone says so: `finalMessage` is 'FINAL' then. Until
+ *     October 2024 that season's shootouts are not marked, and are among the games said to have ended in overtime.
+ *   - Nothing says a game was at a neutral site, or was forfeited.
  *   - The query is one the site has registered under a hash: another query, or a changed hash, is refused.
  */
 
@@ -35,6 +37,9 @@ export function boardUrl(division: Division, date: string): string {
   return url.href;
 }
 
+/** What `currentPeriod` says of a game that a shootout settled. */
+export const SHOOTOUT = 'FINAL/SO';
+
 const TeamSchema = z.object({
   isHome: z.boolean(),
   /** The school's id at ncaa.com: lower-case words and hyphens. */
@@ -48,6 +53,8 @@ const ContestSchema = z.object({
   contestId: z.number().int(),
   /** 'F' once it is over. */
   gameState: z.string(),
+  /** How it ended, once it is over: 'FINAL', 'FINAL (OT)', 'FINAL/2OT', or `SHOOTOUT`. */
+  currentPeriod: z.string(),
   /** MM/DD/YYYY. */
   startDate: z.string().regex(/^\d{2}\/\d{2}\/\d{4}$/),
   isChampionship: z.boolean(),

@@ -46,6 +46,13 @@ describe('the college fit', () => {
     expect(at(4).a).toBeLessThan(at(5).a!);
   });
 
+  it('counts a game that went to a shootout as level, whoever won it', () => {
+    const at = (...game: [home: number, away: number, neutral: 0 | 1, shootout?: 1]) => of(fitCollege([season(2026, { a: 'd1', b: 'd1' }, [[day(2026, 0), 'a', 'b', ...game]])], P));
+    expect(at(2, 1, 1, 1)).toEqual(at(1, 1, 1));
+    expect(at(1, 2, 1, 1)).toEqual(at(1, 1, 1));
+    expect(at(2, 1, 1).a).toBeGreaterThan(at(1, 1, 1).a!);
+  });
+
   it('gives no one an edge in a game without a host', () => {
     const games = (neutral: 0 | 1): ResultGame[] => [[day(2026, 0), 'a', 'b', 3, 0, neutral]];
     expect(fitCollege([season(2026, { a: 'd1', b: 'd1' }, games(1))], P).homeEdge).toBeCloseTo(0, 6);

@@ -4,7 +4,7 @@
  */
 
 import { DIVISIONS, type Division } from '../../domain/college-rating/divisions';
-import type { NcaaContest } from '../sources/ncaa';
+import { SHOOTOUT, type NcaaContest } from '../sources/ncaa';
 import type { CollegeCorrection } from './corrections-schema';
 import type { CollegeResults, ResultGame } from './results-schema';
 
@@ -58,13 +58,14 @@ export function seasonResults(season: number, boards: Iterable<readonly [Divisio
     }
   }
 
-  for (const { contestId, date, home, away, score } of corrections) {
+  for (const { contestId, date, home, away, score, shootout } of corrections) {
     if (!date.startsWith(String(season)) || date > capturedOn) continue;
     const contest = contests.get(contestId);
     const sides = [home, away].map((slug) => contest?.teams.find((t) => t.seoname === slug));
     if (!contest || !sides[0] || !sides[1]) throw new Error(`college results: no game ${contestId} between ${home} and ${away} on the boards of ${season}`);
     const [year, month, day] = date.split('-');
-    contests.set(contestId, { ...contest, gameState: 'F', startDate: `${month}/${day}/${year}`, teams: sides.map((t, i) => ({ ...t!, isHome: i === 0, score: score[i]! })) });
+    const currentPeriod = shootout ? SHOOTOUT : contest.currentPeriod;
+    contests.set(contestId, { ...contest, gameState: 'F', currentPeriod, startDate: `${month}/${day}/${year}`, teams: sides.map((t, i) => ({ ...t!, isHome: i === 0, score: score[i]! })) });
   }
 
   const current = capturedOn < `${season + 1}-07-01`;
@@ -95,7 +96,9 @@ export function seasonResults(season: number, boards: Iterable<readonly [Divisio
       // One id has a space in it.
       if (team.conferenceSeo) count(conferences, team.seoname, team.conferenceSeo.replaceAll(' ', '-'));
     }
-    games.set(pairing, [date, home.seoname, away.seoname, home.score, away.score, c.isChampionship && NEUTRAL.has(c.roundDescription ?? '') ? 1 : 0]);
+    const game: ResultGame = [date, home.seoname, away.seoname, home.score, away.score, c.isChampionship && NEUTRAL.has(c.roundDescription ?? '') ? 1 : 0];
+    if (c.currentPeriod === SHOOTOUT) game[6] = 1;
+    games.set(pairing, game);
   }
 
   return {
@@ -119,6 +122,12 @@ const TOURNAMENTS = '11-01';
  * championship, whichever two sides meet there. The boards call one of them the home side all the same (DESIGN §83.2).
  */
 export const hasHost = ([date, , , , , neutral]: ResultGame, home: Division): boolean => !neutral && !(home === 'd1' && date.slice(5) >= TOURNAMENTS);
+
+/**
+ * The home side's goals more than the visitors' in play. A shootout is none of it: two sides that go to one were level, and the
+ * better of them wins it little more often than not (DESIGN §83.2).
+ */
+export const marginOf = ([, , , home, away, , shootout]: ResultGame): number => (shootout ? 0 : home - away);
 
 /** Whether every division has had its championship's two semifinals and its final. */
 export function isComplete({ schools, games }: Pick<CollegeResults, 'schools' | 'games'>): boolean {
