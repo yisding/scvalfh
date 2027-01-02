@@ -9612,7 +9612,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2027-01-02T16:35:12.162Z",
+      "fetchedAt": "2027-01-02T17:04:04.416Z",
       "fields": [
         {
           "id": "field-1",
@@ -10531,7 +10531,10 @@
           },
           "number": "B3",
           "poolId": null,
-          "score": null,
+          "score": [
+            7,
+            3
+          ],
           "sides": [
             {
               "label": "Cape Ann FHC Black U14",
@@ -10552,7 +10555,7 @@
           ],
           "start": "2027-01-02T11:30:00",
           "startUtc": "2027-01-02T16:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -10566,7 +10569,10 @@
           },
           "number": "B14",
           "poolId": null,
-          "score": null,
+          "score": [
+            1,
+            2
+          ],
           "sides": [
             {
               "label": "FHCC U16 Premier",
@@ -10587,7 +10593,7 @@
           ],
           "start": "2027-01-02T11:30:00",
           "startUtc": "2027-01-02T16:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -10601,7 +10607,10 @@
           },
           "number": "B15",
           "poolId": null,
-          "score": null,
+          "score": [
+            3,
+            0
+          ],
           "sides": [
             {
               "label": "16u Green Mountain Girls FHC",
@@ -10622,7 +10631,7 @@
           ],
           "start": "2027-01-02T11:30:00",
           "startUtc": "2027-01-02T16:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -15145,7 +15154,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_1/2/2027 4:33:47 PM",
+      "sourceVersion": "v6_1/2/2027 5:04:04 PM",
       "teams": [
         {
           "divisionKey": 1,
