@@ -9392,9 +9392,9 @@
               "name": "Pool BB",
               "teamIds": [
                 "h20261223191838450cac59e6f3d4b47",
+                "h20261223191838450fc0bd1bb08614b",
                 "h202612231918384509f22eb0c6e8741",
-                "h20261223191838450bdd898886afb45",
-                "h20261223191838450fc0bd1bb08614b"
+                "h20261223191838450bdd898886afb45"
               ]
             },
             {
@@ -9612,7 +9612,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2027-01-02T19:33:21.482Z",
+      "fetchedAt": "2027-01-02T19:37:55.206Z",
       "fields": [
         {
           "id": "field-1",
@@ -11335,12 +11335,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool B 4th Place",
+              "label": "U16 Cape Cod White",
               "source": {
                 "place": 4,
                 "poolId": "h20261222220110927a4f3d6806bf348-b"
               },
-              "teamId": null
+              "teamId": "h202612231918384481162fce790e643"
             },
             {
               "label": "Pool E 4th Place",
@@ -11370,12 +11370,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool B 1st Place",
+              "label": "Patriot U16-2",
               "source": {
                 "place": 1,
                 "poolId": "h20261222220110927a4f3d6806bf348-b"
               },
-              "teamId": null
+              "teamId": "h2026122319183844825492fa0b85f4a"
             },
             {
               "label": "Pool E 1st Place",
@@ -11405,12 +11405,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool BB 4th Place",
+              "label": "U16 Monroe",
               "source": {
                 "place": 4,
                 "poolId": "h20261222220110927a4f3d6806bf348-bb"
               },
-              "teamId": null
+              "teamId": "h20261223191838450bdd898886afb45"
             },
             {
               "label": "Pool EE 4th Place",
@@ -11440,12 +11440,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool BB 1st Place",
+              "label": "HTC 1",
               "source": {
                 "place": 1,
                 "poolId": "h20261222220110927a4f3d6806bf348-bb"
               },
-              "teamId": null
+              "teamId": "h20261223191838450cac59e6f3d4b47"
             },
             {
               "label": "Pool EE 1st Place",
@@ -11475,12 +11475,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool B 2nd Place",
+              "label": "HTC 3",
               "source": {
                 "place": 2,
                 "poolId": "h20261222220110927a4f3d6806bf348-b"
               },
-              "teamId": null
+              "teamId": "h20261223191838448e3bbad6b87e34f"
             },
             {
               "label": "Pool E 3rd Place",
@@ -11518,12 +11518,12 @@
               "teamId": null
             },
             {
-              "label": "Pool B 3rd Place",
+              "label": "Rye FHA U16",
               "source": {
                 "place": 3,
                 "poolId": "h20261222220110927a4f3d6806bf348-b"
               },
-              "teamId": null
+              "teamId": "h20261223191838448246db6e08ae34e"
             }
           ],
           "start": "2027-01-02T15:30:00",
@@ -11545,12 +11545,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool BB 2nd Place",
+              "label": "AGH U16 Red",
               "source": {
                 "place": 2,
                 "poolId": "h20261222220110927a4f3d6806bf348-bb"
               },
-              "teamId": null
+              "teamId": "h20261223191838450fc0bd1bb08614b"
             },
             {
               "label": "Pool EE 3rd Place",
@@ -11588,12 +11588,12 @@
               "teamId": null
             },
             {
-              "label": "Pool BB 3rd Place",
+              "label": "Strikers U16#3",
               "source": {
                 "place": 3,
                 "poolId": "h20261222220110927a4f3d6806bf348-bb"
               },
-              "teamId": null
+              "teamId": "h202612231918384509f22eb0c6e8741"
             }
           ],
           "start": "2027-01-02T15:30:00",
@@ -15217,7 +15217,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_1/2/2027 7:33:07 PM",
+      "sourceVersion": "v6_1/2/2027 7:36:17 PM",
       "teams": [
         {
           "divisionKey": 1,
