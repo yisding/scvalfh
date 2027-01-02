@@ -9393,8 +9393,8 @@
               "teamIds": [
                 "h20261223191838450cac59e6f3d4b47",
                 "h202612231918384509f22eb0c6e8741",
-                "h20261223191838450fc0bd1bb08614b",
-                "h20261223191838450bdd898886afb45"
+                "h20261223191838450bdd898886afb45",
+                "h20261223191838450fc0bd1bb08614b"
               ]
             },
             {
@@ -9612,7 +9612,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2027-01-02T18:27:05.037Z",
+      "fetchedAt": "2027-01-02T18:30:10.091Z",
       "fields": [
         {
           "id": "field-1",
@@ -10877,7 +10877,10 @@
           "layout": null,
           "number": "P8",
           "poolId": "h20261222220110927a4f3d6806bf348-b",
-          "score": null,
+          "score": [
+            2,
+            3
+          ],
           "sides": [
             {
               "label": "HTC 3",
@@ -10892,7 +10895,7 @@
           ],
           "start": "2027-01-02T13:00:00",
           "startUtc": "2027-01-02T18:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -10903,7 +10906,10 @@
           "layout": null,
           "number": "P7",
           "poolId": "h20261222220110927a4f3d6806bf348-b",
-          "score": null,
+          "score": [
+            0,
+            1
+          ],
           "sides": [
             {
               "label": "U16 Cape Cod White",
@@ -10918,7 +10924,7 @@
           ],
           "start": "2027-01-02T13:00:00",
           "startUtc": "2027-01-02T18:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -10929,7 +10935,10 @@
           "layout": null,
           "number": "P43",
           "poolId": "h20261222220110927a4f3d6806bf348-bb",
-          "score": null,
+          "score": [
+            1,
+            1
+          ],
           "sides": [
             {
               "label": "U16 Monroe",
@@ -10944,7 +10953,7 @@
           ],
           "start": "2027-01-02T13:00:00",
           "startUtc": "2027-01-02T18:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -10955,7 +10964,10 @@
           "layout": null,
           "number": "P44",
           "poolId": "h20261222220110927a4f3d6806bf348-bb",
-          "score": null,
+          "score": [
+            0,
+            10
+          ],
           "sides": [
             {
               "label": "AGH U16 Red",
@@ -10970,7 +10982,7 @@
           ],
           "start": "2027-01-02T13:00:00",
           "startUtc": "2027-01-02T18:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -15181,7 +15193,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_1/2/2027 6:26:19 PM",
+      "sourceVersion": "v6_1/2/2027 6:30:11 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -15269,10 +15281,10 @@
           "name": "AGH U16 Red",
           "poolId": "h20261222220110927a4f3d6806bf348-bb",
           "record": {
-            "ga": 1,
-            "gd": 0,
+            "ga": 11,
+            "gd": -10,
             "gf": 1,
-            "l": 0,
+            "l": 1,
             "pts": 1,
             "t": 1,
             "w": 0
@@ -15429,10 +15441,10 @@
           "name": "U16 Cape Cod White",
           "poolId": "h20261222220110927a4f3d6806bf348-b",
           "record": {
-            "ga": 5,
-            "gd": -5,
+            "ga": 6,
+            "gd": -6,
             "gf": 0,
-            "l": 1,
+            "l": 2,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -15590,12 +15602,12 @@
           "poolId": "h20261222220110927a4f3d6806bf348-bb",
           "record": {
             "ga": 1,
-            "gd": 6,
-            "gf": 7,
+            "gd": 16,
+            "gf": 17,
             "l": 0,
-            "pts": 3,
+            "pts": 6,
             "t": 0,
-            "w": 1
+            "w": 2
           },
           "slug": "u16-htc-1"
         },
@@ -15605,10 +15617,10 @@
           "name": "HTC 3",
           "poolId": "h20261222220110927a4f3d6806bf348-b",
           "record": {
-            "ga": 0,
-            "gd": 1,
-            "gf": 1,
-            "l": 0,
+            "ga": 3,
+            "gd": 0,
+            "gf": 3,
+            "l": 1,
             "pts": 3,
             "t": 0,
             "w": 1
@@ -15685,12 +15697,12 @@
           "name": "U16 Monroe",
           "poolId": "h20261222220110927a4f3d6806bf348-bb",
           "record": {
-            "ga": 7,
+            "ga": 8,
             "gd": -6,
-            "gf": 1,
+            "gf": 2,
             "l": 1,
-            "pts": 0,
-            "t": 0,
+            "pts": 1,
+            "t": 1,
             "w": 0
           },
           "slug": "u16-monroe"
@@ -15765,13 +15777,13 @@
           "name": "Patriot U16-2",
           "poolId": "h20261222220110927a4f3d6806bf348-b",
           "record": {
-            "ga": 0,
-            "gd": 5,
-            "gf": 5,
+            "ga": 2,
+            "gd": 6,
+            "gf": 8,
             "l": 0,
-            "pts": 3,
+            "pts": 6,
             "t": 0,
-            "w": 1
+            "w": 2
           },
           "slug": "u16-patriot-2"
         },
@@ -15862,12 +15874,12 @@
           "poolId": "h20261222220110927a4f3d6806bf348-b",
           "record": {
             "ga": 1,
-            "gd": -1,
-            "gf": 0,
+            "gd": 0,
+            "gf": 1,
             "l": 1,
-            "pts": 0,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u16-rye-fha"
         },
@@ -15925,12 +15937,12 @@
           "name": "Strikers U16#3",
           "poolId": "h20261222220110927a4f3d6806bf348-bb",
           "record": {
-            "ga": 1,
+            "ga": 2,
             "gd": 0,
-            "gf": 1,
+            "gf": 2,
             "l": 0,
-            "pts": 1,
-            "t": 1,
+            "pts": 2,
+            "t": 2,
             "w": 0
           },
           "slug": "u16-strikers-3"
