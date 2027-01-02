@@ -9612,7 +9612,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2027-01-02T20:00:56.680Z",
+      "fetchedAt": "2027-01-02T20:03:02.434Z",
       "fields": [
         {
           "id": "field-1",
@@ -11355,12 +11355,12 @@
               "teamId": "h202612231918384481162fce790e643"
             },
             {
-              "label": "Pool E 4th Place",
+              "label": "Seacoast U16 1",
               "source": {
                 "place": 4,
                 "poolId": "h20261222220110927a4f3d6806bf348-e"
               },
-              "teamId": null
+              "teamId": "h20261223191838449ae206e4cb91444"
             }
           ],
           "start": "2027-01-02T15:00:00",
@@ -11390,12 +11390,12 @@
               "teamId": "h2026122319183844825492fa0b85f4a"
             },
             {
-              "label": "Pool E 1st Place",
+              "label": "AGH Elite 4",
               "source": {
                 "place": 1,
                 "poolId": "h20261222220110927a4f3d6806bf348-e"
               },
-              "teamId": null
+              "teamId": "h2026122319183844967d4af33f7164a"
             }
           ],
           "start": "2027-01-02T15:00:00",
@@ -11425,12 +11425,12 @@
               "teamId": "h20261223191838450bdd898886afb45"
             },
             {
-              "label": "Pool EE 4th Place",
+              "label": "Seacoast U16 2",
               "source": {
                 "place": 4,
                 "poolId": "h20261222220110927a4f3d6806bf348-ee"
               },
-              "teamId": null
+              "teamId": "h20261223191838451837dfdd3d9d044"
             }
           ],
           "start": "2027-01-02T15:00:00",
@@ -11460,12 +11460,12 @@
               "teamId": "h20261223191838450cac59e6f3d4b47"
             },
             {
-              "label": "Pool EE 1st Place",
+              "label": "High Styx Blaze",
               "source": {
                 "place": 1,
                 "poolId": "h20261222220110927a4f3d6806bf348-ee"
               },
-              "teamId": null
+              "teamId": "h20261223191838450068606cf52e64d"
             }
           ],
           "start": "2027-01-02T15:00:00",
@@ -11495,12 +11495,12 @@
               "teamId": "h20261223191838448e3bbad6b87e34f"
             },
             {
-              "label": "Pool E 3rd Place",
+              "label": "Hudson Valley II",
               "source": {
                 "place": 3,
                 "poolId": "h20261222220110927a4f3d6806bf348-e"
               },
-              "teamId": null
+              "teamId": "h202612231918384491e942671ac514e"
             }
           ],
           "start": "2027-01-02T15:30:00",
@@ -11522,12 +11522,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool E 2nd Place",
+              "label": "CT Elite U16 Black",
               "source": {
                 "place": 2,
                 "poolId": "h20261222220110927a4f3d6806bf348-e"
               },
-              "teamId": null
+              "teamId": "h20261223191838449fcc5be79e7d242"
             },
             {
               "label": "Rye FHA U16",
@@ -11565,12 +11565,12 @@
               "teamId": "h20261223191838450fc0bd1bb08614b"
             },
             {
-              "label": "Pool EE 3rd Place",
+              "label": "Patriot U16-3",
               "source": {
                 "place": 3,
                 "poolId": "h20261222220110927a4f3d6806bf348-ee"
               },
-              "teamId": null
+              "teamId": "h2026122319183845036d7e9180e6a40"
             }
           ],
           "start": "2027-01-02T15:30:00",
@@ -11592,12 +11592,12 @@
           "score": null,
           "sides": [
             {
-              "label": "Pool EE 2nd Place",
+              "label": "Allegiance blue",
               "source": {
                 "place": 2,
                 "poolId": "h20261222220110927a4f3d6806bf348-ee"
               },
-              "teamId": null
+              "teamId": "h20261223191838451bd7c182376bb4e"
             },
             {
               "label": "Strikers U16#3",
@@ -15229,7 +15229,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_1/2/2027 7:59:41 PM",
+      "sourceVersion": "v6_1/2/2027 8:01:17 PM",
       "teams": [
         {
           "divisionKey": 1,
