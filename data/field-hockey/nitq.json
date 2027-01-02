@@ -9443,8 +9443,8 @@
               "teamIds": [
                 "h2026122319183844967d4af33f7164a",
                 "h20261223191838449fcc5be79e7d242",
-                "h20261223191838449ae206e4cb91444",
-                "h202612231918384491e942671ac514e"
+                "h202612231918384491e942671ac514e",
+                "h20261223191838449ae206e4cb91444"
               ]
             },
             {
@@ -9452,8 +9452,8 @@
               "name": "Pool EE",
               "teamIds": [
                 "h20261223191838450068606cf52e64d",
-                "h2026122319183845036d7e9180e6a40",
                 "h20261223191838451bd7c182376bb4e",
+                "h2026122319183845036d7e9180e6a40",
                 "h20261223191838451837dfdd3d9d044"
               ]
             },
@@ -9612,7 +9612,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2027-01-02T19:58:51.028Z",
+      "fetchedAt": "2027-01-02T20:00:56.680Z",
       "fields": [
         {
           "id": "field-1",
@@ -11225,7 +11225,10 @@
           "layout": null,
           "number": "P10",
           "poolId": "h20261222220110927a4f3d6806bf348-e",
-          "score": null,
+          "score": [
+            5,
+            0
+          ],
           "sides": [
             {
               "label": "AGH Elite 4",
@@ -11240,7 +11243,7 @@
           ],
           "start": "2027-01-02T14:30:00",
           "startUtc": "2027-01-02T19:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -11251,7 +11254,10 @@
           "layout": null,
           "number": "P9",
           "poolId": "h20261222220110927a4f3d6806bf348-e",
-          "score": null,
+          "score": [
+            1,
+            0
+          ],
           "sides": [
             {
               "label": "Hudson Valley II",
@@ -11266,7 +11272,7 @@
           ],
           "start": "2027-01-02T14:30:00",
           "startUtc": "2027-01-02T19:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -11277,7 +11283,10 @@
           "layout": null,
           "number": "P45",
           "poolId": "h20261222220110927a4f3d6806bf348-ee",
-          "score": null,
+          "score": [
+            5,
+            0
+          ],
           "sides": [
             {
               "label": "High Styx Blaze",
@@ -11292,7 +11301,7 @@
           ],
           "start": "2027-01-02T14:30:00",
           "startUtc": "2027-01-02T19:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -11303,7 +11312,10 @@
           "layout": null,
           "number": "P46",
           "poolId": "h20261222220110927a4f3d6806bf348-ee",
-          "score": null,
+          "score": [
+            3,
+            1
+          ],
           "sides": [
             {
               "label": "Allegiance blue",
@@ -11318,7 +11330,7 @@
           ],
           "start": "2027-01-02T14:30:00",
           "startUtc": "2027-01-02T19:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -15217,7 +15229,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_1/2/2027 7:57:34 PM",
+      "sourceVersion": "v6_1/2/2027 7:59:41 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -15274,12 +15286,12 @@
           "poolId": "h20261222220110927a4f3d6806bf348-e",
           "record": {
             "ga": 0,
-            "gd": 12,
-            "gf": 12,
+            "gd": 17,
+            "gf": 17,
             "l": 0,
-            "pts": 6,
+            "pts": 9,
             "t": 0,
-            "w": 2
+            "w": 3
           },
           "slug": "u16-agh-elite-4"
         },
@@ -15353,13 +15365,13 @@
           "name": "Allegiance blue",
           "poolId": "h20261222220110927a4f3d6806bf348-ee",
           "record": {
-            "ga": 7,
-            "gd": -3,
-            "gf": 4,
+            "ga": 8,
+            "gd": -1,
+            "gf": 7,
             "l": 1,
-            "pts": 3,
+            "pts": 6,
             "t": 0,
-            "w": 1
+            "w": 2
           },
           "slug": "u16-allegiance-blue"
         },
@@ -15481,10 +15493,10 @@
           "name": "CT Elite U16 Black",
           "poolId": "h20261222220110927a4f3d6806bf348-e",
           "record": {
-            "ga": 1,
-            "gd": 5,
+            "ga": 6,
+            "gd": 0,
             "gf": 6,
-            "l": 0,
+            "l": 1,
             "pts": 6,
             "t": 0,
             "w": 2
@@ -15562,12 +15574,12 @@
           "poolId": "h20261222220110927a4f3d6806bf348-ee",
           "record": {
             "ga": 1,
-            "gd": 8,
-            "gf": 9,
+            "gd": 13,
+            "gf": 14,
             "l": 0,
-            "pts": 6,
+            "pts": 9,
             "t": 0,
-            "w": 2
+            "w": 3
           },
           "slug": "u16-high-styx-blaze"
         },
@@ -15658,12 +15670,12 @@
           "poolId": "h20261222220110927a4f3d6806bf348-e",
           "record": {
             "ga": 12,
-            "gd": -11,
-            "gf": 1,
+            "gd": -10,
+            "gf": 2,
             "l": 2,
-            "pts": 0,
+            "pts": 3,
             "t": 0,
-            "w": 0
+            "w": 1
           },
           "slug": "u16-hudson-valley-ii"
         },
@@ -15817,10 +15829,10 @@
           "name": "Patriot U16-3",
           "poolId": "h20261222220110927a4f3d6806bf348-ee",
           "record": {
-            "ga": 5,
-            "gd": 2,
+            "ga": 10,
+            "gd": -3,
             "gf": 7,
-            "l": 1,
+            "l": 2,
             "pts": 3,
             "t": 0,
             "w": 1
@@ -15913,10 +15925,10 @@
           "name": "Seacoast U16 1",
           "poolId": "h20261222220110927a4f3d6806bf348-e",
           "record": {
-            "ga": 6,
-            "gd": -6,
+            "ga": 7,
+            "gd": -7,
             "gf": 0,
-            "l": 2,
+            "l": 3,
             "pts": 0,
             "t": 0,
             "w": 0
@@ -15929,10 +15941,10 @@
           "name": "Seacoast U16 2",
           "poolId": "h20261222220110927a4f3d6806bf348-ee",
           "record": {
-            "ga": 9,
-            "gd": -7,
-            "gf": 2,
-            "l": 2,
+            "ga": 12,
+            "gd": -9,
+            "gf": 3,
+            "l": 3,
             "pts": 0,
             "t": 0,
             "w": 0
