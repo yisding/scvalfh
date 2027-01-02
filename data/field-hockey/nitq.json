@@ -9612,7 +9612,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2027-01-02T16:03:02.957Z",
+      "fetchedAt": "2027-01-02T16:33:06.826Z",
       "fields": [
         {
           "id": "field-1",
@@ -10379,7 +10379,10 @@
           },
           "number": "B1",
           "poolId": null,
-          "score": null,
+          "score": [
+            0,
+            7
+          ],
           "sides": [
             {
               "label": "U16 Liberty",
@@ -10400,7 +10403,7 @@
           ],
           "start": "2027-01-02T11:00:00",
           "startUtc": "2027-01-02T16:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -10414,7 +10417,10 @@
           },
           "number": "B16",
           "poolId": null,
-          "score": null,
+          "score": [
+            0,
+            2
+          ],
           "sides": [
             {
               "label": "High Styx Inferno",
@@ -10435,7 +10441,7 @@
           ],
           "start": "2027-01-02T11:00:00",
           "startUtc": "2027-01-02T16:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -10449,7 +10455,10 @@
           },
           "number": "B13",
           "poolId": null,
-          "score": null,
+          "score": [
+            3,
+            2
+          ],
           "sides": [
             {
               "label": "NEE U16 Gold",
@@ -10470,7 +10479,7 @@
           ],
           "start": "2027-01-02T11:00:00",
           "startUtc": "2027-01-02T16:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -15133,7 +15142,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_1/2/2027 4:01:00 PM",
+      "sourceVersion": "v6_1/2/2027 4:31:32 PM",
       "teams": [
         {
           "divisionKey": 1,
