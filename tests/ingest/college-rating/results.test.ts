@@ -57,6 +57,8 @@ describe('a season of college results', () => {
     expect(read(right(unscored, { date: '2025-09-04', contestId: 1e6 })).results.games).toHaveLength(1);
     expect(() => read(right(unscored, { contestId: 1e6 }))).toThrow('no game 1000000 between ash and birch');
     expect(() => read(right(unscored, { away: 'cedar' }))).toThrow('between ash and cedar');
+    // Boards read until an earlier day do not have it yet.
+    expect(seasonResults(2026, [['d1', []]], '2026-09-03', [right(unscored, {})]).results.games).toEqual([]);
   });
 
   it('puts a school in the division of its board when that is read in its own season, whoever it has played so far', () => {

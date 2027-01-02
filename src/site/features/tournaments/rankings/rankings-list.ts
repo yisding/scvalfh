@@ -148,7 +148,7 @@ export function startRankings<V extends string, E extends Entry<V>, P extends Pa
   let passing = false;
   /** What the rows are now: at first the server's list. */
   let shown = order(page, kind.views[0]);
-  const lists = () => [shown.ranked, shown.rest, shown.waiting];
+  const lists = () => (q ? [shown.found, [], []] : [shown.ranked, shown.rest, shown.waiting]);
   const listed = (): number[] => lists().flat();
   let map: RankingsMap<V> | null = null;
   /** Where this code last left the page: any other place is the reader's scrolling. */
@@ -416,10 +416,11 @@ export function startRankings<V extends string, E extends Entry<V>, P extends Pa
     apply({ enter, scroll: 'top', say: told });
   });
   listen<KeyboardEvent>(find, 'keydown', (e) => {
-    if (e.key !== 'Enter' || !q || shown.best === undefined) return;
+    const [first] = listed();
+    if (e.key !== 'Enter' || !q || first === undefined) return;
     // Or the key goes on to close the row it has just given the focus to.
     e.preventDefault();
-    pick(shown.best, 'link');
+    pick(first, 'link');
   });
   listen<KeyboardEvent>(select, 'keydown', (e) => (typed = e.key !== 'Tab'));
   // Whoever has left the select has come to the state they meant: the next one is another place.

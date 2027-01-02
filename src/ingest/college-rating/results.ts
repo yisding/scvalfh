@@ -45,8 +45,8 @@ export interface SeasonRead {
  * - Read later, a school that has moved since is on the wrong board. Few of its opponents have, and a school plays nearly all of
  *   its games within its division, so it is that of most of its opponents, by their boards.
  * - A school's conference, likewise, is the one it is in on the day the boards are read.
- * - `corrections` are the games the boards have wrong or without a score, by hand (corrections-schema.ts). Throws on one
- *   that is not on the boards, or is there between two other schools.
+ * - `corrections` are the games the boards have wrong or without a score, by hand (corrections-schema.ts). Throws on one of
+ *   a day until `capturedOn` that is not on the boards, or is there between two other schools.
  */
 export function seasonResults(season: number, boards: Iterable<readonly [Division, readonly NcaaContest[]]>, capturedOn: string, corrections: readonly CollegeCorrection[] = []): SeasonRead {
   const contests = new Map<number, NcaaContest>();
@@ -59,7 +59,7 @@ export function seasonResults(season: number, boards: Iterable<readonly [Divisio
   }
 
   for (const { contestId, date, home, away, score } of corrections) {
-    if (!date.startsWith(String(season))) continue;
+    if (!date.startsWith(String(season)) || date > capturedOn) continue;
     const contest = contests.get(contestId);
     const sides = [home, away].map((slug) => contest?.teams.find((t) => t.seoname === slug));
     if (!contest || !sides[0] || !sides[1]) throw new Error(`college results: no game ${contestId} between ${home} and ${away} on the boards of ${season}`);

@@ -38,6 +38,8 @@ const read = (page) => page.evaluate(() => {
     view: document.querySelector('[data-rk="tabs"] [aria-pressed="true"]')?.dataset.v,
     state: part('state').value,
     rows: shown.length,
+    /** The name on the first row. */
+    first: shown[0]?.querySelector('.sx-rk-nm').textContent,
     /** The number the select has beside the chosen state. */
     count: Number(/\((\d+)\)$/.exec(part('state').selectedOptions[0].textContent)?.[1] ?? 0),
     open: shown.filter((e) => e.querySelector('details').open).map((e) => e.id.slice(2)),
@@ -377,6 +379,7 @@ export async function probeCollegeRankings() {
     await after('a state without a D-III team', (p) => [p.rows !== 0 && `${p.rows} rows`, !/^California has no team in D-III, but \d+ overall\.$/.test(p.empty) && `it says “${p.empty}”`]);
     await page.focus('[data-rk="find"]');
     await page.keyboard.type('Penn');
+    await after('the whole name of a team of another division', (p) => [p.first !== 'Penn' && `${p.first} is first`]);
     await page.keyboard.press('Enter');
     await after('Enter on a whole name that others begin with', (p) => [p.name !== 'Penn' && `it opens ${p.name}`]);
     await page.focus('[data-rk="find"]');

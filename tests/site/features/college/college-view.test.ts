@@ -89,15 +89,15 @@ describe('the lists', () => {
   it('are searched without the words a short name leaves out, when nothing has them all', () => {
     for (const q of ['University of Birch', 'birch college', 'The Birch Uni']) expect(names(COLLEGES.order(page, 'overall', { q }).ranked), q).toEqual(['birch']);
     // Those words alone are no search for everything.
-    expect(COLLEGES.order(page, 'overall', { q: 'university' })).toMatchObject({ ranked: [], rest: [], best: undefined });
+    expect(COLLEGES.order(page, 'overall', { q: 'university' })).toMatchObject({ ranked: [], rest: [], found: [] });
   });
 
   it('have the nearest first in a search: the name, a part of it, then a town or a state', () => {
     const clubs = [['Reading Oaks', 1], ['Birch', 2], ['Oak', 3], ['Ash', 0]].map(([name, rank], i) => ({ ...of(i), name: String(name), short: String(name), find: [], place: 'Oak Hill, Pa.', views: rank ? { overall: { rank: Number(rank), range: [1, 3] as const } } : {} }));
     const list = (q: string) => COLLEGES.order({ ...page, clubs }, 'overall', { q });
-    expect(list('oak')).toMatchObject({ ranked: [2, 0, 1], rest: [3], best: 2 });
-    // One without a place is opened by its own name all the same.
-    expect(list('ash')).toMatchObject({ ranked: [], best: 3 });
+    expect(list('oak')).toMatchObject({ ranked: [2, 0, 1], rest: [3], found: [2, 0, 1, 3] });
+    // One without a place in the view comes first by its own name all the same.
+    expect(COLLEGES.order({ ...page, clubs: clubs.map((c, i) => (i === 2 ? { ...c, views: {} } : c)) }, 'overall', { q: 'oak' })).toMatchObject({ ranked: [0, 1], rest: [2, 3], found: [2, 0, 1, 3] });
     expect([nearness(clubs[0]!, 'READING  oaks'), nearness(clubs[0]!, 'read'), nearness(clubs[0]!, 'hill')]).toEqual([0, 1, 2]);
   });
 });

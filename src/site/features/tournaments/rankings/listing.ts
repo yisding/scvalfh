@@ -63,8 +63,8 @@ export interface RankingOrder {
   ranked: number[];
   rest: number[];
   waiting: number[];
-  /** What Enter in the search opens: the nearest of them all (`nearness`), and of those as near the best placed. */
-  best?: number;
+  /** As a search lists them, in one: the nearest first (`nearness`), and of those as near the best placed. */
+  found: number[];
 }
 
 /** What narrows a list: a state's postal code, what is typed in the search, and the open entry. */
@@ -151,7 +151,7 @@ export function orderOf<V extends string, E extends Entry<V>>(
     ranked: kept.filter((i) => rank(i) < Infinity),
     rest: kept.filter((i) => rank(i) === Infinity && before(i) < 0),
     waiting: kept.filter((i) => before(i) >= 0 && (q || state || i === sel || before(i) < shown)),
-    best: kept[0],
+    found: kept,
   };
 }
 

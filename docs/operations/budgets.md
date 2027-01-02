@@ -432,7 +432,7 @@ With the list and the map shared by `/college-rankings` (DESIGN §83, 2027-01-02
 15.9 KB and 15.8 of 16.
 
 With the nearest name first in a search and a state that has no team in a division (DESIGN §83.5), the same day, the first load is
-495,448 B on Next, 39 B under the line, and 482.8 KB on `/college-rankings`. Most of what they needed was made up for: one sort of the list
+495,472 B on Next, 15 B under the line, and 482.8 KB on `/college-rankings`. Most of what they needed was made up for: one sort of the list
 in place of three, and the search's label read off the page. The map's script is 16.0 KB on Next, at its line: the next line of code
 in either has to take another's place.
 
