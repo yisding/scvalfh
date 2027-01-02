@@ -6,15 +6,13 @@
 
 import { describe, expect, it } from 'vitest';
 
-import {
-  clubWords,
-  likely,
-  nationalWords,
-  noClub,
-  stateLine,
-  type Country,
-} from '../../../../src/site/features/tournaments/rankings/map-headline';
+import { likely, mapWords, noneIn, type Country as CountryOf } from '../../../../src/site/features/tournaments/rankings/map-headline';
 import { LABEL, at } from '../../../../src/site/features/tournaments/rankings/map-words';
+import { CLUBS } from '../../../../src/site/features/tournaments/rankings/rankings-view';
+import type { RankingView } from '../../../../src/domain/club-rating/rankings-schema';
+
+type Country = CountryOf<RankingView>;
+const { clubWords, nationalWords, stateLine } = mapWords(CLUBS);
 
 /** `n` clubs of each state, in turn. */
 const states = (counts: Record<string, number>) => Object.entries(counts).flatMap(([s, n]) => Array.from({ length: n }, () => s));
@@ -103,7 +101,7 @@ describe('a state', () => {
   it('says so when none of its clubs is ranked, or it has none', () => {
     expect(stateLine('u14', 0, 2, 0)).toBe('2 clubs, none ranked at U-14');
     expect(stateLine('u14', 0, 1, 0)).toBe('1 club, not ranked at U-14');
-    expect(noClub('Utah')).toBe('No ranked club in Utah');
+    expect(noneIn('Utah', 'club')).toBe('No ranked club in Utah');
   });
 });
 

@@ -8,7 +8,7 @@
  */
 import path from 'node:path';
 
-import { HAS_CLUB_RANKINGS, HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../src/catalog/sports/features';
+import { HAS_CLUB_RANKINGS, HAS_CLUB_RESULTS, HAS_COLLEGE_RANKINGS, HAS_FESTIVAL, HAS_NATIONAL_CLUBS } from '../../../../src/catalog/sports/features';
 import { archiveEditionsOf } from '../../../../src/domain/tournaments/archive-editions';
 import { TOURNAMENT_EDITIONS } from '../../../../src/domain/tournaments/editions';
 import { FESTIVAL_EVENTS } from '../../../../src/domain/tournaments/live-events';
@@ -58,6 +58,8 @@ const NATIONAL_CLUBS = { index: 0.4, club: 0.4 } as const;
  * first games of the season.
  */
 const RANKINGS = 1.1;
+/** Every college team's row, open row included (DESIGN §83): some 280 teams whatever the day. */
+const COLLEGE_RANKINGS = 1;
 
 /** An address as a path in the build. */
 const inBuild = (address: string) => address.slice(1);
@@ -144,4 +146,5 @@ export function checkTournamentPages(report: BudgetReport): void {
   if (HAS_CLUB_RESULTS && HAS_FESTIVAL) checkArchivePages(pages);
   if (HAS_NATIONAL_CLUBS) checkNationalClubPages(pages);
   if (HAS_CLUB_RANKINGS) pages.html('/rankings', 'rankings.html', RANKINGS, 'schedule');
+  if (HAS_COLLEGE_RANKINGS) pages.html('/college-rankings', 'college-rankings.html', COLLEGE_RANKINGS, 'schedule');
 }

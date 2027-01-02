@@ -43,7 +43,7 @@ describe('the footer', () => {
     expect(html).toContain('<span class="sx-stamp" data-wait="long"><a href="/about#updates">Updated <time></time></a></span>');
   });
 
-  it('indexes the site in the header’s own words, then the clubs, their rankings, History, About and the corrections thread', () => {
+  it('indexes the site in the header’s own words, then the clubs, the rankings, History, About and the corrections thread', () => {
     const index = /<ul class="sx-foot-index" id="site-index">([\s\S]*?)<\/ul>/.exec(html);
     expect(index, 'the site index').not.toBeNull();
     const links = [...index![1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({
@@ -54,6 +54,7 @@ describe('the footer', () => {
       ...TOP_LINKS.map((l) => ({ href: l.href, label: l.label })),
       { href: '/clubs', label: 'Clubs' },
       { href: '/rankings', label: 'Club rankings' },
+      { href: '/college-rankings', label: 'College rankings' },
       { href: '/history/2025-26', label: 'History' },
       { href: '/about', label: 'About' },
       { href: DATA_CORRECTIONS_URL, label: 'Report an error' },

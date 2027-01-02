@@ -25,4 +25,6 @@ export const NAV_LABELS = {
   nationalClubs: 'National clubs',
   // The national club rating's clubs in order (/rankings, DESIGN §78): field hockey's.
   rankings: 'Club rankings',
+  // Every NCAA field hockey team in order (/college-rankings, DESIGN §83): field hockey's.
+  collegeRankings: 'College rankings',
 } as const;

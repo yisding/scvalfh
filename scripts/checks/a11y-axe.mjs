@@ -20,7 +20,7 @@ import { probeLeagueRow, probeRegionSwitch } from './lib/a11y/keyboard.mjs';
 import { printFolds, printLayouts } from './lib/a11y/measurements.mjs';
 import { pageLoads } from './lib/a11y/page-loads.mjs';
 import { SAMPLE, runPool } from './lib/a11y/pool.mjs';
-import { probeRankings } from './lib/a11y/rankings.mjs';
+import { probeCollegeRankings, probeRankings } from './lib/a11y/rankings.mjs';
 import { LEAGUE_SAMPLES, readRoutes } from './lib/a11y/routes.mjs';
 
 const routes = await readRoutes();
@@ -41,6 +41,7 @@ if (HAS_BVAL) await probeLeagueRow();
 if (FIELD_HOCKEY) await probeRegionSwitch();
 // Field hockey's too, and left out of a run whose routes leave the page out.
 if (routes.fixed.includes('/rankings')) await probeRankings();
+if (routes.fixed.includes('/college-rankings')) await probeCollegeRankings();
 await printFolds();
 await printLayouts();
 

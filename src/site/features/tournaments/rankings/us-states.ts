@@ -1,5 +1,5 @@
 import { CANADA, PROVINCE_NAMES, US_STATE_NAMES } from '../../../../core/us-states';
-import type { PageState } from './rankings-view';
+import type { PageState } from './listing';
 
 /**
  * The states of public/maps/us-states.svg by postal code (DESIGN §78), and the provinces beside them (§79): each one's box

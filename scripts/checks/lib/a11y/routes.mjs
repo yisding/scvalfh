@@ -87,6 +87,8 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? nul
   // ---- end national clubs
   // The club rankings (DESIGN §78).
   '/rankings',
+  // The college rankings (DESIGN §83).
+  '/college-rankings',
 ]);
 
 /** Another build's fixed pages, each kept where its sitemap lists it (`/` always). */

@@ -89,6 +89,12 @@ describe.each(['soccer', 'basketball', 'volleyball'])('the %s build’s pages', 
     expect(m.expectations.SKIPPED_ROUTES).toContain('/rankings');
   });
 
+  it('has no college rankings either', () => {
+    expect(m.features.HAS_COLLEGE_RANKINGS).toBe(false);
+    expect(m.expectations.FIXED_PAGES).not.toContain('college-rankings');
+    expect(m.expectations.SKIPPED_ROUTES).toContain('/college-rankings');
+  });
+
   it('names its own sport in the commitments’ lede, and searches only areas the clubs file can name', () => {
     expect(m.commitView.ledeWords(41, [])).toContain(`${m.current.SPORT.id} or any other`);
     for (const region of m.clubs.SEARCHED_REGIONS) expect(m.clubsSchema.CLUB_REGIONS).toContain(region);

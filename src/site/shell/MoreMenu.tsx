@@ -50,7 +50,7 @@ export interface MoreMenuProps {
  * tab is the lit one. Every build has the same list, and in one without a route's pages it is a 404: /tournaments,
  * /national-clubs and /rankings are field hockey's alone, and /freshman needs a freshman level.
  */
-const MORE_ROUTES = ['/club-season', '/leaders', '/jv', '/freshman', '/history', '/about', '/clubs', '/club-calendar', '/commits', '/recruiting', '/tournaments', '/national-clubs', '/rankings'];
+const MORE_ROUTES = ['/club-season', '/leaders', '/jv', '/freshman', '/history', '/about', '/clubs', '/club-calendar', '/commits', '/recruiting', '/tournaments', '/national-clubs', '/rankings', '/college-rankings'];
 
 const under = (pathname: string, root: string) => pathname === root || pathname.startsWith(`${root}/`);
 

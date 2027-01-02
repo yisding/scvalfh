@@ -7,7 +7,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { readAddress, writeAddress, type Choice } from '../../../../src/site/features/tournaments/rankings/rankings-list';
-import type { PageClub } from '../../../../src/site/features/tournaments/rankings/rankings-view';
+import { CLUBS as KIND, type PageClub } from '../../../../src/site/features/tournaments/rankings/rankings-view';
+import type { RankingView } from '../../../../src/domain/club-rating/rankings-schema';
 
 const club = (slug: string, state: string | null, over: Partial<PageClub> = {}): PageClub => ({
   slug,
@@ -35,8 +36,8 @@ const where = (address: string) => {
   const { search, hash } = new URL(address, 'https://example.org/rankings');
   return { search, hash };
 };
-const read = (address: string) => readAddress(where(address), CLUBS);
-const write = (choice: Partial<Choice>, address = '') => writeAddress(where(address), { view: 'overall', state: '', sel: -1, ...choice }, CLUBS);
+const read = (address: string) => readAddress(where(address), CLUBS, KIND);
+const write = (choice: Partial<Choice<RankingView>>, address = '') => writeAddress(where(address), { view: 'overall', state: '', sel: -1, ...choice }, CLUBS, KIND);
 
 describe('reading the address', () => {
   it('starts with the whole country, overall, and no club open', () => {

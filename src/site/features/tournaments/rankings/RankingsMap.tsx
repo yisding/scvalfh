@@ -1,11 +1,9 @@
 import { EM_DASH } from '../../../../core/words';
-import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
+import type { Entry, Page, RankingsKind } from './listing';
 import { tallyWords } from './map-headline';
-import { EVERYWHERE } from './map-words';
-import type { PageRankings } from './rankings-view';
 
 /**
- * The map on /rankings' band (DESIGN §78): the states and the south of Canada (§79), a dot for every club whose town or
+ * The map on the band of a page of rankings (DESIGN §78): the states and the south of Canada (§79), a dot for every club whose town or
  * area is known, and the shell of what the browser's code adds (rankings-map.ts): the numbers, the words over the map, and
  * the count beside each state. Without JavaScript it is the land with every club on it, the top ten larger, and a ring for
  * a waiting club and for a joint squad's second town.
@@ -15,8 +13,6 @@ import type { PageRankings } from './rankings-view';
  * page twice nor in the Worker, and take their colours from the page's tokens. The first drawing's viewBox and its place
  * in app/globals.css are the frame the browser's code starts from, so nothing moves when it does.
  */
-const VIEW: RankingView = 'overall';
-
 /** Maine to Virginia, north to south: the states whose own shapes hold too many clubs to read, in the open water. */
 const ATLANTIC = ['ME', 'NH', 'VT', 'MA', 'RI', 'CT', 'NY', 'NJ', 'PA', 'DE', 'MD', 'VA'] as const;
 /** Those of them there is room for on a phone. */
@@ -24,10 +20,11 @@ const PHONE: ReadonlySet<string> = new Set(['MA', 'CT', 'NY', 'NJ', 'PA', 'MD', 
 
 const TOP = 10;
 
-export function RankingsMap({ page }: { page: PageRankings }) {
+export function RankingsMap<V extends string, E extends Entry<V>, P extends Page<V, E>>({ page, kind }: { page: P; kind: RankingsKind<V, E, P> }) {
   const { clubs, states } = page;
+  const [first] = kind.views;
   const homes = new Set(clubs.map((c) => c.state));
-  const ranked = (state: string) => clubs.filter((c) => c.state === state && c.views[VIEW]).length;
+  const ranked = (state: string) => clubs.filter((c) => c.state === state && c.views[first]).length;
   return (
     <div className="sx-rk-stage sx-print-hide" data-rk="stage">
       <svg className="sx-rk-map" data-rk="map" viewBox="8 -24 954 624" aria-hidden="true">
@@ -41,7 +38,7 @@ export function RankingsMap({ page }: { page: PageRankings }) {
           {clubs
             .flatMap((c, i) => {
               if (!c.at) return [];
-              const r = (c.views[VIEW]?.rank ?? Infinity) <= TOP ? 6 : 3.5;
+              const r = (c.views[first]?.rank ?? Infinity) <= TOP ? 6 : 3.5;
               return [
                 <circle key={c.slug} data-i={i} cx={c.at[0]} cy={c.at[1]} r={r} className={c.was ? 'open' : undefined} />,
                 ...(c.also ?? []).map(({ name, at: [x, y] }) => <circle key={`${c.slug} ${name}`} data-also={i} cx={x} cy={y} r={3.5} className="open" />),
@@ -60,7 +57,7 @@ export function RankingsMap({ page }: { page: PageRankings }) {
           <svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true">
             <path d="M7 1 2 6l5 5" fill="none" stroke="currentColor" strokeWidth="2" />
           </svg>
-          {EVERYWHERE}
+          {kind.everywhere}
         </button>
         <p className="sx-rk-big" data-rk="big" />
         <p className="sx-rk-hint" data-rk="hint" />
@@ -73,7 +70,7 @@ export function RankingsMap({ page }: { page: PageRankings }) {
             <button key={code} type="button" data-s={code} data-phone={PHONE.has(code) ? '' : undefined}>
               <span className="sx-rk-code">{code}</span> <span className="sx-rk-full">{states[code]!.name}</span>
               <span className="sr-only" data-n="">
-                {tallyWords(n)}
+                {tallyWords(n, kind.one)}
               </span>{' '}
               <span data-t="" aria-hidden="true">
                 {n > 0 ? `0/${n}` : EM_DASH}

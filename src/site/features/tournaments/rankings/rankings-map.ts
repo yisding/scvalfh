@@ -1,12 +1,11 @@
 import { EM_DASH } from '../../../../core/words';
-import type { RankingView } from '../../../../domain/club-rating/rankings-schema';
-import { bestWaiting, clubWords, nationalWords, noClub, stateLine, tallyWords, type MapWords } from './map-headline';
+import { inRange, type Entry, type Page, type RankingsKind } from './listing';
+import { mapWords, noneIn, tallyWords, type MapWords } from './map-headline';
 import { LARGER, clamp, dotFace, fit, frameOf, meet, outside, placeNames, pressed, spread, stopAt, type Box, type Line, type Mark, type Name, type View } from './map-layout';
 import { paced } from './paced';
-import { cells, inRange, order, sentence, type PageRankings } from './rankings-view';
 
 /**
- * The map of /rankings once it moves (DESIGN §78): the clubs whose rows are on the screen in numbered discs, those above
+ * The map beside a ranked list (listing.ts), /rankings' clubs or the college teams, once it moves (DESIGN §78): the clubs whose rows are on the screen in numbered discs, those above
  * as solid dots, those below hollow; a state filling the stage; and what a press on it means. It draws on the server's
  * two SVGs, and knows of the list what `update` tells it, and which rows are on the screen, which it reads as the page
  * scrolls. RankingsControls.tsx loads it after the page is drawn, and the list works without it. The movement that the
@@ -25,8 +24,8 @@ interface Seen {
 }
 
 /** What the list shows: the map draws the same. */
-export interface MapState {
-  view: RankingView;
+export interface MapState<V extends string> {
+  view: V;
   /** The chosen state's postal code, or ''. */
   state: string;
   /** The open club, or -1. */
@@ -52,13 +51,13 @@ export interface MapEvents {
 }
 
 /** What is drawn: the list, which of its rows are on the screen, and whether the reader has scrolled. */
-interface Drawn extends MapState {
+interface Drawn<V extends string> extends MapState<V> {
   seen: Seen;
   moved: boolean;
 }
 
-export interface RankingsMap {
-  update: (next: MapState) => void;
+export interface RankingsMap<V extends string> {
+  update: (next: MapState<V>) => void;
   /** Rows go from their old heights on the screen to where they are now. */
   slide: (from: ReadonlyMap<HTMLElement, number>) => void;
   destroy: () => void;
@@ -104,8 +103,10 @@ const say = (e: Element, text: string): void => {
 };
 const face = (e: Element, ...names: Array<string | false>): void => e.setAttribute('class', names.filter(Boolean).join(' '));
 
-export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents): RankingsMap {
+export function createMap<V extends string, E extends Entry<V>, P extends Page<V, E>>(root: HTMLElement, page: P, kind: RankingsKind<V, E, P>, on: MapEvents): RankingsMap<V> {
   const { clubs, states } = page;
+  const { one, order, sentence, cells } = kind;
+  const { nationalWords, stateLine, bestWaiting, clubWords } = mapWords(kind);
   const part = <T extends Element = HTMLElement>(name: string): T => root.querySelector<T>(`[data-rk="${name}"]`)!;
   const land = part('land');
   const stage = part('stage');
@@ -148,7 +149,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
     return pen.measureText(marks[i]!.name).width;
   };
 
-  let st: Drawn | null = null;
+  let st: Drawn<V> | null = null;
   let view: View = { k: 1, x: 0, y: 0 };
   let W = 0;
   let H = 0;
@@ -176,7 +177,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   const move = (on: boolean): boolean => land.toggleAttribute('data-go', ready && on);
 
   /** Fits the country or the chosen state into the stage, and stands the tally at its edge. */
-  function measure(now: MapState): void {
+  function measure(now: MapState<V>): void {
     // Here too: the land is placed, and the page laid out, before the marks are drawn, and the two glide together.
     move(true);
     stale = stage.clientHeight === 0;
@@ -227,7 +228,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   }
 
   /** Draws the state of the list. `glide`: the place on the map changed, not only the numbers. `still`: nothing moves on its way. */
-  function draw(now: Drawn, glide: boolean, still = false): void {
+  function draw(now: Drawn<V>, glide: boolean, still = false): void {
     const { ranked, rest, waiting, sel, seen, state } = now;
     clearTimeout(due);
     move(!still);
@@ -376,16 +377,16 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
       b.style.setProperty('--k', String(n));
       b.toggleAttribute('data-nil', n === 0);
       say(b.querySelector('[data-t]')!, all.length ? `${n}/${all.length}` : EM_DASH);
-      say(b.querySelector('[data-n]')!, tallyWords(all.length));
+      say(b.querySelector('[data-n]')!, tallyWords(all.length, one));
     }
   }
 
   /** The headline and its line. */
-  function wordsOf({ view: v, state, sel, ranked, rest, waiting, seen, searching, moved }: Drawn, others: 'numbers' | 'dots' | null): MapWords {
+  function wordsOf({ view: v, state, sel, ranked, rest, waiting, seen, searching, moved }: Drawn<V>, others: 'numbers' | 'dots' | null): MapWords {
     const name = (code: string) => states[code]!.name;
     /** A state's line in this view, chosen or pointed at. */
     const line = (code: string): string => {
-      if (!homes.has(code)) return noClub(name(code));
+      if (!homes.has(code)) return noneIn(name(code), one);
       const home = order(page, v, { state: code });
       return stateLine(v, home.ranked.length, home.rest.length + home.waiting.length, clubs[home.ranked[0]!]?.views[v]!.rank ?? 0);
     };
@@ -433,7 +434,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
    * Reads which rows are on the screen, by the middle of each; with none there, the last that went by (`from` is past `to`), or
    * the first while the list is still below: a phone on its side opens on the map alone.
    */
-  function look(now: MapState): Drawn {
+  function look(now: MapState<V>): Drawn<V> {
     const { ranked, rest } = now;
     const [low, high, left] = on.room();
     const first = part('rows');
@@ -472,7 +473,7 @@ export function createMap(root: HTMLElement, page: PageRankings, on: MapEvents):
   });
   listen<MouseEvent>(svg, 'click', (e) => {
     const [club, state] = under(e);
-    note = club < 0 && state && !homes.has(state) ? noClub(states[state]!.name) : '';
+    note = club < 0 && state && !homes.has(state) ? noneIn(states[state]!.name, one) : '';
     if (club >= 0) on.club(club);
     else if (!note && state !== st?.state) on.state(state);
     else again();
