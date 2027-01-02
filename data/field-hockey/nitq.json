@@ -9612,7 +9612,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2027-01-02T14:35:01.399Z",
+      "fetchedAt": "2027-01-02T15:01:00.529Z",
       "fields": [
         {
           "id": "field-1",
@@ -10019,7 +10019,10 @@
           "layout": null,
           "number": "P61",
           "poolId": "h20261222220110927a4f3d6806bf348-f",
-          "score": null,
+          "score": [
+            1,
+            6
+          ],
           "sides": [
             {
               "label": "Cape Ann FHC Black U14",
@@ -10034,7 +10037,7 @@
           ],
           "start": "2027-01-02T09:30:00",
           "startUtc": "2027-01-02T14:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -15097,7 +15100,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_1/2/2027 2:32:37 PM",
+      "sourceVersion": "v6_1/2/2027 3:00:25 PM",
       "teams": [
         {
           "divisionKey": 1,
@@ -15281,10 +15284,10 @@
           "name": "Cape Ann FHC Black U14",
           "poolId": "h20261222220110927a4f3d6806bf348-f",
           "record": {
-            "ga": 0,
-            "gd": 8,
-            "gf": 8,
-            "l": 0,
+            "ga": 6,
+            "gd": 3,
+            "gf": 9,
+            "l": 1,
             "pts": 3,
             "t": 0,
             "w": 1
@@ -15665,13 +15668,13 @@
           "name": "Patriot U16-1",
           "poolId": "h20261222220110927a4f3d6806bf348-f",
           "record": {
-            "ga": 0,
-            "gd": 9,
-            "gf": 9,
+            "ga": 1,
+            "gd": 14,
+            "gf": 15,
             "l": 0,
-            "pts": 3,
+            "pts": 6,
             "t": 0,
-            "w": 1
+            "w": 2
           },
           "slug": "u16-patriot-1"
         },
