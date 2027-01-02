@@ -39,7 +39,7 @@ describe('the rated games', () => {
     expect(new Set(games.map((g) => g.event))).toEqual(new Set(RATED_EVENTS.map((e) => e.id)));
     // Girls' eleven a side and indoor, 7v7 and small-sided, and co-ed indoor divisions (§70), over four seasons (§76.1).
     const of = (role: string) => games.filter((g) => g.role === role).length;
-    expect([games.length, of('small'), of('coed')]).toEqual([22438, 1077, 122]);
+    expect([games.length, of('small'), of('coed')]).toEqual([22476, 1077, 122]);
     for (const g of games) {
       expect(g.score.every((s) => Number.isInteger(s) && s >= 0)).toBe(true);
       expect(GAME_AGES).toContain(g.age);
@@ -141,7 +141,7 @@ describe('the rated games', () => {
     const shows = /^(?:nitq|nit|nif|jpil)-/;
     for (const e of [...RATED_EVENTS, ...UPCOMING_EVENTS.map((u) => u.event)]) expect(e.noDepth ?? false, e.id).toBe(e.role === 'indoor' && !shows.test(e.id));
     const flagged = new Set(RATED_EVENTS.filter((e) => e.noDepth).map((e) => e.id));
-    expect(flagged.size).toBe(30);
+    expect(flagged.size).toBe(31);
     expect(new Set(games.filter((g) => g.noDepth).map((g) => g.event))).toEqual(flagged);
     for (const season of ['2025-26', '2026-27'])
       for (const { clubs } of Object.values(ratingFile(season).ages)) expect(clubs.flatMap((c) => c.deepest.map((d) => d.event)).filter((e) => flagged.has(e))).toEqual([]);
@@ -466,6 +466,7 @@ describe('the rating files', () => {
       'runway-rampage-2026',
       'santa-jam-2026',
       'shootingstar-2026',
+      'shootingstar-noreaster-2026',
       'surf-sand-fall-showcase-2026',
       'union-fall-fest-11v11-2026',
       'union-fall-fest-7v7-2026',

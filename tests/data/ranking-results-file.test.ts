@@ -182,7 +182,7 @@ describe('the games', () => {
     const count = (list: typeof games) => Object.fromEntries([...new Set(list.map((x) => x.id))].sort().map((id) => [id, list.filter((x) => x.id === id).length]));
     expect(shootOuts.every(({ g }) => g.stage === 'bracket')).toBe(true);
     expect(count(shootOuts.filter(({ id }) => !rcc2026.has(id)))).toEqual({ 'ncc-2024': 2, 'ncc-2025': 18, 'ncc-2026': 12, 'nitq-ithaca-2024': 3, 'nitq-ithaca-2025': 3, 'nitq-ithaca-2027': 1 });
-    expect(count(forfeits)).toEqual({ 'ncc-2025': 2, 'nitq-collegeville-2026': 6, 'nitq-ithaca-2027': 4, 'rcc-region-3-u19-2025': 1 });
+    expect(count(forfeits)).toEqual({ 'ncc-2025': 2, 'nitq-collegeville-2026': 6, 'nitq-ithaca-2027': 6, 'rcc-region-3-u19-2025': 1 });
     expect(forfeits.every(({ g }) => g.score === null && g.winner !== null)).toBe(true);
   });
 });
