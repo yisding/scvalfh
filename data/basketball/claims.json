@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-02T06:19:04.494Z",
+  "fetchedAt": "2027-01-02T15:12:52.856Z",
   "fixtures": [
     {
       "claims": {
@@ -19703,7 +19703,7 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/menlo-atherton-vs-priory-portola-valley/12-7-2026/?c=bb735f4d-64f6-42a5-b1e8-8b051e8fd886",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam8fcc37794c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
+              "nfhsStream": "https://www.nfhsnetwork.com/events/menloatherton-high-school-atherton-ca/gam03e13f919c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
               "text": "Menlo-Atherton High School"
@@ -26514,7 +26514,7 @@
       "id": "2026-12-10-ruth-asawa-sota-at-june-jordan",
       "published": [
         {
-          "builtAt": "2027-01-02T06:19:04.494Z",
+          "builtAt": "2027-01-02T15:12:52.856Z",
           "contestId": "official:2026-12-10-ruth-asawa-sota-at-june-jordan"
         }
       ]
@@ -37636,7 +37636,7 @@
       "id": "2026-12-17-cupertino-at-independence",
       "published": [
         {
-          "builtAt": "2027-01-02T06:19:04.494Z",
+          "builtAt": "2027-01-02T15:12:52.856Z",
           "contestId": "official:2026-12-17-cupertino-at-independence"
         }
       ]
@@ -76853,7 +76853,7 @@
       "id": "2027-01-15-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2027-01-02T06:19:04.494Z",
+          "builtAt": "2027-01-02T15:12:52.856Z",
           "contestId": "official:2027-01-15-jefferson-at-south-san-francisco"
         }
       ]
@@ -76884,7 +76884,7 @@
       "id": "2027-01-15-kipp-sf-at-oconnell",
       "published": [
         {
-          "builtAt": "2027-01-02T06:19:04.494Z",
+          "builtAt": "2027-01-02T15:12:52.856Z",
           "contestId": "official:2027-01-15-kipp-sf-at-oconnell"
         }
       ]
@@ -96547,7 +96547,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-12T14:29:07",
+              "maxprepsModifiedOn": "2027-01-02T08:30:25",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -104921,7 +104921,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2027-01-01T18:29:30",
+              "maxprepsModifiedOn": "2027-01-02T14:28:38",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -108392,7 +108392,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2027-01-01T20:30:13",
+              "maxprepsModifiedOn": "2027-01-02T08:34:57",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -112720,7 +112720,7 @@
       "id": "2027-02-05-jefferson-at-south-san-francisco",
       "published": [
         {
-          "builtAt": "2027-01-02T06:19:04.494Z",
+          "builtAt": "2027-01-02T15:12:52.856Z",
           "contestId": "official:2027-02-05-jefferson-at-south-san-francisco"
         }
       ]
@@ -115859,7 +115859,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2027-01-02T03:30:08",
+              "maxprepsModifiedOn": "2027-01-02T14:59:31",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -123208,7 +123208,7 @@
             "site": "home",
             "status": "scheduled",
             "urls": {
-              "goFan": "https://gofan.co/event/7105961?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7105947?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/half-moon-bay-vs-hillsdale-fighting-knights-san-mateo/2-12-2027/?c=f9806118-254f-4231-af48-5da8adaa05c7",
               "nfhsStream": null
             },
