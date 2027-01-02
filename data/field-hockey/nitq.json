@@ -9612,7 +9612,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2027-01-02T16:01:05.794Z",
+      "fetchedAt": "2027-01-02T16:03:02.957Z",
       "fields": [
         {
           "id": "field-1",
@@ -15133,7 +15133,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_1/2/2027 4:00:06 PM",
+      "sourceVersion": "v6_1/2/2027 4:01:00 PM",
       "teams": [
         {
           "divisionKey": 1,
