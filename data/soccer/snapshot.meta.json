@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "987371980fe8d313ae8d545c4c789c324c3017c4c5785759533b4e2bef94a35d",
+  "contentHash": "12b3b807032a63ef1f3b65c5af8a5c9e8f31a176c5f49a0aa837c9170203edc7",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -89,13 +89,13 @@
     "teams": 138
   },
   "crossCheck": {
-    "agreements": 18,
+    "agreements": 16,
     "backfilled": 3,
-    "compared": 58,
+    "compared": 56,
     "conflicts": 1,
     "sbliveOnlyScored": 1
   },
-  "fetchedAt": "2027-01-02T05:36:52.653Z",
+  "fetchedAt": "2027-01-02T14:36:14.034Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -1162,6 +1162,16 @@
       "status": "ok"
     },
     {
+      "label": "sblive 29555-academic-athletic-association-aaa-d2 scoreboard 2027-01-02",
+      "rowCount": 0,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 3739-academic-athletic-association-aaa-d1 scoreboard 2027-01-02",
+      "rowCount": 0,
+      "status": "ok"
+    },
+    {
       "label": "sblive 3758-bval-hamilton scoreboard 2026-12-19",
       "rowCount": 2,
       "status": "ok"
@@ -1188,11 +1198,6 @@
     },
     {
       "label": "sblive 3759-bval-santa-teresa scoreboard 2026-12-30",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 3760-bval-west-valley scoreboard 2026-12-19",
       "rowCount": 0,
       "status": "ok"
     },
@@ -1247,7 +1252,17 @@
       "status": "ok"
     },
     {
+      "label": "sblive 3900-psal-north scoreboard 2027-01-02",
+      "rowCount": 0,
+      "status": "ok"
+    },
+    {
       "label": "sblive 3901-psal-south scoreboard 2026-12-28",
+      "rowCount": 0,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 3901-psal-south scoreboard 2027-01-02",
       "rowCount": 0,
       "status": "ok"
     },
@@ -1277,21 +1292,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive 3948-wbal-foothill scoreboard 2026-12-19",
-      "rowCount": 1,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 3949-wbal-skyline scoreboard 2026-12-19",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 3950-wcal scoreboard 2026-12-19",
-      "rowCount": 1,
-      "status": "ok"
-    },
-    {
       "label": "sblive 3950-wcal scoreboard 2026-12-21",
       "rowCount": 0,
       "status": "ok"
@@ -1309,11 +1309,6 @@
     {
       "label": "sblive 3950-wcal scoreboard 2026-12-30",
       "rowCount": 0,
-      "status": "ok"
-    },
-    {
-      "label": "sblive scoreboard 2026-12-18",
-      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -1344,6 +1339,11 @@
     {
       "label": "sblive scoreboard 2026-12-31",
       "rowCount": 1,
+      "status": "ok"
+    },
+    {
+      "label": "sblive scoreboard 2027-01-02",
+      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -1392,7 +1392,7 @@
       "status": "skipped"
     }
   ],
-  "today": "2027-01-01",
+  "today": "2027-01-02",
   "warnings": 63,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
