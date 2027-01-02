@@ -9612,7 +9612,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2027-01-02T16:33:06.826Z",
+      "fetchedAt": "2027-01-02T16:35:12.162Z",
       "fields": [
         {
           "id": "field-1",
@@ -10344,7 +10344,10 @@
           },
           "number": "B10",
           "poolId": null,
-          "score": null,
+          "score": [
+            5,
+            1
+          ],
           "sides": [
             {
               "label": "AGH U16 Black",
@@ -10365,7 +10368,7 @@
           ],
           "start": "2027-01-02T11:00:00",
           "startUtc": "2027-01-02T16:00:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -15142,7 +15145,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_1/2/2027 4:31:32 PM",
+      "sourceVersion": "v6_1/2/2027 4:33:47 PM",
       "teams": [
         {
           "divisionKey": 1,
