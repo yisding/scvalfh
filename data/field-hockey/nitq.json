@@ -9612,7 +9612,7 @@
           "slug": "u19"
         }
       ],
-      "fetchedAt": "2027-01-02T17:04:04.416Z",
+      "fetchedAt": "2027-01-02T17:06:08.323Z",
       "fields": [
         {
           "id": "field-1",
@@ -10496,7 +10496,10 @@
           },
           "number": "B2",
           "poolId": null,
-          "score": null,
+          "score": [
+            1,
+            3
+          ],
           "sides": [
             {
               "label": "AIM Athletes",
@@ -10517,7 +10520,7 @@
           ],
           "start": "2027-01-02T11:30:00",
           "startUtc": "2027-01-02T16:30:00Z",
-          "status": "scheduled"
+          "status": "final"
         },
         {
           "divisionKey": 1,
@@ -15154,7 +15157,7 @@
           "status": "scheduled"
         }
       ],
-      "sourceVersion": "v6_1/2/2027 5:04:04 PM",
+      "sourceVersion": "v6_1/2/2027 5:04:14 PM",
       "teams": [
         {
           "divisionKey": 1,
