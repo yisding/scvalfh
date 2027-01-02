@@ -7,21 +7,21 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "7cb92141ef415c5adc403dd5c2e4c30345921557733a49c74e5e93b90369c27d",
+  "contentHash": "f554e9f0df04c3e6337efbefa4c349f8106c1a888a34c1da072af6a7adc0321c",
   "counts": {
     "byLeague": {
       "aaa": {
         "backfilled": 0,
         "finals": 112,
-        "games": 196,
+        "games": 195,
         "leagueGames": 82,
         "teams": 17
       },
       "bval": {
         "backfilled": 0,
-        "finals": 217,
-        "games": 385,
-        "leagueGames": 142,
+        "finals": 218,
+        "games": 386,
+        "leagueGames": 143,
         "teams": 26
       },
       "independents": {
@@ -34,7 +34,7 @@
       "pal": {
         "backfilled": 0,
         "finals": 130,
-        "games": 257,
+        "games": 258,
         "leagueGames": 112,
         "teams": 16
       },
@@ -48,7 +48,7 @@
       "psal": {
         "backfilled": 0,
         "finals": 122,
-        "games": 290,
+        "games": 291,
         "leagueGames": 110,
         "teams": 23
       },
@@ -68,8 +68,8 @@
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 84,
-        "games": 149,
+        "finals": 85,
+        "games": 148,
         "leagueGames": 40,
         "teams": 8
       },
@@ -81,11 +81,11 @@
         "teams": 8
       }
     },
-    "finals": 813,
-    "games": 1799,
-    "leagueGames": 855,
+    "finals": 815,
+    "games": 1800,
+    "leagueGames": 856,
     "mismatches": 7,
-    "pending": 12,
+    "pending": 10,
     "teams": 158
   },
   "crossCheck": {
@@ -95,7 +95,7 @@
     "conflicts": 1,
     "sbliveOnlyScored": 5
   },
-  "fetchedAt": "2027-01-01T15:14:45.426Z",
+  "fetchedAt": "2027-01-02T06:19:04.494Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -103,8 +103,10 @@
       "finalsDelta": 0,
       "id": "scval",
       "missingPast": 0,
-      "reasons": [],
-      "state": "fresh"
+      "reasons": [
+        "MaxPreps did not answer for Wilcox's schedule this run; its games are carried from Fri Jan 1, 7:14 AM."
+      ],
+      "state": "partial"
     },
     {
       "backfilled": 0,
@@ -112,8 +114,10 @@
       "finalsDelta": 0,
       "id": "bval",
       "missingPast": 0,
-      "reasons": [],
-      "state": "fresh"
+      "reasons": [
+        "MaxPreps did not answer for Pioneer's schedule this run; its games are carried from Fri Jan 1, 7:14 AM."
+      ],
+      "state": "partial"
     },
     {
       "backfilled": 0,
@@ -188,7 +192,7 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 2,
+  "officialFixturesUnmatched": 1,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 201,
@@ -293,8 +297,8 @@
     },
     {
       "label": "wilcox schedule",
-      "rowCount": 28,
-      "status": "ok"
+      "rowCount": null,
+      "status": "stale"
     },
     {
       "label": "SCVAL · De Anza official schedule (bundled copy)",
@@ -373,8 +377,8 @@
     },
     {
       "label": "pioneer schedule",
-      "rowCount": 32,
-      "status": "ok"
+      "rowCount": null,
+      "status": "stale"
     },
     {
       "label": "santa-teresa schedule",
@@ -453,7 +457,7 @@
     },
     {
       "label": "andrew-hill schedule",
-      "rowCount": 21,
+      "rowCount": 22,
       "status": "ok"
     },
     {
@@ -468,7 +472,7 @@
     },
     {
       "label": "james-lick schedule",
-      "rowCount": 25,
+      "rowCount": 26,
       "status": "ok"
     },
     {
@@ -543,7 +547,7 @@
     },
     {
       "label": "riordan schedule",
-      "rowCount": 30,
+      "rowCount": 31,
       "status": "ok"
     },
     {
@@ -683,7 +687,7 @@
     },
     {
       "label": "woodside schedule",
-      "rowCount": 27,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -693,7 +697,7 @@
     },
     {
       "label": "el-camino-ssf schedule",
-      "rowCount": 30,
+      "rowCount": 31,
       "status": "ok"
     },
     {
@@ -1048,7 +1052,7 @@
     },
     {
       "label": "mountain-view-academy schedule",
-      "rowCount": 14,
+      "rowCount": 15,
       "status": "ok"
     },
     {
@@ -1298,7 +1302,7 @@
     },
     {
       "label": "sblive 2260-pcal-gabilan scoreboard 2026-12-29",
-      "rowCount": 4,
+      "rowCount": 3,
       "status": "ok"
     },
     {
@@ -1308,7 +1312,7 @@
     },
     {
       "label": "sblive 2261-pcal-mission scoreboard 2026-12-29",
-      "rowCount": 5,
+      "rowCount": 3,
       "status": "ok"
     },
     {
@@ -1363,7 +1367,7 @@
     },
     {
       "label": "sblive 2284-sccal scoreboard 2026-12-29",
-      "rowCount": 2,
+      "rowCount": 1,
       "status": "ok"
     },
     {
@@ -1503,7 +1507,7 @@
     }
   ],
   "today": "2027-01-01",
-  "warnings": 19,
+  "warnings": 20,
   "window": {
     "firstGame": "2026-11-13T18:00:00",
     "lastGame": "2027-02-16T19:30:00",
